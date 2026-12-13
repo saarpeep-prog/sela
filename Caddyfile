@@ -1,0 +1,12 @@
+{
+	admin off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+	file_server
+	header /heli/* Cache-Control "public, max-age=604800"
+	header /*.json Cache-Control "no-cache"
+	header /index.html Cache-Control "no-cache"
+}

@@ -1,0 +1,302 @@
+[
+ {
+  "day": 1,
+  "ch": 1,
+  "from": 1,
+  "to": 25,
+  "title": "Jeesuse sugupuu ja sünd",
+  "context": "Matteus alustab sugupuuga, mis ulatub Aabrahami ja Taavetini – Jeesus on Iisraeli loo jätk. Siis kuuleme, kuidas Joosep võtab vastu raske ja ootamatu ülesande.",
+  "question": "Joosep tegi, mida ingel käskis, kuigi see läks vastu tema plaanidele. Kus ootab Jumal sinult usalduse sammu?",
+  "prayer": "Jumal, sina oled meiega. Aita mul usaldada sind ka siis, kui ma ei mõista kõike."
+ },
+ {
+  "day": 2,
+  "ch": 2,
+  "from": 1,
+  "to": 23,
+  "title": "Tähetargad ja põgenemine",
+  "context": "Kaugelt tulnud tähetargad kummardavad last, aga kuningas Heroodes näeb temas ohtu. Püha perekond põgeneb Egiptusesse ja naaseb hiljem Naatsaretti.",
+  "question": "Tähetargad tõid oma parimad annid. Mida saad sina täna Jeesusele tuua?",
+  "prayer": "Jeesus, ma tulen sind kummardama. Võta vastu see, mis mul on."
+ },
+ {
+  "day": 3,
+  "ch": 3,
+  "from": 1,
+  "to": 17,
+  "title": "Hääl kõrbes",
+  "context": "Ristija Johannes kutsub rahvast pöörduma, sest taevariik on lähedal. Jeesus tuleb ristimisele ja taevast kõlab hääl: „See on mu armastatud Poeg.“",
+  "question": "Johannes kutsus inimesi pöörduma. Millest tahaksid sina täna ära pöörata, et Jumalale lähemale tulla?",
+  "prayer": "Isa, valmista minu südames teed oma riigile."
+ },
+ {
+  "day": 4,
+  "ch": 4,
+  "from": 1,
+  "to": 25,
+  "title": "Kiusatus ja kutse",
+  "context": "Kõrbes peab Jeesus vastu kiusaja pakkumistele, toetudes Jumala sõnale. Siis alustab ta Galileas ja kutsub kalurid inimesi püüdma.",
+  "question": "Jeesus vastas kiusatusele Pühakirja sõnadega. Milline Jumala sõna aitab sind sinu suurimas kiusatuses?",
+  "prayer": "Issand, aita mul elada igast sõnast, mis tuleb sinu suust."
+ },
+ {
+  "day": 5,
+  "ch": 5,
+  "from": 1,
+  "to": 16,
+  "title": "Õndsad on …",
+  "context": "Mäejutlus algab üllatusega: õndsad ei ole tugevad ja edukad, vaid vaesed vaimus, kurvad ja tasased. Jeesuse järgijad on maailma sool ja valgus.",
+  "question": "Milline õndsakskiitmistest puudutab sind täna kõige rohkem ja miks?",
+  "prayer": "Jeesus, tee minust sool ja valgus seal, kuhu sa mind täna saadad."
+ },
+ {
+  "day": 6,
+  "ch": 5,
+  "from": 17,
+  "to": 48,
+  "title": "Sügavam õigus",
+  "context": "Jeesus ei tühista Seadust, vaid viib selle südamesse: viha, iha, vande ja kättemaksu juurteni. Lõpuks kutsub ta armastama isegi vaenlasi.",
+  "question": "Keda on sul praegu kõige raskem armastada? Mida tähendaks täna tema eest palvetada?",
+  "prayer": "Isa taevas, õpeta mind armastama nii, nagu sina armastad – ka neid, kes mulle haiget teevad."
+ },
+ {
+  "day": 7,
+  "ch": 6,
+  "from": 1,
+  "to": 34,
+  "title": "Isa näeb salajas",
+  "context": "Jeesus õpetab andma, palvetama ja paastuma mitte inimeste silme ees, vaid Isa ees. Siin on ka „Meie Isa“ palve ja kutse mitte muretseda homse pärast.",
+  "question": "Mille pärast sa praegu kõige rohkem muretsed? Kuidas võiksid selle täna Isa kätte anda?",
+  "prayer": "Meie Isa taevas, anna meile täna meie igapäevane leib ja vabasta mind murest homse pärast."
+ },
+ {
+  "day": 8,
+  "ch": 7,
+  "from": 1,
+  "to": 29,
+  "title": "Kaljule ehitatud maja",
+  "context": "Mäejutlus lõpeb: ära mõista teisi hukka, palu ja sulle antakse, käi kitsast väravast. Tark inimene ei ainult kuula, vaid teeb Jeesuse sõnade järgi.",
+  "question": "Milline Jeesuse sõna mäejutlusest on sul kuuldud, aga veel tegemata?",
+  "prayer": "Jeesus, ma tahan ehitada oma elu sinu sõnale. Aita mul seda täna ka teha."
+ },
+ {
+  "day": 9,
+  "ch": 8,
+  "from": 1,
+  "to": 34,
+  "title": "Ainult ütle sõna",
+  "context": "Jeesus puudutab pidalitõbist, ravib väepealiku sulase ja vaigistab tormi. Isegi tuul ja meri kuulavad teda.",
+  "question": "Väepealik uskus, et Jeesuse sõnast piisab. Kus vajad sina täna Jeesuse sõna?",
+  "prayer": "Issand, ütle ainult üks sõna – ma usaldan sinu väge."
+ },
+ {
+  "day": 10,
+  "ch": 9,
+  "from": 1,
+  "to": 38,
+  "title": "Arst haigete jaoks",
+  "context": "Jeesus annab andeks halvatule, kutsub tölneri Matteuse ja sööb koos patustega. Ta ütleb: arsti ei vaja terved, vaid haiged.",
+  "question": "Jeesus istus laua taha nendega, keda teised vältisid. Kelle juurde võiks tema sind täna saata?",
+  "prayer": "Jeesus, sa tulid kutsuma patuseid. Aitäh, et sa kutsusid ka mind."
+ },
+ {
+  "day": 11,
+  "ch": 10,
+  "from": 1,
+  "to": 42,
+  "title": "Kaksteist saadikut",
+  "context": "Jeesus läkitab kaksteist jüngrit kuulutama ja tervendama. Ta ei varja raskusi, kuid kinnitab: isegi teie peajuuksed on loetud.",
+  "question": "Jeesus ütles: „Ärge kartke!“ Mis hirm hoiab sind tagasi temast rääkimast?",
+  "prayer": "Isa, sina tead isegi mu juuste arvu. Anna mulle julgust, kui pean sinust tunnistama."
+ },
+ {
+  "day": 12,
+  "ch": 11,
+  "from": 1,
+  "to": 30,
+  "title": "Tulge minu juurde",
+  "context": "Johannes kahtleb vanglas, kas Jeesus on see, keda oodati. Jeesus vastab tegudega ja kutsub kõiki väsinuid enda juurde puhkama.",
+  "question": "Mis koorem on sind viimasel ajal väsitanud? Kuidas oleks see Jeesuse juurde tuua?",
+  "prayer": "Jeesus, ma tulen sinu juurde väsinuna. Anna mulle hingamist."
+ },
+ {
+  "day": 13,
+  "ch": 12,
+  "from": 1,
+  "to": 50,
+  "title": "Hingamispäeva Issand",
+  "context": "Vaidlused hingamispäeva üle süvenevad ja variserid hakkavad Jeesuse vastu nõu pidama. Jeesus ütleb, et tema perekond on need, kes teevad Isa tahtmist.",
+  "question": "Jeesus pidas armastust tähtsamaks kui reegleid. Kas mõni reegel on sinu jaoks muutunud tähtsamaks kui inimene?",
+  "prayer": "Issand, tee mu süda halastavaks, mitte ainult korrektseks."
+ },
+ {
+  "day": 14,
+  "ch": 13,
+  "from": 1,
+  "to": 58,
+  "title": "Mõistujutud taevariigist",
+  "context": "Külvaja, umbrohi, sinepiseeme, juuretis, peidetud aare ja kallis pärl – Jeesus räägib taevariigist igapäevaste piltide kaudu. Kes tahab kuulda, see kuulgu.",
+  "question": "Milline pinnas kirjeldab sinu südant praegu kõige paremini?",
+  "prayer": "Jumal, tee minu süda heaks mullaks, kus sinu sõna saab kasvada."
+ },
+ {
+  "day": 15,
+  "ch": 14,
+  "from": 1,
+  "to": 36,
+  "title": "Viis leiba ja veel kõndimine",
+  "context": "Ristija Johannes hukatakse. Jeesus toidab tuhandeid ja tuleb öösel jüngrite juurde üle vee. Peetrus astub paadist välja, kuid hakkab vajuma.",
+  "question": "Peetrus vajus, kui ta vaatas tuult. Mis tõmbab sinu pilgu Jeesuselt eemale?",
+  "prayer": "Issand, päästa mind! Hoia mu pilk sinul."
+ },
+ {
+  "day": 16,
+  "ch": 15,
+  "from": 1,
+  "to": 39,
+  "title": "Puhas süda ja suur usk",
+  "context": "Jeesus õpetab, et inimest ei rüveda see, mis suhu läheb, vaid see, mis südamest tuleb. Kaanani naine ei anna alla ja Jeesus kiidab tema usku.",
+  "question": "Kaanani naine palus edasi ka siis, kui vastus viibis. Mille pärast oled sina lakanud palvetamast?",
+  "prayer": "Issand, halasta minu peale. Ma usaldan sind ka siis, kui vastus viibib."
+ },
+ {
+  "day": 17,
+  "ch": 16,
+  "from": 1,
+  "to": 28,
+  "title": "Kes ma olen?",
+  "context": "Peetrus tunnistab: „Sina oled Messias, elava Jumala Poeg.“ Kohe pärast seda räägib Jeesus kannatamisest ja ristist, ja Peetrus ei saa sellest aru.",
+  "question": "Kui Jeesus küsiks sinult täna: „Kes ma sinu jaoks olen?“, mida sa vastaksid?",
+  "prayer": "Jeesus, sina oled Messias. Aita mul järgida sind ka ristiteel."
+ },
+ {
+  "day": 18,
+  "ch": 17,
+  "from": 1,
+  "to": 27,
+  "title": "Mäel muudetud",
+  "context": "Kolm jüngrit näevad Jeesust taevases hiilguses ja kuulevad: „Kuulake teda!“ Mäelt alla tulles kohtavad nad jälle inimlikku abitust ja nõrka usku.",
+  "question": "Jeesus ütles, et piisab usust, mis on nagu sinepiseeme. Kus vajad sina täna väikest usku suure mure ees?",
+  "prayer": "Isa, aita mul kuulata sinu armast Poega, kui teised hääled on valjud."
+ },
+ {
+  "day": 19,
+  "ch": 18,
+  "from": 1,
+  "to": 35,
+  "title": "Andestamine ilma lõputa",
+  "context": "Taevariigis on suurim see, kes on nagu laps. Jeesus räägib kadunud lambast ja sellest, et andestada tuleb mitte seitse, vaid seitsekümmend seitse korda.",
+  "question": "Kas on keegi, kellele sa ei ole veel andestanud? Mis oleks esimene samm?",
+  "prayer": "Isa, sa oled mulle nii palju andeks andnud. Aita mul andestada ka teistele."
+ },
+ {
+  "day": 20,
+  "ch": 19,
+  "from": 1,
+  "to": 30,
+  "title": "Lapsed ja rikas noormees",
+  "context": "Jeesus räägib abielust, õnnistab lapsi ja kohtab rikast noormeest, kes ei suuda oma varast loobuda. Jumalale on kõik võimalik.",
+  "question": "Mis on sinu elus see, millest oleks kõige raskem loobuda, kui Jeesus seda paluks?",
+  "prayer": "Jeesus, sina oled mu suurim aare. Vabasta mind kõigest, mis hoiab mind tagasi."
+ },
+ {
+  "day": 21,
+  "ch": 20,
+  "from": 1,
+  "to": 34,
+  "title": "Viimased on esimesed",
+  "context": "Viinamäe töölised saavad kõik sama palga ja see tundub ebaõiglane. Jüngrid vaidlevad au pärast, aga Jeesus ütleb, et ta tuli teenima, mitte laskma end teenida.",
+  "question": "Kas tunned vahel, et Jumal on teistele liiga helde? Mida see tähendaks, kui vaataksid tema headust kingitusena?",
+  "prayer": "Issand, ma ei taha olla esimene, vaid sinu teenija. Tee mind teiste teenijaks."
+ },
+ {
+  "day": 22,
+  "ch": 21,
+  "from": 1,
+  "to": 46,
+  "title": "Kuningas tuleb",
+  "context": "Jeesus ratsutab Jeruusalemma sälu seljas ja rahvas hüüab hoosiannat. Ta puhastab templi ning räägib mõistujutte, mis panevad juhid tema vastu välja astuma.",
+  "question": "Rahvas tervitas Jeesust kuningana, aga ootas teistsugust kuningat. Milliseid ootusi oled sina Jeesusele seadnud?",
+  "prayer": "Hoosianna, Jeesus! Tule ja ole kuningas minu elus – sinu viisil."
+ },
+ {
+  "day": 23,
+  "ch": 22,
+  "from": 1,
+  "to": 46,
+  "title": "Suurim käsk",
+  "context": "Pulmapeole kutsutakse kõik, aga vaid pidurõivas saab jääda. Jeesus vastab lõksküsimustele ja nimetab suurima käsu: armasta Jumalat ja ligimest.",
+  "question": "Mida tähendaks täna armastada Jumalat kogu südamest ja ligimest nagu iseennast?",
+  "prayer": "Jumal, ma tahan sind armastada kogu südamest, kogu hingest ja kogu mõistusest."
+ },
+ {
+  "day": 24,
+  "ch": 23,
+  "from": 1,
+  "to": 39,
+  "title": "Häda teile!",
+  "context": "Jeesus hoiatab teravalt usujuhtide silmakirjalikkuse eest, kes räägivad, aga ei tee. Lõpuks nutab ta Jeruusalemma pärast nagu kana, kes tahab oma tibusid koguda.",
+  "question": "Kus on sinu elus vahe selle vahel, mida sa ütled, ja selle vahel, mida sa teed?",
+  "prayer": "Jeesus, tee mind ehtsaks – seest samasuguseks kui väljast."
+ },
+ {
+  "day": 25,
+  "ch": 24,
+  "from": 1,
+  "to": 51,
+  "title": "Olge valvel",
+  "context": "Jeesus räägib templi hävingust, ahistusest ja oma tulemisest. Keegi ei tea päeva ega tundi, seepärast tuleb olla valmis.",
+  "question": "Kui Jeesus tuleks täna, mida tahaksid sa, et ta sind tegemas leiaks?",
+  "prayer": "Issand, aita mul elada ärkvel ja valmis, ustavana selles, mis sa mulle oled usaldanud."
+ },
+ {
+  "day": 26,
+  "ch": 25,
+  "from": 1,
+  "to": 46,
+  "title": "Lambid, talendid ja vähimad",
+  "context": "Kolm lugu viimsest ajast: kümme neitsit, usaldatud talendid ja kohtumõistmine, kus Kuningas ütleb: mida te tegite ühele neist vähimatest, seda te tegite mulle.",
+  "question": "Kes on sinu ümber „vähimad“? Kuidas saaksid täna teenida Jeesust nende kaudu?",
+  "prayer": "Jeesus, aita mul näha sind näljases, võõras ja haiges."
+ },
+ {
+  "day": 27,
+  "ch": 26,
+  "from": 1,
+  "to": 35,
+  "title": "Viimne õhtusöömaaeg",
+  "context": "Naine valab Jeesuse pea peale kallist salvi, Juudas lepib kokku reetmises. Paasaõhtusöömaajal annab Jeesus leiva ja karika: see on minu ihu, see on minu veri.",
+  "question": "Jeesus ütles: „See on minu veri … pattude andeksandmiseks.“ Mida tähendab sulle täna see, et ta andis end sinu eest?",
+  "prayer": "Jeesus, aitäh, et sinu ihu murti ja sinu veri valati minu eest."
+ },
+ {
+  "day": 28,
+  "ch": 26,
+  "from": 36,
+  "to": 75,
+  "title": "Ketsemani ja eitamine",
+  "context": "Ketsemanis palvetab Jeesus ahastuses: „Mitte nii, nagu mina tahan, vaid nagu sina tahad.“ Ta võetakse kinni, mõistetakse hukka ja Peetrus salgab teda kolm korda.",
+  "question": "Peetrus nuttis kibedasti. Kas oled kunagi tundnud, et oled Jeesust alt vedanud? Mida ütleks sulle tema arm?",
+  "prayer": "Isa, mitte nagu mina tahan, vaid nagu sina tahad."
+ },
+ {
+  "day": 29,
+  "ch": 27,
+  "from": 1,
+  "to": 66,
+  "title": "Rist",
+  "context": "Jeesus antakse Pilaatuse kätte, rahvas valib Barabase ja Jeesus lüüakse risti. Ta hüüab: „Mu Jumal, miks sa oled mu maha jätnud?“ ja väepealik tunnistab: „See oli tõesti Jumala Poeg!“",
+  "question": "Mis on sinu jaoks ristil kõige rohkem tähelepanuväärne? Jää selle juurde hetkeks vaikselt.",
+  "prayer": "Jeesus, sina kandsid mu pattu ja hüljatust. Ma ei suuda sind küllalt tänada."
+ },
+ {
+  "day": 30,
+  "ch": 28,
+  "from": 1,
+  "to": 20,
+  "title": "Ta on üles tõusnud!",
+  "context": "Naised leiavad tühja haua ja kohtavad ülestõusnud Jeesust. Mäel Galileas läkitab ta jüngrid kõigi rahvaste juurde ja lubab: ma olen teie juures iga päev.",
+  "question": "Jeesus lubas olla meiega iga päev. Kuidas muudaks see täna sinu päeva?",
+  "prayer": "Ülestõusnud Jeesus, aitäh, et sa oled minuga iga päev. Saada mind teiste juurde."
+ }
+]
