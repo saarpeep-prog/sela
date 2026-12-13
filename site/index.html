@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Päevasõna</title>
-<meta name="claude:search" content="Eestikeelse Piibli-äpi prototüüp: igapäevane 30 päeva lugemiskava Matteuse, Markuse, Johannese ja Luuka evangeeliumi, Apostlite tegude ning Johannese ilmutuse põhjal uues tänapäevases tõlkes; kogu Uus Testament on loetav ja kuulatav. Päev on lühike juhitud voog neljast sammust: taust, loe või kuula (sünteeshäälega ettelugemine, salm tõstetakse esile), mõtle ja palve, ning tõlkemärkused avanevad otse salmi juures. Kava, terve raamatu lugemine ja otsing kõigist raamatutest. Vaikne paberhele kujundus, öösel tume, igal päeval puulõike stiilis illustratsioon.">
+<title>Sela</title>
+<meta name="claude:search" content="Sela, eestikeelse Piibli-äpi prototüüp: igapäevane 30 päeva lugemiskava Matteuse, Markuse, Johannese ja Luuka evangeeliumi, Apostlite tegude ning Johannese ilmutuse põhjal uues tänapäevases tõlkes; kogu Uus Testament on loetav ja kuulatav. Päev on lühike juhitud voog neljast sammust: taust, loe või kuula (sünteeshäälega ettelugemine, salm tõstetakse esile), mõtle ja palve, ning tõlkemärkused avanevad otse salmi juures. Avaleht tänase päevaga ja kiirvalikutega, kuus 30 päeva kava, terve raamatu lugemine ja otsing kõigist raamatutest. Vaikne paberhele kujundus, öösel tume, igal päeval puulõike stiilis illustratsioon.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -164,6 +164,22 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .books button{border-radius:16px;border:1px solid var(--line);background:none;padding:12px 14px;text-align:left;font-size:15px;line-height:1.3;min-height:60px}
 .books small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.brand b{font-weight:600;font-size:22px;letter-spacing:-.02em}
+.brand small{font-size:14px;color:var(--mute)}
+.hi{font:400 clamp(26px,6.5vw,32px)/1.15 "Instrument Sans",sans-serif;letter-spacing:-.02em;margin:22px 0 0}
+.sub{color:var(--mute);margin:8px 0 0;font-size:15px;line-height:1.5}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.quick button{border:1px solid var(--line);border-radius:18px;background:none;padding:12px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:12px;font-size:15px;line-height:1.25;min-height:100px}
+.quick small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.plans{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.prow{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border-radius:18px;border:1px solid var(--line);background:none;text-align:left}
+.pt{flex:1;line-height:1.3}.pt b{font-weight:400;font-size:16px;display:block}.pt small{font-size:13px;color:var(--mute)}
+.pact{border:1.5px solid var(--ink);border-radius:20px;padding:14px 14px 16px;background:var(--card)}
+.pact .grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:14px 0 0}
+.pact .grid button{border-radius:9px;font-size:12px}
+.pact .sel2{margin:10px 0 12px}
+.pact .pill{width:100%}
 /* menüü */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -178,7 +194,7 @@ body.sess .tabs{display:none}
 <div id="barslot"></div>
 <nav class="tabs" aria-label="Menüü"><div class="wrap">
 <button data-v="today"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Täna</button>
-<button data-v="plan"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M8 14l2 2 4-4"/></svg>Kava</button>
+<button data-v="plan"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M8 14l2 2 4-4"/></svg>Kavad</button>
 <button data-v="read"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 5.5c3-1.3 5.8-1.3 8.5.5 2.7-1.8 5.5-1.8 8.5-.5v13c-3-1.3-5.8-1.3-8.5.5-2.7-1.8-5.5-1.8-8.5-.5z"/><path d="M12 6v13"/></svg>Loe</button>
 <button data-v="find"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Otsi</button>
 </div></nav>
@@ -192,10 +208,10 @@ const IC={x:svg('<path d="M6 6l12 12M18 6 6 18"/>'),back:svg('<path d="M15 5l-7 
 play:svg('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>'),pause:svg('<path d="M8 5.5v13M16 5.5v13" stroke-width="2.6"/>'),
 prev:svg('<path d="M17 6 9 12l8 6zM6.5 6v12"/>'),next:svg('<path d="M7 6l8 6-8 6zM17.5 6v12"/>'),
 lock:svg('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),srch:svg('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>')};
-const BOOKS={mt:{name:'Matteuse evangeelium',short:'Matteus',gen:'Matteuse',ab:'Mt',n:28,data:'matteus.json',plan:'matteus-kava.json',pre:'mt-',rx:/^(mt|matt?\w*)$/},mk:{name:'Markuse evangeelium',short:'Markus',gen:'Markuse',ab:'Mk',n:16,data:'markus.json',plan:'kava.json',pre:'',rx:/^(mk|mark\w*)$/},jh:{name:'Johannese evangeelium',short:'Johannes',gen:'Johannese',ab:'Jh',n:21,data:'johannes.json',plan:'johannes-kava.json',pre:'jh-',rx:/^(jh|joh\w*)$/},lk:{name:'Luuka evangeelium',short:'Luukas',gen:'Luuka',ab:'Lk',n:24,data:'luukas.json',plan:'luukas-kava.json',pre:'lk-',rx:/^(lk|luu\w*)$/},'ap':{name:'Apostlite teod',short:'Apostlite teod',gen:'Apostlite tegude',ab:'Ap',n:28,data:'apostlite-teod.json',plan:'apostlite-teod-kava.json',pre:'ap-',rx:/^(ap|apt|apostl\w*|teod)$/},'rm':{name:'Kiri roomlastele',short:'Roomlastele',gen:'Roomlastele',ab:'Rm',n:16,data:'roomlastele.json',plan:null,pre:'rm-',rx:/^(rm|room\w*)$/},'1kr':{name:'1. kiri korintlastele',short:'1. Korintlastele',gen:'1. Korintlastele',ab:'1Kr',n:16,data:'1-korintlastele.json',plan:null,pre:'1kr-',rx:/^(1kr|1kor\w*)$/},'2kr':{name:'2. kiri korintlastele',short:'2. Korintlastele',gen:'2. Korintlastele',ab:'2Kr',n:13,data:'2-korintlastele.json',plan:null,pre:'2kr-',rx:/^(2kr|2kor\w*)$/},'gl':{name:'Kiri galaatlastele',short:'Galaatlastele',gen:'Galaatlastele',ab:'Gl',n:6,data:'galaatlastele.json',plan:null,pre:'gl-',rx:/^(gl|gal\w*)$/},'ef':{name:'Kiri efeslastele',short:'Efeslastele',gen:'Efeslastele',ab:'Ef',n:6,data:'efeslastele.json',plan:null,pre:'ef-',rx:/^(ef|efe\w*)$/},'fl':{name:'Kiri filiplastele',short:'Filiplastele',gen:'Filiplastele',ab:'Fl',n:4,data:'filiplastele.json',plan:null,pre:'fl-',rx:/^(fl|filip\w*)$/},'kl':{name:'Kiri koloslastele',short:'Koloslastele',gen:'Koloslastele',ab:'Kl',n:4,data:'koloslastele.json',plan:null,pre:'kl-',rx:/^(kl|kol\w*)$/},'1ts':{name:'1. kiri tessalooniklastele',short:'1. Tessalooniklastele',gen:'1. Tessalooniklastele',ab:'1Ts',n:5,data:'1-tessalooniklastele.json',plan:null,pre:'1ts-',rx:/^(1ts|1tes\w*)$/},'2ts':{name:'2. kiri tessalooniklastele',short:'2. Tessalooniklastele',gen:'2. Tessalooniklastele',ab:'2Ts',n:3,data:'2-tessalooniklastele.json',plan:null,pre:'2ts-',rx:/^(2ts|2tes\w*)$/},'1tm':{name:'1. kiri Timoteosele',short:'1. Timoteosele',gen:'1. Timoteosele',ab:'1Tm',n:6,data:'1-timoteosele.json',plan:null,pre:'1tm-',rx:/^(1tm|1tim\w*)$/},'2tm':{name:'2. kiri Timoteosele',short:'2. Timoteosele',gen:'2. Timoteosele',ab:'2Tm',n:4,data:'2-timoteosele.json',plan:null,pre:'2tm-',rx:/^(2tm|2tim\w*)$/},'tt':{name:'Kiri Tiitusele',short:'Tiitusele',gen:'Tiitusele',ab:'Tt',n:3,data:'tiitusele.json',plan:null,pre:'tt-',rx:/^(tt|tiit\w*)$/},'fm':{name:'Kiri Filemonile',short:'Filemonile',gen:'Filemonile',ab:'Fm',n:1,data:'filemonile.json',plan:null,pre:'fm-',rx:/^(fm|filem\w*)$/},'hb':{name:'Kiri heebrealastele',short:'Heebrealastele',gen:'Heebrealastele',ab:'Hb',n:13,data:'heebrealastele.json',plan:null,pre:'hb-',rx:/^(hb|heeb\w*)$/},'jk':{name:'Jaakobuse kiri',short:'Jaakobuse',gen:'Jaakobuse',ab:'Jk',n:5,data:'jaakobuse.json',plan:null,pre:'jk-',rx:/^(jk|jaak\w*)$/},'1pt':{name:'1. Peetruse kiri',short:'1. Peetruse',gen:'1. Peetruse',ab:'1Pt',n:5,data:'1-peetruse.json',plan:null,pre:'1pt-',rx:/^(1pt|1pe\w*)$/},'2pt':{name:'2. Peetruse kiri',short:'2. Peetruse',gen:'2. Peetruse',ab:'2Pt',n:3,data:'2-peetruse.json',plan:null,pre:'2pt-',rx:/^(2pt|2pe\w*)$/},'1jh':{name:'1. Johannese kiri',short:'1. Johannese',gen:'1. Johannese',ab:'1Jh',n:5,data:'1-johannese.json',plan:null,pre:'1jh-',rx:/^(1jh|1joh\w*)$/},'2jh':{name:'2. Johannese kiri',short:'2. Johannese',gen:'2. Johannese',ab:'2Jh',n:1,data:'2-johannese.json',plan:null,pre:'2jh-',rx:/^(2jh|2joh\w*)$/},'3jh':{name:'3. Johannese kiri',short:'3. Johannese',gen:'3. Johannese',ab:'3Jh',n:1,data:'3-johannese.json',plan:null,pre:'3jh-',rx:/^(3jh|3joh\w*)$/},'jd':{name:'Juuda kiri',short:'Juuda',gen:'Juuda',ab:'Jd',n:1,data:'juuda.json',plan:null,pre:'jd-',rx:/^(jd|juu\w*)$/},il:{name:'Johannese ilmutus',short:'Ilmutus',gen:'Ilmutuse',ab:'Ilm',n:22,data:'ilmutus.json',plan:'ilmutus-kava.json',pre:'il-',rx:/^(ilm?\w*)$/}};
+const BOOKS={mt:{name:'Matteuse evangeelium',short:'Matteuse evangeelium',gen:'Matteuse',ab:'Mt',n:28,data:'matteus.json',plan:'matteus-kava.json',pre:'mt-',rx:/^(mt|matt?\w*)$/},mk:{name:'Markuse evangeelium',short:'Markuse evangeelium',gen:'Markuse',ab:'Mk',n:16,data:'markus.json',plan:'kava.json',pre:'',rx:/^(mk|mark\w*)$/},jh:{name:'Johannese evangeelium',short:'Johannese evangeelium',gen:'Johannese',ab:'Jh',n:21,data:'johannes.json',plan:'johannes-kava.json',pre:'jh-',rx:/^(jh|joh\w*)$/},lk:{name:'Luuka evangeelium',short:'Luuka evangeelium',gen:'Luuka',ab:'Lk',n:24,data:'luukas.json',plan:'luukas-kava.json',pre:'lk-',rx:/^(lk|luu\w*)$/},'ap':{name:'Apostlite teod',short:'Apostlite teod',gen:'Apostlite tegude',ab:'Ap',n:28,data:'apostlite-teod.json',plan:'apostlite-teod-kava.json',pre:'ap-',rx:/^(ap|apt|apostl\w*|teod)$/},'rm':{name:'Kiri roomlastele',short:'Roomlastele',gen:'Roomlastele',ab:'Rm',n:16,data:'roomlastele.json',plan:null,pre:'rm-',rx:/^(rm|room\w*)$/},'1kr':{name:'1. kiri korintlastele',short:'1. Korintlastele',gen:'1. Korintlastele',ab:'1Kr',n:16,data:'1-korintlastele.json',plan:null,pre:'1kr-',rx:/^(1kr|1kor\w*)$/},'2kr':{name:'2. kiri korintlastele',short:'2. Korintlastele',gen:'2. Korintlastele',ab:'2Kr',n:13,data:'2-korintlastele.json',plan:null,pre:'2kr-',rx:/^(2kr|2kor\w*)$/},'gl':{name:'Kiri galaatlastele',short:'Galaatlastele',gen:'Galaatlastele',ab:'Gl',n:6,data:'galaatlastele.json',plan:null,pre:'gl-',rx:/^(gl|gal\w*)$/},'ef':{name:'Kiri efeslastele',short:'Efeslastele',gen:'Efeslastele',ab:'Ef',n:6,data:'efeslastele.json',plan:null,pre:'ef-',rx:/^(ef|efe\w*)$/},'fl':{name:'Kiri filiplastele',short:'Filiplastele',gen:'Filiplastele',ab:'Fl',n:4,data:'filiplastele.json',plan:null,pre:'fl-',rx:/^(fl|filip\w*)$/},'kl':{name:'Kiri koloslastele',short:'Koloslastele',gen:'Koloslastele',ab:'Kl',n:4,data:'koloslastele.json',plan:null,pre:'kl-',rx:/^(kl|kol\w*)$/},'1ts':{name:'1. kiri tessalooniklastele',short:'1. Tessalooniklastele',gen:'1. Tessalooniklastele',ab:'1Ts',n:5,data:'1-tessalooniklastele.json',plan:null,pre:'1ts-',rx:/^(1ts|1tes\w*)$/},'2ts':{name:'2. kiri tessalooniklastele',short:'2. Tessalooniklastele',gen:'2. Tessalooniklastele',ab:'2Ts',n:3,data:'2-tessalooniklastele.json',plan:null,pre:'2ts-',rx:/^(2ts|2tes\w*)$/},'1tm':{name:'1. kiri Timoteosele',short:'1. Timoteosele',gen:'1. Timoteosele',ab:'1Tm',n:6,data:'1-timoteosele.json',plan:null,pre:'1tm-',rx:/^(1tm|1tim\w*)$/},'2tm':{name:'2. kiri Timoteosele',short:'2. Timoteosele',gen:'2. Timoteosele',ab:'2Tm',n:4,data:'2-timoteosele.json',plan:null,pre:'2tm-',rx:/^(2tm|2tim\w*)$/},'tt':{name:'Kiri Tiitusele',short:'Tiitusele',gen:'Tiitusele',ab:'Tt',n:3,data:'tiitusele.json',plan:null,pre:'tt-',rx:/^(tt|tiit\w*)$/},'fm':{name:'Kiri Filemonile',short:'Filemonile',gen:'Filemonile',ab:'Fm',n:1,data:'filemonile.json',plan:null,pre:'fm-',rx:/^(fm|filem\w*)$/},'hb':{name:'Kiri heebrealastele',short:'Heebrealastele',gen:'Heebrealastele',ab:'Hb',n:13,data:'heebrealastele.json',plan:null,pre:'hb-',rx:/^(hb|heeb\w*)$/},'jk':{name:'Jaakobuse kiri',short:'Jaakobuse',gen:'Jaakobuse',ab:'Jk',n:5,data:'jaakobuse.json',plan:null,pre:'jk-',rx:/^(jk|jaak\w*)$/},'1pt':{name:'1. Peetruse kiri',short:'1. Peetruse',gen:'1. Peetruse',ab:'1Pt',n:5,data:'1-peetruse.json',plan:null,pre:'1pt-',rx:/^(1pt|1pe\w*)$/},'2pt':{name:'2. Peetruse kiri',short:'2. Peetruse',gen:'2. Peetruse',ab:'2Pt',n:3,data:'2-peetruse.json',plan:null,pre:'2pt-',rx:/^(2pt|2pe\w*)$/},'1jh':{name:'1. Johannese kiri',short:'1. Johannese',gen:'1. Johannese',ab:'1Jh',n:5,data:'1-johannese.json',plan:null,pre:'1jh-',rx:/^(1jh|1joh\w*)$/},'2jh':{name:'2. Johannese kiri',short:'2. Johannese',gen:'2. Johannese',ab:'2Jh',n:1,data:'2-johannese.json',plan:null,pre:'2jh-',rx:/^(2jh|2joh\w*)$/},'3jh':{name:'3. Johannese kiri',short:'3. Johannese',gen:'3. Johannese',ab:'3Jh',n:1,data:'3-johannese.json',plan:null,pre:'3jh-',rx:/^(3jh|3joh\w*)$/},'jd':{name:'Juuda kiri',short:'Juuda',gen:'Juuda',ab:'Jd',n:1,data:'juuda.json',plan:null,pre:'jd-',rx:/^(jd|juu\w*)$/},il:{name:'Ilmutuse raamat',short:'Ilmutuse raamat',gen:'Ilmutuse',ab:'Ilm',n:22,data:'ilmutus.json',plan:'ilmutus-kava.json',pre:'il-',rx:/^(ilm?\w*)$/}};
 const PK=Object.keys(BOOKS).filter(k=>BOOKS[k].plan);
-const GRP=[['Evangeeliumid',['mt','mk','lk','jh']],['Apostlite teod',['ap']],['Pauluse kirjad',['rm','1kr','2kr','gl','ef','fl','kl','1ts','2ts','1tm','2tm','tt','fm']],['Üldkirjad',['hb','jk','1pt','2pt','1jh','2jh','3jh','jd']],['Ilmutus',['il']]];
-function bookGrid(cur){return GRP.map(([g,ks])=>`<p class="lbl">${g}</p><div class="books">${ks.map(k=>{const b=BOOKS[k],d=Object.keys(doneOf(k)).length;return `<button data-bk="${k}"${k===cur?' aria-current="true" style="border-color:var(--ink)"':''}>${b.short}<small>${b.n} ${b.n===1?'peatükk':'peatükki'}${b.plan?` · ${d}/30 kavast`:''}</small></button>`}).join('')}</div>`).join('')}
+const GRP=[['Evangeeliumid',['mt','mk','lk','jh']],['Apostlite teod',['ap']],['Pauluse kirjad',['rm','1kr','2kr','gl','ef','fl','kl','1ts','2ts','1tm','2tm','tt','fm']],['Üldkirjad',['hb','jk','1pt','2pt','1jh','2jh','3jh','jd']],['Ilmutuse raamat',['il']]];
+function bookGrid(cur){return GRP.map(([g,ks])=>`<p class="lbl">${g}</p><div class="books">${ks.map(k=>{const b=BOOKS[k],d=Object.keys(doneOf(k)).length;return `<button data-bk="${k}"${k===cur?' aria-current="true" style="border-color:var(--ink)"':''}>${b.name}<small>${b.n} ${b.n===1?'peatükk':'peatükki'}${b.plan?` · ${d}/30 kavast`:''}</small></button>`}).join('')}</div>`).join('')}
 const STEPS=['Taust','Loe või kuula','Mõtle','Palve'];
 const cache={};let book=null,plan=[],view='today',chap=1,bk='jh',S=null,lastQ='';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ps-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ps-'+k,JSON.stringify(v))}catch(e){}}};
@@ -234,23 +250,28 @@ function wireChips(){$$('.chip2 button').forEach(b=>b.onclick=()=>{if(b.dataset.
 /* ---- Täna ---- */
 function renderHome(){setBody();bar('');
  const p=nextDay(),fin=allDone(),todayDone=doneDates().includes(today()),h=new Date().getHours();
+ const first=!PK.some(k=>Object.keys(doneOf(k)).length);
  const hi=h<5?'Head ööd':h<11?'Tere hommikust':h<17?'Tere päevast':h<22?'Tere õhtust':'Head ööd';
  const dt=new Date().toLocaleDateString('et-EE',{weekday:'long',day:'numeric',month:'long'});
  const others=PK.filter(k=>k!==bk).map(k=>[k,Object.keys(doneOf(k)).length]).filter(([,n])=>n>0&&n<30).sort((a,b)=>b[1]-a[1]);
- $('#main').innerHTML=`<div class="wrap top"><div class="greet"><small>${esc(dt.charAt(0).toUpperCase()+dt.slice(1))}</small><h1>${hi}</h1></div>
- ${weekRow()}<p class="wkp">${weekText()}</p>
+ const Q=[['plan',svg('<rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M8 14l2 2 4-4"/>'),'Kavad',`${PK.length} lugemiskava`],
+  ['read',svg('<path d="M3.5 5.5c3-1.3 5.8-1.3 8.5.5 2.7-1.8 5.5-1.8 8.5-.5v13c-3-1.3-5.8-1.3-8.5.5-2.7-1.8-5.5-1.8-8.5-.5z"/><path d="M12 6v13"/>'),'Loe Piiblit','Uus Testament'],
+  ['find',IC.srch,'Otsi','Sõna või salm']];
+ $('#main').innerHTML=`<div class="wrap top"><div class="brand"><b>Sela</b><small>${esc(dt.charAt(0).toUpperCase()+dt.slice(1))}</small></div>
+ ${first?`<h1 class="hi">Piibel iga päev, mõne minutiga</h1><p class="sub">Kava annab igaks päevaks lühikese lõigu koos mõtiskluse ja palvega. Võid ka lihtsalt Piiblit lugeda.</p>`
+ :`<h1 class="hi">${hi}</h1>${weekRow()}<p class="wkp">${weekText()}</p>`}
  <article class="card"><div class="ill">${ill(p.day)}</div><div class="bd">
  ${todayDone&&!fin?`<p class="dn"><i>✓</i>Tänane päev on tehtud. Järgmine on valmis, kui tahad jätkata.</p>`:''}
- ${fin?`<p class="dn"><i>✓</i>${esc(B().short)} 30 päevaga on läbitud.</p>`:''}
- <small>${esc(B().short)} · päev ${p.day} / ${plan.length} · umbes ${mins(p)} min</small><h2>${esc(p.title)}</h2>
- <div class="ro"><button class="pill" id="go">${fin?'Loe uuesti':todayDone?'Jätka järgmisega':'Alusta'}</button><button class="rnd" id="lis" aria-label="Kuula päeva lõiku">${IC.play}</button></div></div></article>
- <ul class="rows">${others.map(([k,n])=>`<li><button class="rowb" data-bk="${k}"><div>${BOOKS[k].short}<small>Päev ${n} / 30 tehtud · pooleli</small></div><span class="pb"><i style="width:${Math.round(n/30*100)}%"></i></span>${IC.chev}</button></li>`).join('')}
- ${fin||!others.length?`<li><button class="rowb" id="pick"><div>${fin?'Vali järgmine raamat':'Vaheta raamatut'}<small>Matteus, Markus, Luukas, Johannes, Apostlite teod, Ilmutus</small></div>${IC.chev}</button></li>`:''}</ul>
+ ${fin?`<p class="dn"><i>✓</i>${esc(B().name)} 30 päevaga on läbitud.</p>`:''}
+ <small>${first?`Soovitame alustada · ${esc(B().name)} 30 päevaga`:`${esc(B().name)} · päev ${p.day} / ${plan.length}`} · umbes ${mins(p)} min</small><h2>${first?'Päev 1: ':''}${esc(p.title)}</h2>
+ <div class="ro"><button class="pill" id="go">${fin?'Loe uuesti':todayDone?'Jätka järgmisega':first?'Alusta kava':'Alusta tänast päeva'}</button><button class="rnd" id="lis" aria-label="Kuula päeva lõiku">${IC.play}</button></div></div></article>
+ ${others.length?`<ul class="rows">${others.map(([k,n])=>`<li><button class="rowb" data-bk="${k}"><div>${esc(BOOKS[k].name)}<small>Päev ${n} / 30 tehtud · pooleli</small></div><span class="pb"><i style="width:${Math.round(n/30*100)}%"></i></span>${IC.chev}</button></li>`).join('')}</ul>`:''}
+ <div class="quick">${Q.map(([v,i,t,s])=>`<button data-go="${v}">${i}<span>${t}<small>${s}</small></span></button>`).join('')}</div>
  <p class="foot">Tõlge: uus tänapäevane eestikeelne tõlge kreeka algtekstist (SBLGNT). Töös olev versioon.</p></div>`;
  $('#go').onclick=()=>startSess(p,0);
  $('#lis').onclick=()=>{startSess(p,1);play()};
  $$('.rowb[data-bk]').forEach(b=>b.onclick=()=>load(b.dataset.bk,'today'));
- const pk=$('#pick');if(pk)pk.onclick=()=>go('plan')}
+ $$('.quick button').forEach(b=>b.onclick=()=>go(b.dataset.go))}
 
 /* ---- Päeva voog ---- */
 const A={on:false,i:0,rate:1};
@@ -343,20 +364,20 @@ document.addEventListener('touchstart',e=>{if(!S||e.target.closest('textarea,.ba
 document.addEventListener('touchend',e=>{if(!tx||!S||S.step>3)return;const t=e.changedTouches[0],dx=t.clientX-tx[0],dy=t.clientY-tx[1];tx=null;if(Math.abs(dx)>70&&Math.abs(dy)<45){if(dx<0&&S.step<3)stepTo(S.step+1);if(dx>0)stepTo(S.step-1)}},{passive:true});
 addEventListener('resize',closePop);
 
-/* ---- Kava ---- */
+/* ---- Kavad ---- */
 function renderPlan(){setBody();bar('');const d=done(),n=plan.filter(p=>d[p.day]).length,cur=allDone()?null:nextDay();
- const wk=weekDays().filter(x=>doneDates().includes(x)).length,avg=Math.round(plan.reduce((a,p)=>a+mins(p),0)/plan.length);
- const after=cur?plan.find(p=>p.day>cur.day&&!d[p.day]):null;
- $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Kava</h1>${bookChips()}
- <div class="stat"><div><b>${n}/${plan.length}</b>päeva tehtud</div><div><b>${wk}</b>sel nädalal</div><div><b>${avg}</b>min päevas</div></div>
- <div class="grid" role="group" aria-label="Kava päevad">${plan.map(p=>`<button class="${d[p.day]?'ok':cur&&p.day===cur.day?'now':''}" data-day="${p.day}" aria-label="Päev ${p.day}: ${esc(p.title)}${d[p.day]?', tehtud':''}">${p.day}</button>`).join('')}</div>
- <p class="sel2" id="sel2"></p>
- <ul class="rows" style="margin-top:14px">${cur?`<li><button class="rowb" data-day="${cur.day}"><div>${d[cur.day]?'':'Järgmine: '}${esc(cur.title)}<small>Päev ${cur.day} · ${ref(cur)}</small></div>${IC.chev}</button></li>`:`<li><div class="rowb" style="border-style:dashed"><div>Kava on läbi<small>Vali ülalt järgmine raamat</small></div></div></li>`}
- ${after?`<li><button class="rowb" data-day="${after.day}" style="border-color:transparent"><div class="m" style="color:var(--mute)">Seejärel: ${esc(after.title)}<small>Päev ${after.day} · ${ref(after)}</small></div></button></li>`:''}</ul>
- <p class="foot">Päeva number näitab, kus sa selles kavas oled, mitte kalendripäeva. Vahele jäänud päev ei liiguta numbrit edasi: jätka sealt, kus pooleli jäid. Igal raamatul on oma edenemine.</p></div>`;
- wireChips();
+ const ks=[bk,...PK.filter(k=>k!==bk)];
+ $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Kavad</h1><p class="sub">Igas kavas on 30 päeva. Igal kaval on oma edenemine.</p>
+ <ul class="plans">${ks.map(k=>{const b=BOOKS[k];
+  if(k!==bk){const m=Object.keys(doneOf(k)).length;return `<li><button class="prow" data-bk="${k}"><span class="pt"><b>${esc(b.name)}</b><small>${m?(m>=30?'Läbitud':`${m}/30 tehtud`):'Alustamata'}</small></span><span class="pb"><i style="width:${Math.round(Math.min(m,30)/30*100)}%"></i></span>${IC.chev}</button></li>`}
+  return `<li class="pact"><div class="pt"><b>${esc(b.name)}</b><small>${n}/${plan.length} tehtud${cur?` · järgmine päev ${cur.day}`:' · läbitud'}</small></div>
+  <div class="grid" role="group" aria-label="Kava päevad">${plan.map(p=>`<button class="${d[p.day]?'ok':cur&&p.day===cur.day?'now':''}" data-day="${p.day}" aria-label="Päev ${p.day}: ${esc(p.title)}${d[p.day]?', tehtud':''}">${p.day}</button>`).join('')}</div>
+  <p class="sel2" id="sel2">${cur?`Päev ${cur.day}: ${esc(cur.title)} · ${ref(cur)}`:'Kõik 30 päeva on tehtud. Vali allpool järgmine kava.'}</p>
+  ${cur?`<button class="pill" id="cont">${d[cur.day]?'Ava':'Jätka'}: päev ${cur.day}</button>`:''}</li>`}).join('')}</ul>
+ <p class="foot">Päeva number näitab, kus sa kavas oled, mitte kalendripäeva. Vahele jäänud päev ei liiguta numbrit edasi.</p></div>`;
+ $$('.prow').forEach(b=>b.onclick=()=>load(b.dataset.bk,'plan'));
  $$('.grid button').forEach(b=>{const p=plan.find(x=>x.day==b.dataset.day);b.onclick=()=>startSess(p,0);b.onmouseenter=b.onfocus=()=>{$('#sel2').textContent=`Päev ${p.day}: ${p.title} · ${ref(p)}`}});
- $$('.rows .rowb[data-day]').forEach(b=>b.onclick=()=>startSess(plan.find(x=>x.day==b.dataset.day),0))}
+ const c=$('#cont');if(c)c.onclick=()=>startSess(cur,0)}
 
 /* ---- Loe ---- */
 function renderRead(vs){setBody();bar('');const has=Object.keys(book).map(Number),nn=notesFor(chap).length;
@@ -374,9 +395,7 @@ function renderRead(vs){setBody();bar('');const has=Object.keys(book).map(Number
 function renderFind(){setBody();bar('');
  $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Otsi</h1>
  <label class="search">${IC.srch}<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Sõna või viide, nt Jh 3:16" aria-label="Otsi salmi või sõna" value="${esc(lastQ)}"></label>
- <p class="sel2" id="st"></p><ul class="res" id="res"></ul>
- <p class="lbl" style="color:var(--ink)">Või ava raamat</p>${bookGrid()}</div>`;
- $$('.books button').forEach(b=>b.onclick=()=>open(b.dataset.bk,1));
+ <p class="sel2" id="st"></p><ul class="res" id="res"></ul></div>`;
  const q=$('#q');let t=null;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>search(q.value),220)};if(lastQ)search(lastQ)}
 function open(k,ch,v){const after=()=>{chap=ch;go('read',v)};if(k===bk)after();else load(k,null,after)}
 async function search(raw){lastQ=raw;const s=raw.trim(),st=$('#st'),res=$('#res');if(!st)return;res.innerHTML='';if(s.length<2){st.textContent='';return}
