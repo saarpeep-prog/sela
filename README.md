@@ -1,4 +1,4 @@
-# Päevasõna
+# Sela
 
 Eestikeelne Piibli lugemise äpp: 30 päeva lugemiskavad, kogu Uus Testament uues tõlkes, ettelugemine ja puulõike stiilis illustratsioonid.
 
