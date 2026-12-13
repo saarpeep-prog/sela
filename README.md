@@ -6,6 +6,8 @@ Eestikeelne Piibli lugemise äpp: 30 päeva lugemiskavad, kogu Uus Testament uue
 
 ## Avaldamine
 
+**GitHub Pages (praegu kasutusel, tasuta):** iga push `main`-harusse avaldab `site/` kausta automaatselt aadressil https://saarpeep-prog.github.io/sela/ (töövoog `.github/workflows/pages.yml`).
+
 **Railway:** New Project → Deploy from GitHub repo → vali see repo. Railway leiab `Dockerfile`'i ise (Caddy serveerib kausta `site/`). Seejärel Settings → Networking → Generate Domain.
 
 **Cloudflare Pages (tasuta alternatiiv):** Workers & Pages → Create → Pages → Connect to Git → vali see repo. Build command: tühi. Build output directory: `site`.
