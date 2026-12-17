@@ -252,6 +252,16 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 .cap2 button+button{border-left:1px solid var(--line);padding:0 18px 0 16px;color:var(--mute);font-weight:400;font-size:14px}
 .cap2 .ic{width:13px;height:13px}
 body.sess .cap2{display:none}
+/* Minu märkmed (17.12.2026) */
+.nts{list-style:none;margin:18px 0 0;padding:0}
+.nts li+li{border-top:1px solid var(--line)}
+.nt{display:block;width:100%;text-align:left;border:0;background:none;padding:16px 0}
+.nt small{display:block;font-size:13px;color:var(--mute)}
+.nt b{display:block;font-weight:500;font-size:16px;margin:3px 0 0}
+.nt .nq{display:block;font-size:14px;color:var(--mute);margin:6px 0 0;line-height:1.45}
+.nt .na{display:block;font-size:16px;line-height:1.6;color:var(--text);margin:8px 0 0;white-space:pre-wrap}
+.player.none{padding:0 16px}
+.player.none .inf{margin:0}
 </style>
 </head>
 <body>
@@ -337,12 +347,12 @@ function renderHome(){setBody();bar('');
  ${fin?`<p class="dn"><i>✓</i>${esc(B().name)} ${plan.length} päevaga on läbitud.</p>`:todayDone?`<p class="dn"><i>✓</i>Tänane päev on tehtud.</p>`:''}
  ${first?'':`<div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div>`}
  <ul class="path" aria-label="Päeva sammud">${STEPS.map((s,i)=>`<li><button data-st="${i}"><i></i>${esc(s.split(' ')[0])}</button></li>`).join('')}</ul>
- <div class="chips3">${[['plan','Kavad'],['read','Loe Piiblit'],['find','Otsi']].map(([v,l])=>`<button data-go="${v}">${l}</button>`).join('')}</div></div>
+ <div class="chips3">${[['plan','Kavad'],['read','Loe Piiblit'],['find','Otsi'],...(noteKeys().length?[['notes','Minu märkmed']]:[])].map(([v,l])=>`<button data-go="${v}">${l}</button>`).join('')}</div></div>
  ${others.length?`<ul class="rows">${others.map(([k,n])=>`<li><button class="rowb" data-bk="${k}"><div>${esc(BOOKS[k].name)}<small>Päev ${n} / ${DAYS(k)} tehtud · pooleli</small></div><span class="pb"><i style="width:${Math.round(n/DAYS(k)*100)}%"></i></span>${IC.chev}</button></li>`).join('')}</ul>`:''}
  <p class="foot">Tõlge: uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.</p></div></div>
- <div class="cap2"><button id="go">${lab}</button><button id="lis" aria-label="Kuula päeva lõiku">${IC.play}${mins(p)} min</button></div>`;
+ <div class="cap2"><button id="go">${lab}</button>${canListen(bk,p.day)?`<button id="lis" aria-label="Kuula päeva lõiku">${IC.play}${mins(p)} min</button>`:''}</div>`;
  $('#go').onclick=()=>startSess(p,0);
- $('#lis').onclick=()=>{startSess(p,1);play()};
+ const ls=$('#lis');if(ls)ls.onclick=()=>{startSess(p,1);play()};
  $$('.path button').forEach(b=>b.onclick=()=>startSess(p,+b.dataset.st));
  $$('.rowb[data-bk]').forEach(b=>b.onclick=()=>load(b.dataset.bk,'today'));
  $$('.chips3 button').forEach(b=>b.onclick=()=>go(b.dataset.go))}
@@ -380,18 +390,22 @@ function renderFin(){const p=S.p,n=Object.keys(done()).length,nx=allDone()?null:
  const x=$('#nx');if(x)x.onclick=()=>startSess(nx,0);const pk=$('#pick');if(pk)pk.onclick=()=>{S=null;go('plan')}}
 
 /* ---- Kuulamine: Mari (TartuNLP) salvestatud helina, varuks seadme hääl ---- */
-let HELI=null;fetch('heli.json').then(r=>r.ok?r.json():null).then(j=>{HELI=j;refreshPlayer()}).catch(()=>{});
+let HELI=null;fetch('heli.json').then(r=>r.ok?r.json():null).then(j=>{HELI=j;refreshPlayer();homeAgain()}).catch(()=>{});
+/* kuulata saab, kui päeval on salvestus või seadmes on eesti hääl; muidu peidame nupu */
+function canListen(k,day){return !!(HELI&&HELI[k]&&HELI[k][day])||!!voice()}
+function homeAgain(){if(S||view!=='today'||!book||!$('#go'))return;const p=nextDay();if(canListen(bk,p.day)!==!!$('#lis'))renderHome()}
 const au=new Audio();au.preload='none';let auSrc='';
 const tim=()=>(S&&HELI&&HELI[bk]&&HELI[bk][S.p.day])||null;
 const mmss=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const src=()=>S?`heli/${bk}-${S.p.day}.mp3`:'';
-function playerHtml(){const q=verseList(S.p),k=Math.min(A.i,q.length-1),t=tim(),et=voice();
+function playerHtml(){if(!canListen(bk,S.p.day))return `<div class="player none"><div class="inf"><b>Ettelugemine on tulekul</b><span>Selle kava helisalvestus on veel tegemisel</span></div></div>`;
+ const q=verseList(S.p),k=Math.min(A.i,q.length-1),t=tim(),et=voice();
  const who=t?'Mari':et?esc(et.name.replace(/\s*\(.*\)/,'')):'Seadme hääl';
  const cur=t&&auSrc===src()?au.currentTime:0,pc=t?Math.min(100,cur/t.dur*100):q.length?k/q.length*100:0;
  return `<div class="player"><button class="pc" id="pp" aria-label="${A.on?'Peata':'Kuula'}">${A.on?IC.pause:IC.play}</button>
  <div class="inf"><b><span id="pv">Salm ${q[k]?.[0]??''}</span><span class="who"> · ${who}</span></b><span id="tt">${t?`${mmss(cur)} / ${mmss(t.dur)}`:`${q.length} salmi`}</span></div>
  <button class="sk" id="pb" aria-label="Eelmine salm">${IC.prev}</button><button class="sk" id="nb" aria-label="Järgmine salm">${IC.next}</button><button class="rate" id="rt" aria-label="Kiirus">${A.rate}×</button><i class="pg" id="pgl" style="width:${pc}%"></i></div>`}
-function wirePlayer(){$('#pp').onclick=()=>A.on?stopA(true):play();$('#pb').onclick=()=>jump(-1);$('#nb').onclick=()=>jump(1);
+function wirePlayer(){if(!$('#pp'))return;$('#pp').onclick=()=>A.on?stopA(true):play();$('#pb').onclick=()=>jump(-1);$('#nb').onclick=()=>jump(1);
  $('#rt').onclick=()=>{const R=[1,1.25,.85];A.rate=R[(R.indexOf(A.rate)+1)%R.length];au.playbackRate=A.rate;if(A.on&&!tim())play();else refreshPlayer()}}
 function refreshPlayer(){const pl=$('.player');if(pl&&S&&S.step===1){pl.outerHTML=playerHtml();wirePlayer()}}
 function voice(){try{return speechSynthesis.getVoices().find(v=>/^et/i.test(v.lang))}catch(e){return null}}
@@ -449,10 +463,11 @@ function renderPlan(){setBody();bar('');const d=done(),n=plan.filter(p=>d[p.day]
   <p class="sel2" id="sel2">${cur?`Päev ${cur.day}: ${esc(cur.title)} · ${ref(cur)}`:`Kõik ${plan.length} päeva on tehtud. Vali allpool järgmine kava.`}</p>
   ${cur?`<button class="pill" id="cont">${d[cur.day]?'Ava':'Jätka'}: päev ${cur.day}</button>`:''}</li>`}).join('')}</ul>
  ${PGRP.map(([g,gk])=>{const r=gk.filter(k=>k!==bk&&BOOKS[k]);return r.length?`<p class="lbl">${g}</p><div class="books">${r.map(k=>{const m=Object.keys(doneOf(k)).length,D=DAYS(k);return `<button class="pbk" data-bk="${k}">${esc(BOOKS[k].name)}<small>${D} päeva · ${m?(m>=D?'läbitud':`${m}/${D} tehtud`):'alustamata'}</small></button>`}).join('')}</div>`:''}).join('')}
+ ${noteKeys().length?`<button class="rowb" id="mynotes" style="margin-top:24px"><div>Minu märkmed<small>Sinu vastused päeva küsimustele</small></div>${IC.chev}</button>`:''}
  <p class="foot">Päeva number näitab, kus sa kavas oled, mitte kalendripäeva. Vahele jäänud päev ei liiguta numbrit edasi.</p></div>`;
  $$('.prow,.pbk').forEach(b=>b.onclick=()=>load(b.dataset.bk,'plan'));
  $$('.grid button').forEach(b=>{const p=plan.find(x=>x.day==b.dataset.day);b.onclick=()=>startSess(p,0);b.onmouseenter=b.onfocus=()=>{$('#sel2').textContent=`Päev ${p.day}: ${p.title} · ${ref(p)}`}});
- const c=$('#cont');if(c)c.onclick=()=>startSess(cur,0)}
+ const c=$('#cont');if(c)c.onclick=()=>startSess(cur,0);const mn=$('#mynotes');if(mn)mn.onclick=()=>go('notes')}
 
 /* ---- Loe ---- */
 function renderRead(vs){setBody();bar('');const has=Object.keys(book).map(Number),nn=notesFor(chap).length;
@@ -487,15 +502,35 @@ async function search(raw){lastQ=raw;const s=raw.trim(),st=$('#st'),res=$('#res'
 function hl(t,needle){const lo=t.toLocaleLowerCase('et'),i=lo.indexOf(needle),a=Math.max(0,i-60),b=Math.min(t.length,i+needle.length+80);
  return (a?'…':'')+esc(t.slice(a,i))+'<mark>'+esc(t.slice(i,i+needle.length))+'</mark>'+esc(t.slice(i+needle.length,b))+(b<t.length?'…':'')}
 
+/* ---- Minu märkmed: kõik "Mõtle" vastused ühes kohas ---- */
+function noteKeys(){const out=[];let ks=[];try{ks=Object.keys(localStorage)}catch(e){return out}
+ PK.forEach(k=>{const pre='ps-'+BOOKS[k].pre+'ans-';ks.forEach(x=>{if(!x.startsWith(pre))return;const d=x.slice(pre.length);if(!/^\d+$/.test(d))return;const t=store.get(x.slice(3),'');if(String(t).trim())out.push({k,day:+d,text:String(t)})})});return out}
+const planCache={};
+function planOf(k){if(cache[k])return cache[k].then(([,y])=>y);if(!planCache[k])planCache[k]=fetch(BOOKS[k].plan).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete planCache[k];throw e});return planCache[k]}
+async function renderNotes(){setBody();bar('');const ns=noteKeys();
+ $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Minu märkmed</h1><p class="sub">${ns.length?`${ns.length} ${ns.length===1?'märge':'märget'} päeva küsimustele. Need on ainult selles seadmes.`:'Siia kogunevad sinu vastused päeva küsimustele. Kirjuta „Mõtle” sammus paar rida ja need jäävad siia alles.'}</p><ul class="nts" id="nts"></ul>
+ ${ns.length?`<div class="pn" style="grid-template-columns:1fr"><button class="pill o" id="cp">Kopeeri kõik märkmed</button></div>`:''}<p class="foot" id="cpst"></p></div>`;
+ if(!ns.length)return;
+ const ks=[...new Set(ns.map(n=>n.k))],plans={};await Promise.all(ks.map(k=>planOf(k).then(y=>plans[k]=y).catch(()=>plans[k]=[])));
+ if(view!=='notes'||S)return;
+ const order=k=>PK.indexOf(k);ns.sort((a,b)=>order(a.k)-order(b.k)||a.day-b.day);
+ const items=ns.map(n=>{const p=(plans[n.k]||[]).find(x=>x.day===n.day)||{};const dt=doneOf(n.k)[n.day];return {...n,p,dt}});
+ const fd=d=>{try{return new Date(d).toLocaleDateString('et-EE',{day:'numeric',month:'long'})}catch(e){return d}};
+ $('#nts').innerHTML=items.map((n,i)=>`<li><button class="nt" data-i="${i}"><small>${esc(BOOKS[n.k].name)} · päev ${n.day}${n.dt?' · '+esc(fd(n.dt)):''}</small><b>${esc(n.p.title||'')}</b>${n.p.question?`<span class="nq">${esc(n.p.question)}</span>`:''}<span class="na">${esc(n.text)}</span></button></li>`).join('');
+ $$('#nts .nt').forEach(b=>{const n=items[b.dataset.i];b.onclick=()=>{if(!n.p.day)return;load(n.k,null,()=>startSess(plan.find(x=>x.day===n.day)||n.p,2))}});
+ $('#cp').onclick=()=>{const txt=items.map(n=>`${BOOKS[n.k].name}, päev ${n.day}${n.p.title?': '+n.p.title:''}${n.dt?' ('+fd(n.dt)+')':''}\n${n.p.question?n.p.question+'\n':''}\n${n.text}`).join('\n\n———\n\n');
+  const ok=()=>{$('#cpst').textContent='Märkmed on kopeeritud. Kleebi need näiteks e-kirja või märkmete äppi, et need alles jääksid.'};
+  try{navigator.clipboard.writeText(txt).then(ok,()=>{$('#cpst').textContent='Kopeerimine ei õnnestunud selles brauseris.'})}catch(e){$('#cpst').textContent='Kopeerimine ei õnnestunud selles brauseris.'}}}
+
 /* ---- navigeerimine ja laadimine ---- */
-function render(){if(S)return renderSess();({today:renderHome,plan:renderPlan,read:renderRead,find:renderFind})[view]()}
+function render(){if(S)return renderSess();({today:renderHome,plan:renderPlan,read:renderRead,find:renderFind,notes:renderNotes})[view]()}
 function go(v,arg){const sb=store.get('book',null);if((v==='today'||v==='plan')&&(!BOOKS[bk].plan||(sb&&sb!==bk&&BOOKS[sb]))){const k=sb&&BOOKS[sb]&&BOOKS[sb].plan?sb:'jh';if(k!==bk||!BOOKS[bk].plan)return load(k,v)}
  if(v==='read'&&BOOKS[bk].books)return load(BOOKS[bk].books[0],'read');closePop();stopA();S=null;view=v;$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));
  if(v==='read')renderRead(arg);else render();if(!arg)scrollTo(0,0)}
 $$('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 function get(k){const b=BOOKS[k];if(!cache[k])cache[k]=Promise.all([b.books?Promise.all(b.books.map(x=>get(x))).then(a=>{const o={};a.forEach(([d],i)=>Object.keys(d).forEach(c=>o[b.books[i]+'-'+c]=d[c]));return o}):fetch(b.data).then(r=>{if(!r.ok)throw 0;return r.json()}),(b.plan?fetch(b.plan).then(r=>{if(!r.ok)throw 0;return r.json()}):Promise.resolve([]))]).catch(e=>{delete cache[k];throw e});return cache[k]}
 function load(k,v,cb){get(k).then(([x,y])=>{bk=k;if(BOOKS[k].plan&&(v==='today'||v==='plan'))store.set('book',k);book=x;plan=y;chap=1;S=null;if(cb)cb();else go(v||'today')}).catch(()=>{$('#main').innerHTML='<div class="wrap top"><p>Andmete laadimine ebaõnnestus. Proovi lehte uuesti laadida.</p></div>'})}
-try{speechSynthesis.onvoiceschanged=()=>refreshPlayer()}catch(e){}
+try{speechSynthesis.onvoiceschanged=()=>{refreshPlayer();homeAgain()}}catch(e){}
 document.documentElement.style.setProperty('--fs',store.get('fs',18)+'px');
 {const k0=store.get('book',Object.keys(store.get('done',{})).length?'mk':'jh');load(BOOKS[k0]&&BOOKS[k0].plan?k0:'jh','today')}
 }
