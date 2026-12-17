@@ -260,6 +260,10 @@ body.sess .cap2{display:none}
 .nt b{display:block;font-weight:500;font-size:16px;margin:3px 0 0}
 .nt .nq{display:block;font-size:14px;color:var(--mute);margin:6px 0 0;line-height:1.45}
 .nt .na{display:block;font-size:16px;line-height:1.6;color:var(--text);margin:8px 0 0;white-space:pre-wrap}
+.nt .nr{display:block;font-size:13px;color:var(--ink);margin:4px 0 0}
+.nt .nv{display:block;font-size:14px;line-height:1.5;color:var(--mute);margin:8px 0 0;padding-left:12px;border-left:1px solid var(--dim)}
+.nt .nb{display:flex;gap:8px;margin:12px 0 0}
+.nt .nb button{min-height:36px;font-size:13px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mute);padding:0 14px}
 .player.none{padding:0 16px}
 .player.none .inf{margin:0}
 /* pilt laeb hiljem (17.12.2026) */
@@ -363,7 +367,7 @@ function renderHome(){setBody();bar('');
  ${fin?`<p class="dn"><i>✓</i>${esc(B().name)} ${plan.length} päevaga on läbitud.</p>`:todayDone?`<p class="dn"><i>✓</i>Tänane päev on tehtud.</p>`:''}
  ${first?'':`<div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div>`}
  <ul class="path" aria-label="Päeva sammud">${STEPS.map((s,i)=>`<li><button data-st="${i}"><i></i>${esc(s.split(' ')[0])}</button></li>`).join('')}</ul>
- <div class="chips3">${[['plan','Kavad'],['read','Loe Piiblit'],['find','Otsi'],...(noteKeys().length?[['notes','Minu märkmed']]:[])].map(([v,l])=>`<button data-go="${v}">${l}</button>`).join('')}</div></div>
+ <div class="chips3">${[['plan','Kavad'],['read','Loe Piiblit'],['find','Otsi'],...(noteKeys().length?[['notes','Minu päevik']]:[])].map(([v,l])=>`<button data-go="${v}">${l}</button>`).join('')}</div></div>
  ${others.length?`<ul class="rows">${others.map(([k,n])=>`<li><button class="rowb" data-bk="${k}"><div>${esc(BOOKS[k].name)}<small>Päev ${n} / ${DAYS(k)} tehtud · pooleli</small></div><span class="pb"><i style="width:${Math.round(n/DAYS(k)*100)}%"></i></span>${IC.chev}</button></li>`).join('')}</ul>`:''}
  <p class="foot">Tõlge: uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.</p></div></div>
  <div class="cap2"><button id="go">${lab}</button>${canListen(bk,p.day)?`<button id="lis" aria-label="Kuula päeva lõiku">${IC.play}${mins(p)} min</button>`:''}</div>`;
@@ -384,7 +388,7 @@ function renderSess(){const p=S.p,st=S.step,d=done(),isDone=!!d[p.day];setBody(t
  if(st===1)c=`<p class="stp">Loe või kuula</p><div class="text">${segs(p).map(([c,f,t])=>passage(c,f,t)).join('')}</div>${segs(p).some(([c])=>noteVerses(c).size)?'<p class="hint"><i></i>Allajoonitud salmil on tõlkemärkus. Puuduta salmi, et näha märkust või jagada seda.</p>':''}`;
  if(st===2){const m=store.get('mode','w'),ak=B().pre+'ans-'+p.day;c=`<p class="stp">Mõtle</p><p class="q">${esc(p.question)}</p>
   <div class="chips" role="group" aria-label="Kuidas mõtled">${[['w','Kirjutan'],['s','Ütlen valjult'],['t','Ainult mõtlen']].map(([k,t])=>`<button data-m="${k}" aria-pressed="${k===m}">${t}</button>`).join('')}</div>
-  ${m==='w'?`<textarea id="ans" aria-label="Sinu mõtted" placeholder="Paar rida on täiesti piisav."></textarea><p class="priv">${IC.lock}Märkmed jäävad ainult sinu seadmesse.</p>`:`<p class="calm">${m==='s'?'Ütle oma vastus valjult, Jumalale või iseendale. Võta aega, siis mine edasi.':'Jää hetkeks küsimuse juurde. Pole vaja midagi kirja panna.'}</p>`}`}
+  ${m==='w'?`<textarea id="ans" aria-label="Sinu mõtted" placeholder="Paar rida on täiesti piisav."></textarea><p class="priv">${IC.lock}Märkmed jäävad ainult sinu seadmesse ja kogunevad sinu päevikusse.</p>`:`<p class="calm">${m==='s'?'Ütle oma vastus valjult, Jumalale või iseendale. Võta aega, siis mine edasi.':'Jää hetkeks küsimuse juurde. Pole vaja midagi kirja panna.'}</p>`}`}
  if(st===3)c=`<p class="stp">Palve</p><p class="pr">${esc(p.prayer)}</p>${isDone?`<p class="dn" style="margin-top:24px"><i>✓</i>See päev on juba tehtud.</p>`:''}`;
  $('#main').innerHTML=`<div class="wrap"><div class="seg4" aria-label="Samm ${st+1} / 4">${STEPS.map((t,i)=>`<i class="${i<st?'ok':i===st?'now':''}" title="${t}"></i>`).join('')}</div>
  <div class="sh"><button class="icb" id="sx" aria-label="Sulge päev">${IC.x}</button><b>${esc(p.title)}</b><button class="icb" id="aa" aria-label="Muuda teksti suurust">Aa</button></div>${c}</div>`;
@@ -521,7 +525,7 @@ function renderPlan(){setBody();bar('');const d=done(),n=plan.filter(p=>d[p.day]
   <p class="sel2" id="sel2">${cur?`Päev ${cur.day}: ${esc(cur.title)} · ${ref(cur)}`:`Kõik ${plan.length} päeva on tehtud. Vali allpool järgmine kava.`}</p>
   ${cur?`<button class="pill" id="cont">${d[cur.day]?'Ava':'Jätka'}: päev ${cur.day}</button>`:''}</li>`}).join('')}</ul>
  ${PGRP.map(([g,gk])=>{const r=gk.filter(k=>k!==bk&&BOOKS[k]);return r.length?`<p class="lbl">${g}</p><div class="books">${r.map(k=>{const m=Object.keys(doneOf(k)).length,D=DAYS(k);return `<button class="pbk" data-bk="${k}">${esc(BOOKS[k].name)}<small>${D} päeva · ${m?(m>=D?'läbitud':`${m}/${D} tehtud`):'alustamata'}</small></button>`}).join('')}</div>`:''}).join('')}
- ${noteKeys().length?`<button class="rowb" id="mynotes" style="margin-top:24px"><div>Minu märkmed<small>Sinu vastused päeva küsimustele</small></div>${IC.chev}</button>`:''}
+ ${noteKeys().length?`<button class="rowb" id="mynotes" style="margin-top:24px"><div>Minu päevik<small>Sinu mõtted koos kirjakohtadega</small></div>${IC.chev}</button>`:''}
  <p class="foot">Päeva number näitab, kus sa kavas oled, mitte kalendripäeva. Vahele jäänud päev ei liiguta numbrit edasi.</p></div>`;
  $$('.prow,.pbk').forEach(b=>b.onclick=()=>load(b.dataset.bk,'plan'));
  $$('.grid button').forEach(b=>{const p=plan.find(x=>x.day==b.dataset.day);b.onclick=()=>startSess(p,0);b.onmouseenter=b.onfocus=()=>{$('#sel2').textContent=`Päev ${p.day}: ${p.title} · ${ref(p)}`}});
@@ -589,19 +593,24 @@ function noteKeys(){const out=[];let ks=[];try{ks=Object.keys(localStorage)}catc
  PK.forEach(k=>{const pre='ps-'+BOOKS[k].pre+'ans-';ks.forEach(x=>{if(!x.startsWith(pre))return;const d=x.slice(pre.length);if(!/^\d+$/.test(d))return;const t=store.get(x.slice(3),'');if(String(t).trim())out.push({k,day:+d,text:String(t)})})});return out}
 const planCache={};
 function planOf(k){if(cache[k])return cache[k].then(([,y])=>y);if(!planCache[k])planCache[k]=fetch(BOOKS[k].plan).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete planCache[k];throw e});return planCache[k]}
+function refOf(k,p){if(!p||!p.ch)return '';const L=c=>{const x=chB(String(c));return x?`${BOOKS[x[0]].ab} ${x[1]}`:`${BOOKS[k].ab} ${c}`};
+ if(!p.toCh)return `${L(p.ch)}:${p.from}–${p.to}`;const a=chB(String(p.ch)),b=chB(String(p.toCh));return a&&b&&a[0]!==b[0]?`${L(p.ch)}:${p.from} – ${L(p.toCh)}:${p.to}`:`${L(p.ch)}:${p.from}–${chNum(String(p.toCh))}:${p.to}`}
+function quoteOf(data,p){if(!data||!p||!p.ch)return '';const c=data[p.ch];if(!c)return '';let t='';for(let v=p.from;v<=(p.toCh?999:p.to)&&t.length<170;v++){const x=c.verses[v];if(x)t+=(t?' ':'')+String(x).replace(/\s*\n\s*/g,' / ')}
+ return t.length>180?t.slice(0,170).replace(/\s+\S*$/,'')+' …':t}
 async function renderNotes(){setBody();bar('');const ns=noteKeys();
- $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Minu märkmed</h1><p class="sub">${ns.length?`${ns.length} ${ns.length===1?'märge':'märget'} päeva küsimustele. Need on ainult selles seadmes.`:'Siia kogunevad sinu vastused päeva küsimustele. Kirjuta „Mõtle” sammus paar rida ja need jäävad siia alles.'}</p><ul class="nts" id="nts"></ul>
- ${ns.length?`<div class="pn" style="grid-template-columns:1fr"><button class="pill o" id="cp">Kopeeri kõik märkmed</button></div>`:''}<p class="foot" id="cpst"></p></div>`;
+ $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Minu päevik</h1><p class="sub">${ns.length?`${ns.length} ${ns.length===1?'mõte':'mõtet'} koos kirjakohaga, uuemad eespool. Need on ainult selles seadmes.`:'Siia kogunevad sinu mõtted päeva küsimustele koos kirjakohaga. Kirjuta „Mõtle” sammus paar rida ja need jäävad siia alles.'}</p><ul class="nts" id="nts"></ul>
+ ${ns.length?`<div class="pn" style="grid-template-columns:1fr"><button class="pill o" id="cp">Kopeeri kogu päevik</button></div>`:''}<p class="foot" id="cpst"></p></div>`;
  if(!ns.length)return;
- const ks=[...new Set(ns.map(n=>n.k))],plans={};await Promise.all(ks.map(k=>planOf(k).then(y=>plans[k]=y).catch(()=>plans[k]=[])));
+ const ks=[...new Set(ns.map(n=>n.k))],dat={};await Promise.all(ks.map(k=>get(k).then(r=>dat[k]=r).catch(()=>dat[k]=[null,[]])));
  if(view!=='notes'||S)return;
- const order=k=>PK.indexOf(k);ns.sort((a,b)=>order(a.k)-order(b.k)||a.day-b.day);
- const items=ns.map(n=>{const p=(plans[n.k]||[]).find(x=>x.day===n.day)||{};const dt=doneOf(n.k)[n.day];return {...n,p,dt}});
- const fd=d=>{try{return new Date(d).toLocaleDateString('et-EE',{day:'numeric',month:'long'})}catch(e){return d}};
- $('#nts').innerHTML=items.map((n,i)=>`<li><button class="nt" data-i="${i}"><small>${esc(BOOKS[n.k].name)} · päev ${n.day}${n.dt?' · '+esc(fd(n.dt)):''}</small><b>${esc(n.p.title||'')}</b>${n.p.question?`<span class="nq">${esc(n.p.question)}</span>`:''}<span class="na">${esc(n.text)}</span></button></li>`).join('');
- $$('#nts .nt').forEach(b=>{const n=items[b.dataset.i];b.onclick=()=>{if(!n.p.day)return;load(n.k,null,()=>startSess(plan.find(x=>x.day===n.day)||n.p,2))}});
- $('#cp').onclick=()=>{const txt=items.map(n=>`${BOOKS[n.k].name}, päev ${n.day}${n.p.title?': '+n.p.title:''}${n.dt?' ('+fd(n.dt)+')':''}\n${n.p.question?n.p.question+'\n':''}\n${n.text}`).join('\n\n———\n\n');
-  const ok=()=>{$('#cpst').textContent='Märkmed on kopeeritud. Kleebi need näiteks e-kirja või märkmete äppi, et need alles jääksid.'};
+ const items=ns.map(n=>{const [d,pl]=dat[n.k]||[];const p=(pl||[]).find(x=>x.day===n.day)||{};return {...n,p,dt:doneOf(n.k)[n.day]||'',rf:refOf(n.k,p),qt:quoteOf(d,p)}});
+ const order=k=>PK.indexOf(k);items.sort((a,b)=>(b.dt>a.dt?1:b.dt<a.dt?-1:0)||order(a.k)-order(b.k)||a.day-b.day);
+ const fd=d=>{if(!d)return '';try{const x=new Date(d);return x.toLocaleDateString('et-EE',x.getFullYear()!==new Date().getFullYear()?{day:'numeric',month:'long',year:'numeric'}:{day:'numeric',month:'long'})}catch(e){return d}};
+ $('#nts').innerHTML=items.map((n,i)=>`<li class="nt"><small>${n.dt?esc(fd(n.dt))+' · ':''}${esc(BOOKS[n.k].name)} · päev ${n.day}</small><b>${esc(n.p.title||'')}</b>${n.rf?`<span class="nr">${esc(n.rf)}</span>`:''}${n.qt?`<span class="nv">${esc(n.qt)}</span>`:''}${n.p.question?`<span class="nq">${esc(n.p.question)}</span>`:''}<span class="na">${esc(n.text)}</span>
+ ${n.p.day?`<div class="nb"><button data-i="${i}" data-s="1">Ava lõik</button><button data-i="${i}" data-s="2">Muuda mõtet</button></div>`:''}</li>`).join('');
+ $$('#nts .nb button').forEach(b=>{const n=items[b.dataset.i],st=+b.dataset.s;b.onclick=()=>load(n.k,null,()=>startSess(plan.find(x=>x.day===n.day)||n.p,st))});
+ $('#cp').onclick=()=>{const txt=items.map(n=>`${n.dt?fd(n.dt)+' · ':''}${BOOKS[n.k].name}, päev ${n.day}${n.p.title?': '+n.p.title:''}${n.rf?'\n'+n.rf:''}${n.qt?'\n„'+n.qt+'“':''}\n${n.p.question?'\n'+n.p.question+'\n':''}\n${n.text}`).join('\n\n———\n\n');
+  const ok=()=>{$('#cpst').textContent='Päevik on kopeeritud. Kleebi see näiteks e-kirja või märkmete äppi, et see alles jääks.'};
   try{navigator.clipboard.writeText(txt).then(ok,()=>{$('#cpst').textContent='Kopeerimine ei õnnestunud selles brauseris.'})}catch(e){$('#cpst').textContent='Kopeerimine ei õnnestunud selles brauseris.'}}}
 
 /* ---- navigeerimine ja laadimine ---- */
