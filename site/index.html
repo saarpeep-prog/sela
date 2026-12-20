@@ -492,7 +492,7 @@ async function verseCanvas(t,lab,sv,withPic=true){const Wd=1080,Ht=1350,M=110,C=
  g.font=`400 32px ${FF}`;g.fillStyle=C.mute;g.fillText(lab,M,y-lh+fs*.35+56);
  g.fillStyle=C.line;g.fillRect(M,Ht-150,Wd-2*M,2);
  g.font=`600 48px ${FF}`;g.fillStyle=C.ink;g.fillText('Sela',M,Ht-78);
- g.font=`400 28px ${FF}`;g.fillStyle=C.mute;g.textAlign='right';g.fillText('Piibel iga päev',Wd-M,Ht-84);g.textAlign='left';return cv}
+ g.font=`400 28px ${FF}`;g.fillStyle=C.mute;g.textAlign='right';g.fillText('piibel.tagahoov.ee',Wd-M,Ht-84);g.textAlign='left';return cv}
 /* artefaktis salvestab faili platvormi downloads-võimekus, veebis tavaline allalaadimislink */
 let DLN=null;setTimeout(()=>{try{window.claude&&claude.use&&claude.use('downloads').then(d=>{DLN=d},()=>{})}catch(e){}},0);
 const toBlob=cv=>new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(0),'image/png')}catch(e){no(e)}});
@@ -508,7 +508,7 @@ async function shareVerse(ch,v){let t=book[ch]?.verses[v];if(!t)return;if(B().po
  <div class="ro">${can?`<button class="pill" id="shs">Jaga</button>`:''}<a class="pill${can?' o':''}" id="shd" href="${url}" download="${name}">Salvesta pilt</a></div><p id="shm">${can?'':'Telefonis saad pilti ka pikalt vajutades salvestada või jagada.'}</p>`;
  $('#shx').onclick=()=>{close();URL.revokeObjectURL(url)};
  $('#shd').onclick=e=>{if(!DLN)return;e.preventDefault();DLN.save({filename:name,data:blob}).then(()=>{$('#shm').textContent='Pilt on salvestatud.'},er=>{const c=er&&er.code;$('#shm').textContent=c==='declined'?'':c==='rate_limited'?'Proovi hetke pärast uuesti.':'Salvestamine ei õnnestunud siin. Telefonis saad pilti pikalt vajutades salvestada.'})};
- const sb=$('#shs');if(sb)sb.onclick=()=>navigator.share({files:[file],title:lab}).catch(e=>{if(e&&e.name!=='AbortError')$('#shm').textContent='Jagamine ei õnnestunud. Salvesta pilt ja jaga seda ise.'})}
+ const sb=$('#shs');if(sb)sb.onclick=()=>navigator.share({files:[file],title:lab,text:`${lab}\nLoe Piiblit Selas: https://piibel.tagahoov.ee`}).catch(e=>{if(e&&e.name!=='AbortError')$('#shm').textContent='Jagamine ei õnnestunud. Salvesta pilt ja jaga seda ise.'})}
 
 /* ---- Kavad ---- */
 function renderPlan(){setBody();bar('');const d=done(),n=plan.filter(p=>d[p.day]).length,cur=allDone()?null:nextDay();
