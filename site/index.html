@@ -96,7 +96,8 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,.v.has:focus-vis
 .text h2.psh:first-child{margin-top:0}
 .text h2.psh+h3{margin-top:6px}
 .v sup{font-size:10px;color:var(--dim);margin-right:3px;vertical-align:5px}
-.v.has{text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
+/* tõlkemärkusega salmi lõpus on väike ring; luules viimase rea lõpus */
+.v.has:not(.pv):after,.v.has.pv .ln:last-child:after{content:"\2060\00b0";color:var(--mute);font-weight:600;margin-left:1px}
 .v.say{background:var(--hl);box-shadow:0 0 0 3px var(--hl);border-radius:3px;color:var(--ink)}
 .v.flash{background:var(--hl);box-shadow:0 0 0 3px var(--hl);border-radius:3px}
 .text.focus .v:not(.sel){opacity:.3}
@@ -398,7 +399,7 @@ function renderSess(){const p=S.p,st=S.step,d=done(),isDone=!!d[p.day];setBody(t
  if(st===4)return renderFin();
  let c='';
  if(st===0)c=`<div class="ill2">${ill(p.day)}</div>${cap(p.day)?`<p class="cap">${esc(cap(p.day))}</p>`:''}<p class="stp">Taust</p><h1 class="ttl">${esc(p.title)}</h1><p class="meta">${ref(p)} · umbes ${mins(p)} min</p><p class="ctx" style="margin-top:18px">${esc(p.context)}</p>`;
- if(st===1)c=`<p class="stp">Loe või kuula</p><div class="text">${segs(p).map(([c,f,t])=>passage(c,f,t)).join('')}</div>${segs(p).some(([c])=>noteVerses(c).size)?'<p class="hint"><i></i>Allajoonitud salmil on tõlkemärkus. Puuduta salmi, et näha märkust või jagada seda.</p>':''}`;
+ if(st===1)c=`<p class="stp">Loe või kuula</p><div class="text">${segs(p).map(([c,f,t])=>passage(c,f,t)).join('')}</div>${segs(p).some(([c])=>noteVerses(c).size)?'<p class="hint">Ringiga ° salmil on tõlkemärkus. Puuduta salmi, et näha märkust või jagada seda.</p>':''}`;
  if(st===2){const m=store.get('mode','w'),ak=B().pre+'ans-'+p.day;c=`<p class="stp">Mõtle</p><p class="q">${esc(p.question)}</p>
   <div class="chips" role="group" aria-label="Kuidas mõtled">${[['w','Kirjutan'],['s','Ütlen valjult'],['t','Ainult mõtlen']].map(([k,t])=>`<button data-m="${k}" aria-pressed="${k===m}">${t}</button>`).join('')}</div>
   ${m==='w'?`<textarea id="ans" aria-label="Sinu mõtted" placeholder="Paar rida on täiesti piisav."></textarea><p class="priv">${IC.lock}Märkmed jäävad ainult sinu seadmesse ja kogunevad sinu päevikusse.</p>`:`<p class="calm">${m==='s'?'Ütle oma vastus valjult, Jumalale või iseendale. Võta aega, siis mine edasi.':'Jää hetkeks küsimuse juurde. Pole vaja midagi kirja panna.'}</p>`}`}
@@ -468,7 +469,7 @@ function closePop(){if(pop){pop.remove();pop=null}$$('.text.focus').forEach(t=>t
 function showNote(el,cx){closePop();const ch=/^\d+$/.test(el.dataset.c)?+el.dataset.c:el.dataset.c,v=+el.dataset.v,ns=notesFor(ch).filter(n=>inNote(n,v));if(!book[ch]||book[ch].verses[v]==null)return;
  el.classList.add('sel');el.closest('.text').classList.add('focus');
  pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label',ns.length?'Tõlkemärkus':'Salm');
- pop.innerHTML=(ns.length?'':`<div class="hd"><small>${esc(chLab(ch))}:${v}</small><button class="icb" id="px" aria-label="Sulge">${IC.x}</button></div>`)+ns.map((n,i)=>`<div class="one"><div class="hd"><small>${chLab(ch,1)}:${esc(n.v)} · ${esc(n.term||'')} · ${esc(n.status)}</small>${i?'':`<button class="icb" id="px" aria-label="Sulge märkus">${IC.x}</button>`}</div>
+ pop.innerHTML=(ns.length?'':`<div class="hd"><small>${esc(chLab(ch))}:${v}</small><button class="icb" id="px" aria-label="Sulge">${IC.x}</button></div>`)+ns.map((n,i)=>`<div class="one"><div class="hd"><small>${chLab(ch,1)}:${esc(n.v)}${n.term?' · '+esc(n.term):''}</small>${i?'':`<button class="icb" id="px" aria-label="Sulge märkus">${IC.x}</button>`}</div>
  <h4>Miks ${esc(n.title)}?</h4><div class="cmp"><span>Meie</span><b>${esc(n.choice)}</b>${Object.entries(n.comparison||{}).map(([k,t])=>`<span>${esc(k)}</span><div>${esc(t)}</div>`).join('')}</div><p>${esc(n.reason)}</p></div>`).join('')+`<div class="vac"><button class="pill" id="shr">Jaga pildina</button><button class="pill o" id="cpv">Kopeeri salm</button></div>`;
  document.body.append(pop);
  $('#shr').onclick=()=>{closePop();shareVerse(ch,v)};
