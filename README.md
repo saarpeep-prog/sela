@@ -8,7 +8,9 @@ Eestikeelne Piibli lugemise äpp: 30 päeva lugemiskavad, kogu Uus Testament uue
 
 Pages-projekt on ühendatud selle repoga: build command tühi, build output directory `site`. Iga push `main`-harusse avaldab uue versiooni automaatselt aadressil https://piibel.tagahoov.ee
 
-`site/robots.txt` keelab praegu otsingumootoritel lehte indekseerida (testimise ajaks). Kui äpp on valmis avalikuks, kustuta see fail.
+`site/robots.txt` keelab praegu otsingumootoritel lehte indekseerida (testimise ajaks), aga lubab lingi eelvaated (Facebook, X, LinkedIn). Kui äpp on valmis avalikuks, kustuta see fail.
+
+Lingi eelvaate pilt on `site/jaga.png`, avakuva ikoonid `site/ikoon-*.png` ja `site/sela.webmanifest`.
 
 ## Litsents
 

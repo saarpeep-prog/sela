@@ -1,2 +1,8 @@
+# Lingi eelvaated (Facebook, Messenger, X, LinkedIn) on lubatud, otsingumootorid mitte
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: LinkedInBot
+Allow: /
+
 User-agent: *
 Disallow: /
