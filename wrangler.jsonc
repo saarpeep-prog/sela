@@ -1,0 +1,8 @@
+{
+  // Sela: staatiline sait kaustast site/ (Cloudflare Workers static assets)
+  "name": "sela",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./site"
+  }
+}
