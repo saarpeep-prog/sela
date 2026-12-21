@@ -177,6 +177,7 @@ textarea::placeholder{color:var(--dim)}
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .res{list-style:none;margin:8px 0 0;padding:0}
 .res button{display:block;width:100%;text-align:left;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;font-size:15px;line-height:1.4}
+#more[hidden]{display:none}
 .res small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
 .res mark{background:var(--hl);color:var(--ink);border-radius:3px;padding:0 2px}
 .lbl{font-size:13px;color:var(--mute);margin:24px 0 10px}
@@ -566,14 +567,17 @@ function renderRead(vs){store.set('read',{k:bk,c:chap});setBody();bar('');const 
 function renderFind(){setBody();bar('');loadIdx().catch(()=>{});
  $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Otsi</h1>
  <label class="search">${IC.srch}<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Sõna või viide, nt Jh 3:16–18" aria-label="Otsi salmi või sõna" value="${esc(lastQ)}"></label>
- <p class="sel2" id="st"></p><ul class="res" id="res"></ul></div>`;
+ <p class="sel2" id="st"></p><ul class="res" id="res"></ul><button class="pill o" id="more" style="width:100%;margin:20px 0" hidden>Näita rohkem</button></div>`;
  const q=$('#q');let t=null;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>search(q.value),220)};if(lastQ)search(lastQ)}
 function open(k,ch,v,v2){const after=()=>{chap=ch;store.set('read',{k,c:ch});go('read',v?[v,v2||v]:null)};if(k===bk)after();else load(k,null,after)}
 /* otsinguindeks: üks fail otsing.txt (#raamat, @peatükk, "salm tekst"), tehakse tööriistaga tools/otsinguindeks.py */
 const SK=[...new Set([...GRP.flatMap(g=>g[1]),...Object.keys(BOOKS)])].filter(k=>!BOOKS[k].books);
 let IDX=null,IDXp=null;
 const row=(ch,v,t)=>{t=String(t).replace(/\s*\n\s*/g,' / ');return [ch,v,t,t.toLocaleLowerCase('et')]};
-function loadIdx(){if(IDX)return Promise.resolve(IDX);if(!IDXp)IDXp=fetch('otsing.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const o={};let a=null,ch=0;
+/* sõnavormid: vormid.txt (algvorm ja tekstis esinevad vormid), tehakse tööriistaga tools/sonavormid.py; puudumisel otsitakse sõna alguse järgi */
+let VRM=null;
+const loadVrm=()=>fetch('vormid.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const L=new Map(),F=new Map();t.split('\n').forEach(l=>{if(!l)return;const a=l.split(' ');L.set(a[0],a);a.forEach(x=>{const y=F.get(x);if(y)y.push(a);else F.set(x,[a])})});VRM={L,F}}).catch(()=>{});
+function loadIdx(){if(IDX)return Promise.resolve(IDX);if(!IDXp)IDXp=Promise.all([fetch('otsing.txt'),loadVrm()]).then(([r])=>r).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const o={};let a=null,ch=0;
  t.split('\n').forEach(l=>{if(!l)return;const c=l[0];if(c==='#')a=o[l.slice(1)]=[];else if(c==='@')ch=+l.slice(1);else if(a){const i=l.indexOf(' ');a.push(row(ch,+l.slice(0,i),l.slice(i+1)))}});return IDX=o})
  .catch(()=>Promise.all(SK.map(k=>get(k).catch(()=>null))).then(d=>{const o={};SK.forEach((k,i)=>{const x=d[i]?.[0];if(!x)return;o[k]=rowsOf(x)});if(!Object.keys(o).length)throw 0;return IDX=o})).catch(e=>{IDXp=null;throw e});return IDXp}
 function rowsOf(x){const a=[];Object.keys(x).map(Number).sort((p,q)=>p-q).forEach(ch=>{const vs=x[ch].verses;Object.keys(vs).map(Number).sort((p,q)=>p-q).forEach(v=>{if(vs[v])a.push(row(ch,v,vs[v]))})});return a}
@@ -586,25 +590,43 @@ function bookOf(name){let n=NB(name);if(n.length<2)return null;
  const one=n=>{const e=ALS.find(([a])=>a===n);if(e)return e[1];return SK.find(k=>BOOKS[k].rx&&BOOKS[k].rx.test(n))||null};
  let k=one(n);if(k)return k;const n2=n.replace(/(raamat|evangeelium|kirjad|kiri)$/,'').replace(/^(\d?)kiri/,'$1');if(n2!==n&&(k=one(n2)))return k;
  if(n2.length>=3){const p=ALS.find(([a])=>a.startsWith(n2));if(p)return p[1]}return null}
-function parseRef(s){const m=s.trim().replace(/^([1-5])\.?\s*(?=\D)/,'$1').match(/^([1-5]?\s*[a-zõäöüšž][a-zõäöüšž.\s]*?)\.?\s*(\d+)(?:\s*[:,.]\s*(\d+)(?:\s*[-–—]\s*(\d+)(?:\s*[:,.]\s*(\d+))?)?)?\s*$/i);if(!m)return null;
+function parseRef(s){const m=s.trim().replace(/^([1-5])\.?\s*(?=\D)/,'$1').match(/^([1-5]?\s*[a-zõäöüšž][a-zõäöüšž.\s]*?)\.?\s*(\d+)(?:(?:\s*[:,.]\s*|\s+)(\d+)(?:\s*[-–—]\s*(\d+)(?:\s*[:,.]\s*(\d+))?)?)?\s*$/i);if(!m)return null;
  const k=bookOf(m[1]);if(!k)return null;const ch=+m[2];if(!ch||ch>BOOKS[k].n)return null;
  const v=m[3]?+m[3]:null;let toCh=null,v2=null;if(m[5]){toCh=+m[4];v2=+m[5];if(toCh<=ch){if(toCh<ch)toCh=null,v2=null;else{toCh=null}}}else if(m[4])v2=+m[4];if(v2!=null&&!toCh&&v2<=v)v2=null;
  const g=BOOKS[k].gen;return {k,ch,v,v2,toCh,lab:`${g} ${ch}${v?':'+v:''}${v2?'–'+(toCh?toCh+':':'')+v2:''}`}}
 function refItem(R){let sn='';if(IDX&&R.v&&IDX[R.k]){const multi=R.v2||R.toCh,tx=IDX[R.k].filter(([c,v])=>R.toCh?((c===R.ch&&v>=R.v)||(c>R.ch&&c<R.toCh)||(c===R.toCh&&v<=R.v2)):(c===R.ch&&v>=R.v&&v<=(R.v2||R.v))).map(([c,v,t])=>multi?`${v} ${t}`:t);
  sn=tx.join(' ');if(sn.length>280)sn=sn.slice(0,270).replace(/\s+\S*$/,'')+' …'}
  return {k:R.k,ch:R.ch,v:R.v,v2:R.toCh?999:R.v2,head:'Ava '+R.lab,snip:esc(sn)}}
-function scan(map,needle,out,lim){let total=0;SK.forEach(k=>{const a=map[k];if(!a)return;for(const [ch,v,t,lo] of a)if(lo.includes(needle)){total++;if(out.length<lim)out.push({k,ch,v,head:`${BOOKS[k].gen} ${ch}:${v}`,snip:hl(t,needle)})}});return total}
-function showRes(out){const res=$('#res');if(!res)return;res.innerHTML=out.map((r,i)=>`<li><button data-i="${i}">${esc(r.head)}${r.snip?`<small>${r.snip}</small>`:''}</button></li>`).join('');
- $$('#res button').forEach(b=>{const r=out[b.dataset.i];b.onclick=()=>open(r.k,r.ch,r.v,r.v2)})}
-async function search(raw){lastQ=raw;const s=raw.trim(),st=$('#st');if(!st)return;if(s.length<2){st.textContent='';showRes([]);return}
- const R=parseRef(s),needle=s.toLocaleLowerCase('et'),lim=60;
- if(!IDX){const out=R?[refItem(R)]:[],n=scan(localRows(),needle,out,lim);showRes(out);st.textContent=`Otsin kõigist raamatutest…${n?` Avatud raamatus ${n} vastet.`:''}`;
-  try{await loadIdx()}catch(e){if(lastQ===raw&&$('#st'))$('#st').textContent=n?`Avatud raamatus ${n} vastet. Teiste raamatute laadimine ebaõnnestus.`:'Otsingu laadimine ebaõnnestus. Proovi uuesti.';return}
+/* sõna kõik vormid; kui sõna on ise algvorm, siis ainult selle omad */
+function formsOf(w){if(!VRM)return null;const l=VRM.L.get(w);if(l)return l;const f=VRM.F.get(w);return f?[...new Set(f.flat())]:null}
+const rxq=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function matcher(s){const ph=s.toLocaleLowerCase('et').replace(/\s+/g,' '),ws=[...new Set(ph.match(/\p{L}+(?:-\p{L}+)*/gu)||[])];
+ return {ph,rx:ws.map(w=>{const f=formsOf(w);return new RegExp('(^|[^\\p{L}])('+(f?f.map(rxq).join('|'):rxq(w)+'\\p{L}*')+')(?!\\p{L})','gu')})}}
+function hits(rx,lo){rx.lastIndex=0;const o=[];let m;while((m=rx.exec(lo))){const i=m.index+m[1].length;o.push([i,i+m[2].length]);rx.lastIndex=i+m[2].length}return o}
+/* tulemused: täpne fraas enne, siis salmid, kus on kõik sõnad (lähestikku olevad eespool) */
+function scan(map,s){const M=matcher(s),one=M.rx.length<2,A=[],Bs=[];SK.forEach(k=>{const a=map[k];if(!a)return;for(const [ch,v,t,lo] of a){
+  if(!one){const i=lo.indexOf(M.ph);if(i>=0){A.push({k,ch,v,t,rs:[[i,i+M.ph.length]]});continue}}
+  if(!M.rx.length)continue;const rs=[];let ok=true;for(const r of M.rx){const h=hits(r,lo);if(!h.length){ok=false;break}rs.push(h)}if(!ok)continue;
+  let near=0,sp=0;if(!one){let best=1e9;rs[0].forEach(p=>{const c=rs.map(h=>h.reduce((x,y)=>Math.abs(y[0]-p[0])<Math.abs(x[0]-p[0])?y:x)),st=Math.min(...c.map(x=>x[0])),en=Math.max(...c.map(x=>x[1]));if(en-st<best){best=en-st;near=st}});sp=best}
+  (one?A:Bs).push({k,ch,v,t,sp,near,rs:rs.flat().sort((x,y)=>x[0]-y[0])})}});
+ Bs.sort((x,y)=>x.sp-y.sp);const out=A.concat(Bs);if(out.length)return out;
+ SK.forEach(k=>(map[k]||[]).forEach(([ch,v,t,lo])=>{const i=lo.indexOf(M.ph);if(i>=0)out.push({k,ch,v,t,rs:[[i,i+M.ph.length]]})}));return out}
+const asRow=r=>r.head?r:{...r,head:`${BOOKS[r.k].gen} ${r.ch}:${r.v}`,snip:hl(r.t,r.rs,r.near)};
+let lim=60,lastS='';
+function showRes(all){const res=$('#res');if(!res)return;const out=all.slice(0,lim).map(asRow);res.innerHTML=out.map((r,i)=>`<li><button data-i="${i}">${esc(r.head)}${r.snip?`<small>${r.snip}</small>`:''}</button></li>`).join('');
+ $$('#res button').forEach(b=>{const r=out[b.dataset.i];b.onclick=()=>open(r.k,r.ch,r.v,r.v2)});
+ const m=$('#more');if(m){m.hidden=all.length<=lim;m.onclick=()=>{const n=lim;lim+=60;showRes(all);$$('#res button')[n]?.focus({preventScroll:true})}}}
+async function search(raw){if(raw!==lastS)lim=60;lastQ=lastS=raw;const s=raw.trim(),st=$('#st');if(!st)return;if(s.length<2){st.textContent='';showRes([]);return}
+ const R=parseRef(s);
+ if(!IDX){const l=R?[]:scan(localRows(),s),n=l.length;showRes(R?[refItem(R)]:l);st.textContent=R?'':`Otsin kõigist raamatutest…${n?` Avatud raamatus ${n} vastet.`:''}`;
+  try{await loadIdx()}catch(e){if(lastQ===raw&&$('#st')&&!R)$('#st').textContent=n?`Avatud raamatus ${n} vastet. Teiste raamatute laadimine ebaõnnestus.`:'Otsingu laadimine ebaõnnestus. Proovi uuesti.';return}
   if(lastQ!==raw||!$('#st'))return}
- const out=R?[refItem(R)]:[],total=scan(IDX,needle,out,lim+out.length);
- $('#st').textContent=total?`${total} vastet${total>lim?`, näitan esimesi ${lim}`:''}`:(out.length?'':'Midagi ei leitud. Proovi lühemat sõna või viidet, nt Mk 1:41.');showRes(out)}
-function hl(t,needle){const lo=t.toLocaleLowerCase('et'),i=lo.indexOf(needle),a=Math.max(0,i-60),b=Math.min(t.length,i+needle.length+80);
- return (a?'…':'')+esc(t.slice(a,i))+'<mark>'+esc(t.slice(i,i+needle.length))+'</mark>'+esc(t.slice(i+needle.length,b))+(b<t.length?'…':'')}
+ if(R){$('#st').textContent='';return showRes([refItem(R)])}
+ const out=scan(IDX,s),n=out.length;
+ $('#st').textContent=n?`${n} ${n===1?'vaste':'vastet'}`:'Midagi ei leitud. Proovi lühemat sõna või viidet, nt Mk 1:41.';showRes(out)}
+/* katkend leitud koha ümbert, leitud sõnad esile tõstetud */
+function hl(t,rs,near){const f=rs.find(r=>r[0]>=(near||0))||rs[0],a=Math.max(0,f[0]-60),L=rs.filter(r=>r[0]>=a&&r[1]<=a+230),b=Math.min(t.length,Math.max(f[1]+80,...L.map(r=>r[1]+20)));
+ let o=a?'…':'',p=a;rs.forEach(([x,y])=>{if(x<p||y>b)return;o+=esc(t.slice(p,x))+'<mark>'+esc(t.slice(x,y))+'</mark>';p=y});return o+esc(t.slice(p,b))+(b<t.length?'…':'')}
 
 /* ---- Minu märkmed: kõik "Mõtle" vastused ühes kohas ---- */
 function noteKeys(){const out=[];let ks=[];try{ks=Object.keys(localStorage)}catch(e){return out}
