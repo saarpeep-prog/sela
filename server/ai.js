@@ -25,9 +25,9 @@ export function hind(vastus) {
 
 /**
  * Üks AI päring kuupiiri sees. Enne päringut broneeritakse suurim võimalik kulu
- * (koos varumudeli katsega), pärast asendatakse see tegelikuga.
+ * (koos varumudeli katsega), pärast asendatakse see tegelikuga. Tegelik kulu liidetakse arvele.
  */
-export async function kysi(env, ladu, juhis, skeem, maxTokens) {
+export async function kysi(env, ladu, juhis, skeem, maxTokens, arve) {
   const suurim = 2 * (Math.ceil((REEGLID.length + juhis.length + JSON.stringify(skeem).length) / 2 + 500) * 5 + maxTokens * 25);
   const bron = await ladu.broneeri(suurim, Number(env.KUUPIIR_USD) * 1e6);
   if (!bron) throw new Viga('kuupiir');
@@ -53,7 +53,9 @@ export async function kysi(env, ladu, juhis, skeem, maxTokens) {
     }
     throw new Viga('hoivatud');
   }
-  await ladu.arvelda(bron, hind(vastus));
+  const kulu = hind(vastus);
+  arve.mikro += kulu;
+  await ladu.arvelda(bron, kulu);
   if (vastus.stop_reason === 'refusal') throw new Viga('keeldus');
   if (vastus.stop_reason !== 'end_turn') return null;
   try {
