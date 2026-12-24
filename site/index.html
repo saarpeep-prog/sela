@@ -130,8 +130,8 @@ textarea::placeholder{color:var(--dim)}
 .ct .vv{width:60px;font-size:12px;color:var(--mute);text-align:right}
 .fin{text-align:center;padding-top:60px}
 .fin small{font-size:14px;color:var(--mute)}
-.fin .n{font:400 88px/1 "Instrument Sans",sans-serif;letter-spacing:-.04em;margin:6px 0 0}
-.fin .n span{font-size:28px;color:var(--mute);letter-spacing:0}
+.fin>.n{font:400 88px/1 "Instrument Sans",sans-serif;letter-spacing:-.04em;margin:6px 0 0}
+.fin>.n span{font-size:28px;color:var(--mute);letter-spacing:0}
 .fin h2{font:400 22px/1.2 "Instrument Sans",sans-serif;margin:12px 0 0}
 .fin .wk{max-width:300px;margin:28px auto 0}
 .fin .rows{text-align:left;margin-top:30px}
@@ -181,9 +181,6 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .res small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
 .res mark{background:var(--hl);color:var(--ink);border-radius:3px;padding:0 2px}
 .lbl{font-size:13px;color:var(--mute);margin:24px 0 10px}
-.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.books button{border-radius:16px;border:1px solid var(--line);background:none;padding:12px 14px;text-align:left;font-size:15px;line-height:1.3;min-height:60px}
-.books small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .brand b{font-weight:600;font-size:22px;letter-spacing:-.02em}
 .brand small{font-size:14px;color:var(--mute)}
@@ -225,6 +222,32 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .inf[aria-expanded=true]{color:var(--ink)}
 .inft{font-size:14px;line-height:1.5;color:var(--mute);margin:8px 0 0}
 .pnt{display:flex;align-items:center;gap:4px;margin-top:24px}.pnt .rowb{flex:1;min-height:52px}
+/* ühine stiil teistel lehtedel (24.12.2026) */
+.psec .im .wc,.psec .im .ilph{display:block}
+.per{border-radius:13px}.pbd .per:first-of-type{margin-top:0}
+.bkc{margin-top:16px}.bkc .psh[aria-expanded=true]>.ic{transform:rotate(-90deg)}#bkl .psecs{margin-top:10px}
+.chs button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rdk{align-items:center;margin:8px 0 4px}.rdk .r{display:flex;align-items:center;margin-right:-12px}.rdk+.inft{margin:0 0 14px}
+.stp{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:12px 0 4px}
+.stp b{font-weight:500;font-size:13px;line-height:1;background:var(--ink);color:var(--bg);border-radius:999px;padding:7px 12px}
+.stp .inf{margin-right:-12px}.stp+.inft{margin:0 0 14px}
+.illc{--bg:var(--card);margin:18px 0 0;border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
+.illc>div{padding:10px 16px 0}.illc figcaption{border-top:1px solid var(--line);padding:10px 16px 12px;font-size:13px;line-height:1.45;color:var(--mute)}
+.frame{--bg:var(--card)}
+textarea{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px}
+.calm,.prc{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:18px}
+.hmo{margin-top:24px;text-align:left}
+.ftr{display:flex;align-items:center;justify-content:center;margin-top:24px;font-size:13px;color:var(--dim)}.ftr+.inft{margin:0 0 20px;text-align:center}
+.fin .rows .per{margin:0;padding:8px 14px 8px 8px}
+.res{display:grid;gap:10px}
+.rgr{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:clip}
+.rgr h3{position:sticky;top:0;display:flex;align-items:center;gap:10px;margin:0;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line);font:500 15px/1.3 "Instrument Sans",sans-serif}
+.rgr h3 b{font-weight:600;font-size:13px;background:var(--ink);color:var(--bg);border-radius:8px;padding:4px 8px}.rgr h3 span{flex:1}.rgr h3 small{margin:0;font-size:13px}
+.res .rgr button{padding:12px 14px;font-weight:500}.res .rgr button:last-child{border-bottom:0}.res .rgr button small{font-weight:400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nts{display:grid;gap:10px}
+.nts .nt{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:14px 16px 16px}
+.bkx{margin-top:24px;padding:6px 16px 16px}.bkx h2{font-size:16px;font-weight:600}.bkx .inf{margin-right:-12px}.bkx .inft{margin:0}
 /* menüü */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -289,7 +312,6 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 .cap2 .ic{width:13px;height:13px}
 /* Minu märkmed (17.12.2026) */
 .nts{list-style:none;margin:18px 0 0;padding:0}
-.nts li+li{border-top:1px solid var(--line)}
 .nt{display:block;width:100%;text-align:left;border:0;background:none;padding:16px 0}
 .nt small{display:block;font-size:13px;color:var(--mute)}
 .nt b{display:block;font-weight:500;font-size:16px;margin:3px 0 0}
@@ -317,7 +339,6 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 /* avakuva juhis ja varukoopia (21.12.2026) */
 .how{margin:4px 6px 0;padding-left:1.3em;font-size:15px;line-height:1.5}.how li+li{margin-top:8px}
 .shv p.hown{text-align:left;margin:14px 6px 0}
-.bkh{font:500 18px/1.3 "Instrument Sans",sans-serif;margin:36px 0 0;padding-top:24px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -347,12 +368,20 @@ const PSEC=[['vt','Vana Testamendi lugemiskavad',[['Moosese raamatud',PVT.slice(
  ['ut','Uue Testamendi lugemiskavad',[['Evangeeliumid ja Apostlite teod',PUT.slice(0,5)],['Pauluse kirjad',PUT.slice(5,14)],['Teised kirjad ja Ilmutus',PUT.slice(14)]],['jh',1]],
  ['eri','Erikavad',[['',PK.filter(k=>!PVT.includes(k)&&!PUT.includes(k))]],['lih',8]]];
 /* ruudu lühend ja nimi, kui need erinevad raamatu omast */
-const PNM={mt:['','Matteus'],mk:['','Markus'],lk:['','Luukas'],jh:['','Johannes'],ap:['','Apostlite teod'],il:['','Ilmutus'],klfm:['Kl Fm','Koloslastele, Filemonile'],ts:['1–2Ts','Tessa\u00adlooniklastele'],past:['Tm Tt','Timoteosele, Tiitusele'],ptjd:['2Pt Jd','Peetruse, Juuda'],jhk:['1–3Jh','Johannese kirjad'],hb:['','Heebrea\u00adlastele'],esrne:['Esr Ne','Esra, Nehemja'],vp:['12','Väikesed prohvetid']};
+const PNM={mt:['','Matteus'],mk:['','Markus'],lk:['','Luukas'],jh:['','Johannes'],ap:['','Apostlite teod'],il:['','Ilmutus'],klfm:['Kl Fm','Koloslastele, Filemonile'],ts:['1–2Ts','Tessa\u00adlooniklastele'],'1ts':['','Tessa\u00adlooniklastele'],'2ts':['','Tessa\u00adlooniklastele'],past:['Tm Tt','Timoteosele, Tiitusele'],ptjd:['2Pt Jd','Peetruse, Juuda'],jhk:['1–3Jh','Johannese kirjad'],hb:['','Heebrea\u00adlastele'],esrne:['Esr Ne','Esra, Nehemja'],vp:['12','Väikesed prohvetid']};
 let popn=null;const pinf={};
 function planTile(k){const b=BOOKS[k],m=Object.keys(doneOf(k)).length,D=DAYS(k),ok=m>=D,x=PNM[k]||[];
  return `<button class="ptl${ok?' ok':''}" data-bk="${k}"${k===bk?' aria-current="true"':''} aria-label="${esc(b.name)}, ${D} päeva, ${m?(ok?'läbitud':`${m}/${D} tehtud`):'alustamata'}"><span class="a"><b>${esc(x[0]||b.ab)}</b><small>${ok?'✓':m?`${m}/${D}`:`${D} p`}</small></span><span class="n">${esc(x[1]||b.short.replace(/^\d\. /,''))}</span>${m&&!ok?`<i style="width:${Math.round(m/D*100)}%"></i>`:''}</button>`}
 function planRow(k){const m=Object.keys(doneOf(k)).length,D=DAYS(k),ok=m>=D;
- return `<button class="per${ok?' ok':''}" data-bk="${k}"${k===bk?' aria-current="true"':''}><span class="im" aria-hidden="true">${ill(1,k)}</span><span class="n"><b>${esc(BOOKS[k].name)}</b><small>${D} päeva${m?` · ${ok?'läbitud':`${m}/${D} tehtud`}`:''}</small></span>${IC.chev}</button>`}
+ return `<button class="per${ok?' ok':''}" data-bk="${k}"${k===bk?' aria-current="true"':''}>${imH(k)}<span class="n"><b>${esc(BOOKS[k].name)}</b><small>${D} päeva${m?` · ${ok?'läbitud':`${m}/${D} tehtud`}`:''}</small></span>${IC.chev}</button>`}
+const imH=(k,d=1)=>`<span class="im" aria-hidden="true" data-il="${k}:${d}">${ill(d,k)}</span>`;
+const secHtml=(id,t,im,body,on,sub='')=>`<section class="psec${on?' on':''}" data-s="${id}"><h2><button class="psh" data-sec="${id}" aria-expanded="${!!on}" aria-controls="ps-${id}">${imH(...im)}<span class="t">${t}${sub?`<small>${sub}</small>`:''}</span>${IC.chev}</button></h2>
+  <div class="pbd" id="ps-${id}"${on?'':' hidden'}>${body}</div></section>`;
+/* korraga on lahti üks sektsioon; tagastab avatud sektsiooni või null */
+function wireSecs(cb){$$('.psh').forEach(b=>b.onclick=()=>{const cur=b.getAttribute('aria-expanded')==='true'?null:b.dataset.sec;if(cb)cb(cur);
+  $$('.psec[data-s]').forEach(x=>{const o=x.dataset.s===cur;x.classList.toggle('on',o);x.querySelector('.psh').setAttribute('aria-expanded',o);x.querySelector('.pbd').hidden=!o});
+  if(cur){const y=b.closest('.psec').getBoundingClientRect().top;if(y<0||y>innerHeight*.45)scrollBy({top:y-12,behavior:'smooth'})}})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.inf');if(!b)return;const id=b.dataset.inf,o=pinf[id]=!pinf[id];b.setAttribute('aria-expanded',o);$('#inf-'+id).hidden=!o});
 const infB=(id,l)=>`<button class="icb inf" data-inf="${id}" aria-expanded="${!!pinf[id]}" aria-controls="inf-${id}" aria-label="${l}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.2"/></svg></button>`;
 const infT=(id,t)=>`<p class="inft" id="inf-${id}"${pinf[id]?'':' hidden'}>${t}</p>`;
 const chB=ch=>typeof ch==='string'&&ch.includes('-')?ch.split('-'):null;
@@ -360,8 +389,12 @@ const chLab=(ch,ab)=>{const x=chB(ch);return x?`${ab?BOOKS[x[0]].ab:BOOKS[x[0]].
 const chNum=ch=>{const x=chB(ch);return x?x[1]:ch};
 function segs(p){if(!p.toCh)return [[p.ch,p.from,p.to]];const ks=Object.keys(book),a=ks.indexOf(String(p.ch)),b=ks.indexOf(String(p.toCh)),out=[];
  for(let i=a;i<=b;i++){const c=book[ks[i]],mx=Math.max(...Object.keys(c.verses).map(Number));out.push([ks[i],i===a?p.from:1,i===b?p.to:mx])}return out}
-const GRP=[['Moosese raamatud',['1ms','2ms','3ms','4ms','5ms']],['Ajalooraamatud',['jos','km','rt','1sm','2sm','1kn','2kn','1aj','2aj','esr','ne','est']],['Luule- ja tarkuseraamatud',['ii','ps','op','kg','ul']],['Suured prohvetid',['js','jr','nl','hs','tn']],['Väikesed prohvetid',['ho','jl','am','ob','jn','mi','na','ha','sf','hg','sk','ml']],['Evangeeliumid',['mt','mk','lk','jh']],['Apostlite teod',['ap']],['Pauluse kirjad',['rm','1kr','2kr','gl','ef','fl','kl','1ts','2ts','1tm','2tm','tt','fm']],['Üldkirjad',['hb','jk','1pt','2pt','1jh','2jh','3jh','jd']],['Ilmutuse raamat',['il']]];
-function bookGrid(cur){return GRP.map(([g,ks])=>`<p class="lbl">${g}</p><div class="books">${ks.map(k=>{const b=BOOKS[k],d=Object.keys(doneOf(k)).length;return `<button data-bk="${k}"${k===cur?' aria-current="true" style="border-color:var(--ink)"':''}>${b.name}<small>${b.n} ${b.n===1?'peatükk':'peatükki'}${b.plan?` · ${d}/${DAYS(k)} kavast`:''}</small></button>`}).join('')}</div>`).join('')}
+const GRP=[['Moosese raamatud',['1ms','2ms','3ms','4ms','5ms']],['Ajalooraamatud',['jos','km','rt','1sm','2sm','1kn','2kn','1aj','2aj','esr','ne','est']],['Luule- ja tarkuseraamatud',['ii','ps','op','kg','ul']],['Suured prohvetid',['js','jr','nl','hs','tn']],['Väikesed prohvetid',['ho','jl','am','ob','jn','mi','na','ha','sf','hg','sk','ml']],['Evangeeliumid ja Apostlite teod',['mt','mk','lk','jh','ap']],['Pauluse kirjad',['rm','1kr','2kr','gl','ef','fl','kl','1ts','2ts','1tm','2tm','tt','fm']],['Teised kirjad ja Ilmutus',['hb','jk','1pt','2pt','1jh','2jh','3jh','jd','il']]];
+/* Loe vaate raamatuvalik: samad sektsioonid ja ruudud mis kavade lehel */
+const coverOf=k=>BOOKS[k].plan?k:PK.find(x=>x!=='lih'&&(BOOKS[x].books||[]).includes(k))||'jh';
+const bookTile=k=>{const b=BOOKS[k];return `<button class="ptl" data-bk="${k}"${k===bk?' aria-current="true"':''} aria-label="${esc(b.name)}, ${b.n} ${b.n===1?'peatükk':'peatükki'}"><span class="a"><b>${esc(b.ab)}</b><small>${b.n} ptk</small></span><span class="n">${esc((PNM[k]||[])[1]||b.short.replace(/^\d\. /,''))}</span></button>`};
+const isVT=k=>GRP.slice(0,5).some(g=>g[1].includes(k));
+const bookGrid=()=>`<div class="psecs">${[['vt','Vana Testament',GRP.slice(0,5),['1ms',1]],['ut','Uus Testament',GRP.slice(5),['jh',1]]].map(([id,t,gs,im])=>secHtml(id,t,im,gs.map(([g,k])=>`<h3>${g}</h3><div class="ptls">${k.map(bookTile).join('')}</div>`).join(''),id===(isVT(bk)?'vt':'ut'))).join('')}</div>`;
 const STEPS=['Taust','Loe või kuula','Mõtle','Palve'];
 const cache={};let book=null,plan=[],view='today',chap=1,bk='jh',S=null,lastQ='';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ps-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ps-'+k,JSON.stringify(v))}catch(e){}}};
@@ -396,7 +429,7 @@ const picHit=(day,k)=>{const c=store.get('pic',null);return c&&c.k===k&&c.d===da
 const ill=(day,k=bk)=>{if(window.ILP)return ILP.svg(day,k);const c=picHit(day,k);return c?c.s:'<div class="ilph" aria-hidden="true"></div>'};
 const cap=(day,k=bk)=>{if(window.ILP)return ILP.cap(day,k);const c=picHit(day,k);return c?c.c:''};
 function keepPic(day,k=bk){if(window.ILP&&!picHit(day,k))store.set('pic',{k,d:day,s:ILP.svg(day,k),c:ILP.cap(day,k)})}
-{const sc=document.createElement('script');sc.src='pildid.js';sc.async=true;sc.onload=()=>{if($('.ilph'))render();if(!S&&book&&plan.length)keepPic(nextDay().day)};document.head.append(sc)}
+{const sc=document.createElement('script');sc.src='pildid.js';sc.async=true;sc.onload=()=>{$$('.im[data-il]').forEach(e=>{const [k,d]=e.dataset.il.split(':');e.innerHTML=ill(+d,k)});if($('.ilph'))render();if(!S&&book&&plan.length)keepPic(nextDay().day)};document.head.append(sc)}
 function font(){const L=[16,18,20,22,24],c=store.get('fs',18),n=L[(L.indexOf(c)+1)%L.length]||18;store.set('fs',n);document.documentElement.style.setProperty('--fs',n+'px')}
 function bar(h){$('#barslot').innerHTML=h?`<div class="bar"><div class="wrap">${h}</div></div>`:''}
 function setBody(sess,rdg){document.body.classList.toggle('sess',!!sess);document.body.classList.toggle('rdg',!!rdg)}
@@ -421,13 +454,13 @@ function renderHome(){setBody();bar('');
  ${first?'':`<div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div>`}
  <ul class="path" aria-label="Päeva sammud">${STEPS.map((s,i)=>`<li><button data-st="${i}"><i></i>${esc(s.split(' ')[0])}</button></li>`).join('')}</ul>
  <div class="chips3">${[['plan','Kavad'],['read','Loe Piiblit'],['find','Otsi'],...(noteKeys().length?[['notes','Minu päevik']]:[])].map(([v,l])=>`<button data-go="${v}">${l}</button>`).join('')}</div></div>
- ${others.length?`<ul class="rows">${others.map(([k,n])=>`<li><button class="rowb" data-bk="${k}"><div>${esc(BOOKS[k].name)}<small>Päev ${n} / ${DAYS(k)} tehtud · pooleli</small></div><span class="pb"><i style="width:${Math.round(n/DAYS(k)*100)}%"></i></span>${IC.chev}</button></li>`).join('')}</ul>`:''}
- ${a2hRow()}<p class="foot">Tõlge: uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.</p></div></div>`;
+ ${others.length?`<section class="psec hmo"><div class="pbd"><h3>Pooleli kavad</h3>${others.map(([k])=>planRow(k)).join('')}</div></section>`:''}
+ ${a2hRow()}<div class="ftr">Tõlkest${infB('tolge','Tõlke kohta')}</div>${infT('tolge','Uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.')}</div></div>`;
  keepPic(p.day);$('#go').onclick=()=>startSess(p,0);
  const ls=$('#lis');if(ls)ls.onclick=()=>{startSess(p,1);play()};
  wireA2h();
  $$('.path button').forEach(b=>b.onclick=()=>startSess(p,+b.dataset.st));
- $$('.rowb[data-bk]').forEach(b=>b.onclick=()=>load(b.dataset.bk,'today'));
+ $$('.per').forEach(b=>b.onclick=()=>load(b.dataset.bk,'today'));
  $$('.chips3 button').forEach(b=>b.onclick=()=>go(b.dataset.go))}
 
 /* ---- Päeva voog ---- */
@@ -437,12 +470,12 @@ function stepTo(n){if(!S)return;if(n<0)return;closePop();if(S.step===1&&n!==1)st
 function renderSess(){const p=S.p,st=S.step,d=done(),isDone=!!d[p.day];setBody(true,st===1);
  if(st===4)return renderFin();
  let c='';
- if(st===0)c=`<div class="ill2">${ill(p.day)}</div>${cap(p.day)?`<p class="cap">${esc(cap(p.day))}</p>`:''}<p class="stp">Taust</p><h1 class="ttl">${esc(p.title)}</h1><p class="meta">${ref(p)} · umbes ${mins(p)} min</p><p class="ctx" style="margin-top:18px">${esc(p.context)}</p>`;
- if(st===1)c=`<p class="stp">Loe või kuula</p><div class="text">${segs(p).map(([c,f,t])=>passage(c,f,t)).join('')}</div>${segs(p).some(([c])=>noteVerses(c).size)?'<p class="hint">Ringiga ° salmil on tõlkemärkus. Puuduta salmi, et näha märkust või jagada seda.</p>':''}`;
- if(st===2){const m=store.get('mode','w'),ak=B().pre+'ans-'+p.day;c=`<p class="stp">Mõtle</p><p class="q">${esc(p.question)}</p>
+ if(st===0)c=`<figure class="illc"><div>${ill(p.day)}</div>${cap(p.day)?`<figcaption>${esc(cap(p.day))}</figcaption>`:''}</figure><p class="stp"><b>Taust</b></p><h1 class="ttl">${esc(p.title)}</h1><p class="meta">${ref(p)} · umbes ${mins(p)} min</p><p class="ctx" style="margin-top:18px">${esc(p.context)}</p>`;
+ if(st===1)c=`<p class="stp"><b>Loe või kuula</b>${infB('lugu','Salmide kohta')}</p>${infT('lugu',`${segs(p).some(([c])=>noteVerses(c).size)?'Ringiga ° salmil on tõlkemärkus. ':''}Puuduta salmi, et seda jagada või märkust näha.`)}<div class="text">${segs(p).map(([c,f,t])=>passage(c,f,t)).join('')}</div>`;
+ if(st===2){const m=store.get('mode','w'),ak=B().pre+'ans-'+p.day;c=`<p class="stp"><b>Mõtle</b></p><p class="q">${esc(p.question)}</p>
   <div class="chips" role="group" aria-label="Kuidas mõtled">${[['w','Kirjutan'],['s','Ütlen valjult'],['t','Ainult mõtlen']].map(([k,t])=>`<button data-m="${k}" aria-pressed="${k===m}">${t}</button>`).join('')}</div>
-  ${m==='w'?`<textarea id="ans" aria-label="Sinu mõtted" placeholder="Paar rida on täiesti piisav."></textarea><p class="priv">${IC.lock}Märkmed jäävad ainult sinu seadmesse ja kogunevad sinu päevikusse.</p>`:`<p class="calm">${m==='s'?'Ütle oma vastus valjult, Jumalale või iseendale. Võta aega, siis mine edasi.':'Jää hetkeks küsimuse juurde. Pole vaja midagi kirja panna.'}</p>`}`}
- if(st===3)c=`<p class="stp">Palve</p><p class="pr">${esc(p.prayer)}</p>${isDone?`<p class="dn" style="margin-top:24px"><i>✓</i>See päev on juba tehtud.</p>`:''}`;
+  ${m==='w'?`<textarea id="ans" aria-label="Sinu mõtted" placeholder="Paar rida on täiesti piisav."></textarea><p class="priv">${IC.lock}Jääb ainult sinu seadmesse, sinu päevikusse.</p>`:`<p class="calm">${m==='s'?'Ütle oma vastus valjult, Jumalale või iseendale. Võta aega, siis mine edasi.':'Jää hetkeks küsimuse juurde. Pole vaja midagi kirja panna.'}</p>`}`}
+ if(st===3)c=`<p class="stp"><b>Palve</b></p><p class="pr prc">${esc(p.prayer)}</p>${isDone?`<p class="dn" style="margin-top:24px"><i>✓</i>See päev on juba tehtud.</p>`:''}`;
  $('#main').innerHTML=`<div class="wrap"><div class="seg4" aria-label="Samm ${st+1} / 4">${STEPS.map((t,i)=>`<i class="${i<st?'ok':i===st?'now':''}" title="${t}"></i>`).join('')}</div>
  <div class="sh"><button class="icb" id="sx" aria-label="Sulge päev">${IC.x}</button><b>${esc(p.title)}</b><button class="icb" id="aa" aria-label="Muuda teksti suurust">Aa</button></div>${c}</div>`;
  const lab=[`Loe lõiku`,`Edasi: mõtle`,`Edasi: palve`,isDone?'Valmis':'Lõpeta päev'][st];
@@ -457,7 +490,7 @@ function finish(){const p=S.p,dd=done();dd[p.day]=today();store.set(B().pre+'don
 function renderFin(){const p=S.p,n=Object.keys(done()).length,nx=allDone()?null:nextDay();setBody(true);
  $('#main').innerHTML=`<div class="wrap"><div class="sh" style="padding-top:max(14px,env(safe-area-inset-top,0px))"><button class="icb" id="sx" aria-label="Sulge">${IC.x}</button><b></b><span style="width:44px"></span></div>
  <div class="fin"><small>${esc(B().short)}</small><div class="n">${n}<span> / ${plan.length}</span></div><h2>Päev ${p.day} tehtud</h2>${weekRow()}<p class="wkp">${weekText()}</p>
- <ul class="rows">${nx?`<li><button class="rowb" id="nx"><div>Järgmine: ${esc(nx.title)}<small>${ref(nx)} · umbes ${mins(nx)} min</small></div>${IC.chev}</button></li>`:`<li><button class="rowb" id="pick"><div>Kava on läbi<small>Vali järgmine raamat</small></div>${IC.chev}</button></li>`}</ul></div></div>`;
+ <ul class="rows">${nx?`<li class="psec"><button class="per" id="nx">${imH(bk,nx.day)}<span class="n"><b>Järgmine: ${esc(nx.title)}</b><small>${ref(nx)} · umbes ${mins(nx)} min</small></span>${IC.chev}</button></li>`:`<li><button class="rowb" id="pick"><div>Kava on läbi<small>Vali järgmine raamat</small></div>${IC.chev}</button></li>`}</ul></div></div>`;
  bar(`<div class="nav"><button class="pill" id="home">Avalehele</button></div>`);
  const close=()=>{S=null;go('today')};$('#sx').onclick=close;$('#home').onclick=close;
  const x=$('#nx');if(x)x.onclick=()=>startSess(nx,0);const pk=$('#pick');if(pk)pk.onclick=()=>{S=null;go('plan')}}
@@ -582,13 +615,9 @@ function renderPlan(){setBody();bar('');const d=done(),n=plan.filter(p=>d[p.day]
   <p class="sel2" id="sel2">${cur?`Päev ${cur.day}: ${esc(cur.title)} · ${ref(cur)}`:`Kõik ${plan.length} päeva on tehtud. Vali allpool järgmine kava.`}</p>
   ${cur?`<button class="pill" id="cont">${d[cur.day]?'Ava':'Jätka'}: päev ${cur.day}</button>`:''}</li>`}).join('')}</ul>
  <div class="psecs">${PSEC.map(([id,t,gs,im])=>{const ks=gs.flatMap(g=>g[1]),go=ks.filter(k=>{const m=Object.keys(doneOf(k)).length;return m&&m<DAYS(k)}).length,on=popn===id;
-  return `<section class="psec${on?' on':''}" data-s="${id}"><h2><button class="psh" data-sec="${id}" aria-expanded="${on}" aria-controls="ps-${id}"><span class="im" aria-hidden="true">${ill(im[1],im[0])}</span><span class="t">${t}${go?`<small>${go} pooleli</small>`:''}</span>${IC.chev}</button></h2>
-  <div class="pbd" id="ps-${id}"${on?'':' hidden'}>${gs.map(([g,k])=>g?`<h3>${g}</h3><div class="ptls">${k.map(planTile).join('')}</div>`:k.map(planRow).join('')).join('')}</div></section>`}).join('')}</div>
+  return secHtml(id,t,im,gs.map(([g,k])=>g?`<h3>${g}</h3><div class="ptls">${k.map(planTile).join('')}</div>`:k.map(planRow).join('')).join(''),on,go?`${go} pooleli`:'')}).join('')}</div>
  <div class="pnt"><button class="rowb" id="mynotes"><div>Minu päevik ja varukoopia</div>${IC.chev}</button>${infB('notes','Mis on Minu päevik ja varukoopia')}</div>${infT('notes','Siin on sinu mõtted koos kirjakohtadega. Samas saad oma edenemise varukoopiana salvestada ja teises seadmes taastada.')}</div>`;
- $$('.psh').forEach(b=>b.onclick=()=>{const id=b.dataset.sec;popn=popn===id?null:id;
-  $$('.psec').forEach(x=>{const o=x.dataset.s===popn;x.classList.toggle('on',o);x.querySelector('.psh').setAttribute('aria-expanded',o);x.querySelector('.pbd').hidden=!o});
-  if(popn){const y=b.closest('.psec').getBoundingClientRect().top;if(y<0||y>innerHeight*.45)scrollBy({top:y-12,behavior:'smooth'})}});
- $$('.inf').forEach(b=>b.onclick=()=>{const id=b.dataset.inf,o=pinf[id]=!pinf[id];b.setAttribute('aria-expanded',o);$('#inf-'+id).hidden=!o});
+ wireSecs(x=>popn=x);
  $$('.ptl,.per').forEach(b=>b.onclick=()=>{popn=null;load(b.dataset.bk,'plan')});
  $$('.grid button').forEach(b=>{const p=plan.find(x=>x.day==b.dataset.day);b.onclick=()=>startSess(p,0);b.onmouseenter=b.onfocus=()=>{$('#sel2').textContent=`Päev ${p.day}: ${p.title} · ${ref(p)}`}});
  const c=$('#cont');if(c)c.onclick=()=>startSess(cur,0);const mn=$('#mynotes');if(mn)mn.onclick=()=>go('notes')}
@@ -596,11 +625,11 @@ function renderPlan(){setBody();bar('');const d=done(),n=plan.filter(p=>d[p.day]
 /* ---- Loe ---- */
 function renderRead(vs){store.set('read',{k:bk,c:chap});setBody();bar('');const has=Object.keys(book).map(Number),nn=notesFor(chap).length;
  $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Loe</h1><button class="icb" id="aa" aria-label="Muuda teksti suurust">Aa</button></div>
- <button class="rowb" id="bkp" aria-expanded="false" style="margin-top:16px"><div>${B().name}<small>Vaheta raamatut · 66 raamatut</small></div>${IC.chev}</button><div id="bkl" hidden>${bookGrid(bk)}</div><div class="chs" role="group" aria-label="Peatükk">${Array.from({length:B().n},(_,i)=>i+1).map(n=>`<button aria-pressed="${n===chap}" ${has.includes(n)?'':'disabled'} data-ch="${n}" aria-label="Peatükk ${n}">${n}</button>`).join('')}</div>
- <div class="rdk"><span>${bk==='ps'?'Psalm':'Peatükk'} ${chap}</span><span>${nn?`${nn} tõlkemärkust`:''}</span></div>
- <div class="text">${passage(chap,1,200)}</div><p class="hint">Puuduta salmi, et ${nn?'näha tõlkemärkust või ':''}jagada seda pildina.</p>
- <div class="pn"><button class="pill o" id="pv" ${chap>1?'':'disabled'}>← ${chap>1?chap-1:''}</button><button class="pill o" id="nxc" ${chap<B().n&&has.includes(chap+1)?'':'disabled'}>${chap<B().n?chap+1:''} →</button></div></div>`;
- $('#bkp').onclick=()=>{const l=$('#bkl'),o=l.hidden;l.hidden=!o;$('#bkp').setAttribute('aria-expanded',o)};$$('#bkl button').forEach(b=>b.onclick=()=>{if(b.dataset.bk===bk)$('#bkl').hidden=true;else{store.set('read',{k:b.dataset.bk,c:1});load(b.dataset.bk,'read')}});$('#aa').onclick=font;const set=c=>{chap=c;renderRead();scrollTo(0,0);sync()};
+ <div class="psec bkc"><button class="psh" id="bkp" aria-expanded="false" aria-controls="bkl" aria-label="${esc(B().name)}, vaheta raamatut">${imH(coverOf(bk))}<span class="t">${B().name}</span>${IC.chev}</button></div><div id="bkl" hidden>${bookGrid()}</div><div id="rdb"><div class="chs" role="group" aria-label="Peatükk">${Array.from({length:B().n},(_,i)=>i+1).map(n=>`<button aria-pressed="${n===chap}" ${has.includes(n)?'':'disabled'} data-ch="${n}" aria-label="Peatükk ${n}">${n}</button>`).join('')}</div>
+ <div class="rdk"><span>${bk==='ps'?'Psalm':'Peatükk'} ${chap}</span><span class="r">${nn?`${nn} ${nn===1?'tõlkemärkus':'tõlkemärkust'}`:''}${infB('salm','Salmide kohta')}</span></div>${infT('salm',`${nn?'Ringiga ° salmil on tõlkemärkus. ':''}Puuduta salmi, et ${nn?'näha märkust või ':''}jagada seda pildina.`)}
+ <div class="text">${passage(chap,1,200)}</div>
+ <div class="pn"><button class="pill o" id="pv" ${chap>1?'':'disabled'}>← ${chap>1?chap-1:''}</button><button class="pill o" id="nxc" ${chap<B().n&&has.includes(chap+1)?'':'disabled'}>${chap<B().n?chap+1:''} →</button></div></div></div>`;
+ const pick=o=>{$('#bkl').hidden=!o;$('#rdb').hidden=o;$('#bkp').setAttribute('aria-expanded',o)};wireSecs();$('#bkp').onclick=()=>pick($('#bkl').hidden);$$('#bkl .ptl').forEach(b=>b.onclick=()=>{if(b.dataset.bk===bk)pick(false);else{store.set('read',{k:b.dataset.bk,c:1});load(b.dataset.bk,'read')}});$('#aa').onclick=font;const set=c=>{chap=c;renderRead();scrollTo(0,0);sync()};
  $$('.chs button').forEach(b=>b.onclick=()=>set(+b.dataset.ch));$('#pv').onclick=()=>set(chap-1);$('#nxc').onclick=()=>set(chap+1);
  $('.chs [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});
  if(vs){const [a,b]=Array.isArray(vs)?vs:[vs,vs],els=[];for(let i=a;i<=Math.min(b,a+300);i++){const el=document.getElementById(`v${chap}-${i}`);if(el)els.push(el)}
@@ -610,7 +639,7 @@ function renderRead(vs){store.set('read',{k:bk,c:chap});setBody();bar('');const 
 function renderFind(){setBody();bar('');loadIdx().catch(()=>{});
  $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Otsi</h1>
  <label class="search">${IC.srch}<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Sõna või viide, nt Jh 3:16–18" aria-label="Otsi salmi või sõna" value="${esc(lastQ)}"></label>
- <p class="sel2" id="st"></p><ul class="res" id="res"></ul><button class="pill o" id="more" style="width:100%;margin:20px 0" hidden>Näita rohkem</button></div>`;
+ <p class="sel2" id="st"></p><div class="res" id="res"></div><button class="pill o" id="more" style="width:100%;margin:20px 0" hidden>Näita rohkem</button></div>`;
  const q=$('#q');let t=null;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>search(q.value),220)};if(lastQ)search(lastQ)}
 function open(k,ch,v,v2){const after=()=>{chap=ch;store.set('read',{k,c:ch});go('read',v?[v,v2||v]:null)};if(k===bk)after();else load(k,null,after)}
 /* otsinguindeks: üks fail otsing.txt (#raamat, @peatükk, "salm tekst"), tehakse tööriistaga tools/otsinguindeks.py */
@@ -656,7 +685,11 @@ function scan(map,s){const M=matcher(s),one=M.rx.length<2,A=[],Bs=[];SK.forEach(
  SK.forEach(k=>(map[k]||[]).forEach(([ch,v,t,lo])=>{const i=lo.indexOf(M.ph);if(i>=0)out.push({k,ch,v,t,rs:[[i,i+M.ph.length]]})}));return out}
 const asRow=r=>r.head?r:{...r,head:`${BOOKS[r.k].gen} ${r.ch}:${r.v}`,snip:hl(r.t,r.rs,r.near)};
 let lim=60,lastS='';
-function showRes(all){const res=$('#res');if(!res)return;const out=all.slice(0,lim).map(asRow);res.innerHTML=out.map((r,i)=>`<li><button data-i="${i}">${esc(r.head)}${r.snip?`<small>${r.snip}</small>`:''}</button></li>`).join('');
+function showRes(all){const res=$('#res');if(!res)return;const out=all.slice(0,lim).map(asRow);
+ /* raamatu kaupa kaartidena; kui tulemused on järjestatud sobivuse, mitte raamatu järgi, siis üks kaart täisviidetega */
+ const runs=[],cnt={};out.forEach((r,i)=>{const l=runs[runs.length-1];if(l&&l.k===r.k)l.r.push([r,i]);else runs.push({k:r.k,r:[[r,i]]})});all.forEach(r=>cnt[r.k]=(cnt[r.k]||0)+1);
+ const by=out.length>1&&runs.length===new Set(runs.map(x=>x.k)).size,btn=([r,i])=>`<button data-i="${i}">${by?`<span class="sr">${esc(BOOKS[r.k].name)} </span>${r.ch}:${r.v}`:esc(r.head)}${r.snip?`<small>${r.snip}</small>`:''}</button>`;
+ res.innerHTML=!out.length?'':by?runs.map(x=>`<section class="rgr"><h3><b>${esc(BOOKS[x.k].ab)}</b><span>${esc(BOOKS[x.k].name)}</span><small>${cnt[x.k]}</small></h3>${x.r.map(btn).join('')}</section>`).join(''):`<section class="rgr">${out.map((r,i)=>btn([r,i])).join('')}</section>`;
  $$('#res button').forEach(b=>{const r=out[b.dataset.i];b.onclick=()=>open(r.k,r.ch,r.v,r.v2)});
  const m=$('#more');if(m){m.hidden=all.length<=lim;m.onclick=()=>{const n=lim;lim+=60;showRes(all);$$('#res button')[n]?.focus({preventScroll:true})}}}
 async function search(raw){if(raw!==lastS)lim=60;lastQ=lastS=raw;const s=raw.trim(),st=$('#st');if(!st)return;if(s.length<2){st.textContent='';showRes([]);return}
@@ -681,7 +714,7 @@ function refOf(k,p){if(!p||!p.ch)return '';const L=c=>{const x=chB(String(c));re
 function quoteOf(data,p){if(!data||!p||!p.ch)return '';const c=data[p.ch];if(!c)return '';let t='';for(let v=p.from;v<=(p.toCh?999:p.to)&&t.length<170;v++){const x=c.verses[v];if(x)t+=(t?' ':'')+String(x).replace(/\s*\n\s*/g,' / ')}
  return t.length>180?t.slice(0,170).replace(/\s+\S*$/,'')+' …':t}
 async function renderNotes(){setBody();bar('');const ns=noteKeys();
- $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Minu päevik</h1><p class="sub">${ns.length?`${ns.length} ${ns.length===1?'mõte':'mõtet'} koos kirjakohaga, uuemad eespool. Need on ainult selles seadmes.`:'Siia kogunevad sinu mõtted päeva küsimustele koos kirjakohaga. Kirjuta „Mõtle” sammus paar rida ja need jäävad siia alles.'}</p><ul class="nts" id="nts"></ul>
+ $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Minu päevik</h1>${ns.length?infB('pv','Päeviku kohta'):''}</div>${ns.length?infT('pv','Sinu mõtted päeva küsimustele koos kirjakohaga, uuemad eespool. Need on ainult selles seadmes.'):''}<p class="sub">${ns.length?`${ns.length} ${ns.length===1?'mõte':'mõtet'}`:'Siia kogunevad sinu mõtted päeva küsimustele koos kirjakohaga. Kirjuta „Mõtle” sammus paar rida ja need jäävad siia alles.'}</p><ul class="nts" id="nts"></ul>
  ${ns.length?`<div class="pn" style="grid-template-columns:1fr"><button class="pill o" id="cp">Kopeeri kogu päevik</button></div>`:''}<p class="foot" id="cpst" style="margin:0"></p>${backupHtml()}</div>`;wireBackup();
  if(!ns.length)return;
  const ks=[...new Set(ns.map(n=>n.k))],dat={};await Promise.all(ks.map(k=>get(k).then(r=>dat[k]=r).catch(()=>dat[k]=[null,[]])));
@@ -721,14 +754,14 @@ const UA=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(
 const standalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});
 const canA2h=()=>window.top===window&&!window.claude&&!standalone()&&(iOS||/Android/.test(UA));
-function a2hRow(){return canA2h()&&!store.get('a2h',0)&&PK.some(k=>Object.keys(doneOf(k)).length)?`<ul class="rows" id="a2hr"><li><button class="rowb" id="a2h"><div>Lisa Sela avakuvale<small>Avaneb nagu äpp ja edenemine püsib kindlamini</small></div>${IC.chev}</button></li></ul>`:''}
+function a2hRow(){return canA2h()&&!store.get('a2h',0)&&PK.some(k=>Object.keys(doneOf(k)).length)?`<ul class="rows" id="a2hr"><li><button class="rowb" id="a2h"><div>Lisa Sela avakuvale</div>${IC.chev}</button></li></ul>`:''}
 function wireA2h(){const b=$('#a2h');if(b)b.onclick=showA2h}
 function showA2h(){const st=inApp?['Puuduta selle akna menüüd (•••) ja vali „Open in browser“ või „Ava brauseris“.',`Kui Sela avaneb ${iOS?'Safaris':'Chrome’is'}, vali seal Jaga või menüü alt avakuvale lisamine.`]
  :iOS?['Puuduta Safari nuppu Jaga (ruut noolega üles). Uuemas iPhone’is on see menüü ••• all.','Keri alla ja vali „Add to Home Screen“ (lisa avakuvale).','Kinnita nupuga „Add“.']
  :['Ava brauseri menüü (⋮).','Vali „Lisa avakuvale“ või „Installi rakendus“.'];
  const ov=document.createElement('div');ov.className='shv';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Lisa Sela avakuvale');
  ov.innerHTML=`<div class="bx"><div class="hd"><span>Lisa Sela avakuvale</span><button class="icb" id="shx" aria-label="Sulge">${IC.x}</button></div>${bip?'':`<ol class="how">${st.map(x=>`<li>${x}</li>`).join('')}</ol>`}
- <p class="hown">Kui avakuva Sela alustab tühjalt, too edenemine üle: salvesta siin varukoopia ja taasta see seal (Kavad → Minu päevik ja varukoopia).</p>
+ <p class="hown">Avakuvalt avaneb Sela nagu äpp ja edenemine püsib kindlamini. Kui avakuva Sela alustab tühjalt, too edenemine üle: salvesta siin varukoopia ja taasta see seal (Kavad → Minu päevik ja varukoopia).</p>
  <div class="ro">${bip?'<button class="pill" id="a2i">Lisa avakuvale</button>':'<button class="pill" id="a2b">Tee varukoopia</button>'}<button class="pill o" id="a2n">Ära enam näita</button></div></div>`;
  document.body.append(ov);const close=()=>ov.remove();$('#shx').onclick=close;$('#shx').focus();ov.onclick=e=>{if(e.target===ov)close()};
  const done=()=>{store.set('a2h',1);$('#a2hr')?.remove();close()};$('#a2n').onclick=done;
@@ -744,8 +777,8 @@ function mergeIn(j){if(!j||j.app!=='sela'||!j.data||typeof j.data!=='object')thr
  Object.entries(j.data).forEach(([k,x])=>{const t=kindOf(k);if(t==='dates'&&Array.isArray(x))store.set(k,[...new Set([...doneDates(),...x.filter(d=>DT.test(d))])].sort());
   else if(t==='done'&&x&&typeof x==='object'){const c=store.get(k,{});Object.entries(x).forEach(([d,v])=>{if(/^\d+$/.test(d)&&DT.test(v)&&!c[d]){c[d]=v;days++}});if(Object.keys(c).length)store.set(k,c)}
   else if(t==='ans'&&typeof x==='string'&&x.trim()){const c=String(store.get(k,''));if(c.includes(x))return;store.set(k,c.trim()&&!x.includes(c)?c+'\n\n'+x:x);notes++}});return {days,notes}}
-function backupHtml(){return `<h2 class="bkh">Varukoopia</h2><p class="sub">Edenemine ja päevik on ainult selles brauseris ning brauser võib need kustutada. Varukoopia fail hoiab need alles ja aitab need teise seadmesse viia.</p>
- <div class="pn" style="margin:16px 0 0"><button class="pill o" id="bks">Salvesta</button><button class="pill o" id="bkr">Taasta</button></div><input type="file" id="bkf" accept=".json,.txt,application/json,text/plain" hidden><p class="foot" id="bkst" role="status" style="margin-top:12px"></p>`}
+function backupHtml(){return `<section class="psec bkx"><div class="hdr"><h2>Varukoopia</h2>${infB('vk','Milleks varukoopia')}</div>${infT('vk','Edenemine ja päevik on ainult selles brauseris ning brauser võib need kustutada. Varukoopia fail hoiab need alles ja aitab need teise seadmesse viia.')}
+ <div class="pn" style="margin:12px 0 0"><button class="pill o" id="bks">Salvesta</button><button class="pill o" id="bkr">Taasta</button></div><input type="file" id="bkf" accept=".json,.txt,application/json,text/plain" hidden><p class="foot" id="bkst" role="status" style="margin:12px 0 0"></p></section>`}
 function wireBackup(){const say=t=>{const e=$('#bkst');if(e)e.textContent=t},f=$('#bkf');
  $('#bks').onclick=async()=>{const b=backup();if(!Object.keys(b.data).length)return say('Siin pole veel midagi varundada.');
   const name=`sela-varukoopia-${today()}.txt`,file=new File([JSON.stringify(b)],name,{type:'text/plain'});
