@@ -1,0 +1,155 @@
+// Käivitab päris Workeri (wrangler dev) võltsitud AI vastu. Päris AI-d ega raha see ei kasuta.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, before, test } from 'node:test';
+
+const PORT = 8790;
+const AI = 8791;
+const URL_ = `http://localhost:${PORT}`;
+let wrangler;
+let ai;
+let kaust;
+let vasta;
+const paringud = [];
+
+const vastus = (x, output = 1000, stop = 'end_turn') => ({
+  id: 'msg_1', type: 'message', role: 'assistant', model: 'claude-opus-5-6', stop_reason: stop, stop_sequence: null,
+  content: [{ type: 'text', text: typeof x === 'string' ? x : JSON.stringify(x) }],
+  usage: { input_tokens: 1000, output_tokens: output },
+});
+const loend = (n) => ({ name: 'Uus algus', raske: true, days: Array.from({ length: n }, (_, i) => ({ book: 'ps', chapter: i + 1, from: 1, to: 4, title: `Päev ${i + 1}` })) });
+const paev = { context: 'Taust.', question: 'Küsimus?', prayer: 'Palve.' };
+const onLoend = (p) => p.messages[0].content.includes('päevade loend');
+const tava = (p) => vastus(onLoend(p) ? loend(+/Koosta (\d+)/.exec(p.messages[0].content)[1]) : paev);
+
+let ip = 1;
+const post = async (tee, keha, pais = {}) => {
+  const r = await fetch(`${URL_}/api/${tee}`, { method: 'POST', headers: { Origin: URL_, 'CF-Connecting-IP': `10.0.0.${ip}`, ...pais }, body: JSON.stringify(keha) });
+  return { status: r.status, x: await r.json() };
+};
+const looKava = async (text = 'Olen väsinud', days = 7) => ({ text, ...(await post('kava', { text, days, luba: true })).x });
+
+before(async () => {
+  ai = createServer((req, res) => {
+    let s = '';
+    req.on('data', (c) => (s += c));
+    req.on('end', async () => {
+      const p = JSON.parse(s);
+      paringud.push({ p, beta: req.headers['anthropic-beta'] });
+      const v = await vasta(p);
+      res.writeHead(v.status ?? 200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(v.keha ?? v));
+    });
+  }).listen(AI);
+  kaust = mkdtempSync(join(tmpdir(), 'sela-'));
+  wrangler = spawn('npx', ['wrangler', 'dev', '--port', PORT, '--persist-to', kaust, '--var', 'ANTHROPIC_API_KEY:test', '--var', `ANTHROPIC_BASE_URL:http://localhost:${AI}`, '--var', 'KUUPIIR_USD:2'],
+    { cwd: new URL('..', import.meta.url), detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
+  let logi = '';
+  wrangler.stdout.on('data', (d) => (logi += d));
+  wrangler.stderr.on('data', (d) => (logi += d));
+  for (let i = 0; i < 120; i++) {
+    try {
+      if ((await fetch(`${URL_}/api/olek`)).ok) return;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error(`Worker ei käivitunud:\n${logi}`);
+});
+after(() => {
+  try { process.kill(-wrangler.pid); } catch {}
+  ai.close();
+  rmSync(kaust, { recursive: true, force: true });
+});
+
+test('staatiline sait töötab edasi', async () => {
+  const r = await fetch(`${URL_}/`);
+  assert.equal(r.status, 200);
+  assert.match(await r.text(), /<title>Sela<\/title>/);
+  assert.equal((await fetch(`${URL_}/johannes.json`)).status, 200);
+});
+
+test('kava, päev, jagamine ja jagamise lõpetamine', async () => {
+  ip++;
+  let katse = 0;
+  vasta = (p) => {
+    if (!onLoend(p)) return vastus({ ...paev, context: 'Ta ütles „seda siin ei ole“.' });
+    const l = loend(7);
+    if (!katse++) l.days[0].chapter = 999;
+    return vastus(l);
+  };
+  const k = await looKava('SALAJANE kirjeldus');
+  assert.equal(k.days.length, 7);
+  assert.equal(katse, 2, 'vigane viide parandatakse teise katsega');
+  const viimane = paringud.at(-1);
+  assert.equal(viimane.p.model, 'claude-opus-5-6');
+  assert.equal(viimane.beta, 'server-side-fallback-2026-07-01');
+
+  const d = (await post('paev', { kava: k, i: 0 })).x;
+  assert.equal(d.context, 'Ta ütles seda siin ei ole.', 'vale tsitaat jääb jutumärkideta');
+  assert.match(paringud.at(-1).p.messages[0].content, /1 Õnnis on inimene, \/ kes ei käi/);
+
+  assert.equal((await post('jaga', { kava: k })).status, 400, 'poolik kava ei lähe jagamisele');
+  vasta = tava;
+  for (let i = 0; i < 7; i++) Object.assign(k.days[i], i ? (await post('paev', { kava: k, i })).x : d);
+  assert.equal((await post('jaga', { kava: { ...k, name: 'Muudetud' } })).status, 403);
+  const muudetud = structuredClone(k);
+  muudetud.days[3].prayer = 'Võõras tekst';
+  assert.equal((await post('jaga', { kava: muudetud })).status, 403);
+  const j = (await post('jaga', { kava: k })).x;
+  const saadud = await (await fetch(`${URL_}/api/jaga/${j.id}`)).json();
+  assert.equal(saadud.days.length, 7);
+  assert.ok(!JSON.stringify(saadud).includes('SALAJANE') && !('text' in saadud) && !('sig' in saadud.days[0]));
+  const kustuta = (v) => fetch(`${URL_}/api/jaga/${j.id}`, { method: 'DELETE', headers: { 'X-Kustutus': v } });
+  assert.equal((await kustuta('vale')).status, 404);
+  assert.equal((await kustuta(j.kustutus)).status, 200);
+  assert.equal((await fetch(`${URL_}/api/jaga/${j.id}`)).status, 404);
+});
+
+test('sisendi piirid, luba ja päritolu', async () => {
+  ip++;
+  vasta = tava;
+  const enne = paringud.length;
+  assert.equal((await post('kava', { text: 'Tere', days: 7 })).x.viga, 'luba');
+  assert.equal((await post('kava', { text: 'x', days: 7, luba: true })).x.viga, 'sisend');
+  assert.equal((await post('kava', { text: 'Tere', days: 400, luba: true })).x.viga, 'sisend');
+  assert.equal((await post('kava', { text: 'Tere', days: 7, luba: true }, { Origin: 'https://muu.ee' })).status, 403);
+  assert.equal((await post('kava', null)).status, 400);
+  const k = await looKava();
+  assert.equal((await post('paev', { kava: { ...k, text: 'Muu tekst' }, i: 0 })).status, 403);
+  assert.equal(paringud.length, enne + 1);
+});
+
+test('keeldumine ja vead annavad selge koodi, veaga vastus ei maksa', async () => {
+  ip++;
+  vasta = () => vastus('', 10, 'refusal');
+  assert.equal((await post('kava', { text: 'Tere', days: 7, luba: true })).x.viga, 'keeldus');
+  vasta = () => ({ status: 529, keha: { type: 'error', error: { type: 'overloaded_error', message: 'x' } } });
+  assert.equal((await post('kava', { text: 'Tere', days: 7, luba: true })).x.viga, 'hoivatud');
+  vasta = () => ({ status: 401, keha: { type: 'error', error: { type: 'authentication_error', message: 'x' } } });
+  assert.equal((await post('kava', { text: 'Tere', days: 7, luba: true })).x.viga, 'seadistus');
+  assert.equal((await post('kava', { text: 'Tere', days: 7, luba: true })).x.viga, 'paevapiir', 'neljas kava samal päeval');
+});
+
+test('kuupiirist ei lähe üle ka samaaegsete päringutega', async () => {
+  // Piir on testis 2 dollarit. Iga vastus maksab 0,004 + 0,1 dollarit.
+  const enne = paringud.length;
+  vasta = async (p) => {
+    await new Promise((r) => setTimeout(r, 50));
+    return vastus(onLoend(p) ? loend(7) : paev, 5000);
+  };
+  const viis = async (nr) => {
+    const r = await fetch(`${URL_}/api/kava`, { method: 'POST', headers: { Origin: URL_, 'CF-Connecting-IP': `10.1.0.${nr}` }, body: JSON.stringify({ text: 'Tere', days: 7, luba: true }) });
+    return (await r.json()).viga ?? 'ok';
+  };
+  const tulemused = [];
+  for (let voor = 0; voor < 6; voor++) tulemused.push(...(await Promise.all(Array.from({ length: 8 }, (_, i) => viis(voor * 8 + i)))));
+  const ok = tulemused.filter((x) => x === 'ok').length;
+  assert.deepEqual([...new Set(tulemused)].sort(), ['kuupiir', 'ok']);
+  assert.equal(paringud.length - enne, ok);
+  assert.ok(ok * 0.104 < 2 && ok > 5, `õnnestus ${ok}`);
+  assert.equal((await (await fetch(`${URL_}/api/olek`)).json()).tais, true);
+});
