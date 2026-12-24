@@ -921,6 +921,7 @@ const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b
 const easterTime=()=>{const t=new Date(),e=easter(t.getFullYear()),d=(t-e)/864e5;return d>=-14&&d<=8};
 function algne(){const k=store.get('book',Object.keys(store.get('done',{})).length?'mk':easterTime()?'lih':'jh');return BOOKS[k]&&BOOKS[k].plan?k:'jh'}
 function fromHash(){const j=/^#kava-([a-z0-9]{12})$/.exec(location.hash||'');if(j){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(algne(),null,()=>avaKutse(j[1]));return true}
+ /* kava otselink #kava-ema (vihikute QR-kood) */const q=/^#kava-([a-z0-9]+)$/i.exec(location.hash||''),qk=q&&q[1].toLowerCase();if(qk&&Object.hasOwn(BOOKS,qk)&&BOOKS[qk].plan&&!BOOKS[qk].own){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(qk,'plan');return true}
  const m=/^#([a-z0-9]+)\.(\d+)\.(\d+)$/i.exec(location.hash||'');if(!m)return false;const k=m[1].toLowerCase(),c=+m[2],v=+m[3];if(!BOOKS[k]||BOOKS[k].books||!BOOKS[k].data||c<1||c>BOOKS[k].n)return false;
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(k,null,()=>{chap=c;go('read',[v,v])});return true}
 addEventListener('hashchange',fromHash);
