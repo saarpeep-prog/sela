@@ -14,7 +14,8 @@ export class Ladu extends DurableObject {
       CREATE TABLE IF NOT EXISTS bron (id TEXT PRIMARY KEY, kuu TEXT NOT NULL, summa INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS loendur (paev TEXT NOT NULL, voti TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (paev, voti));
       CREATE TABLE IF NOT EXISTS jagatud (id TEXT PRIMARY KEY, kava TEXT NOT NULL, kustutus TEXT NOT NULL, loodud TEXT NOT NULL);
-      CREATE TABLE IF NOT EXISTS seade (nimi TEXT PRIMARY KEY, vaartus TEXT NOT NULL);`);
+      CREATE TABLE IF NOT EXISTS seade (nimi TEXT PRIMARY KEY, vaartus TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS stat (paev TEXT NOT NULL, voti TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (paev, voti));`);
   }
 
   /** Serveri enda allkirjavõti, mis tekib esimesel korral. */
@@ -69,5 +70,14 @@ export class Ladu extends DurableObject {
 
   kustuta(id, kustutus) {
     return this.sql.exec('DELETE FROM jagatud WHERE id = ? AND kustutus = ? RETURNING id', id, kustutus).toArray().length > 0;
+  }
+
+  /** Kasutusstatistika: ainult arvud päeva ja sündmuse kaupa, ei nimesid ega aadresse. */
+  stat(paev, voti) {
+    this.sql.exec('INSERT INTO stat VALUES (?, ?, 1) ON CONFLICT DO UPDATE SET n = n + 1', paev, voti);
+  }
+
+  statid(alates) {
+    return this.sql.exec('SELECT paev, voti, n FROM stat WHERE paev >= ? ORDER BY paev, voti', alates).toArray();
   }
 }

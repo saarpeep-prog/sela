@@ -20,6 +20,9 @@ export { Ladu } from './ladu.js';
 const PIKKUSED = [7, 14, 30];
 const PAEVAPIIR = { kava: 3, paev: 90, jaga: 20 };
 const MAX_KEHA = 200_000;
+// Jõulutervituse sündmused, mida loetakse (ainult arvud): saatmine nimega/nimeta, avamine ja jõululoo juurde minek Peebu või edasisaadetud lingilt.
+const STAT = ['saada-nimega', 'saada-nimeta', 'ava-peep', 'ava-edasi', 'loe-peep', 'loe-edasi'];
+const tallinnaPaev = (t = Date.now()) => new Date(t + 2 * 3600e3).toISOString().slice(0, 10);
 
 const json = (x, status = 200) =>
   new Response(JSON.stringify(x), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -139,6 +142,21 @@ async function api(req, env, ctx, tee) {
   }
   if (m && req.method === 'DELETE') {
     return (await ladu.kustuta(m[1], req.headers.get('X-Kustutus') ?? '')) ? json({ ok: true }) : viga('puudub', 404);
+  }
+
+  if (tee === 'stat' && req.method === 'GET') {
+    const rows = await ladu.statid(tallinnaPaev(Date.now() - 30 * 864e5));
+    const out = {};
+    for (const { paev, voti, n } of rows) (out[paev] ??= {})[voti] = n;
+    return json(out);
+  }
+  if (tee === 'stat' && req.method === 'POST') {
+    if (req.headers.get('Origin') !== new URL(req.url).origin) return viga('paritolu', 403);
+    const k = (await req.text()).trim();
+    if (!STAT.includes(k)) return viga('sisend');
+    if (!(await ladu.loenda(`stat:${await kylastaja(req, ladu)}`, 100))) return viga('paevapiir', 429);
+    await ladu.stat(tallinnaPaev(), k);
+    return json({ ok: true });
   }
 
   if (req.method !== 'POST' || !['kava', 'paev', 'jaga'].includes(tee)) return viga('puudub', 404);
