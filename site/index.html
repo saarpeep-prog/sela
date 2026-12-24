@@ -249,6 +249,10 @@ textarea{border:1px solid var(--line);border-radius:16px;background:var(--card);
 .nts{display:grid;gap:10px}
 .nts .nt{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:14px 16px 16px}
 .bkx{margin-top:24px;padding:6px 16px 16px}.bkx h2{font-size:16px;font-weight:600}.bkx .inf{margin-right:-12px}.bkx .inft{margin:0}
+.tip{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100vw - 32px);padding:4px 4px 4px 18px;border-radius:16px;background:var(--ink);color:var(--bg);font-size:15px;line-height:1.3;box-shadow:0 12px 30px -10px rgb(0 0 0 / .4);animation:tip .3s}
+.tip button{width:44px;height:44px;flex:none;border:0;background:none;color:inherit;display:grid;place-items:center}.tip .ic{width:16px;height:16px}
+.v.tipv{background:var(--hl);box-shadow:0 0 0 3px var(--hl);border-radius:3px}
+@keyframes tip{from{opacity:0}}
 /* menüü */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -433,7 +437,7 @@ function keepPic(day,k=bk){if(window.ILP&&!picHit(day,k))store.set('pic',{k,d:da
 {const sc=document.createElement('script');sc.src='pildid.js';sc.async=true;sc.onload=()=>{$$('.im[data-il]').forEach(e=>{const [k,d]=e.dataset.il.split(':');e.innerHTML=ill(+d,k)});if($('.ilph'))render();if(!S&&book&&plan.length)keepPic(nextDay().day)};document.head.append(sc)}
 function font(){const L=[16,18,20,22,24],c=store.get('fs',18),n=L[(L.indexOf(c)+1)%L.length]||18;store.set('fs',n);document.documentElement.style.setProperty('--fs',n+'px')}
 function bar(h){$('#barslot').innerHTML=h?`<div class="bar"><div class="wrap">${h}</div></div>`:''}
-function setBody(sess,rdg){document.body.classList.toggle('sess',!!sess);document.body.classList.toggle('rdg',!!rdg)}
+function setBody(sess,rdg){endTip();document.body.classList.toggle('sess',!!sess);document.body.classList.toggle('rdg',!!rdg)}
 function bookChips(){return `<div class="chip2" role="group" aria-label="Vali raamat">${PK.map(k=>[k,BOOKS[k]]).map(([k,b])=>`<button data-bk="${k}" aria-pressed="${k===bk}">${b.short}</button>`).join('')}</div>`}
 function wireChips(){$$('.chip2 button').forEach(b=>b.onclick=()=>{if(b.dataset.bk!==bk)load(b.dataset.bk,view)});$('.chip2 [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
 
@@ -483,7 +487,7 @@ function renderSess(){const p=S.p,st=S.step,d=done(),isDone=!!d[p.day];setBody(t
  <div class="sh"><button class="icb" id="sx" aria-label="Sulge päev">${IC.x}</button><b>${esc(p.title)}</b><button class="icb" id="aa" aria-label="Muuda teksti suurust">Aa</button></div>${c}</div>`;
  const lab=[`Loe lõiku`,`Edasi: mõtle`,`Edasi: palve`,isDone?'Valmis':'Lõpeta päev'][st];
  bar(st===1?`<div class="nav"><button class="rnd" id="bk" aria-label="Eelmine samm">${IC.back}</button>${playerHtml()}<button class="rnd fw" id="fw" aria-label="${lab}" title="${lab}">${IC.chev}</button></div>`:`<div class="nav"><button class="rnd" id="bk" aria-label="Eelmine samm" ${st?'':'disabled'}>${IC.back}</button><button class="pill" id="fw">${lab}</button></div>`);
- if(st===1)wirePlayer();
+ if(st===1){wirePlayer();startTip()}
  $('#sx').onclick=()=>{stopA();S=null;go('today')};$('#aa').onclick=font;
  $('#bk').onclick=()=>stepTo(st-1);
  $('#fw').onclick=()=>{if(st<3)return stepTo(st+1);if(isDone){S=null;return go('today')}finish()};
@@ -541,7 +545,16 @@ function stopA(keep){tok++;try{speechSynthesis.cancel()}catch(e){}A.on=false;au.
 /* ---- Märkuse kaart ---- */
 let pop=null;
 function closePop(){if(pop){pop.remove();pop=null}$$('.text.focus').forEach(t=>t.classList.remove('focus'));$$('.v.sel').forEach(x=>x.classList.remove('sel'))}
-function showNote(el,cx){closePop();const ch=/^\d+$/.test(el.dataset.c)?+el.dataset.c:el.dataset.c,v=+el.dataset.v,ns=notesFor(ch).filter(n=>inNote(n,v));if(!book[ch]||book[ch].verses[v]==null)return;
+/* esimesel lugemisel ühe korra: vihje, et salmi saab puudutada; kaob ise, sulgemisel või salmi puudutamisel (ps-vihje) */
+let tipT=0;
+function endTip(){clearTimeout(tipT);$('.tip')?.remove();$$('.v.tipv').forEach(x=>x.classList.remove('tipv'))}
+function startTip(){endTip();if(store.get('vihje',0))return;tipT=setTimeout(()=>{
+ if(pop||$('.shv')||!(S?S.step===1:view==='read'))return;
+ const v=$$('.text .v').find(x=>{const b=x.getBoundingClientRect();return b.height&&b.top>innerHeight*.2&&b.bottom<innerHeight*.75});if(!v)return;
+ store.set('vihje',1);$$('.text .v').forEach(x=>{if(x.dataset.c===v.dataset.c&&x.dataset.v===v.dataset.v)x.classList.add('tipv')});
+ const t=document.createElement('div');t.className='tip';t.innerHTML=`<span role="status">Puuduta salmi, et seda sõbrale saata.</span><button aria-label="Sulge vihje">${IC.x}</button>`;
+ document.body.append(t);t.querySelector('button').onclick=endTip;tipT=setTimeout(endTip,10000)},2500)}
+function showNote(el,cx){endTip();store.set('vihje',1);closePop();const ch=/^\d+$/.test(el.dataset.c)?+el.dataset.c:el.dataset.c,v=+el.dataset.v,ns=notesFor(ch).filter(n=>inNote(n,v));if(!book[ch]||book[ch].verses[v]==null)return;
  el.classList.add('sel');el.closest('.text').classList.add('focus');
  pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label',ns.length?'Tõlkemärkus':'Salm');
  pop.innerHTML=(ns.length?'':`<div class="hd"><small>${esc(chLab(ch))}:${v}</small><button class="icb" id="px" aria-label="Sulge">${IC.x}</button></div>`)+ns.map((n,i)=>`<div class="one"><div class="hd"><small>${chLab(ch,1)}:${esc(n.v)}${n.term?' · '+esc(n.term):''}</small>${i?'':`<button class="icb" id="px" aria-label="Sulge märkus">${IC.x}</button>`}</div>
@@ -632,7 +645,7 @@ function renderRead(vs){store.set('read',{k:bk,c:chap});setBody();bar('');const 
  <div class="rdk"><span>${bk==='ps'?'Psalm':'Peatükk'} ${chap}</span><span class="r">${nn?`${nn} ${nn===1?'tõlkemärkus':'tõlkemärkust'}`:''}${infB('salm','Salmide kohta')}</span></div>${infT('salm',`${nn?'Ringiga ° salmil on tõlkemärkus. ':''}Puuduta salmi, et ${nn?'näha märkust või ':''}jagada seda pildina.`)}
  <div class="text">${passage(chap,1,200)}</div>
  <div class="pn"><button class="pill o" id="pv" ${chap>1?'':'disabled'}>← ${chap>1?chap-1:''}</button><button class="pill o" id="nxc" ${chap<B().n&&has.includes(chap+1)?'':'disabled'}>${chap<B().n?chap+1:''} →</button></div></div></div>`;
- const pick=o=>{$('#bkl').hidden=!o;$('#rdb').hidden=o;$('#bkp').setAttribute('aria-expanded',o)};wireSecs();$('#bkp').onclick=()=>pick($('#bkl').hidden);$$('#bkl .ptl').forEach(b=>b.onclick=()=>{if(b.dataset.bk===bk)pick(false);else{store.set('read',{k:b.dataset.bk,c:1});load(b.dataset.bk,'read')}});$('#aa').onclick=font;const set=c=>{chap=c;renderRead();scrollTo(0,0);sync()};
+ startTip();const pick=o=>{$('#bkl').hidden=!o;$('#rdb').hidden=o;$('#bkp').setAttribute('aria-expanded',o)};wireSecs();$('#bkp').onclick=()=>pick($('#bkl').hidden);$$('#bkl .ptl').forEach(b=>b.onclick=()=>{if(b.dataset.bk===bk)pick(false);else{store.set('read',{k:b.dataset.bk,c:1});load(b.dataset.bk,'read')}});$('#aa').onclick=font;const set=c=>{chap=c;renderRead();scrollTo(0,0);sync()};
  $$('.chs button').forEach(b=>b.onclick=()=>set(+b.dataset.ch));$('#pv').onclick=()=>set(chap-1);$('#nxc').onclick=()=>set(chap+1);
  $('.chs [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});
  if(vs){const [a,b]=Array.isArray(vs)?vs:[vs,vs],els=[];for(let i=a;i<=Math.min(b,a+300);i++){const el=document.getElementById(`v${chap}-${i}`);if(el)els.push(el)}
