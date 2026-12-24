@@ -194,16 +194,20 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .prow{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border-radius:18px;border:1px solid var(--line);background:none;text-align:left}
 .pt{flex:1;line-height:1.3}.pt b{font-weight:400;font-size:16px;display:block}.pt small{font-size:13px;color:var(--mute)}
 .pact{border:1.5px solid var(--ink);border-radius:20px;padding:14px 14px 16px;background:var(--card)}
-/* päevad 14 kaupa lehtedena, küljele keritav (24.12.2026) */
-.pact .grid{grid-template-columns:repeat(7,minmax(0,1fr));align-content:start;gap:6px;margin:14px 0 0}
+.pact{padding:12px 14px}
+.pach{display:flex;align-items:center;gap:12px}.pach .pill{flex:none;min-height:44px;padding:0 20px}
+/* päevad 7 kaupa ühes reas, küljele keritav (24.12.2026); nooled ainult hiirega seadmes */
+.pact .grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 0}
 .pact .grid button{border-radius:10px;padding:0}
-.dgh{display:flex;align-items:center;margin:4px -10px 0 0;font-size:13px;color:var(--mute)}.dgh span{flex:1}
-.dgh .icb{color:var(--ink)}.dgh .icb:disabled{opacity:.25;cursor:default}.dgh .ic{width:18px;height:18px}.dgh #dgp .ic{transform:rotate(180deg)}
-.dgs{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 6px;scrollbar-width:none;margin:-6px;padding:6px}.dgs::-webkit-scrollbar{display:none}
+.dgw{display:flex;align-items:center;margin:12px 0 0}
+.dgw .icb{display:none;width:32px;color:var(--ink)}.dgw .icb:disabled{opacity:.25;cursor:default}.dgw .ic{width:18px;height:18px}.dgw #dgp .ic{transform:rotate(180deg)}
+@media(hover:hover) and (pointer:fine){.dgw .icb{display:grid}.dgw{margin-left:-10px;margin-right:-10px}}
+.dgs{flex:1;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 6px;scrollbar-width:none;margin:-6px;padding:6px}.dgs::-webkit-scrollbar{display:none}
 .dgs .grid{flex:0 0 calc(100% - 24px);scroll-snap-align:start;margin:0}
 @media(min-width:600px){.pact .grid button{aspect-ratio:3/2}}
-.pact .sel2{margin:10px 0 12px}
-.pact .pill{width:100%}
+.pact .sel2{font-size:13px;margin:8px 0 0;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pact .omr .pill{width:100%}
+.prow{min-height:52px;padding:7px 14px;background:var(--card)}.prow .ic{color:var(--mute)}
 .psecs{display:grid;gap:10px;margin-top:20px}
 .psec{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:clip}
 .psec h2,.pbd h3{margin:0;font:inherit}
@@ -669,33 +673,34 @@ async function shareVerse(ch,v){let t=book[ch]?.verses[v];if(!t)return;if(B().po
  const sb=$('#shs');if(sb)sb.onclick=()=>navigator.share({files:[file],title:lab,text:`${lab}\nLoe Selas: ${vLink(ch,v)}`}).catch(e=>{if(e&&e.name!=='AbortError')$('#shm').textContent='Jagamine ei õnnestunud. Salvesta pilt ja jaga seda ise.'})}
 
 /* ---- Kavad ---- */
-/* pooleliolev kava: korraga 14 päeva, ülejäänud küljele kerides või nooltega */
-const DGN=14;
+/* pooleliolev kava: korraga 7 päeva, ülejäänud küljele kerides või nooltega */
+const DGN=7;
 function dayGrid(d,cur){const bs=plan.map(p=>`<button class="${d[p.day]?'ok':cur&&p.day===cur.day?'now':''}" data-day="${p.day}" aria-label="Päev ${p.day}: ${esc(p.title)}${d[p.day]?', tehtud':''}">${p.day}</button>`);
  if(bs.length<=DGN)return `<div class="grid" role="group" aria-label="Kava päevad">${bs.join('')}</div>`;
  const gs=[];for(let i=0;i<bs.length;i+=DGN)gs.push(`<div class="grid">${bs.slice(i,i+DGN).join('')}</div>`);
- return `<div class="dgh"><span id="dgl" aria-live="polite"></span><button class="icb" id="dgp" aria-label="Varasemad päevad">${IC.chev}</button><button class="icb" id="dgn" aria-label="Järgmised päevad">${IC.chev}</button></div><div class="dgs" id="dgs" role="group" aria-label="Kava päevad">${gs.join('')}</div>`}
+ return `<div class="dgw"><button class="icb" id="dgp" aria-label="Varasemad päevad">${IC.chev}</button><div class="dgs" id="dgs" role="group" aria-label="Kava päevad">${gs.join('')}</div><button class="icb" id="dgn" aria-label="Järgmised päevad">${IC.chev}</button></div>`}
+/* teised pooleliolevad kavad, viimati loetu ees */
+const pooleli=()=>{const v=k=>Object.values(doneOf(k)).map(String).sort().pop()||'';return PK.filter(k=>{const m=Object.keys(doneOf(k)).length;return k!==bk&&m&&m<DAYS(k)}).sort((a,b)=>v(b).localeCompare(v(a)))};
 function wireDays(cur){const w=$('#dgs');if(!w)return;const gs=[...w.children],n=gs.length,x=i=>gs[i].offsetLeft-gs[0].offsetLeft;let at=-1;
- const upd=()=>{const l=w.scrollLeft,i=l>=w.scrollWidth-w.clientWidth-2?n-1:gs.reduce((a,_,j)=>Math.abs(x(j)-l)<Math.abs(x(a)-l)?j:a,0);if(i===at)return;at=i;
-  $('#dgl').textContent=`Päevad ${i*DGN+1}–${Math.min((i+1)*DGN,plan.length)}`;$('#dgp').disabled=!i;$('#dgn').disabled=i===n-1};
+ const upd=()=>{const l=w.scrollLeft,i=l>=w.scrollWidth-w.clientWidth-2?n-1:gs.reduce((a,_,j)=>Math.abs(x(j)-l)<Math.abs(x(a)-l)?j:a,0);if(i===at)return;at=i;$('#dgp').disabled=!i;$('#dgn').disabled=i===n-1};
  const mine=i=>w.scrollTo({left:x(i),behavior:'smooth'});
  $('#dgp').onclick=()=>mine(Math.max(0,at-1));$('#dgn').onclick=()=>mine(Math.min(n-1,at+1));
  w.scrollLeft=x(cur?Math.floor(plan.indexOf(cur)/DGN):0);upd();w.addEventListener('scroll',upd,{passive:true})}
 function renderPlan(){setBody();bar('');const d=done(),n=plan.filter(p=>d[p.day]).length,cur=allDone()?null:nextDay();
- const ks=[bk];
+ const ks=[bk,...pooleli()];
  $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Kavad</h1>${infB('kava','Kuidas kavad töötavad')}</div>${infT('kava','Kavad on 4 kuni 48 päeva pikad ja igal kaval on oma edenemine. Päeva number näitab, kus sa kavas oled, mitte kalendripäeva. Vahele jäänud päev ei liiguta numbrit edasi.')}
  <ul class="plans">${ks.map(k=>{const b=BOOKS[k];
-  if(k!==bk){const m=Object.keys(doneOf(k)).length;return `<li><button class="prow" data-bk="${k}"><span class="pt"><b>${esc(b.name)}</b><small>${m?(m>=DAYS(k)?'Läbitud':`${m}/${DAYS(k)} tehtud`):'Alustamata'}</small></span><span class="pb"><i style="width:${Math.round(Math.min(m,DAYS(k))/DAYS(k)*100)}%"></i></span>${IC.chev}</button></li>`}
-  return `<li class="pact"><div class="pt"><b>${esc(b.name)}${subT(bk)}</b><small>${n}/${plan.length} tehtud${cur?` · järgmine päev ${cur.day}`:' · läbitud'}</small></div>
+  if(k!==bk){const m=Object.keys(doneOf(k)).length;return `<li><button class="prow" data-bk="${k}"><span class="pt"><b>${esc(b.name)}</b><small>${m}/${DAYS(k)} tehtud</small></span><span class="pb"><i style="width:${Math.round(Math.min(m,DAYS(k))/DAYS(k)*100)}%"></i></span>${IC.chev}</button></li>`}
+  return `<li class="pact"><div class="pach"><div class="pt"><b>${esc(b.name)}${subT(bk)}</b><small>${n}/${plan.length} tehtud${cur?'':' · läbitud'}</small></div>${cur?`<button class="pill" id="cont" aria-label="${n?'Jätka':'Alusta'}: päev ${cur.day}">${n?'Jätka':'Alusta'}</button>`:''}</div>
   ${abiT(k)}${dayGrid(d,cur)}
   <p class="sel2" id="sel2">${cur?`Päev ${cur.day}: ${esc(cur.title)} · ${ref(cur)}`:`Kõik ${plan.length} päeva on tehtud. Vali allpool järgmine kava.`}</p>
-  ${cur?`<button class="pill" id="cont">${d[cur.day]?'Ava':'Jätka'}: päev ${cur.day}</button>`:''}${b.own?omaCard(b.own):''}</li>`}).join('')}</ul>
+  ${b.own?omaCard(b.own):''}</li>`}).join('')}</ul>
  <div class="psecs"><div id="omas" hidden></div>${PSEC.map(([id,t,gs,im])=>{const ks=gs.flatMap(g=>g[1]),go=ks.filter(k=>{const m=Object.keys(doneOf(k)).length;return m&&m<DAYS(k)}).length,on=popn===id;
   return secHtml(id,t,im,gs.map(([g,k])=>g?`<h3>${g}</h3><div class="ptls">${k.map(planTile).join('')}</div>`:k.map(planRow).join('')).join(''),on,go?`${go} pooleli`:'')}).join('')}</div>
  <div class="pnt"><button class="rowb" id="mynotes"><div>Minu päevik ja varukoopia</div>${IC.chev}</button>${infB('notes','Mis on Minu päevik ja varukoopia')}</div>${infT('notes','Siin on sinu mõtted koos kirjakohtadega. Samas saad oma edenemise varukoopiana salvestada ja teises seadmes taastada.')}</div>`;
  const os=$('#omas');if(OMA.length||OLEK.koosta){os.outerHTML=secHtml('oma','Minu kavad',OMA.length?[omaKey(OMA[0]),1]:['lk',10],omaBody(),popn==='oma')}else os.remove();
  wireOma();wireSecs(x=>popn=x);
- $$('.ptl,.per').forEach(b=>b.onclick=()=>{popn=null;load(b.dataset.bk,'plan')});
+ $$('.ptl,.per,.prow').forEach(b=>b.onclick=()=>{popn=null;load(b.dataset.bk,'plan')});
  wireDays(cur);$$('.grid button').forEach(b=>{const p=plan.find(x=>x.day==b.dataset.day);b.onclick=()=>startSess(p,0);b.onmouseenter=b.onfocus=()=>{$('#sel2').textContent=`Päev ${p.day}: ${p.title} · ${ref(p)}`}});
  const c=$('#cont');if(c)c.onclick=()=>startSess(cur,0);const mn=$('#mynotes');if(mn)mn.onclick=()=>go('notes')}
 
