@@ -84,6 +84,7 @@ test('kava, päev, jagamine ja jagamise lõpetamine', async () => {
   const k = await looKava('SALAJANE kirjeldus');
   assert.equal(k.days.length, 7);
   assert.equal(katse, 2, 'vigane viide parandatakse teise katsega');
+  assert.equal(k.hind, 0.048, 'hind sisaldab mõlemat katset');
   const viimane = paringud.at(-1);
   assert.equal(viimane.p.model, 'claude-opus-5-6');
   assert.equal(viimane.beta, 'server-side-fallback-2026-07-01');

@@ -13,6 +13,7 @@ export { Ladu } from './ladu.js';
  *   POST   /api/jaga       valmis kava -> lühike link
  *   GET    /api/jaga/:id   jagatud kava
  *   DELETE /api/jaga/:id   jagamise lõpetamine (päis X-Kustutus)
+ * Kava ja päeva vastuses on ka „hind“: selle päringu tegelik AI kulu dollarites.
  * Kirjeldust ei salvestata ega logita. Server hoiab ainult neid kavu, mida kasutaja ise jagab.
  */
 
@@ -76,10 +77,11 @@ function pikk(ctx, too) {
 }
 
 async function koostaKava(env, ladu, text, n) {
+  const arve = { mikro: 0 };
   let parim = null;
   for (let katse = 0; katse < 2; katse++) {
     const lisa = katse ? '\nEelmises vastuses olid mõned viited valed, korduvad või puudu. Kontrolli, et iga peatükk ja salm on päriselt olemas.' : '';
-    const r = await kysi(env, ladu, loendiJuhis(text, n, lisa), LOENDI_SKEEM, 9000);
+    const r = await kysi(env, ladu, loendiJuhis(text, n, lisa), LOENDI_SKEEM, 9000, arve);
     const days = kontrolliPaevi(r?.days, n);
     if (r && days.length === n) {
       parim = { id: juhuslik(10), name: lyhike(r.name, 60) || 'Minu kava', raske: r.raske === true, days };
@@ -87,7 +89,7 @@ async function koostaKava(env, ladu, text, n) {
     }
   }
   if (!parim) throw new Viga('viited');
-  return { ...parim, sig: await allkirjasta(ladu, loendiSisu({ ...parim, text })) };
+  return { ...parim, sig: await allkirjasta(ladu, loendiSisu({ ...parim, text })), hind: arve.mikro / 1e6 };
 }
 
 async function kirjutaPaev(env, ladu, kava, i) {
@@ -101,8 +103,9 @@ async function kirjutaPaev(env, ladu, kava, i) {
   const ilmaNumbriteta = loik.replace(/^\d+ /gm, '');
   let lisa = '';
   let viimane = null;
+  const arve = { mikro: 0 };
   for (let katse = 0; katse < 2; katse++) {
-    const x = await kysi(env, ladu, paevaJuhis(kava, i, loik, lisa), PAEVA_SKEEM, 4000);
+    const x = await kysi(env, ladu, paevaJuhis(kava, i, loik, lisa), PAEVA_SKEEM, 4000, arve);
     if (!x?.context?.trim() || !x.question?.trim() || !x.prayer?.trim()) continue;
     viimane = { context: lyhike(x.context, 2000), question: lyhike(x.question, 500), prayer: lyhike(x.prayer, 1000) };
     const valed = valedTsitaadid(Object.values(viimane), ilmaNumbriteta);
@@ -111,7 +114,7 @@ async function kirjutaPaev(env, ladu, kava, i) {
   }
   if (!viimane) throw new Viga('muu');
   for (const f of Object.keys(viimane)) viimane[f] = ilmaValedeta(viimane[f], ilmaNumbriteta);
-  return { ...viimane, sig: await allkirjasta(ladu, paevaSisu(kava, i, { ...d, ...viimane })) };
+  return { ...viimane, sig: await allkirjasta(ladu, paevaSisu(kava, i, { ...d, ...viimane })), hind: arve.mikro / 1e6 };
 }
 
 const tekstSobib = (s, max) => typeof s === 'string' && s.length > 0 && s.length <= max;
