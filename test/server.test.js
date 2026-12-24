@@ -154,3 +154,17 @@ test('kuupiirist ei lähe üle ka samaaegsete päringutega', async () => {
   assert.ok(ok * 0.104 < 2 && ok > 5, `õnnestus ${ok}`);
   assert.equal((await (await fetch(`${URL_}/api/olek`)).json()).tais, true);
 });
+
+test('jõulutervituse statistika loeb ainult lubatud sündmusi', async () => {
+  const saada = (k, origin = URL_) => fetch(`${URL_}/api/stat`, { method: 'POST', headers: { Origin: origin, 'CF-Connecting-IP': '10.0.9.1' }, body: k });
+  assert.equal((await saada('ava-edasi')).status, 200);
+  assert.equal((await saada('ava-edasi')).status, 200);
+  assert.equal((await saada('saada-nimega')).status, 200);
+  assert.equal((await saada('Mari')).status, 400);
+  assert.equal((await saada('ava-peep', 'https://muu.example')).status, 403);
+  const x = await (await fetch(`${URL_}/api/stat`)).json();
+  const paev = Object.values(x).at(-1);
+  assert.equal(paev['ava-edasi'], 2);
+  assert.equal(paev['saada-nimega'], 1);
+  assert.equal(paev['ava-peep'], undefined);
+});

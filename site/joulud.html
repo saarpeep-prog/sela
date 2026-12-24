@@ -77,9 +77,15 @@ const allkiri=()=>{const h=location.hash,m=/^#nimi=(.*)$/.exec(h);let n='Peep';
   if(m){try{n=puhasta(decodeURIComponent(m[1]))}catch(e){n=''}}else if(h==='#edasi')n='';
   $('allkiri').textContent=n;$('allkiri').hidden=!n};
 allkiri();addEventListener('hashchange',allkiri);
+/* Statistika: ainult sündmuse nimi (nt „ava-edasi“), saatja nime ei saadeta. */
+const stat=k=>{try{fetch('/api/stat',{method:'POST',body:k,keepalive:true}).catch(()=>{})}catch(e){}};
+const kelleLink=()=>/^#(nimi=|edasi$)/.test(location.hash)?'edasi':'peep';
+stat('ava-'+kelleLink());
+document.querySelectorAll('a.go,#kava').forEach(a=>a.addEventListener('click',()=>stat('loe-'+kelleLink())));
 $('saada').addEventListener('click',()=>{const o=$('vorm').hidden;$('vorm').hidden=!o;$('kava').hidden=o;$('saada').setAttribute('aria-expanded',o);if(o){$('nimi').focus();$('vorm').scrollIntoView({block:'end'})}});
 $('vorm').addEventListener('submit',async e=>{e.preventDefault();
   const n=puhasta($('nimi').value),url=URL_+(n?'#nimi='+encodeURIComponent(n).replace(/'/g,'%27'):'#edasi'),kelle=n?`Allkirjaks on ${n}.`:'Tervitus on ilma allkirjata.';
+  stat(n?'saada-nimega':'saada-nimeta');
   if(navigator.share){try{await navigator.share({title:'Rahulikke ja rõõmsaid jõule!',url});return}catch(x){if(x&&x.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);$('abi').textContent='Link on kopeeritud, kleebi see sõnumisse. '+kelle}catch(x){$('abi').textContent='Kopeeri see link: '+url}
 });
