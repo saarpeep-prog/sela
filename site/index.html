@@ -259,7 +259,15 @@ textarea{border:1px solid var(--line);border-radius:16px;background:var(--card);
 .tabs button{min-height:62px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--dim)}
 .tabs button[aria-current=page]{color:var(--ink)}
 body.sess .tabs{display:none}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.fl{display:block;font-weight:500;font-size:16px;margin:24px 0 10px}
+.chk{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0;font-size:15px;line-height:1.45}.chk input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}.chk small{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+.txi{width:100%;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:0 14px;font:16px "Instrument Sans",sans-serif}
+.tx{min-height:44px;border:0;background:none;padding:0;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.wait{height:3px;border-radius:3px;background:var(--line);overflow:hidden;margin:24px 0 14px}.wait i{display:block;width:35%;height:100%;background:var(--ink);animation:wt 1.4s ease-in-out infinite alternate}@keyframes wt{to{transform:translateX(186%)}}
+.w100{width:100%}.omr{display:grid;gap:8px;margin-top:10px}.omn{font-size:13px;line-height:1.45;color:var(--mute);margin:10px 0 0}
+.lnk{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;margin:18px 0 12px;overflow-wrap:anywhere;font-size:15px}
+.kpv{list-style:none;margin:18px 0 0;padding:0}.kpv li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}.kpv small{display:block;font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.wait i{animation:none;width:100%}}
 
 /* ===== B · Raam (17.12.2026) ===== */
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
@@ -396,13 +404,30 @@ function segs(p){if(!p.toCh)return [[p.ch,p.from,p.to]];const ks=Object.keys(boo
  for(let i=a;i<=b;i++){const c=book[ks[i]],mx=Math.max(...Object.keys(c.verses).map(Number));out.push([ks[i],i===a?p.from:1,i===b?p.to:mx])}return out}
 const GRP=[['Moosese raamatud',['1ms','2ms','3ms','4ms','5ms']],['Ajalooraamatud',['jos','km','rt','1sm','2sm','1kn','2kn','1aj','2aj','esr','ne','est']],['Luule- ja tarkuseraamatud',['ii','ps','op','kg','ul']],['Suured prohvetid',['js','jr','nl','hs','tn']],['Väikesed prohvetid',['ho','jl','am','ob','jn','mi','na','ha','sf','hg','sk','ml']],['Evangeeliumid ja Apostlite teod',['mt','mk','lk','jh','ap']],['Pauluse kirjad',['rm','1kr','2kr','gl','ef','fl','kl','1ts','2ts','1tm','2tm','tt','fm']],['Teised kirjad ja Ilmutus',['hb','jk','1pt','2pt','1jh','2jh','3jh','jd','il']]];
 /* Loe vaate raamatuvalik: samad sektsioonid ja ruudud mis kavade lehel */
-const coverOf=k=>BOOKS[k].plan?k:PK.find(x=>x!=='lih'&&(BOOKS[x].books||[]).includes(k))||'jh';
+const coverOf=k=>BOOKS[k].plan?k:PK.find(x=>x!=='lih'&&!BOOKS[x].own&&(BOOKS[x].books||[]).includes(k))||'jh';
 const bookTile=k=>{const b=BOOKS[k];return `<button class="ptl" data-bk="${k}"${k===bk?' aria-current="true"':''} aria-label="${esc(b.name)}, ${b.n} ${b.n===1?'peatükk':'peatükki'}"><span class="a"><b>${esc(b.ab)}</b><small>${b.n} ptk</small></span><span class="n">${esc((PNM[k]||[])[1]||b.short.replace(/^\d\. /,''))}</span></button>`};
 const isVT=k=>GRP.slice(0,5).some(g=>g[1].includes(k));
 const bookGrid=()=>`<div class="psecs">${[['vt','Vana Testament',GRP.slice(0,5),['1ms',1]],['ut','Uus Testament',GRP.slice(5),['jh',1]]].map(([id,t,gs,im])=>secHtml(id,t,im,gs.map(([g,k])=>`<h3>${g}</h3><div class="ptls">${k.map(bookTile).join('')}</div>`).join(''),id===(isVT(bk)?'vt':'ut'))).join('')}</div>`;
 const STEPS=['Taust','Loe või kuula','Mõtle','Palve'];
 const cache={};let book=null,plan=[],view='today',chap=1,bk='jh',S=null,lastQ='';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ps-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ps-'+k,JSON.stringify(v))}catch(e){}}};
+/* ---- Minu kavad: kasutaja enda loodud või sõbra saadetud kavad (ps-oma), registreeritakse BOOKS-i nagu teised kavad ---- */
+const ABIU='Kui sa ei taha enam elada või keegi teeb sulle haiget, ära jää sellega üksi. Ohvriabi kriisitelefon 116 006 vastab ööpäev läbi. Ohvriabi emotsionaalse toe telefon 116 123 vastab iga päev kell 10–24 ja hingehoiutelefon 126 iga päev kell 19–24. Kui oled ohus, helista 112.';
+const omaKey=p=>'oma'+p.id;
+/* kontrollib väljast (link, varukoopia) tulnud kava ja jätab alles ainult tuntud väljad */
+function omaOk(p){const st=(x,n)=>typeof x==='string'&&x.trim()&&x.length<=n?x:'';if(!p||!/^[a-z0-9]{6,12}$/.test(p.id)||!st(p.name,60)||!Array.isArray(p.days)||!p.days.length||p.days.length>30)return null;
+ const days=p.days.map((d,i)=>{const x=d&&typeof d.ch==='string'&&/^([a-z0-9]+)-(\d+)$/.exec(d.ch),b=x&&Object.hasOwn(BOOKS,x[1])&&BOOKS[x[1]];if(!b||!b.data||+x[2]<1||+x[2]>b.n||!(Number.isInteger(d.from)&&Number.isInteger(d.to)&&d.from>0&&d.to>=d.from&&d.to<200)||!st(d.title,80))return null;
+  const o={day:i+1,ch:d.ch,from:d.from,to:d.to,title:d.title};if(st(d.context,2000)&&st(d.question,500)&&st(d.prayer,1000)){o.context=d.context;o.question=d.question;o.prayer=d.prayer;if(st(d.sig,64))o.sig=d.sig}
+  if(Array.isArray(d.pic)&&Object.hasOwn(BOOKS,d.pic[1])&&d.pic[0]>0)o.pic=[+d.pic[0],d.pic[1],d.pic[2]?1:0];return o});
+ if(days.includes(null))return null;const o={id:p.id,name:p.name,raske:p.raske===true,days};
+ if(st(p.nimi,60))o.nimi=p.nimi;if(st(p.text,600)&&st(p.sig,64)){o.text=p.text;o.sig=p.sig}else if(days.some(d=>!d.context))return null;
+ if(p.abi)o.abi=1;if(p.sober)o.sober=1;if(p.jag&&/^[a-z0-9]{12}$/.test(p.jag.id))o.jag={id:p.jag.id,...(st(p.jag.kustutus,40)?{kustutus:p.jag.kustutus}:{})};return o}
+const OMA=(x=>Array.isArray(x)?x:[])(store.get('oma',[])).map(omaOk).filter(Boolean);
+const omaSave=()=>store.set('oma',OMA);
+function omaReg(p){const k=omaKey(p),n=p.nimi||p.name;BOOKS[k]={name:n,short:n,gen:'',ab:'',n:0,books:[...new Set(p.days.map(d=>chB(d.ch)[0]))],plan:'oma',days:p.days.length,pre:k+'-',poem:2,abi:p.raske||p.abi?ABIU:'',own:p};if(!PK.includes(k))PK.push(k);return k}
+OMA.forEach(omaReg);
+/* omal kaval on teiste kavade puulõiked: [päev, kava, kas allkiri sobib] */
+const picOf=(d,k)=>{const o=BOOKS[k]&&BOOKS[k].own;return o?(o.days[d-1]&&o.days[d-1].pic)||[1,'ps',0]:[d,k,1]};
 const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 const today=()=>ymd(new Date());
 const B=()=>BOOKS[bk];
@@ -431,14 +456,14 @@ function weekRow(){const ds=doneDates(),t=today(),L='ETKNRLP';return `<div class
 function weekText(){const ds=doneDates(),n=weekDays().filter(d=>ds.includes(d)).length,s=streak();return `${n} päeva sel nädalal, eesmärk 7${s>1?` · ${s} päeva järjest`:''}`}
 /* päevapildid: pildid.js laeb taustal; seni näitame salvestatud tänast pilti või tühja kohta */
 const picHit=(day,k)=>{const c=store.get('pic',null);return c&&c.k===k&&c.d===day?c:null};
-const ill=(day,k=bk)=>{if(window.ILP)return ILP.svg(day,k);const c=picHit(day,k);return c?c.s:'<div class="ilph" aria-hidden="true"></div>'};
-const cap=(day,k=bk)=>{if(window.ILP)return ILP.cap(day,k);const c=picHit(day,k);return c?c.c:''};
-function keepPic(day,k=bk){if(window.ILP&&!picHit(day,k))store.set('pic',{k,d:day,s:ILP.svg(day,k),c:ILP.cap(day,k)})}
+const ill=(day,k=bk)=>{if(window.ILP){const [d,b]=picOf(day,k);return ILP.svg(d,b)}const c=picHit(day,k);return c?c.s:'<div class="ilph" aria-hidden="true"></div>'};
+const cap=(day,k=bk)=>{if(window.ILP){const [d,b,o]=picOf(day,k);return o?ILP.cap(d,b):''}const c=picHit(day,k);return c?c.c:''};
+function keepPic(day,k=bk){if(window.ILP&&!picHit(day,k))store.set('pic',{k,d:day,s:ill(day,k),c:cap(day,k)})}
 {const sc=document.createElement('script');sc.src='pildid.js';sc.async=true;sc.onload=()=>{$$('.im[data-il]').forEach(e=>{const [k,d]=e.dataset.il.split(':');e.innerHTML=ill(+d,k)});if($('.ilph'))render();if(!S&&book&&plan.length)keepPic(nextDay().day)};document.head.append(sc)}
 function font(){const L=[16,18,20,22,24],c=store.get('fs',18),n=L[(L.indexOf(c)+1)%L.length]||18;store.set('fs',n);document.documentElement.style.setProperty('--fs',n+'px')}
 function bar(h){$('#barslot').innerHTML=h?`<div class="bar"><div class="wrap">${h}</div></div>`:''}
 function setBody(sess,rdg){endTip();document.body.classList.toggle('sess',!!sess);document.body.classList.toggle('rdg',!!rdg)}
-function bookChips(){return `<div class="chip2" role="group" aria-label="Vali raamat">${PK.map(k=>[k,BOOKS[k]]).map(([k,b])=>`<button data-bk="${k}" aria-pressed="${k===bk}">${b.short}</button>`).join('')}</div>`}
+function bookChips(){return `<div class="chip2" role="group" aria-label="Vali raamat">${PK.map(k=>[k,BOOKS[k]]).map(([k,b])=>`<button data-bk="${k}" aria-pressed="${k===bk}">${esc(b.short)}</button>`).join('')}</div>`}
 function wireChips(){$$('.chip2 button').forEach(b=>b.onclick=()=>{if(b.dataset.bk!==bk)load(b.dataset.bk,view)});$('.chip2 [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
 
 /* ---- Täna ---- */
@@ -475,7 +500,7 @@ function stepTo(n){if(!S)return;if(n<0)return;closePop();if(S.step===1&&n!==1)st
 /* raske teemaga kava: abi telefonid, puudutades helistab */
 const abiT=k=>BOOKS[k].abi?`<p class="abi">${esc(BOOKS[k].abi).replace(/116 \d{3}|\b126\b|\b112\b/g,n=>`<a href="tel:${n.replace(" ","")}">${n}</a>`)}</p>`:'';
 function renderSess(){const p=S.p,st=S.step,d=done(),isDone=!!d[p.day];setBody(true,st===1);
- if(st===4)return renderFin();
+ if(st===4)return renderFin();if(!p.context)return renderWrite();
  let c='';
  if(st===0)c=`<figure class="illc"><div>${ill(p.day)}</div>${cap(p.day)?`<figcaption>${esc(cap(p.day))}</figcaption>`:''}</figure><p class="stp"><b>Taust</b></p><h1 class="ttl">${esc(p.title)}</h1><p class="meta">${ref(p)} · umbes ${mins(p)} min</p>${p.day===1?abiT(bk):''}<p class="ctx" style="margin-top:18px">${esc(p.context)}</p>`;
  if(st===1)c=`<p class="stp"><b>Loe või kuula</b>${infB('lugu','Salmide kohta')}</p>${infT('lugu',`${segs(p).some(([c])=>noteVerses(c).size)?'Ringiga ° salmil on tõlkemärkus. ':''}Puuduta salmi, et seda jagada või märkust näha.`)}<div class="text">${segs(p).map(([c,f,t])=>passage(c,f,t)).join('')}</div>`;
@@ -493,7 +518,7 @@ function renderSess(){const p=S.p,st=S.step,d=done(),isDone=!!d[p.day];setBody(t
  $('#fw').onclick=()=>{if(st<3)return stepTo(st+1);if(isDone){S=null;return go('today')}finish()};
  if(st===2){$$('.chips button').forEach(b=>b.onclick=()=>{store.set('mode',b.dataset.m);render()});const a=$('#ans');if(a){const ak=B().pre+'ans-'+p.day;a.value=store.get(ak,'');a.oninput=()=>store.set(ak,a.value)}}
  if(st===1&&A.on)mark()}
-function finish(){const p=S.p,dd=done();dd[p.day]=today();store.set(B().pre+'done',dd);const ds=doneDates();if(!ds.includes(today())){ds.push(today());store.set('dates',ds)}if(!allDone())keepPic(nextDay().day);stepTo(4)}
+function finish(){const p=S.p,dd=done();dd[p.day]=today();store.set(B().pre+'done',dd);const ds=doneDates();if(!ds.includes(today())){ds.push(today());store.set('dates',ds)}if(!allDone()){const nx=nextDay();keepPic(nx.day);if(!nx.context)omaDay(B().own,nx).catch(()=>{})}stepTo(4)}
 function renderFin(){const p=S.p,n=Object.keys(done()).length,nx=allDone()?null:nextDay();setBody(true);
  $('#main').innerHTML=`<div class="wrap"><div class="sh" style="padding-top:max(14px,env(safe-area-inset-top,0px))"><button class="icb" id="sx" aria-label="Sulge">${IC.x}</button><b></b><span style="width:44px"></span></div>
  <div class="fin"><small>${esc(B().short)}</small><div class="n">${n}<span> / ${plan.length}</span></div><h2>Päev ${p.day} tehtud</h2>${weekRow()}<p class="wkp">${weekText()}</p>
@@ -580,8 +605,8 @@ addEventListener('resize',closePop);
 
 /* ---- Salmi jagamine pildina: salm + päeva puulõige + Sela logo ---- */
 function covers(p,key,v,k){const P=(c,x)=>{const b=chB(String(c));return (b?BOOKS[k].books.indexOf(b[0])*1000+ +b[1]:+c)*1000+x};const q=P(key,v);return q>=P(p.ch,p.from)&&q<=P(p.toCh||p.ch,p.to)}
-async function picFor(ch,v){if(!window.ILP)return '';if(S&&S.p)return ILP.svg(S.p.day,bk);
- const cs=[[bk,ch]];Object.keys(BOOKS).forEach(k=>{if(BOOKS[k].books&&BOOKS[k].books.includes(bk))cs.push([k,bk+'-'+ch])});
+async function picFor(ch,v){if(!window.ILP)return '';if(S&&S.p)return ill(S.p.day,bk);
+ const cs=[[bk,ch]];Object.keys(BOOKS).forEach(k=>{if(BOOKS[k].books&&BOOKS[k].books.includes(bk)&&!BOOKS[k].own)cs.push([k,bk+'-'+ch])});
  for(const [k,key] of cs){if(!BOOKS[k].plan)continue;let pl;try{pl=await planOf(k)}catch(e){continue}const p=pl.find(p=>covers(p,key,v,k));if(p)return ILP.svg(p.day,k)}
  const k=(cs.find(([k])=>BOOKS[k].plan)||['jh'])[0],n=+chNum(String(ch))||1;return ILP.svg((n-1)%DAYS(k)+1,k)||ILP.svg(1,'jh')}
 function svgImg(sv,C){const st=`<style>.i{fill:${C.ink}}.p{fill:${C.bg}}.si{fill:none;stroke:${C.ink}}.sp{fill:none;stroke:${C.bg}}</style>`;
@@ -629,14 +654,85 @@ function renderPlan(){setBody();bar('');const d=done(),n=plan.filter(p=>d[p.day]
   return `<li class="pact"><div class="pt"><b>${esc(b.name)}</b><small>${n}/${plan.length} tehtud${cur?` · järgmine päev ${cur.day}`:' · läbitud'}</small></div>
   ${abiT(k)}<div class="grid" role="group" aria-label="Kava päevad">${plan.map(p=>`<button class="${d[p.day]?'ok':cur&&p.day===cur.day?'now':''}" data-day="${p.day}" aria-label="Päev ${p.day}: ${esc(p.title)}${d[p.day]?', tehtud':''}">${p.day}</button>`).join('')}</div>
   <p class="sel2" id="sel2">${cur?`Päev ${cur.day}: ${esc(cur.title)} · ${ref(cur)}`:`Kõik ${plan.length} päeva on tehtud. Vali allpool järgmine kava.`}</p>
-  ${cur?`<button class="pill" id="cont">${d[cur.day]?'Ava':'Jätka'}: päev ${cur.day}</button>`:''}</li>`}).join('')}</ul>
- <div class="psecs">${PSEC.map(([id,t,gs,im])=>{const ks=gs.flatMap(g=>g[1]),go=ks.filter(k=>{const m=Object.keys(doneOf(k)).length;return m&&m<DAYS(k)}).length,on=popn===id;
+  ${cur?`<button class="pill" id="cont">${d[cur.day]?'Ava':'Jätka'}: päev ${cur.day}</button>`:''}${b.own?omaCard(b.own):''}</li>`}).join('')}</ul>
+ <div class="psecs"><div id="omas" hidden></div>${PSEC.map(([id,t,gs,im])=>{const ks=gs.flatMap(g=>g[1]),go=ks.filter(k=>{const m=Object.keys(doneOf(k)).length;return m&&m<DAYS(k)}).length,on=popn===id;
   return secHtml(id,t,im,gs.map(([g,k])=>g?`<h3>${g}</h3><div class="ptls">${k.map(planTile).join('')}</div>`:k.map(planRow).join('')).join(''),on,go?`${go} pooleli`:'')}).join('')}</div>
  <div class="pnt"><button class="rowb" id="mynotes"><div>Minu päevik ja varukoopia</div>${IC.chev}</button>${infB('notes','Mis on Minu päevik ja varukoopia')}</div>${infT('notes','Siin on sinu mõtted koos kirjakohtadega. Samas saad oma edenemise varukoopiana salvestada ja teises seadmes taastada.')}</div>`;
- wireSecs(x=>popn=x);
+ const os=$('#omas');if(OMA.length||OLEK.koosta){os.outerHTML=secHtml('oma','Minu kavad',OMA.length?[omaKey(OMA[0]),1]:['lk',10],omaBody(),popn==='oma')}else os.remove();
+ wireOma();wireSecs(x=>popn=x);
  $$('.ptl,.per').forEach(b=>b.onclick=()=>{popn=null;load(b.dataset.bk,'plan')});
  $$('.grid button').forEach(b=>{const p=plan.find(x=>x.day==b.dataset.day);b.onclick=()=>startSess(p,0);b.onmouseenter=b.onfocus=()=>{$('#sel2').textContent=`Päev ${p.day}: ${p.title} · ${ref(p)}`}});
  const c=$('#cont');if(c)c.onclick=()=>startSess(cur,0);const mn=$('#mynotes');if(mn)mn.onclick=()=>go('notes')}
+
+/* ---- Minu kavad: loomine, päevade kirjutamine, saatmine ----
+ Serveriosa on kaustas server/. Kui seda või AI võtit pole (nt artefaktis), jääb loomine peitu. */
+const OLEK={koosta:false,tais:false,t:0};
+async function omaOlek(){if(Date.now()-OLEK.t<6e4)return;OLEK.t=Date.now();const enne=OLEK.koosta+'|'+OLEK.tais;try{const r=await fetch('/api/olek');if(!r.ok)throw 0;const x=await r.json();OLEK.koosta=x.koosta===true;OLEK.tais=x.tais===true}catch(e){OLEK.koosta=false}
+ if(enne!==OLEK.koosta+'|'+OLEK.tais&&view==='plan'&&!S){const y=scrollY;renderPlan();scrollTo(0,y)}}
+const VIGA={kuupiir:'Selle kuu kavad on täis. Uusi saab koostada järgmisel kuul.',paevapiir:'Tänane piir on täis. Proovi homme uuesti.',hoivatud:'AI on praegu hõivatud. Proovi mõne minuti pärast uuesti.',keeldus:'AI ei koostanud sellel teemal kava. Proovi kirjeldust teisiti sõnastada.',viited:'Sobivaid kirjakohti ei õnnestunud leida. Proovi kirjeldust teisiti sõnastada.',puudub:'Seda kava enam ei ole. Võib-olla lõpetas saatja jagamise.'};
+const vigaT=e=>VIGA[e]||'See ei õnnestunud. Kontrolli ühendust ja proovi uuesti.';
+async function api(tee,keha,o){const r=await fetch('/api/'+tee,keha?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(keha),...o}:o),x=await r.json();if(!x||x.viga)throw x&&x.viga;return x}
+const KRIIS=/enesetap|tapa(n|ks|da) (end|ennast)|(end|ennast) (ära )?tap|ei (taha|jaksa|viitsi) (enam )?ela(da)?|surra taha|taha(n|ksin) (ära )?surra|lõpeta(n|da|ks) oma elu|vigasta(n|da) (end|ennast)|ennast lõiku|peksab|lööb mind|vägista/i;
+const telT=t=>esc(t).replace(/116 \d{3}|\b126\b|\b112\b/g,n=>`<a href="tel:${n.replace(' ','')}">${n}</a>`);
+const abiU=()=>`<p class="abi" role="note">${telT(ABIU)}</p>`;
+let LOO={text:'',days:7,ok:false,busy:false,err:''},KUTSE=null,omaMenu=false;
+const omaBody=()=>(OMA.map(p=>planRow(omaKey(p))).join('')||'<p class="omn">Siia tulevad kavad, mille sa ise lood või mille sõber sulle saadab.</p>')+(OLEK.koosta?(OLEK.tais?`<p class="omn">${VIGA.kuupiir}</p>`:`<button class="pill w100" id="omu" style="margin-top:12px">${LOO.busy?'Kava on koostamisel':'Loo oma kava'}</button>`):'');
+const omaCard=p=>`<div class="omr"><button class="pill o" id="omj">Saada sõbrale</button></div><p class="omn">${p.sober?'Selle kava koostas AI ja saatis sulle sõber.':'Selle kava koostas AI sinu kirjelduse järgi.'} Keegi ei ole seda üle vaadanud.</p>
+ <button class="tx" id="omt" aria-expanded="${omaMenu}">Muuda nime või kustuta</button>${omaMenu?`<div class="omr"><label class="sr" for="omi">Kava nimi</label><input class="txi" id="omi" maxlength="60" value="${esc(p.nimi||p.name)}"><button class="pill o" id="omk">Kustuta kava</button><p class="omn" id="omks" role="status" style="margin:0"></p></div>`:''}`;
+function wireOma(){omaOlek();const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f},p=B().own;on('omu',()=>go('loo'));if(!p)return;
+ on('omj',()=>go('saada'));on('omt',()=>{omaMenu=!omaMenu;renderPlan();$('#omt').focus()});
+ const i=$('#omi');if(i)i.onchange=()=>{const n=i.value.trim();if(!n)return;p.nimi=n;omaReg(p);omaSave();renderPlan()};
+ let kindel=false;on('omk',()=>{if(!kindel){kindel=true;$('#omk').textContent='Jah, kustuta jäädavalt';$('#omks').textContent='Kustuvad ka selle kava edenemine ja päevikumõtted.'+(p.jag&&p.jag.kustutus?' Saadetud link lakkab töötamast.':'');return}omaDel(p)})}
+function omaDel(p){const k=omaKey(p);if(p.jag&&p.jag.kustutus)api('jaga/'+p.jag.id,null,{method:'DELETE',headers:{'X-Kustutus':p.jag.kustutus}}).catch(()=>{});
+ OMA.splice(OMA.indexOf(p),1);omaSave();try{Object.keys(localStorage).forEach(x=>{if(x.startsWith('ps-'+k+'-'))localStorage.removeItem(x)})}catch(e){}
+ PK.splice(PK.indexOf(k),1);delete BOOKS[k];delete cache[k];omaMenu=false;bk='jh';popn=OMA.length?'oma':null;load('jh','plan')}
+/* pilt: kava päev, mille lõik sama kohta katab; allkiri ainult siis, kui selle salm on lõigu sees */
+async function omaPic(d){const [k,c]=chB(d.ch);let hea=null;
+ for(const x of PK){const b=BOOKS[x];if(b.own||!(x===k||(b.books||[]).includes(k)))continue;let pl;try{pl=await planOf(x)}catch(e){continue}
+  for(const p of pl){let on=false;for(let v=d.from;v<=d.to&&!on;v++)on=covers(p,x===k?c:d.ch,v,x);if(!on)continue;const m=/ (\d+):(\d+)/.exec(window.ILP?ILP.cap(p.day,x):'');if(m&&m[1]===c&&+m[2]>=d.from&&+m[2]<=d.to)return [p.day,x,1];hea=hea||[p.day,x,0]}}
+ if(hea)return hea;const x=coverOf(k);return [(c-1)%DAYS(x)+1,x,0]}
+async function omaAdd(p){for(const d of p.days)if(!d.pic)d.pic=await omaPic(d);const q=omaOk(p);if(!q)throw 'muu';OMA.unshift(q);omaSave();omaReg(q);return q}
+const omaBusy={};
+function omaDay(p,d){const id=p.id+d.day;return omaBusy[id]=omaBusy[id]||api('paev',{kava:{id:p.id,name:p.name,raske:p.raske,text:p.text,sig:p.sig,days:p.days.map(({ch,from,to,title})=>({ch,from,to,title}))},i:d.day-1}).then(x=>{d.context=x.context;d.question=x.question;d.prayer=x.prayer;d.sig=x.sig;omaSave()}).finally(()=>delete omaBusy[id])}
+function renderWrite(){const s=S,p=S.p;$('#main').innerHTML=`<div class="wrap"><div class="sh" style="padding-top:max(14px,env(safe-area-inset-top,0px))"><button class="icb" id="sx" aria-label="Sulge päev">${IC.x}</button><b>${esc(p.title)}</b><span style="width:44px"></span></div>
+ <h1 class="ttl" style="margin-top:20px">${esc(p.title)}</h1><p class="meta">${ref(p)}</p><div id="wrt" role="status"><div class="wait"><i></i></div><p class="sub">Kirjutan selle päeva mõtet ja palvet. Selleks kulub umbes pool minutit.</p></div></div>`;bar('');
+ $('#sx').onclick=()=>{S=null;go('today')};
+ omaDay(B().own,p).then(()=>{if(S===s)render()},e=>{if(S!==s||!$('#wrt'))return;$('#wrt').innerHTML=`<p class="sub">${esc(vigaT(e))}</p><button class="pill" id="wrr" style="margin-top:14px">Proovi uuesti</button>`;$('#wrr').onclick=render})}
+function renderLoo(){setBody();bar('');const L=LOO,back=`<div class="hdr"><h1 class="ttl">Loo oma kava</h1><button class="icb" id="lox" aria-label="Sulge">${IC.x}</button></div>`;
+ if(L.busy)$('#main').innerHTML=`<div class="wrap top">${back}<div role="status"><div class="wait"><i></i></div><p class="sub">Valin sinu kavale kirjakohti. Selleks kulub umbes minut. Võid vahepeal Selas edasi lugeda, aga ära lehte sulge.</p></div>${KRIIS.test(L.text)?abiU():''}</div>`;
+ else $('#main').innerHTML=`<div class="wrap top">${back}<label class="fl" for="lot">Millest sa läbi lähed või millest tahaksid lugeda?</label><textarea id="lot" maxlength="600" placeholder="Kirjuta märksõnad või üks-kaks lauset">${esc(L.text)}</textarea><div id="loa"></div>
+ <p class="fl" id="lol">Kui pikk kava?</p><div class="chips" role="group" aria-labelledby="lol">${[7,14,30].map(n=>`<button data-n="${n}" aria-pressed="${n===L.days}">${n} päeva</button>`).join('')}</div>
+ <p class="priv">${IC.lock}Kava on ainult sinu seadmes. Soovi korral saad selle lingiga sõbrale saata.</p>
+ <label class="chk"><input type="checkbox" id="lok"${L.ok?' checked':''}><span>Luban oma kirjeldust kasutada kava koostamiseks<small>Kirjeldus saadetakse Anthropicu AI-le, kes hoiab seda tavaliselt kuni 30 päeva. Sela server seda ei salvesta. Ära kirjuta teiste inimeste nimesid.</small></span></label>
+ <button class="pill w100" id="lom" style="margin-top:20px">Koosta kava</button><p class="sub" id="loe" role="alert">${esc(L.err)}</p></div>`;
+ $('#lox').onclick=()=>go('plan');if(L.busy)return;const t=$('#lot'),abi=()=>{const on=KRIIS.test(t.value),e=$('#loa');if(on!==!!e.firstChild)e.innerHTML=on?abiU():''};abi();
+ t.oninput=()=>{L.text=t.value;abi()};$('#lok').onchange=e=>L.ok=e.target.checked;
+ $$('.chips [data-n]').forEach(b=>b.onclick=()=>{L.days=+b.dataset.n;$$('.chips [data-n]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#lom').onclick=()=>{const e=$('#loe');if(L.text.trim().length<3){e.textContent='Kirjuta enne paar sõna.';return t.focus()}if(!L.ok){e.textContent='Kava koostamiseks on vaja sinu luba kirjeldust kasutada.';return $('#lok').focus()}omaLoo()}}
+async function omaLoo(){const L=LOO,text=L.text.trim();L.busy=true;L.err='';renderLoo();scrollTo(0,0);
+ try{const x=await api('kava',{text,days:L.days,luba:true}),p=await omaAdd({...x,text,abi:KRIIS.test(text)?1:0});LOO={text:'',days:7,ok:false,busy:false,err:''};omaDay(p,p.days[0]).catch(()=>{});
+  if(view==='loo'&&!S)load(omaKey(p),'plan');else if(view==='plan'&&!S)renderPlan()}
+ catch(e){L.busy=false;L.err=vigaT(e);if(view==='loo'&&!S)renderLoo()}}
+const jagLink=id=>`https://piibel.tagahoov.ee/#kava-${id}`;
+function renderSaada(){const p=B().own;if(!p)return go('plan');setBody();bar('');const n=p.nimi||p.name,link=p.jag&&jagLink(p.jag.id),yks=p.days.filter(d=>!d.context).length;
+ $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Saada sõbrale</h1><button class="icb" id="sax" aria-label="Sulge">${IC.x}</button></div><p class="sub">${esc(n)} · ${p.days.length} päeva</p>
+ ${link?`<div class="lnk">${esc(link)}</div><button class="pill w100" id="sas">Saada link</button><p class="sub" id="sam" role="status"></p>`:''}
+ <p class="fl">Sõber näeb</p><p class="sub">Kava nime „${esc(p.name)}“, kirjakohti, mõtteid ja palveid.</p><p class="fl">Sõber ei näe</p><p class="sub">Sinu kirjeldust, päevikut ega seda, kui kaugel sa oled. Kava saab avada igaüks, kellel on link.</p>
+ ${link?(p.jag.kustutus?'<button class="tx" id="sal" style="margin-top:14px">Lõpeta jagamine</button>':''):`<button class="pill w100" id="sat" style="margin-top:22px">Tee link</button><p class="sub" id="sam" role="status">${yks?`Enne kirjutan valmis ${yks===1?'ühe päeva':yks+' päeva'}, mida sa veel avanud ei ole.`:''}</p>`}</div>`;
+ const say=t=>{const e=$('#sam');if(e&&view==='saada'&&bk===omaKey(p))e.textContent=t};$('#sax').onclick=()=>go('plan');
+ const a=$('#sas');if(a)a.onclick=async()=>{const text=`Lähme sellest koos läbi: „${p.name}“, ${p.days.length} päeva Piiblit Selas.`;
+  if(navigator.share&&(iOS||/Android/.test(UA)))try{return await navigator.share({title:p.name,text,url:link})}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+'\n'+link);say('Kopeeritud. Kleebi see sõnumisse.')}catch(e){say('Kopeeri link ülevalt.')}};
+ const t=$('#sat');if(t)t.onclick=async()=>{t.disabled=true;try{for(const d of p.days)if(!d.context){say(`Kirjutan päeva ${d.day}/${p.days.length}. Hoia leht lahti.`);await omaDay(p,d)}
+   say('Teen linki');p.jag=await api('jaga',{kava:{id:p.id,name:p.name,raske:p.raske,days:p.days.map(({ch,from,to,title,context,question,prayer,sig})=>({ch,from,to,title,context,question,prayer,sig}))}});omaSave();if(view==='saada'&&bk===omaKey(p))renderSaada()}catch(e){say(vigaT(e));t.disabled=false}};
+ const l=$('#sal');if(l)l.onclick=async()=>{l.disabled=true;try{await api('jaga/'+p.jag.id,null,{method:'DELETE',headers:{'X-Kustutus':p.jag.kustutus}})}catch(e){if(e!=='puudub'){say(vigaT(e));l.disabled=false;return}}delete p.jag;omaSave();renderSaada();say('Link enam ei tööta. Kui sõber on kava juba endale lisanud, jääb see talle alles.')}}
+/* sõbra saadetud link #kava-… */
+async function avaKutse(id){KUTSE={id};go('kutse');try{const p=omaOk({...await api('jaga/'+id),id,sober:1,jag:{id}});if(!p)throw 'muu';KUTSE={id,p}}catch(e){KUTSE={id,err:vigaT(e)}}if(view==='kutse'&&!S)renderKutse()}
+function renderKutse(){if(!KUTSE)return go('plan');setBody();bar('');const {id,p,err}=KUTSE,mul=OMA.find(x=>x.jag&&x.jag.id===id);
+ $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">${p?esc(p.name):'Lugemiskava'}</h1>${err?`<p class="sub">${esc(err)}</p><button class="pill" id="kuo" style="margin-top:16px">Vaata Sela kavasid</button>`:!p?'<div role="status"><div class="wait"><i></i></div><p class="sub">Avan sulle saadetud kava</p></div>':`<p class="sub">Sulle saadeti lugemiskava, ${p.days.length} päeva. Iga päev on lõik Piiblist, mõte, küsimus ja palve. Kontot ei ole vaja.</p>
+ <button class="pill w100" id="kul" style="margin-top:18px">${mul?'Ava kava':'Lisa minu kavadesse'}</button><p class="omn">Kava koostas AI, keegi ei ole seda üle vaadanud. Sinu edenemist ja päevikut saatja ei näe.</p>${p.raske?abiU():''}
+ <ul class="kpv">${p.days.map(d=>`<li>${d.day}. ${esc(d.title)}<small>${esc(chLab(d.ch))}:${d.from}–${d.to}</small></li>`).join('')}</ul>`}</div>`;
+ const o=$('#kuo');if(o)o.onclick=()=>go('plan');const l=$('#kul');if(l)l.onclick=async()=>{l.disabled=true;const q=mul||await omaAdd(p);load(omaKey(q),'plan')}}
 
 /* ---- Loe ---- */
 function renderRead(vs){store.set('read',{k:bk,c:chap});setBody();bar('');const has=Object.keys(book).map(Number),nn=notesFor(chap).length;
@@ -724,7 +820,7 @@ function hl(t,rs,near){const f=rs.find(r=>r[0]>=(near||0))||rs[0],a=Math.max(0,f
 function noteKeys(){const out=[];let ks=[];try{ks=Object.keys(localStorage)}catch(e){return out}
  PK.forEach(k=>{const pre='ps-'+BOOKS[k].pre+'ans-';ks.forEach(x=>{if(!x.startsWith(pre))return;const d=x.slice(pre.length);if(!/^\d+$/.test(d))return;const t=store.get(x.slice(3),'');if(String(t).trim())out.push({k,day:+d,text:String(t)})})});return out}
 const planCache={};
-function planOf(k){if(cache[k])return cache[k].then(([,y])=>y);if(!planCache[k])planCache[k]=fetch(BOOKS[k].plan).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete planCache[k];throw e});return planCache[k]}
+function planOf(k){if(cache[k])return cache[k].then(([,y])=>y);if(BOOKS[k].own)return Promise.resolve(BOOKS[k].own.days);if(!planCache[k])planCache[k]=fetch(BOOKS[k].plan).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete planCache[k];throw e});return planCache[k]}
 function refOf(k,p){if(!p||!p.ch)return '';const L=c=>{const x=chB(String(c));return x?`${BOOKS[x[0]].ab} ${x[1]}`:`${BOOKS[k].ab} ${c}`};
  if(!p.toCh)return `${L(p.ch)}:${p.from}–${p.to}`;const a=chB(String(p.ch)),b=chB(String(p.toCh));return a&&b&&a[0]!==b[0]?`${L(p.ch)}:${p.from} – ${L(p.toCh)}:${p.to}`:`${L(p.ch)}:${p.from}–${chNum(String(p.toCh))}:${p.to}`}
 function quoteOf(data,p){if(!data||!p||!p.ch)return '';const c=data[p.ch];if(!c)return '';let t='';for(let v=p.from;v<=(p.toCh?999:p.to)&&t.length<170;v++){const x=c.verses[v];if(x)t+=(t?' ':'')+String(x).replace(/\s*\n\s*/g,' / ')}
@@ -786,13 +882,14 @@ function showA2h(){const st=inApp?['Puuduta selle akna menüüd (•••) ja v
 
 /* ---- Varukoopia: edenemine ja päevik failina, taastamine liidab ega kirjuta midagi üle ---- */
 const DT=/^\d{4}-\d\d-\d\d$/;
-function bkKeys(){const o={dates:'dates'};PK.forEach(k=>{o[BOOKS[k].pre+'done']='done'});return o}
+function bkKeys(){const o={dates:'dates',oma:'oma'};PK.forEach(k=>{o[BOOKS[k].pre+'done']='done'});return o}
 function kindOf(x){const f=bkKeys()[x];if(f)return f;const m=/^(.*)ans-\d+$/.exec(x);return m&&PK.some(k=>BOOKS[k].pre===m[1])?'ans':null}
 function backup(){const d={};try{Object.keys(localStorage).forEach(x=>{if(!x.startsWith('ps-'))return;const k=x.slice(3);if(kindOf(k))d[k]=store.get(k,null)})}catch(e){}return {app:'sela',v:1,made:today(),data:d}}
-function mergeIn(j){if(!j||j.app!=='sela'||!j.data||typeof j.data!=='object')throw 0;let days=0,notes=0;
+function mergeIn(j){if(!j||j.app!=='sela'||!j.data||typeof j.data!=='object')throw 0;let days=0,notes=0,kavad=0;
+ if(Array.isArray(j.data.oma)){j.data.oma.map(omaOk).forEach(p=>{if(p&&!OMA.some(x=>x.id===p.id)){OMA.push(p);omaReg(p);kavad++}});if(kavad)omaSave()}
  Object.entries(j.data).forEach(([k,x])=>{const t=kindOf(k);if(t==='dates'&&Array.isArray(x))store.set(k,[...new Set([...doneDates(),...x.filter(d=>DT.test(d))])].sort());
   else if(t==='done'&&x&&typeof x==='object'){const c=store.get(k,{});Object.entries(x).forEach(([d,v])=>{if(/^\d+$/.test(d)&&DT.test(v)&&!c[d]){c[d]=v;days++}});if(Object.keys(c).length)store.set(k,c)}
-  else if(t==='ans'&&typeof x==='string'&&x.trim()){const c=String(store.get(k,''));if(c.includes(x))return;store.set(k,c.trim()&&!x.includes(c)?c+'\n\n'+x:x);notes++}});return {days,notes}}
+  else if(t==='ans'&&typeof x==='string'&&x.trim()){const c=String(store.get(k,''));if(c.includes(x))return;store.set(k,c.trim()&&!x.includes(c)?c+'\n\n'+x:x);notes++}});return {days,notes,kavad}}
 function backupHtml(){return `<section class="psec bkx"><div class="hdr"><h2>Varukoopia</h2>${infB('vk','Milleks varukoopia')}</div>${infT('vk','Edenemine ja päevik on ainult selles brauseris ning brauser võib need kustutada. Varukoopia fail hoiab need alles ja aitab need teise seadmesse viia.')}
  <div class="pn" style="margin:12px 0 0"><button class="pill o" id="bks">Salvesta</button><button class="pill o" id="bkr">Taasta</button></div><input type="file" id="bkf" accept=".json,.txt,application/json,text/plain" hidden><p class="foot" id="bkst" role="status" style="margin:12px 0 0"></p></section>`}
 function wireBackup(){const say=t=>{const e=$('#bkst');if(e)e.textContent=t},f=$('#bkf');
@@ -804,25 +901,27 @@ function wireBackup(){const say=t=>{const e=$('#bkst');if(e)e.textContent=t},f=$
   if(inApp)return say('Selles aknas ei saa faili salvestada. Ava Sela Safaris või Chrome’is.');
   const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);say('Varukoopia on allalaadimiste kaustas.')};
  $('#bkr').onclick=()=>f.click();
- f.onchange=async()=>{const x=f.files[0];f.value='';if(!x)return;try{const r=mergeIn(JSON.parse(await x.text()));await renderNotes();say(r.days||r.notes?`Taastatud: ${r.days} ${r.days===1?'päev':'päeva'} ja ${r.notes} ${r.notes===1?'mõte':'mõtet'}.`:'Kõik varukoopias olev on siin juba olemas.')}catch(e){say('See fail ei ole Sela varukoopia.')}}}
+ f.onchange=async()=>{const x=f.files[0];f.value='';if(!x)return;try{const r=mergeIn(JSON.parse(await x.text()));await renderNotes();say(r.days||r.notes||r.kavad?`Taastatud: ${r.kavad?`${r.kavad} oma kava, `:''}${r.days} ${r.days===1?'päev':'päeva'} ja ${r.notes} ${r.notes===1?'mõte':'mõtet'}.`:'Kõik varukoopias olev on siin juba olemas.')}catch(e){say('See fail ei ole Sela varukoopia.')}}}
 
 /* ---- navigeerimine ja laadimine ---- */
-function render(){if(S)return renderSess();({today:renderHome,plan:renderPlan,read:renderRead,find:renderFind,notes:renderNotes})[view]()}
+function render(){if(S)return renderSess();({today:renderHome,plan:renderPlan,read:renderRead,find:renderFind,notes:renderNotes,loo:renderLoo,saada:renderSaada,kutse:renderKutse})[view]()}
 function go(v,arg){const sb=store.get('book',null);if((v==='today'||v==='plan')&&(!BOOKS[bk].plan||(sb&&sb!==bk&&BOOKS[sb]))){const k=sb&&BOOKS[sb]&&BOOKS[sb].plan?sb:'jh';if(k!==bk||!BOOKS[bk].plan)return load(k,v)}
  if(v==='read'&&!arg){const r=store.get('read',null);if(r&&BOOKS[r.k]&&!BOOKS[r.k].books&&r.c>=1&&r.c<=BOOKS[r.k].n){if(r.k!==bk)return load(r.k,null,()=>go('read'));chap=r.c}}
- if(v==='read'&&BOOKS[bk].books)return load(BOOKS[bk].books[0],'read');closePop();stopA();S=null;view=v;$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));
+ if(v==='read'&&BOOKS[bk].books)return load(BOOKS[bk].books[0],'read');closePop();stopA();S=null;view=v;$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(['loo','saada','kutse'].includes(v)?'plan':v)?'page':'false'));
  if(v==='read')renderRead(arg);else render();if(!arg)scrollTo(0,0);sync()}
 $$('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
-function get(k){const b=BOOKS[k];if(!cache[k])cache[k]=Promise.all([b.books?Promise.all(b.books.map(x=>get(x))).then(a=>{const o={};a.forEach(([d],i)=>Object.keys(d).forEach(c=>o[b.books[i]+'-'+c]=d[c]));return o}):fetch(b.data).then(r=>{if(!r.ok)throw 0;return r.json()}),(b.plan?fetch(b.plan).then(r=>{if(!r.ok)throw 0;return r.json()}):Promise.resolve([]))]).catch(e=>{delete cache[k];throw e});return cache[k]}
+function get(k){const b=BOOKS[k];if(!cache[k])cache[k]=Promise.all([b.books?Promise.all(b.books.map(x=>get(x))).then(a=>{const o={};a.forEach(([d],i)=>Object.keys(d).forEach(c=>o[b.books[i]+'-'+c]=d[c]));return o}):fetch(b.data).then(r=>{if(!r.ok)throw 0;return r.json()}),(b.own?Promise.resolve(b.own.days):b.plan?fetch(b.plan).then(r=>{if(!r.ok)throw 0;return r.json()}):Promise.resolve([]))]).catch(e=>{delete cache[k];throw e});return cache[k]}
 function load(k,v,cb){get(k).then(([x,y])=>{bk=k;if(BOOKS[k].plan&&(v==='today'||v==='plan'))store.set('book',k);book=x;plan=y;chap=1;S=null;if(cb)cb();else go(v||'today')}).catch(()=>{$('#main').innerHTML='<div class="wrap top"><p>Andmete laadimine ebaõnnestus. Proovi lehte uuesti laadida.</p></div>'})}
 try{speechSynthesis.onvoiceschanged=()=>{refreshPlayer();homeAgain()}}catch(e){}
 document.documentElement.style.setProperty('--fs',store.get('fs',18)+'px');
 const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return new Date(y,Math.floor(n/31)-1,n%31+1)};
 const easterTime=()=>{const t=new Date(),e=easter(t.getFullYear()),d=(t-e)/864e5;return d>=-14&&d<=8};
-function fromHash(){const m=/^#([a-z0-9]+)\.(\d+)\.(\d+)$/i.exec(location.hash||'');if(!m)return false;const k=m[1].toLowerCase(),c=+m[2],v=+m[3];if(!BOOKS[k]||BOOKS[k].books||!BOOKS[k].data||c<1||c>BOOKS[k].n)return false;
+function algne(){const k=store.get('book',Object.keys(store.get('done',{})).length?'mk':easterTime()?'lih':'jh');return BOOKS[k]&&BOOKS[k].plan?k:'jh'}
+function fromHash(){const j=/^#kava-([a-z0-9]{12})$/.exec(location.hash||'');if(j){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(algne(),null,()=>avaKutse(j[1]));return true}
+ const m=/^#([a-z0-9]+)\.(\d+)\.(\d+)$/i.exec(location.hash||'');if(!m)return false;const k=m[1].toLowerCase(),c=+m[2],v=+m[3];if(!BOOKS[k]||BOOKS[k].books||!BOOKS[k].data||c<1||c>BOOKS[k].n)return false;
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(k,null,()=>{chap=c;go('read',[v,v])});return true}
 addEventListener('hashchange',fromHash);
-if(!fromHash()){const k0=store.get('book',Object.keys(store.get('done',{})).length?'mk':easterTime()?'lih':'jh');load(BOOKS[k0]&&BOOKS[k0].plan?k0:'jh','today')}
+if(!fromHash())load(algne(),'today');
 }
 </script>
 <!-- Cloudflare Web Analytics (küpsisteta), ainult piibel.tagahoov.ee -->
