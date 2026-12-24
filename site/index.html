@@ -353,6 +353,17 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 /* avakuva juhis ja varukoopia (21.12.2026) */
 .how{margin:4px 6px 0;padding-left:1.3em;font-size:15px;line-height:1.5}.how li+li{margin-top:8px}
 .shv p.hown{text-align:left;margin:14px 6px 0}
+/* arvutis on äpp keskel raamis (24.12.2026). Leht kerib nagu enne: raam on fikseeritud mask, mis katab kõik enda ümber */
+@media(min-width:760px) and (min-height:600px){
+:root{--fr:clamp(16px,3.5vh,32px);--out:light-dark(#e3dfd6,#1d1d1f)}
+html{background:var(--out);padding-top:var(--fr)}
+body{max-width:700px;margin:0 auto;min-height:calc(100vh - var(--fr));padding-bottom:calc(84px + 2*var(--fr))}
+body.sess,body.sess.rdg{padding-bottom:calc(110px + 2*var(--fr))}
+body::after{content:"";position:fixed;z-index:15;pointer-events:none;top:var(--fr);bottom:var(--fr);left:calc(50% - 350px);right:calc(50% - 350px);border:1px solid light-dark(#cfcac0,#38383b);border-radius:28px;box-shadow:0 18px 50px -12px rgb(0 0 0 / .22),0 0 0 200vmax var(--out)}
+.tabs,.bar{left:calc(50% - 350px);right:calc(50% - 350px);bottom:var(--fr)}
+.tip{bottom:calc(76px + var(--fr))}
+.psec.on .psh,.rgr h3{top:var(--fr)}
+}
 </style>
 </head>
 <body>
@@ -396,7 +407,7 @@ const secHtml=(id,t,im,body,on,sub='')=>`<section class="psec${on?' on':''}" dat
 /* korraga on lahti üks sektsioon; tagastab avatud sektsiooni või null */
 function wireSecs(cb){$$('.psh').forEach(b=>b.onclick=()=>{const cur=b.getAttribute('aria-expanded')==='true'?null:b.dataset.sec;if(cb)cb(cur);
   $$('.psec[data-s]').forEach(x=>{const o=x.dataset.s===cur;x.classList.toggle('on',o);x.querySelector('.psh').setAttribute('aria-expanded',o);x.querySelector('.pbd').hidden=!o});
-  if(cur){const y=b.closest('.psec').getBoundingClientRect().top;if(y<0||y>innerHeight*.45)scrollBy({top:y-12,behavior:'smooth'})}})}
+  if(cur){const y=b.closest('.psec').getBoundingClientRect().top-frTop();if(y<0||y>innerHeight*.45)scrollBy({top:y-12,behavior:'smooth'})}})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.inf');if(!b)return;const id=b.dataset.inf,o=pinf[id]=!pinf[id];b.setAttribute('aria-expanded',o);$('#inf-'+id).hidden=!o});
 const infB=(id,l)=>`<button class="icb inf" data-inf="${id}" aria-expanded="${!!pinf[id]}" aria-controls="inf-${id}" aria-label="${l}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.2"/></svg></button>`;
 const infT=(id,t)=>`<p class="inft" id="inf-${id}"${pinf[id]?'':' hidden'}>${t}</p>`;
@@ -555,6 +566,8 @@ function voice(){try{return speechSynthesis.getVoices().find(v=>/^et/i.test(v.la
 function startOf(i){const t=tim(),x=t&&t.v[i];return x?x[1]:0}
 function seek(i){const s=startOf(i);if(au.readyState>0)au.currentTime=s;else au.addEventListener('loadedmetadata',()=>{au.currentTime=s},{once:true})}
 function jump(d){const n=verseList(S.p).length;A.i=Math.max(0,Math.min(n-1,A.i+d));if(tim()&&auSrc===src()){seek(A.i);refreshPlayer();mark(true);return}if(A.on)play();else{refreshPlayer();mark(true)}}
+/* arvutiraami ülemine serv, telefonis 0 */
+function frTop(){return document.body.getBoundingClientRect().top+scrollY}
 function mark(scroll){$$('.v.say').forEach(x=>x.classList.remove('say'));if(!S)return;const q=verseList(S.p),v=q[A.i]?.[0];const el=document.getElementById(`v${q[A.i]?.[2]}-${v}`);if(el&&(A.on||scroll)){el.classList.add('say');el.scrollIntoView({block:'center',behavior:'smooth'})}}
 au.ontimeupdate=()=>{const t=tim();if(!t||!S||auSrc!==src())return;const c=au.currentTime;let i=0;t.v.forEach(([,s],j)=>{if(s<=c+.05)i=j});const tt=$('#tt');if(tt)tt.textContent=`${mmss(c)} / ${mmss(t.dur)}`;const pg=$('#pgl');if(pg)pg.style.width=Math.min(100,c/t.dur*100)+'%';if(i>=0&&i!==A.i){A.i=i;refreshPlayer();mark()}};
 au.onended=()=>{A.on=false;A.i=0;auSrc='';refreshPlayer();$$('.v.say').forEach(x=>x.classList.remove('say'))};
@@ -595,7 +608,7 @@ function showNote(el,cx){endTip();store.set('vihje',1);closePop();const ch=/^\d+
  pop.style.left=L+scrollX+'px';pop.style.width=W+'px';pop.style.top=near.bottom+scrollY+12+'px';
  pop.style.setProperty('--ax',Math.max(18,Math.min(W-30,(cx??near.left+20)-L-6))+'px');
  $('#px').onclick=closePop;$('#px').focus({preventScroll:true});
- const pr=pop.getBoundingClientRect(),bt=($('.bar')?.getBoundingClientRect().top)||innerHeight;
+ const pr=pop.getBoundingClientRect(),bt=($('.bar')?.getBoundingClientRect().top)||innerHeight-frTop();
  if(pr.bottom>bt-12)scrollBy({top:Math.min(pr.bottom-bt+24,near.top-90),behavior:'smooth'})}
 document.addEventListener('click',e=>{const s=e.target.closest('.text .v');if(s&&!String(getSelection()||'').trim()){window._cy=e.clientY;showNote(s,e.clientX);e.stopPropagation();return}if(pop&&!e.target.closest('.pop'))closePop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.shv')){$('.shv').remove();return}if(e.key==='Escape'&&pop){closePop();return}
