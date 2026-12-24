@@ -200,16 +200,31 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .pact .grid button{border-radius:9px;font-size:12px}
 .pact .sel2{margin:10px 0 12px}
 .pact .pill{width:100%}
-.psec{border-bottom:1px solid var(--line)}.plans+.psec{margin-top:14px}
-.psec h2{margin:0;font:inherit}
-.psh{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 2px;border:0;background:none;text-align:left;font-size:16px;line-height:1.3}
-.psh span{flex:1}.psh small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
-.psh .ic{color:var(--mute);transform:rotate(90deg);transition:transform .2s}.psh[aria-expanded=true] .ic{transform:rotate(-90deg)}
-.pgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;padding:0 2px 12px}.pgr[hidden]{display:none}.pgr.one{grid-template-columns:1fr}
-.pgr button{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:15px;line-height:1.2}
-.pgr button span{flex:1;min-width:0}.pgr button small{font-size:13px;color:var(--mute);white-space:nowrap}
-.pgr button[aria-current=true] span{font-weight:600}
-@media(max-width:359px){.pgr{column-gap:14px}.pgr button{font-size:14px;gap:5px}.pgr button small{font-size:12px}}
+.psecs{display:grid;gap:10px;margin-top:20px}
+.psec{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:clip}
+.psec h2,.pbd h3{margin:0;font:inherit}
+.psh{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:8px 16px 8px 8px;border:0;background:none;text-align:left;font-size:16px;line-height:1.3}
+.psh .t{flex:1}.psh small,.per small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.psec .im{width:80px;flex:none;border-radius:13px;overflow:hidden;background:var(--bg)}
+.psh>.ic{color:var(--mute);transform:rotate(90deg);transition:transform .2s}
+.psec.on{border-color:var(--ink)}
+.psec.on .psh{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--bg);border-radius:0}
+.psec.on .psh small,.psec.on .psh>.ic{color:inherit}.psec.on .psh>.ic{transform:rotate(-90deg)}
+.psec.on .psh:focus-visible{outline-color:var(--bg);outline-offset:-5px}
+.pbd{padding:4px 12px 14px}.pbd[hidden],.inft[hidden]{display:none}
+.pbd h3{font-size:14px;font-weight:600;padding:14px 2px 8px}
+.ptls{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}
+.ptl{position:relative;display:flex;flex-direction:column;gap:1px;min-height:54px;padding:8px 9px;border:1px solid var(--line);border-radius:11px;background:var(--bg);text-align:left;overflow:hidden}
+.ptl .a{display:flex;justify-content:space-between;align-items:baseline;gap:4px;width:100%;white-space:nowrap}
+.ptl b{font-weight:600;font-size:15px;line-height:1.25}.ptl small{font-size:12px;color:var(--mute)}
+.ptl .n{font-size:12px;line-height:1.25;color:var(--text)}
+.ptl i{position:absolute;left:0;bottom:0;height:3px;background:var(--ink)}
+.ptl.ok{background:var(--hl)}.ptl[aria-current=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.per{display:flex;align-items:center;gap:14px;width:100%;padding:8px 4px 8px 0;margin-top:6px;border:0;background:none;text-align:left}
+.per .n{flex:1;line-height:1.3}.per b{font-weight:500;font-size:16px}.per .ic{color:var(--mute)}
+.inf[aria-expanded=true]{color:var(--ink)}
+.inft{font-size:14px;line-height:1.5;color:var(--mute);margin:8px 0 0}
+.pnt{display:flex;align-items:center;gap:4px;margin-top:24px}.pnt .rowb{flex:1;min-height:52px}
 /* menüü */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -328,9 +343,18 @@ const PK=Object.keys(BOOKS).filter(k=>BOOKS[k].plan);
 const DAYS=k=>BOOKS[k].days||30;
 /* Kavade vaate sektsioonid. Kava, mida VT ega UT loendis pole, läheb ise erikavade alla. */
 const PVT=['1ms','2ms','3ms','4ms','5ms','jos','km','rt','1sm','2sm','1kn','2kn','1aj','2aj','esrne','est','ii','ps','op','kg','ul','js','jr','nl','hs','tn','vp'],PUT=['mt','mk','lk','jh','ap','rm','1kr','2kr','gl','ef','fl','klfm','ts','past','hb','jk','1pt','ptjd','jhk','il'];
-const PSEC=[['vt','Vana Testamendi lugemiskavad',PVT],['ut','Uue Testamendi lugemiskavad',PUT],['eri','Erikavad',PK.filter(k=>!PVT.includes(k)&&!PUT.includes(k))]];
-const PNM={mt:'Matteuse',mk:'Markuse',lk:'Luuka',jh:'Johannese',il:'Ilmutus',klfm:'Koloslastele, Filemonile',ts:'Tessalooniklastele',past:'Timoteosele, Tiitusele',ptjd:'2. Peetruse, Juuda',vp:'12 väikest prohvetit'};
-const popn={vt:false,ut:false,eri:true};
+const PSEC=[['vt','Vana Testamendi lugemiskavad',[['Moosese raamatud',PVT.slice(0,5)],['Ajalugu',PVT.slice(5,16)],['Luule ja tarkus',PVT.slice(16,21)],['Prohvetid',PVT.slice(21)]],['1ms',1]],
+ ['ut','Uue Testamendi lugemiskavad',[['Evangeeliumid ja Apostlite teod',PUT.slice(0,5)],['Pauluse kirjad',PUT.slice(5,14)],['Teised kirjad ja Ilmutus',PUT.slice(14)]],['jh',1]],
+ ['eri','Erikavad',[['',PK.filter(k=>!PVT.includes(k)&&!PUT.includes(k))]],['lih',8]]];
+/* ruudu lühend ja nimi, kui need erinevad raamatu omast */
+const PNM={mt:['','Matteus'],mk:['','Markus'],lk:['','Luukas'],jh:['','Johannes'],ap:['','Apostlite teod'],il:['','Ilmutus'],klfm:['Kl Fm','Koloslastele, Filemonile'],ts:['1–2Ts','Tessa\u00adlooniklastele'],past:['Tm Tt','Timoteosele, Tiitusele'],ptjd:['2Pt Jd','Peetruse, Juuda'],jhk:['1–3Jh','Johannese kirjad'],hb:['','Heebrea\u00adlastele'],esrne:['Esr Ne','Esra, Nehemja'],vp:['12','Väikesed prohvetid']};
+let popn=null;const pinf={};
+function planTile(k){const b=BOOKS[k],m=Object.keys(doneOf(k)).length,D=DAYS(k),ok=m>=D,x=PNM[k]||[];
+ return `<button class="ptl${ok?' ok':''}" data-bk="${k}"${k===bk?' aria-current="true"':''} aria-label="${esc(b.name)}, ${D} päeva, ${m?(ok?'läbitud':`${m}/${D} tehtud`):'alustamata'}"><span class="a"><b>${esc(x[0]||b.ab)}</b><small>${ok?'✓':m?`${m}/${D}`:`${D} p`}</small></span><span class="n">${esc(x[1]||b.short.replace(/^\d\. /,''))}</span>${m&&!ok?`<i style="width:${Math.round(m/D*100)}%"></i>`:''}</button>`}
+function planRow(k){const m=Object.keys(doneOf(k)).length,D=DAYS(k),ok=m>=D;
+ return `<button class="per${ok?' ok':''}" data-bk="${k}"${k===bk?' aria-current="true"':''}><span class="im" aria-hidden="true">${ill(1,k)}</span><span class="n"><b>${esc(BOOKS[k].name)}</b><small>${D} päeva${m?` · ${ok?'läbitud':`${m}/${D} tehtud`}`:''}</small></span>${IC.chev}</button>`}
+const infB=(id,l)=>`<button class="icb inf" data-inf="${id}" aria-expanded="${!!pinf[id]}" aria-controls="inf-${id}" aria-label="${l}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.2"/></svg></button>`;
+const infT=(id,t)=>`<p class="inft" id="inf-${id}"${pinf[id]?'':' hidden'}>${t}</p>`;
 const chB=ch=>typeof ch==='string'&&ch.includes('-')?ch.split('-'):null;
 const chLab=(ch,ab)=>{const x=chB(ch);return x?`${ab?BOOKS[x[0]].ab:BOOKS[x[0]].gen} ${x[1]}`:`${ab?B().ab:B().gen} ${ch}`};
 const chNum=ch=>{const x=chB(ch);return x?x[1]:ch};
@@ -550,20 +574,22 @@ async function shareVerse(ch,v){let t=book[ch]?.verses[v];if(!t)return;if(B().po
 /* ---- Kavad ---- */
 function renderPlan(){setBody();bar('');const d=done(),n=plan.filter(p=>d[p.day]).length,cur=allDone()?null:nextDay();
  const ks=[bk];
- $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Kavad</h1><p class="sub">Kavad on 4 kuni 31 päeva pikad. Igal kaval on oma edenemine.</p>
+ $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Kavad</h1>${infB('kava','Kuidas kavad töötavad')}</div>${infT('kava','Kavad on 4 kuni 31 päeva pikad ja igal kaval on oma edenemine. Päeva number näitab, kus sa kavas oled, mitte kalendripäeva. Vahele jäänud päev ei liiguta numbrit edasi.')}
  <ul class="plans">${ks.map(k=>{const b=BOOKS[k];
   if(k!==bk){const m=Object.keys(doneOf(k)).length;return `<li><button class="prow" data-bk="${k}"><span class="pt"><b>${esc(b.name)}</b><small>${m?(m>=DAYS(k)?'Läbitud':`${m}/${DAYS(k)} tehtud`):'Alustamata'}</small></span><span class="pb"><i style="width:${Math.round(Math.min(m,DAYS(k))/DAYS(k)*100)}%"></i></span>${IC.chev}</button></li>`}
   return `<li class="pact"><div class="pt"><b>${esc(b.name)}</b><small>${n}/${plan.length} tehtud${cur?` · järgmine päev ${cur.day}`:' · läbitud'}</small></div>
   <div class="grid" role="group" aria-label="Kava päevad">${plan.map(p=>`<button class="${d[p.day]?'ok':cur&&p.day===cur.day?'now':''}" data-day="${p.day}" aria-label="Päev ${p.day}: ${esc(p.title)}${d[p.day]?', tehtud':''}">${p.day}</button>`).join('')}</div>
   <p class="sel2" id="sel2">${cur?`Päev ${cur.day}: ${esc(cur.title)} · ${ref(cur)}`:`Kõik ${plan.length} päeva on tehtud. Vali allpool järgmine kava.`}</p>
   ${cur?`<button class="pill" id="cont">${d[cur.day]?'Ava':'Jätka'}: päev ${cur.day}</button>`:''}</li>`}).join('')}</ul>
- ${PSEC.map(([id,t,sk])=>{const st=sk.map(k=>[k,Object.keys(doneOf(k)).length,DAYS(k)]),go=st.filter(x=>x[1]&&x[1]<x[2]).length,ok=st.filter(x=>x[1]>=x[2]).length;
-  return `<section class="psec"><h2><button class="psh" data-sec="${id}" aria-expanded="${popn[id]}" aria-controls="ps-${id}"><span>${t}<small>${sk.length} kava${go?` · ${go} pooleli`:''}${ok?` · ${ok} läbitud`:''}</small></span>${IC.chev}</button></h2>
-  <div class="pgr${id==='eri'?' one':''}" id="ps-${id}"${popn[id]?'':' hidden'}>${st.map(([k,m,D])=>`<button class="pbk" data-bk="${k}"${k===bk?' aria-current="true"':''} aria-label="${esc(BOOKS[k].name)}, ${D} päeva, ${m?(m>=D?'läbitud':`${m}/${D} tehtud`):'alustamata'}"><span>${esc(id==='eri'?BOOKS[k].name:PNM[k]||BOOKS[k].short)}</span><small>${m>=D?'✓':m?`${m}/${D}`:`${D} p`}</small></button>`).join('')}</div></section>`}).join('')}
- <button class="rowb" id="mynotes" style="margin-top:24px"><div>Minu päevik ja varukoopia<small>Sinu mõtted koos kirjakohtadega, edenemise salvestamine</small></div>${IC.chev}</button>
- <p class="foot">Päeva number näitab, kus sa kavas oled, mitte kalendripäeva. Vahele jäänud päev ei liiguta numbrit edasi.</p></div>`;
- $$('.psh').forEach(b=>b.onclick=()=>{const id=b.dataset.sec,o=popn[id]=!popn[id];b.setAttribute('aria-expanded',o);$('#ps-'+id).hidden=!o});
- $$('.prow,.pbk').forEach(b=>b.onclick=()=>load(b.dataset.bk,'plan'));
+ <div class="psecs">${PSEC.map(([id,t,gs,im])=>{const ks=gs.flatMap(g=>g[1]),go=ks.filter(k=>{const m=Object.keys(doneOf(k)).length;return m&&m<DAYS(k)}).length,on=popn===id;
+  return `<section class="psec${on?' on':''}" data-s="${id}"><h2><button class="psh" data-sec="${id}" aria-expanded="${on}" aria-controls="ps-${id}"><span class="im" aria-hidden="true">${ill(im[1],im[0])}</span><span class="t">${t}${go?`<small>${go} pooleli</small>`:''}</span>${IC.chev}</button></h2>
+  <div class="pbd" id="ps-${id}"${on?'':' hidden'}>${gs.map(([g,k])=>g?`<h3>${g}</h3><div class="ptls">${k.map(planTile).join('')}</div>`:k.map(planRow).join('')).join('')}</div></section>`}).join('')}</div>
+ <div class="pnt"><button class="rowb" id="mynotes"><div>Minu päevik ja varukoopia</div>${IC.chev}</button>${infB('notes','Mis on Minu päevik ja varukoopia')}</div>${infT('notes','Siin on sinu mõtted koos kirjakohtadega. Samas saad oma edenemise varukoopiana salvestada ja teises seadmes taastada.')}</div>`;
+ $$('.psh').forEach(b=>b.onclick=()=>{const id=b.dataset.sec;popn=popn===id?null:id;
+  $$('.psec').forEach(x=>{const o=x.dataset.s===popn;x.classList.toggle('on',o);x.querySelector('.psh').setAttribute('aria-expanded',o);x.querySelector('.pbd').hidden=!o});
+  if(popn){const y=b.closest('.psec').getBoundingClientRect().top;if(y<0||y>innerHeight*.45)scrollBy({top:y-12,behavior:'smooth'})}});
+ $$('.inf').forEach(b=>b.onclick=()=>{const id=b.dataset.inf,o=pinf[id]=!pinf[id];b.setAttribute('aria-expanded',o);$('#inf-'+id).hidden=!o});
+ $$('.ptl,.per').forEach(b=>b.onclick=()=>{popn=null;load(b.dataset.bk,'plan')});
  $$('.grid button').forEach(b=>{const p=plan.find(x=>x.day==b.dataset.day);b.onclick=()=>startSess(p,0);b.onmouseenter=b.onfocus=()=>{$('#sel2').textContent=`Päev ${p.day}: ${p.title} · ${ref(p)}`}});
  const c=$('#cont');if(c)c.onclick=()=>startSess(cur,0);const mn=$('#mynotes');if(mn)mn.onclick=()=>go('notes')}
 
