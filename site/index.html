@@ -372,7 +372,7 @@ body::after{content:"";position:fixed;z-index:15;pointer-events:none;top:var(--f
 <nav class="tabs" aria-label="Menüü"><div class="wrap">
 <button data-v="today"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Täna</button>
 <button data-v="plan"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M8 14l2 2 4-4"/></svg>Kavad</button>
-<button data-v="read"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 5.5c3-1.3 5.8-1.3 8.5.5 2.7-1.8 5.5-1.8 8.5-.5v13c-3-1.3-5.8-1.3-8.5.5-2.7-1.8-5.5-1.8-8.5-.5z"/><path d="M12 6v13"/></svg>Loe</button>
+<button data-v="valik"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 5.5c3-1.3 5.8-1.3 8.5.5 2.7-1.8 5.5-1.8 8.5-.5v13c-3-1.3-5.8-1.3-8.5.5-2.7-1.8-5.5-1.8-8.5-.5z"/><path d="M12 6v13"/></svg>Loe</button>
 <button data-v="find"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Otsi</button>
 </div></nav>
 <script>
@@ -421,7 +421,8 @@ const GRP=[['Moosese raamatud',['1ms','2ms','3ms','4ms','5ms']],['Ajalooraamatud
 const coverOf=k=>BOOKS[k].plan?k:PK.find(x=>x!=='lih'&&!BOOKS[x].own&&(BOOKS[x].books||[]).includes(k))||'jh';
 const bookTile=k=>{const b=BOOKS[k];return `<button class="ptl" data-bk="${k}"${k===bk?' aria-current="true"':''} aria-label="${esc(b.name)}, ${b.n} ${b.n===1?'peatükk':'peatükki'}"><span class="a"><b>${esc(b.ab)}</b><small>${b.n} ptk</small></span><span class="n">${esc((PNM[k]||[])[1]||b.short.replace(/^\d\. /,''))}</span></button>`};
 const isVT=k=>GRP.slice(0,5).some(g=>g[1].includes(k));
-const bookGrid=()=>`<div class="psecs">${[['vt','Vana Testament',GRP.slice(0,5),['1ms',1]],['ut','Uus Testament',GRP.slice(5),['jh',1]]].map(([id,t,gs,im])=>secHtml(id,t,im,gs.map(([g,k])=>`<h3>${g}</h3><div class="ptls">${k.map(bookTile).join('')}</div>`).join(''),id===(isVT(bk)?'vt':'ut'))).join('')}</div>`;
+/* lahti: kumb testament on avatud */
+const bookGrid=lahti=>`<div class="psecs">${[['vt','Vana Testament',GRP.slice(0,5),['1ms',1]],['ut','Uus Testament',GRP.slice(5),['jh',1]]].map(([id,t,gs,im])=>secHtml(id,t,im,gs.map(([g,k])=>`<h3>${g}</h3><div class="ptls">${k.map(bookTile).join('')}</div>`).join(''),id===lahti)).join('')}</div>`;
 const STEPS=['Taust','Loe või kuula','Mõtle','Palve'];
 const cache={};let book=null,plan=[],view='today',chap=1,bk='jh',S=null,lastQ='';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ps-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ps-'+k,JSON.stringify(v))}catch(e){}}};
@@ -497,7 +498,7 @@ function renderHome(){setBody();bar('');
  <div class="cap2"><button id="go">${lab}</button>${canListen(bk,p.day)?`<button id="lis" aria-label="Kuula lõiku, ${lisMin(p)} min">${IC.play}${lisMin(p)} min</button>`:''}</div>
  ${first?'':`<div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div>`}
  <ul class="path" aria-label="Päeva sammud">${STEPS.map((s,i)=>`<li><button data-st="${i}"><i></i>${esc(s.split(' ')[0])}</button></li>`).join('')}</ul>
- <div class="chips3">${[['plan','Kavad'],['read','Loe Piiblit'],['find','Otsi'],...(noteKeys().length?[['notes','Minu päevik']]:[])].map(([v,l])=>`<button data-go="${v}">${l}</button>`).join('')}</div></div>
+ <div class="chips3">${[['plan','Kavad'],['valik','Loe Piiblit'],['find','Otsi'],...(noteKeys().length?[['notes','Minu päevik']]:[])].map(([v,l])=>`<button data-go="${v}">${l}</button>`).join('')}</div></div>
  ${others.length?`<section class="psec hmo"><div class="pbd"><h3>Pooleli kavad</h3>${others.map(([k])=>planRow(k)).join('')}</div></section>`:''}
  ${a2hRow()}<div class="ftr">Tõlkest${infB('tolge','Tõlke kohta')}</div>${infT('tolge','Uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.')}</div></div>`;
  keepPic(p.day);$('#go').onclick=()=>startSess(p,0);
@@ -751,9 +752,13 @@ function renderKutse(){if(!KUTSE)return go('plan');setBody();bar('');const {id,p
  const o=$('#kuo');if(o)o.onclick=()=>go('plan');const l=$('#kul');if(l)l.onclick=async()=>{l.disabled=true;const q=mul||await omaAdd(p);load(omaKey(q),'plan')}}
 
 /* ---- Loe ---- */
-function renderRead(vs){store.set('read',{k:bk,c:chap});setBody();bar('');const has=Object.keys(book).map(Number),nn=notesFor(chap).length;
+/* Loe avaleht: Uue Testamendi raamatud on näha, Vana Testament kinni, ükski raamat pole ette valitud. Pooleli peatükk on ainult nupuna; v:1 = lugeja valitud koht (vanem kirje võis tekkida ka valimata) */
+function renderValik(){setBody();bar('');const r=store.get('read',null),b=r&&BOOKS[r.k],jatka=b&&!b.books&&r.c>=1&&r.c<=b.n&&(r.v||r.c>1);
+ $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Loe</h1><p class="sub">Vali raamat, mida tahad lugeda.</p>${jatka?`<button class="pill o w100" id="jatka" style="margin-top:18px">Jätka: ${esc(b.gen)} ${r.c}</button>`:''}${bookGrid('ut')}</div>`;
+ wireSecs();$$('.ptl').forEach(x=>{x.removeAttribute('aria-current');x.onclick=()=>{store.set('read',{k:x.dataset.bk,c:1});load(x.dataset.bk,'read')}});const j=$('#jatka');if(j)j.onclick=()=>go('read')}
+function renderRead(vs){store.set('read',{k:bk,c:chap,v:1});setBody();bar('');const has=Object.keys(book).map(Number),nn=notesFor(chap).length;
  $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Loe</h1><button class="icb" id="aa" aria-label="Muuda teksti suurust">Aa</button></div>
- <div class="psec bkc"><button class="psh" id="bkp" aria-expanded="false" aria-controls="bkl" aria-label="${esc(B().name)}, vaheta raamatut">${imH(coverOf(bk))}<span class="t">${B().name}</span>${IC.chev}</button></div><div id="bkl" hidden>${bookGrid()}</div><div id="rdb"><div class="chs" role="group" aria-label="Peatükk">${Array.from({length:B().n},(_,i)=>i+1).map(n=>`<button aria-pressed="${n===chap}" ${has.includes(n)?'':'disabled'} data-ch="${n}" aria-label="Peatükk ${n}">${n}</button>`).join('')}</div>
+ <div class="psec bkc"><button class="psh" id="bkp" aria-expanded="false" aria-controls="bkl" aria-label="${esc(B().name)}, vaheta raamatut">${imH(coverOf(bk))}<span class="t">${B().name}</span>${IC.chev}</button></div><div id="bkl" hidden>${bookGrid(isVT(bk)?'vt':'ut')}</div><div id="rdb"><div class="chs" role="group" aria-label="Peatükk">${Array.from({length:B().n},(_,i)=>i+1).map(n=>`<button aria-pressed="${n===chap}" ${has.includes(n)?'':'disabled'} data-ch="${n}" aria-label="Peatükk ${n}">${n}</button>`).join('')}</div>
  <div class="rdk"><span>${bk==='ps'?'Psalm':'Peatükk'} ${chap}</span><span class="r">${nn?`${nn} ${nn===1?'tõlkemärkus':'tõlkemärkust'}`:''}${infB('salm','Salmide kohta')}</span></div>${infT('salm',`${nn?'Ringiga ° salmil on tõlkemärkus. ':''}Puuduta salmi, et ${nn?'näha märkust või ':''}jagada seda pildina.`)}
  <div class="text">${passage(chap,1,200)}</div>
  <div class="pn"><button class="pill o" id="pv" ${chap>1?'':'disabled'}>← ${chap>1?chap-1:''}</button><button class="pill o" id="nxc" ${chap<B().n&&has.includes(chap+1)?'':'disabled'}>${chap<B().n?chap+1:''} →</button></div></div></div>`;
@@ -920,10 +925,10 @@ function wireBackup(){const say=t=>{const e=$('#bkst');if(e)e.textContent=t},f=$
  f.onchange=async()=>{const x=f.files[0];f.value='';if(!x)return;try{const r=mergeIn(JSON.parse(await x.text()));await renderNotes();say(r.days||r.notes||r.kavad?`Taastatud: ${r.kavad?`${r.kavad} oma kava, `:''}${r.days} ${r.days===1?'päev':'päeva'} ja ${r.notes} ${r.notes===1?'mõte':'mõtet'}.`:'Kõik varukoopias olev on siin juba olemas.')}catch(e){say('See fail ei ole Sela varukoopia.')}}}
 
 /* ---- navigeerimine ja laadimine ---- */
-function render(){if(S)return renderSess();({today:renderHome,plan:renderPlan,read:renderRead,find:renderFind,notes:renderNotes,loo:renderLoo,saada:renderSaada,kutse:renderKutse})[view]()}
+function render(){if(S)return renderSess();({today:renderHome,plan:renderPlan,valik:renderValik,read:renderRead,find:renderFind,notes:renderNotes,loo:renderLoo,saada:renderSaada,kutse:renderKutse})[view]()}
 function go(v,arg){const sb=store.get('book',null);if((v==='today'||v==='plan')&&(!BOOKS[bk].plan||(sb&&sb!==bk&&BOOKS[sb]))){const k=sb&&BOOKS[sb]&&BOOKS[sb].plan?sb:'jh';if(k!==bk||!BOOKS[bk].plan)return load(k,v)}
  if(v==='read'&&!arg){const r=store.get('read',null);if(r&&BOOKS[r.k]&&!BOOKS[r.k].books&&r.c>=1&&r.c<=BOOKS[r.k].n){if(r.k!==bk)return load(r.k,null,()=>go('read'));chap=r.c}}
- if(v==='read'&&BOOKS[bk].books)return load(BOOKS[bk].books[0],'read');closePop();stopA();S=null;view=v;$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(['loo','saada','kutse'].includes(v)?'plan':v)?'page':'false'));
+ if(v==='read'&&BOOKS[bk].books)return load(BOOKS[bk].books[0],'read');closePop();stopA();S=null;view=v;$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(['loo','saada','kutse'].includes(v)?'plan':v==='read'?'valik':v)?'page':'false'));
  if(v==='read')renderRead(arg);else render();if(!arg)scrollTo(0,0);sync()}
 $$('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 function get(k){const b=BOOKS[k];if(!cache[k])cache[k]=Promise.all([b.books?Promise.all(b.books.map(x=>get(x))).then(a=>{const o={};a.forEach(([d],i)=>Object.keys(d).forEach(c=>o[b.books[i]+'-'+c]=d[c]));return o}):fetch(b.data).then(r=>{if(!r.ok)throw 0;return r.json()}),(b.own?Promise.resolve(b.own.days):b.plan?fetch(b.plan).then(r=>{if(!r.ok)throw 0;return r.json()}):Promise.resolve([]))]).catch(e=>{delete cache[k];throw e});return cache[k]}
