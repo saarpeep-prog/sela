@@ -552,7 +552,7 @@ function renderFin(){const p=S.p,n=Object.keys(done()).length,nx=allDone()?null:
  const close=()=>{S=null;go('today')};$('#sx').onclick=close;$('#home').onclick=close;
  const x=$('#nx');if(x)x.onclick=()=>startSess(nx,0);const pk=$('#pick');if(pk)pk.onclick=()=>{S=null;go('plan')}}
 
-/* ---- Kuulamine: Mari (TartuNLP) salvestatud helina, varuks seadme hääl ---- */
+/* ---- Kuulamine: salvestatud (TartuNLP hääl „Mari“) helina, varuks seadme hääl ---- */
 let HELI=null;fetch('heli.json').then(r=>r.ok?r.json():null).then(j=>{HELI=j;refreshPlayer();homeAgain()}).catch(()=>{});
 /* kuulata saab, kui päeval on salvestus või seadmes on eesti hääl; muidu peidame nupu */
 function canListen(k,day){return !!(HELI&&HELI[k]&&HELI[k][day])||!!voice()}
@@ -565,7 +565,7 @@ const mmss=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String
 const src=()=>S?`heli/${bk}-${S.p.day}.mp3`:'';
 function playerHtml(){if(!canListen(bk,S.p.day))return `<div class="player none"><div class="inf"><b>Ettelugemine on tulekul</b><span>Selle kava helisalvestus on veel tegemisel</span></div></div>`;
  const q=verseList(S.p),k=Math.min(A.i,q.length-1),t=tim(),et=voice();
- const who=t?'Mari':et?esc(et.name.replace(/\s*\(.*\)/,'')):'Seadme hääl';
+ const who=t?'Kuulan':et?esc(et.name.replace(/\s*\(.*\)/,'')):'Seadme hääl';
  const cur=t&&auSrc===src()?au.currentTime:0,pc=t?Math.min(100,cur/t.dur*100):q.length?k/q.length*100:0;
  return `<div class="player"><button class="pc" id="pp" aria-label="${A.on?'Peata':'Kuula'}">${A.on?IC.pause:IC.play}</button>
  <div class="inf"><b><span id="pv">Salm ${q[k]?.[0]??''}</span><span class="who"> · ${who}</span></b><span id="tt">${t?`${mmss(cur)} / ${mmss(t.dur)}`:`${q.length} salmi`}</span></div>
