@@ -96,8 +96,8 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,.v.has:focus-vis
 .text h2.psh:first-child{margin-top:0}
 .text h2.psh+h3{margin-top:6px}
 .v sup{font-size:10px;color:var(--dim);margin-right:3px;vertical-align:5px}
-/* tõlkemärkusega salmi lõpus on väike ring; luules viimase rea lõpus */
-.v.has:not(.pv):after,.v.has.pv .ln:last-child:after{content:"\2060\00b0";color:var(--mute);font-weight:600;margin-left:1px}
+/* tõlkemärkusega salmi all on õrn joon (Peebu otsus 24.12.2026, enne oli lõpus ring °) */
+.v.has{text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1px;text-underline-offset:5px}
 .v.say{background:var(--hl);box-shadow:0 0 0 3px var(--hl);border-radius:3px;color:var(--ink)}
 .v.flash{background:var(--hl);box-shadow:0 0 0 3px var(--hl);border-radius:3px}
 .text.focus .v:not(.sel){opacity:.3}
@@ -528,7 +528,7 @@ function renderSess(){const p=S.p,st=S.step,d=done(),isDone=!!d[p.day];setBody(t
  if(st===4)return renderFin();if(!p.context)return renderWrite();
  let c='';
  if(st===0)c=`<figure class="illc"><div>${ill(p.day)}</div>${cap(p.day)?`<figcaption>${esc(cap(p.day))}</figcaption>`:''}</figure><p class="stp"><b>Taust</b></p><h1 class="ttl">${esc(p.title)}</h1><p class="meta">${ref(p)} · umbes ${mins(p)} min</p>${p.day===1?abiT(bk):''}<p class="ctx" style="margin-top:18px">${esc(p.context)}</p>`;
- if(st===1)c=`<p class="stp"><b>Loe või kuula</b>${infB('lugu','Salmide kohta')}</p>${infT('lugu',`${segs(p).some(([c])=>noteVerses(c).size)?'Ringiga ° salmil on tõlkemärkus. ':''}Puuduta salmi, et seda jagada või märkust näha.`)}<div class="text">${segs(p).map(([c,f,t])=>passage(c,f,t)).join('')}</div>`;
+ if(st===1)c=`<p class="stp"><b>Loe või kuula</b>${infB('lugu','Salmide kohta')}</p>${infT('lugu',`${segs(p).some(([c])=>noteVerses(c).size)?'Allajoonitud salmil on tõlkemärkus. ':''}Puuduta salmi, et seda jagada või märkust näha.`)}<div class="text">${segs(p).map(([c,f,t])=>passage(c,f,t)).join('')}</div>`;
  if(st===2){const m=store.get('mode','w'),ak=B().pre+'ans-'+p.day;c=`<p class="stp"><b>Mõtle</b></p><p class="q">${esc(p.question)}</p>
   <div class="chips" role="group" aria-label="Kuidas mõtled">${[['w','Kirjutan'],['s','Ütlen valjult'],['t','Ainult mõtlen']].map(([k,t])=>`<button data-m="${k}" aria-pressed="${k===m}">${t}</button>`).join('')}</div>
   ${m==='w'?`<textarea id="ans" aria-label="Sinu mõtted" placeholder="Paar rida on täiesti piisav."></textarea><p class="priv">${IC.lock}Jääb ainult sinu seadmesse, sinu päevikusse.</p>`:`<p class="calm">${m==='s'?'Ütle oma vastus valjult, Jumalale või iseendale. Võta aega, siis mine edasi.':'Jää hetkeks küsimuse juurde. Pole vaja midagi kirja panna.'}</p>`}`}
@@ -782,7 +782,7 @@ function renderValik(){setBody();bar('');const r=store.get('read',null),b=r&&BOO
 function renderRead(vs){store.set('read',{k:bk,c:chap,v:1});setBody();bar('');const has=Object.keys(book).map(Number),nn=notesFor(chap).length;
  $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Loe</h1><button class="icb" id="aa" aria-label="Muuda teksti suurust">Aa</button></div>
  <div class="psec bkc"><button class="psh" id="bkp" aria-expanded="false" aria-controls="bkl" aria-label="${esc(B().name)}, vaheta raamatut">${imH(coverOf(bk))}<span class="t">${B().name}</span>${IC.chev}</button></div><div id="bkl" hidden>${bookGrid(isVT(bk)?'vt':'ut')}</div><div id="rdb"><div class="chs" role="group" aria-label="Peatükk">${Array.from({length:B().n},(_,i)=>i+1).map(n=>`<button aria-pressed="${n===chap}" ${has.includes(n)?'':'disabled'} data-ch="${n}" aria-label="Peatükk ${n}">${n}</button>`).join('')}</div>
- <div class="rdk"><span>${bk==='ps'?'Psalm':'Peatükk'} ${chap}</span><span class="r">${nn?`${nn} ${nn===1?'tõlkemärkus':'tõlkemärkust'}`:''}${infB('salm','Salmide kohta')}</span></div>${infT('salm',`${nn?'Ringiga ° salmil on tõlkemärkus. ':''}Puuduta salmi, et ${nn?'näha märkust või ':''}jagada seda pildina.`)}
+ <div class="rdk"><span>${bk==='ps'?'Psalm':'Peatükk'} ${chap}</span><span class="r">${nn?`${nn} ${nn===1?'tõlkemärkus':'tõlkemärkust'}`:''}${infB('salm','Salmide kohta')}</span></div>${infT('salm',`${nn?'Allajoonitud salmil on tõlkemärkus. ':''}Puuduta salmi, et ${nn?'näha märkust või ':''}jagada seda pildina.`)}
  <div class="text">${passage(chap,1,200)}</div>
  <div class="pn"><button class="pill o" id="pv" ${chap>1?'':'disabled'}>← ${chap>1?chap-1:''}</button><button class="pill o" id="nxc" ${chap<B().n&&has.includes(chap+1)?'':'disabled'}>${chap<B().n?chap+1:''} →</button></div></div></div>`;
  startTip();const pick=o=>{$('#bkl').hidden=!o;$('#rdb').hidden=o;$('#bkp').setAttribute('aria-expanded',o)};wireSecs();$('#bkp').onclick=()=>pick($('#bkl').hidden);$$('#bkl .ptl').forEach(b=>b.onclick=()=>{if(b.dataset.bk===bk)pick(false);else{store.set('read',{k:b.dataset.bk,c:1});load(b.dataset.bk,'read')}});$('#aa').onclick=font;const set=c=>{chap=c;renderRead();scrollTo(0,0);sync()};
