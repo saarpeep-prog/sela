@@ -19,7 +19,9 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f1ec,#0b0b0c);--ink:light-dark(#161514,#ecebe8);--text:light-dark(#2b2a28,#cfcdc9);--mute:light-dark(#6b6966,#8d8b88);
---dim:light-dark(#706d68,#888580);--rule:light-dark(#9d9a94,#5f5d59);--line:light-dark(#dedbd4,#262628);--card:light-dark(#fbfaf7,#161617);--hl:light-dark(#e6e2d9,#2a2a2c);--mk:light-dark(#efe4b8,#3b3620)}
+--dim:light-dark(#706d68,#888580);--rule:light-dark(#9d9a94,#5f5d59);--line:light-dark(#dedbd4,#262628);--card:light-dark(#fbfaf7,#161617);--hl:light-dark(#e6e2d9,#2a2a2c);--mk:light-dark(#efe4b8,#3b3620);
+/* ühine valiku ja põhinupu toon; nurgad: --r1 väike, --r2 väli, --r3 kaart */
+--sel:#6b665d;--selt:#fff;--r1:8px;--r2:14px;--r3:20px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -52,7 +54,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,.v.has:focus-vis
 .wk span.now i{background:none;border:1.5px solid var(--ink)}
 .wk span.now.ok i{background:var(--ink)}
 .wkp{font-size:13px;color:var(--mute);margin:10px 0 0;text-align:center}
-.card{margin:22px 0 0;border-radius:26px;background:var(--card);overflow:hidden;border:1px solid var(--line)}
+.card{margin:22px 0 0;border-radius:var(--r3);background:var(--card);overflow:hidden;border:1px solid var(--line)}
 .card .ill{background:var(--bg);padding:14px 12px 4px;border-bottom:1px solid var(--line)}
 .card .bd{padding:16px 18px 18px}
 .card .bd small{font-size:13px;color:var(--mute)}
@@ -61,9 +63,9 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,.v.has:focus-vis
 .card .ro .pill{flex:1}
 .card .ro .rnd{border-color:var(--ink);color:var(--ink)}
 .dn{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin:0 0 12px}
-.dn i{width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:11px}
+.dn i{width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:12px}
 .rows{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
-.rowb{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border-radius:18px;border:1px solid var(--line);background:none;text-align:left}
+.rowb{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border-radius:var(--r3);border:1px solid var(--line);background:none;text-align:left}
 .rowb div{flex:1;line-height:1.3}
 .rowb small{display:block;font-size:13px;color:var(--mute)}
 .pb{width:48px;height:3px;border-radius:2px;background:var(--line);flex:none}.pb i{display:block;height:100%;border-radius:2px;background:var(--ink)}
@@ -77,7 +79,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,.v.has:focus-vis
 .stp{font-size:13px;color:var(--mute);margin:22px 0 10px}
 .ill2{margin:18px -4px 0}
 .cap{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.45}
-.ctx{font-size:17px;line-height:1.7;color:var(--text);margin:0}
+.ctx{font-size:16px;line-height:1.7;color:var(--text);margin:0}
 .meta{font-size:14px;color:var(--mute);margin:6px 0 0}
 .text{font:400 var(--fs,18px)/1.8 "Instrument Sans",sans-serif;color:var(--text)}
 .text h3{font:500 14px/1.3 "Instrument Sans",sans-serif;color:var(--ink);margin:30px 0 8px}
@@ -137,7 +139,7 @@ textarea::placeholder{color:var(--dim)}
 .fin .wk{max-width:300px;margin:28px auto 0}
 .fin .rows{text-align:left;margin-top:30px}
 /* märkuse kaart */
-.pop{position:absolute;z-index:9;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px 16px;box-shadow:0 18px 44px rgb(0 0 0 / .18)}
+.pop{position:absolute;z-index:9;background:var(--card);border:1px solid var(--line);border-radius:var(--r3);padding:14px 18px 16px;box-shadow:0 18px 44px rgb(0 0 0 / .18)}
 .pop:before{content:"";position:absolute;top:-7px;left:var(--ax,40px);width:12px;height:12px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
 .pop.up:before{top:auto;bottom:-7px;transform:rotate(225deg)}
 .pop .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
@@ -150,29 +152,21 @@ textarea::placeholder{color:var(--dim)}
 .pop .one+.one{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .pop .icb{margin:-8px -10px 0 0}
 /* kava, loe, otsi */
-.chip2{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px calc(-1*max(20px,env(safe-area-inset-left,0px))) 0;padding:0 max(20px,env(safe-area-inset-left,0px))}
-.chip2::-webkit-scrollbar,.chs::-webkit-scrollbar{display:none}
-.chip2 button{flex:none;min-height:40px;font-size:14px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute)}
-.chip2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .stat{display:flex;gap:28px;margin:24px 0 0;flex-wrap:wrap}
 .stat div{font-size:13px;color:var(--mute);line-height:1.3}
 .stat b{display:block;font:400 32px/1 "Instrument Sans",sans-serif;color:var(--ink);letter-spacing:-.02em;margin-bottom:5px}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:22px 0 0}
-.grid button{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:none;font-size:13px;color:var(--dim)}
+.grid button{aspect-ratio:1;border-radius:var(--r1);border:1px solid var(--line);background:none;font-size:13px;color:var(--dim)}
 .grid button.ok{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .grid button.now{border:1.5px solid var(--ink);color:var(--ink);font-weight:600}
 .sel2{font-size:14px;color:var(--mute);margin:12px 0 0;min-height:1.5em}
 .hdr{display:flex;justify-content:space-between;align-items:center}
 .bkname{font-size:15px;color:var(--mute);margin:20px 0 0}
-.chs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:10px 0 4px}
-.chs button{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid transparent;background:none;color:var(--dim);font-size:15px}
-.chs button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
-.chs button:disabled{opacity:.35;cursor:default}
 .rdk{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:18px 0 14px}
-.enne{margin:14px 0 22px;border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:clip}
+.enne{margin:14px 0 22px;border:1px solid var(--line);border-radius:var(--r3);background:var(--card);overflow:clip}
 .enne:empty{display:none}
 .enh{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:10px 16px 10px 18px;border:0;background:none;text-align:left;font-size:16px;line-height:1.3}
-.enh:focus-visible{outline-offset:-5px;border-radius:20px}
+.enh:focus-visible{outline-offset:-5px;border-radius:var(--r3)}
 .enh .t{flex:1}.enh small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .enh>.ic{color:var(--mute);transform:rotate(90deg);transition:transform .2s}.enh[aria-expanded=true]>.ic{transform:rotate(-90deg)}
 .ent{padding:4px 18px 20px;font-size:calc(var(--fs,18px) - 1px);line-height:1.65;color:var(--text)}
@@ -186,7 +180,7 @@ textarea::placeholder{color:var(--dim)}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:30px 0}
 .pn .pill{font-size:15px}
 .pn .pill:disabled{opacity:.35;cursor:default}
-.search{display:flex;align-items:center;gap:10px;min-height:50px;border-radius:16px;background:var(--card);border:1px solid var(--line);padding:0 14px;margin:16px 0 0;color:var(--dim)}
+.search{display:flex;align-items:center;gap:10px;min-height:50px;border-radius:var(--r2);background:var(--card);border:1px solid var(--line);padding:0 14px;margin:16px 0 0;color:var(--dim)}
 .search input{flex:1;border:0;background:none;font-size:16px;color:var(--ink);min-height:48px;outline:0}
 .search:focus-within{border-color:var(--ink)}
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
@@ -202,53 +196,49 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .hi{font:400 clamp(26px,6.5vw,32px)/1.15 "Instrument Sans",sans-serif;letter-spacing:-.02em;margin:22px 0 0}
 .sub{color:var(--mute);margin:8px 0 0;font-size:15px;line-height:1.5}
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
-.quick button{border:1px solid var(--line);border-radius:18px;background:none;padding:12px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:12px;font-size:15px;line-height:1.25;min-height:100px}
-.quick small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
-.algus{margin:16px 0;padding-left:14px;border-left:2px solid var(--ink);font-size:16px;line-height:1.5}.algus p{margin:0}.algus small{display:block;margin-top:4px;color:var(--mute)}.algus .s{margin-top:10px;font-size:14.5px}.tee{margin:12px 0 16px;font-size:16px;line-height:1.5}
-.abi{margin:16px 0;padding:12px 14px;border:1px solid var(--ink);border-radius:12px;font-size:14.5px;line-height:1.5}.abi a{color:inherit;font-weight:600;white-space:nowrap}
-.plans{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
-.prow{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border-radius:18px;border:1px solid var(--line);background:none;text-align:left}
+.quick button{border:1px solid var(--line);border-radius:var(--r3);background:none;padding:12px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:12px;font-size:15px;line-height:1.25;min-height:100px}
+.quick small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.algus{margin:16px 0;padding-left:14px;border-left:2px solid var(--ink);font-size:16px;line-height:1.5}.algus p{margin:0}.algus small{display:block;margin-top:4px;color:var(--mute)}.algus .s{margin-top:10px;font-size:15px}.tee{margin:12px 0 16px;font-size:16px;line-height:1.5}
+.abi{margin:16px 0;padding:12px 14px;border:1px solid var(--ink);border-radius:var(--r1);font-size:15px;line-height:1.5}.abi a{color:inherit;font-weight:600;white-space:nowrap}
+.plans{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r3);background:var(--card);overflow:clip}
+.plans li+li{border-top:1px solid var(--line)}
+.prow{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 14px;border:0;background:none;text-align:left}
+.prow:focus-visible{outline-offset:-4px;border-radius:var(--r3)}
+.prow .pt{line-height:1.25}.prow .pt b{font-weight:500;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.prow .pt small{display:block}
+.plans .pact small,.plans .pact .omn{color:var(--text)}
+.prow small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.prow .ic{width:18px;height:18px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}
+.prow[aria-expanded=true] .ic{transform:rotate(-90deg)}.plans .pact{background:var(--hl)}.pin{padding:0 14px 14px}
 .pt{flex:1;line-height:1.3}.pt b{font-weight:400;font-size:16px;display:block}.pt small{font-size:13px;color:var(--mute)}
-.pact{border:1.5px solid var(--ink);border-radius:20px;padding:14px 14px 16px;background:var(--card)}
-.pact{padding:12px 14px}
-.pach{display:flex;align-items:center;gap:12px}.pach .pill{flex:none;min-height:44px;padding:0 20px}
+section.pact{margin-top:16px;border:1px solid var(--line);border-radius:var(--r3);background:var(--card);padding:14px}
+.pjt{display:flex;align-items:center;gap:12px;margin-top:12px}.pjt .sel2{flex:1;margin:0}.pjt .pill{flex:none;padding:0 20px}
 /* päevad 7 kaupa ühes reas, küljele keritav (24.12.2026); nooled ainult hiirega seadmes */
 .pact .grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0 0}
-.pact .grid button{border-radius:10px;padding:0}
+.pact .grid button{border-radius:var(--r1);padding:0}
 .dgw{display:flex;align-items:center;margin:12px 0 0}
 .dgw .icb{display:none;width:32px;color:var(--ink)}.dgw .icb:disabled{opacity:.25;cursor:default}.dgw .ic{width:18px;height:18px}.dgw #dgp .ic{transform:rotate(180deg)}
 @media(hover:hover) and (pointer:fine){.dgw .icb{display:grid}.dgw{margin-left:-10px;margin-right:-10px}}
 .dgs{flex:1;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 6px;scrollbar-width:none;margin:-6px;padding:6px}.dgs::-webkit-scrollbar{display:none}
 .dgs .grid{flex:0 0 calc(100% - 24px);scroll-snap-align:start;margin:0}
 @media(min-width:600px){.pact .grid button{aspect-ratio:3/2}}
-.pact .sel2{font-size:13px;margin:8px 0 0;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pact .sel2{font-size:14px;line-height:1.35;min-height:0;color:var(--ink)}.pact .sel2 small{display:block;font-size:13px;color:var(--mute)}
 .pact .omr .pill{width:100%}
-.prow{min-height:52px;padding:7px 14px;background:var(--card)}.prow .ic{color:var(--mute)}
-.psecs{display:grid;gap:10px;margin-top:20px}
-.psec{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:clip}
+.psecs{display:grid;gap:8px}
+.psec{border:1px solid var(--line);border-radius:var(--r3);background:var(--card);overflow:clip}
 .psec h2,.pbd h3{margin:0;font:inherit}
 .psh{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:8px 16px 8px 8px;border:0;background:none;text-align:left;font-size:16px;line-height:1.3}
 .psh .t{flex:1}.psh small,.per small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
-.psec .im{width:80px;flex:none;border-radius:13px;overflow:hidden;background:var(--bg)}
+.psec .im{width:80px;flex:none;border-radius:var(--r2);overflow:hidden;background:var(--bg)}
 .psh>.ic{color:var(--mute);transform:rotate(90deg);transition:transform .2s}
 .psec.on .psh{position:sticky;top:0;z-index:2;background:var(--hl);border-radius:0}
 .psec.on .psh>.ic{transform:rotate(-90deg)}
 .psec.on .psh:focus-visible{outline-offset:-5px}
 .pbd{padding:4px 12px 14px}.pbd[hidden],.inft[hidden]{display:none}
 .pbd h3{font-size:14px;font-weight:600;padding:14px 2px 8px}
-.ptls{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}
-.ptl{position:relative;display:flex;flex-direction:column;gap:1px;min-height:54px;padding:8px 9px;border:1px solid var(--line);border-radius:11px;background:var(--bg);text-align:left;overflow:hidden}
-.ptl .a{display:flex;justify-content:space-between;align-items:baseline;gap:4px;width:100%;white-space:nowrap}
-.ptl b{font-weight:600;font-size:15px;line-height:1.25}.ptl small{font-size:12px;color:var(--mute)}
-.ptl .n{font-size:12px;line-height:1.25;color:var(--text)}
-.ptl i{position:absolute;left:0;bottom:0;height:3px;background:var(--ink)}
-.ptl.ok{background:var(--hl)}.ptl[aria-current=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .per{display:flex;align-items:center;gap:14px;width:100%;padding:8px 4px 8px 0;margin-top:6px;border:0;background:none;text-align:left}
 .nsub{display:inline-block;font-weight:400;font-size:13px;color:var(--mute)}
 .per .n{flex:1;line-height:1.3}.per b{font-weight:500;font-size:16px}.per .ic{color:var(--mute)}
 .inf[aria-expanded=true]{color:var(--ink)}
 .inft{font-size:14px;line-height:1.5;color:var(--mute);margin:8px 0 0}
-.pnt{display:flex;align-items:center;gap:4px;margin-top:24px}.pnt .rowb{flex:1;min-height:52px}
 /* Loe: raamatuvalik (25.12.2026) */
 .osad{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 .osad button{flex:none;min-height:44px;padding:0;border:0;background:none;font-size:16px;color:var(--mute);white-space:nowrap}
@@ -259,28 +249,27 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .rgd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px}
 .rmt{display:block;border:0;border-top:1px solid var(--line);background:none;padding:7px 0 9px;text-align:left;line-height:1.25;white-space:nowrap}
 .rmt span{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
-.rmt b{font-size:19px;font-weight:400;letter-spacing:-.01em}.rmt small{font-size:13px;color:var(--mute)}.rmt .n{font-size:12px;margin-top:2px}
+.rmt b{font-size:20px;font-weight:400;letter-spacing:-.01em}.rmt small{font-size:13px;color:var(--mute)}.rmt .n{font-size:12px;margin-top:2px}
 .rmt[aria-expanded=true]{border-top:2px solid var(--ink);padding-top:6px}
-.rpt{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:2px;padding:6px;margin:0 0 10px;border-radius:10px;background:var(--hl)}
-.rpt button{height:42px;padding:0;border:0;border-radius:8px;background:none;font-size:15px;font-variant-numeric:tabular-nums}
-.rpt button[aria-current=true]{background:#6b665d;color:#fff;font-weight:600}
+.rpt{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:2px;padding:6px;margin:0 0 10px;border-radius:var(--r1);background:var(--hl)}
+.rpt button{height:42px;padding:0;border:0;border-radius:var(--r1);background:none;font-size:15px;font-variant-numeric:tabular-nums}
+.rpt button[aria-current=true]{background:var(--sel);color:var(--selt);font-weight:600}
 @media(hover:hover){.rmt:hover{color:var(--mute)}.rpt button:not([aria-current]):hover{background:var(--card)}}
 @media(min-width:600px){.rgd{column-gap:18px}.osad{justify-content:flex-start;gap:28px}}
-@media(max-width:379px){.osad button{font-size:14px;letter-spacing:-.015em}.rmt small{font-size:12px}.rmt .n{font-size:11.5px;letter-spacing:-.01em}}
+@media(max-width:379px){.osad button{font-size:14px;letter-spacing:-.015em}.rmt small{font-size:12px}.rmt .n{font-size:12px;letter-spacing:-.01em}}
 /* ühine stiil teistel lehtedel (24.12.2026) */
 .psec .im .wc,.psec .im .ilph{display:block}
-.per{border-radius:13px}.pbd .per:first-of-type{margin-top:0}
+.per{border-radius:var(--r2)}.pbd .per:first-of-type{margin-top:0}
 .bkc{margin-top:16px}.bkc .psh[aria-expanded=true]{background:var(--hl)}.bkc .psh[aria-expanded=true]>.ic{transform:rotate(-90deg)}#bkl{margin-top:10px}
-.chs button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .rdk{align-items:center;margin:8px 0 4px}.rdk .r{display:flex;align-items:center;margin-right:-12px}.rdk+.inft{margin:0 0 14px}
 .stp{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:12px 0 4px}
 .stp b{font-weight:500;font-size:13px;line-height:1;background:var(--ink);color:var(--bg);border-radius:999px;padding:7px 12px}
 .stp .inf{margin-right:-12px}.stp+.inft{margin:0 0 14px}
-.illc{--bg:var(--card);margin:18px 0 0;border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
+.illc{--bg:var(--card);margin:18px 0 0;border:1px solid var(--line);border-radius:var(--r3);background:var(--card);overflow:hidden}
 .illc>div{padding:10px 16px 0}.illc figcaption{border-top:1px solid var(--line);padding:10px 16px 12px;font-size:13px;line-height:1.45;color:var(--mute)}
 .frame{--bg:var(--card)}
-textarea{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px}
-.calm,.prc{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:18px}
+textarea{border:1px solid var(--line);border-radius:var(--r2);background:var(--card);padding:12px 14px}
+.calm,.prc{border:1px solid var(--line);border-radius:var(--r3);background:var(--card);padding:18px}
 .hmo{margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
 .hmo h2{margin:0 0 2px;font-size:13px;font-weight:400;color:var(--mute)}.hmo ul{list-style:none;margin:0;padding:0}
 .hmr{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left}
@@ -289,15 +278,15 @@ textarea{border:1px solid var(--line);border-radius:16px;background:var(--card);
 .ftr{display:flex;align-items:center;justify-content:center;margin-top:24px;font-size:13px;color:var(--dim)}.ftr+.inft{margin:0 0 20px;text-align:center}
 .fin .rows .per{margin:0;padding:8px 14px 8px 8px}
 .res{display:grid;gap:10px}
-.rgr{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:clip}
+.rgr{border:1px solid var(--line);border-radius:var(--r3);background:var(--card);overflow:clip}
 .rgr h3{position:sticky;top:0;display:flex;align-items:center;gap:10px;margin:0;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line);font:500 15px/1.3 "Instrument Sans",sans-serif}
-.rgr h3 b{font-weight:600;font-size:13px;background:var(--ink);color:var(--bg);border-radius:8px;padding:4px 8px}.rgr h3 span{flex:1}.rgr h3 small{margin:0;font-size:13px}
+.rgr h3 b{font-weight:600;font-size:13px;background:var(--ink);color:var(--bg);border-radius:var(--r1);padding:4px 8px}.rgr h3 span{flex:1}.rgr h3 small{margin:0;font-size:13px}
 .res .rgr button{padding:12px 14px;font-weight:500}.res .rgr button:last-child{border-bottom:0}.res .rgr button small{font-weight:400}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .nts{display:grid;gap:10px}
-.nts .nt{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:14px 16px 16px}
+.nts .nt{border:1px solid var(--line);border-radius:var(--r3);background:var(--card);padding:14px 16px 16px}
 .bkx{margin-top:24px;padding:6px 16px 16px}.bkx h2{font-size:16px;font-weight:600}.bkx .inf{margin-right:-12px}.bkx .inft{margin:0}
-.tip{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100vw - 32px);padding:4px 4px 4px 18px;border-radius:16px;background:var(--ink);color:var(--bg);font-size:15px;line-height:1.3;box-shadow:0 12px 30px -10px rgb(0 0 0 / .4);animation:tip .3s}
+.tip{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100vw - 32px);padding:4px 4px 4px 18px;border-radius:var(--r2);background:var(--ink);color:var(--bg);font-size:15px;line-height:1.3;box-shadow:0 12px 30px -10px rgb(0 0 0 / .4);animation:tip .3s}
 .tip button{width:44px;height:44px;flex:none;border:0;background:none;color:inherit;display:grid;place-items:center}.tip .ic{width:16px;height:16px}
 .v.tipv{background:var(--hl);box-shadow:0 0 0 3px var(--hl);border-radius:3px}
 @keyframes tip{from{opacity:0}}
@@ -309,11 +298,11 @@ textarea{border:1px solid var(--line);border-radius:16px;background:var(--card);
 body.sess .tabs{display:none}
 .fl{display:block;font-weight:500;font-size:16px;margin:24px 0 10px}
 .chk{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0;font-size:15px;line-height:1.45}.chk input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}.chk small{display:block;font-size:13px;color:var(--mute);margin-top:3px}
-.txi{width:100%;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:0 14px;font:16px "Instrument Sans",sans-serif}
+.txi{width:100%;min-height:46px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card);color:var(--ink);padding:0 14px;font:16px "Instrument Sans",sans-serif}
 .tx{min-height:44px;border:0;background:none;padding:0;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 .wait{height:3px;border-radius:3px;background:var(--line);overflow:hidden;margin:24px 0 14px}.wait i{display:block;width:35%;height:100%;background:var(--ink);animation:wt 1.4s ease-in-out infinite alternate}@keyframes wt{to{transform:translateX(186%)}}
 .w100{width:100%}.omr{display:grid;gap:8px;margin-top:10px}.omn{font-size:13px;line-height:1.45;color:var(--mute);margin:10px 0 0}
-.lnk{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;margin:18px 0 12px;overflow-wrap:anywhere;font-size:15px}
+.lnk{border:1px solid var(--line);border-radius:var(--r2);background:var(--card);padding:12px 14px;margin:18px 0 12px;overflow-wrap:anywhere;font-size:15px}
 .kpv{list-style:none;margin:18px 0 0;padding:0}.kpv li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}.kpv small{display:block;font-size:13px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.wait i{animation:none;width:100%}}
 
@@ -346,7 +335,7 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 .home{padding-bottom:8px}
 .frame{background:var(--card);border-bottom:1px solid var(--line)}
 .frame .wrap{padding-top:max(20px,env(safe-area-inset-top,0px))}
-.frame .brand b{font-size:19px}
+.frame .brand b{font-size:20px}
 .frame .brand small{font-size:13px}
 .frame .pic{max-width:360px;margin:6px auto 0;padding:0 22px}
 .hm{text-align:center;padding-top:20px}
@@ -385,9 +374,9 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 .pop .one+.vac{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .pop .vac .pill{flex:1;min-height:42px;font-size:14px;padding:0 12px}
 .shv{position:fixed;inset:0;z-index:20;background:rgb(0 0 0 / .55);display:grid;place-items:center;padding:20px}
-.shv .bx{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 12px 14px;width:100%;max-width:400px}
+.shv .bx{background:var(--card);border:1px solid var(--line);border-radius:var(--r3);padding:12px 12px 14px;width:100%;max-width:400px}
 .shv .hd{display:flex;justify-content:space-between;align-items:center;padding:0 0 8px 6px;font-size:14px;color:var(--mute)}
-.shv img{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:12px;background:var(--bg)}
+.shv img{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:var(--r1);background:var(--bg)}
 .shv .ro{display:flex;gap:8px;margin-top:12px}.shv .ro>*{flex:1;text-decoration:none}
 .shv p{font-size:13px;color:var(--mute);margin:10px 4px 0;text-align:center;line-height:1.45}
 /* avakuva juhis ja varukoopia (21.12.2026) */
@@ -395,17 +384,17 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 .shv p.hown{text-align:left;margin:14px 6px 0}
 /* Kuula: raamat, peatükk ja mängija ühel ekraanil (25.12.2026) */
 .kbk .psh{min-height:64px;padding-left:18px;font-weight:500}.kbk .psh small{font-weight:400}#kbl{margin-top:10px}
-.kpl{--bg:var(--card);margin:14px 0 0;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:8px 18px 16px}
+.kpl{--bg:var(--card);margin:14px 0 0;border:1px solid var(--line);border-radius:var(--r3);background:var(--card);padding:8px 18px 16px}
 .kpl .pic{max-width:min(300px,38vh);margin:0 auto}
 .krg{appearance:none;-webkit-appearance:none;display:block;width:100%;height:36px;margin:4px 0 0;background:none;cursor:pointer}
 .krg::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--ink) var(--p,0%),var(--line) var(--p,0%))}
 .krg::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--ink) var(--p,0%),var(--line) var(--p,0%))}
 .krg::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--ink)}
 .krg::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--ink)}
-.krg:focus-visible{outline:2px solid var(--ink);outline-offset:0;border-radius:8px}
+.krg:focus-visible{outline:2px solid var(--ink);outline-offset:0;border-radius:var(--r1)}
 .ktm{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
 .kct{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:12px 0 0}
-.kct button{border:0;background:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;font-size:13px;border-radius:14px}
+.kct button{border:0;background:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;font-size:13px;border-radius:var(--r2)}
 .kct button:disabled{opacity:.35;cursor:default}
 .kct .kpp{width:76px;height:76px;border:1.5px solid var(--ink);border-radius:50%}.kct .kpp .ic{width:32px;height:32px}
 .kft{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:10px 0 0;font-size:14px;color:var(--mute)}
@@ -437,6 +426,30 @@ body::after{content:"";position:fixed;z-index:15;pointer-events:none;top:var(--f
 .tip{bottom:calc(76px + var(--fr))}
 .psec.on .psh,.rgr h3{top:var(--fr)}
 }
+/* ühtlustamine (25.12.2026): igal lehel üks tumehall põhinupp, sama toon märgib valikut */
+.pill:not(.o):not(.g),.cap2 #go,.bar .rnd.fw,.kct .kpp{background:var(--sel);border-color:var(--sel);color:var(--selt)}
+.plans .pact .grid button{background:var(--card)}.pact .grid button.ok{background:var(--hl);border-color:var(--hl);color:var(--ink)}.plans .pact .grid button.ok{background:none;border-color:var(--rule)}.pact .grid button.now,.plans .pact .grid button.now{background:var(--sel);border-color:var(--sel);color:var(--selt)}
+.dn i{background:var(--sel);color:var(--selt)}
+.stp b,.rgr h3 b{background:var(--hl);color:var(--ink)}
+.hdr .icb{margin-right:-11px}.hdr .r{display:flex;align-items:center;gap:4px;flex:none}
+.psh{min-height:56px;padding:7px 14px 7px 9px;gap:12px}.kbk .psh{padding-left:14px}
+.psh .im{width:58px;border-radius:var(--r1)}
+.prow .im{width:44px;flex:none;border-radius:var(--r1);overflow:hidden;background:var(--bg)}.prow .im .wc,.prow .im .ilph{display:block}
+.chips button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--selt)}
+.pbd{padding:0 14px 14px}.pbd .rgh{padding:20px 0 6px}
+.ptl{position:relative}.ptl .n{white-space:normal}.ptl[aria-current=true] b{font-weight:600}
+.ptl i{position:absolute;left:0;top:-1px;height:2px;background:var(--ink)}
+.rdh{gap:10px}.rdh h1 button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;text-align:left;font:inherit;letter-spacing:inherit}
+.rdh h1 .ic{width:20px;height:20px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.rdh h1 [aria-expanded=true] .ic{transform:rotate(-90deg)}
+.rdh .pikk{font-size:20px;letter-spacing:-.01em}
+@media(max-width:379px){.rdh .pikk{font-size:16px}}
+#rku{min-height:40px;padding:0 15px 0 11px;gap:4px;font-size:14px;box-shadow:none}#rku[hidden]{display:none}#rku .ic{width:18px;height:18px}
+.rdk{justify-content:flex-start;margin:4px 0 2px}
+.wkt{font-size:12px;color:var(--dim);margin:8px 0 0}
+.priv .tx{min-height:0;padding:12px 0;margin:-12px 0;font-size:inherit}
+.player .sk{width:38px;height:44px}.player .rate{height:44px}
+@media(max-width:429px){.player .who{display:none}}
+@media(max-width:374px){.player .sk{width:32px}}
 </style>
 </head>
 <body>
@@ -471,12 +484,13 @@ const PSEC=[['vt','Vana Testamendi lugemiskavad',[['Moosese raamatud',PVT.slice(
 const PNM={mt:['','Matteus'],mk:['','Markus'],lk:['','Luukas'],jh:['','Johannes'],ap:['','Apostlite teod'],il:['','Ilmutus'],klfm:['Kl Fm','Koloslastele, Filemonile'],ts:['1–2Ts','Tessa\u00adlooniklastele'],'1ts':['','Tessa\u00adlooniklastele'],'2ts':['','Tessa\u00adlooniklastele'],past:['Tm Tt','Timoteosele, Tiitusele'],ptjd:['2Pt Jd','Peetruse, Juuda'],jhk:['1–3Jh','Johannese kirjad'],hb:['','Heebrea\u00adlastele'],esrne:['Esr Ne','Esra, Nehemja'],vp:['12','Väikesed prohvetid']};
 let popn=null;const pinf={};
 function planTile(k){const b=BOOKS[k],m=Object.keys(doneOf(k)).length,D=DAYS(k),ok=m>=D,x=PNM[k]||[];
- return `<button class="ptl${ok?' ok':''}" data-bk="${k}"${k===bk?' aria-current="true"':''} aria-label="${esc(b.name)}, ${D} päeva, ${m?(ok?'läbitud':`${m}/${D} tehtud`):'alustamata'}"><span class="a"><b>${esc(x[0]||b.ab)}</b><small>${ok?'✓':m?`${m}/${D}`:`${D} p`}</small></span><span class="n">${esc(x[1]||b.short.replace(/^\d\. /,''))}</span>${m&&!ok?`<i style="width:${Math.round(m/D*100)}%"></i>`:''}</button>`}
+ return `<button class="rmt ptl" data-bk="${k}"${k===bk?' aria-current="true"':''} aria-label="${esc(b.name)}, ${D} päeva, ${m?(ok?'läbitud':`${m}/${D} tehtud`):'alustamata'}"><span><b>${esc(x[0]||b.ab)}</b><small>${ok?'✓':m?`${m}/${D}`:`${D} p`}</small></span><span class="n">${esc(x[1]||b.short.replace(/^\d\. /,''))}</span>${m?`<i style="width:${Math.min(100,Math.round(m/D*100))}%"></i>`:''}</button>`}
 /* väike täpsustus kava nime taga; pühendus on näha kuni 2026. aasta lõpuni */
 const subT=k=>[BOOKS[k].sub,BOOKS[k].eleri&&new Date()<new Date(2027,0,1)&&'pühendusega Elerile'].filter(Boolean).map(t=>` <span class="nsub">(${esc(t)})</span>`).join('')+(BOOKS[k].pyh?` <span class="nsub">– ${esc(BOOKS[k].pyh)}</span>`:'');
 function planRow(k){const m=Object.keys(doneOf(k)).length,D=DAYS(k),ok=m>=D;
  return `<button class="per${ok?' ok':''}" data-bk="${k}"${k===bk?' aria-current="true"':''}>${imH(k)}<span class="n"><b>${esc(BOOKS[k].name)}${subT(k)}</b><small>${BOOKS[k].len||D+" päeva"}${m?` · ${ok?'läbitud':`${m}/${D} tehtud`}`:''}</small></span>${IC.chev}</button>`}
 const imH=(k,d=1)=>`<span class="im" aria-hidden="true" data-il="${k}:${d}">${ill(d,k)}</span>`;
+/* im: väike puulõige pealkirja ees [kava, päev] */
 const secHtml=(id,t,im,body,on,sub='')=>`<section class="psec${on?' on':''}" data-s="${id}"><h2><button class="psh" data-sec="${id}" aria-expanded="${!!on}" aria-controls="ps-${id}">${imH(...im)}<span class="t">${t}${sub?`<small>${sub}</small>`:''}</span>${IC.chev}</button></h2>
   <div class="pbd" id="ps-${id}"${on?'':' hidden'}>${body}</div></section>`;
 /* korraga on lahti üks sektsioon; tagastab avatud sektsiooni või null */
@@ -503,8 +517,8 @@ function bookGrid(osa,lahti,koht,sobib){const jarg=o=>o[2].map(([g,ks])=>[g,ks.f
  return `<div class="osad" role="group" aria-label="Piibli osa">${OSAD.filter(o=>jarg(o).length).map(([id,t])=>`<button data-osa="${id}" aria-pressed="${id===osa}">${t}</button>`).join('')}</div>${osa==='apo'?`<p class="sub">${APOT}</p>`:''}
  ${gs.map(([g,ks])=>{const o=ks.indexOf(lahti),e=o<0?-1:Math.min(ks.length-1,o-o%3+2);
   return `${osa==='apo'?'':`<h2 class="rgh">${g}</h2>`}<div class="rgd">${ks.map((k,i)=>{const b=BOOKS[k];return `<button class="rmt" data-bk="${k}"${b.n>1?` aria-expanded="${i===o}"`:''} aria-label="${esc(b.name)}, ${b.n} ${b.n===1?'peatükk':'peatükki'}"><span><b>${esc(b.ab)}</b><small>${b.n} ptk</small></span><span class="n">${esc((PNM[k]||[])[1]||b.short.replace(/^\d\. /,''))}</span></button>${i===e?ptk(lahti):''}`}).join('')}</div>`}).join('')}`}
-/* box: element, kuhu valik joonistatakse; vali(raamat, peatükk) avab peatüki; sobib(raamat): kas raamatut näidata */
-function wireGrid(box,osa,koht,vali,sobib=()=>true){let lahti=null;
+/* box: element, kuhu valik joonistatakse; vali(raamat, peatükk) avab peatüki; sobib(raamat): kas raamatut näidata; ava: raamat, mille peatükid on kohe lahti */
+function wireGrid(box,osa,koht,vali,sobib=()=>true,ava=null){let lahti=ava&&BOOKS[ava].n>1?ava:null;
  const joonista=()=>{box.innerHTML=bookGrid(osa,lahti,koht,sobib);
   box.querySelectorAll('[data-osa]').forEach(b=>b.onclick=()=>{osa=b.dataset.osa;lahti=null;joonista();box.querySelector(`[data-osa=${osa}]`).focus({preventScroll:true})});
   box.querySelectorAll('.rmt').forEach(b=>b.onclick=()=>{const k=b.dataset.bk;if(BOOKS[k].n===1)return vali(k,1);
@@ -513,6 +527,8 @@ function wireGrid(box,osa,koht,vali,sobib=()=>true){let lahti=null;
    scrollBy(0,u.getBoundingClientRect().top-y);const r=box.querySelector('.rpt');if(!r)return;
    const t=u.getBoundingClientRect().top-frTop()-12,yle=r.getBoundingClientRect().bottom-$('.tabs').getBoundingClientRect().top+12;if(yle>0)scrollBy({top:Math.min(yle,t),behavior:'smooth'})});
   box.querySelectorAll('.rpt button').forEach(b=>b.onclick=()=>vali(lahti,+b.dataset.c))};joonista()}
+/* avatud raamat ekraanile, kui see jääb menüü alla */
+function gridKoht(box){const x=box.querySelector('.rpt');if(x&&x.getBoundingClientRect().bottom>$('.tabs').getBoundingClientRect().top-12)x.scrollIntoView({block:'center'})}
 const STEPS=['Taust','Loe või kuula','Mõtle','Palve'];
 const cache={};let book=null,plan=[],view='today',chap=1,bk='jh',S=null,lastQ='';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ps-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ps-'+k,JSON.stringify(v))}catch(e){}}};
@@ -558,7 +574,7 @@ function verseList(p){const q=[];segs(p).forEach(([ch,f,to])=>{for(let v=f;v<=to
 function mins(p){let w=0;verseList(p).forEach(([,t])=>w+=t.split(/\s+/).length);return Math.max(2,Math.round(w/110))+3}
 const ref=p=>{if(bk==='ps'&&p.toCh)return `Psalmid ${p.ch}–${p.toCh}`;if(!p.toCh)return `${chLab(p.ch)}:${p.from}–${p.to}`;const a=chB(p.ch),b=chB(p.toCh);return a&&b&&a[0]!==b[0]?`${chLab(p.ch)}:${p.from} – ${chLab(p.toCh)}:${p.to}`:`${chLab(p.ch)}:${p.from}–${chNum(p.toCh)}:${p.to}`};
 function weekRow(){const ds=doneDates(),t=today(),L='ETKNRLP';return `<div class="wk" aria-label="Selle nädala lugemised">${weekDays().map((d,i)=>`<span class="${ds.includes(d)?'ok':''}${d===t?' now':''}" title="${d}">${L[i]}<i></i></span>`).join('')}</div>`}
-function weekText(){const ds=doneDates(),n=weekDays().filter(d=>ds.includes(d)).length,s=streak();return `${n} päeva sel nädalal, eesmärk 7${s>1?` · ${s} päeva järjest`:''}`}
+function weekText(){const ds=doneDates(),n=weekDays().filter(d=>ds.includes(d)).length,s=streak();return `${n===1?'1 päev':n+' päeva'} sel nädalal, eesmärk 7${s>1?` · ${s} päeva järjest`:''}`}
 /* päevapildid: pildid.js laeb taustal; seni näitame salvestatud tänast pilti või tühja kohta */
 const picHit=(day,k)=>{const c=store.get('pic',null);return c&&c.k===k&&c.d===day?c:null};
 const ill=(day,k=bk)=>{if(window.ILP){const [d,b]=picOf(day,k);return ILP.svg(d,b)}const c=picHit(day,k);return c?c.s:'<div class="ilph" aria-hidden="true"></div>'};
@@ -568,8 +584,6 @@ function keepPic(day,k=bk){if(window.ILP&&!picHit(day,k))store.set('pic',{k,d:da
 function font(){const L=[16,18,20,22,24],c=store.get('fs',18),n=L[(L.indexOf(c)+1)%L.length]||18;store.set('fs',n);document.documentElement.style.setProperty('--fs',n+'px')}
 function bar(h){$('#barslot').innerHTML=h?`<div class="bar"><div class="wrap">${h}</div></div>`:''}
 function setBody(sess,rdg){endTip();document.body.classList.toggle('sess',!!sess);document.body.classList.toggle('rdg',!!rdg)}
-function bookChips(){return `<div class="chip2" role="group" aria-label="Vali raamat">${PK.map(k=>[k,BOOKS[k]]).map(([k,b])=>`<button data-bk="${k}" aria-pressed="${k===bk}">${esc(b.short)}</button>`).join('')}</div>`}
-function wireChips(){$$('.chip2 button').forEach(b=>b.onclick=()=>{if(b.dataset.bk!==bk)load(b.dataset.bk,view)});$('.chip2 [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
 
 /* ---- Täna: ainult tänane päev ja lühike pooleliolevate kavade loend. Kavad, Loe ja Otsi on alaribal, päevik Kavade all (Peep, 25.12.2026) ---- */
 const HMO=3;
@@ -587,7 +601,7 @@ function renderHome(){setBody();bar('');
  ${first?`<p class="ln">Mõni minut päevas: taust, lõik, üks küsimus ja palve. Võid ka lihtsalt Piiblit lugeda.</p>`:m?`<p class="ln">${esc(m[2])}<cite>${esc(m[1])}</cite></p>`:''}
  ${fin?`<p class="dn"><i>✓</i>${esc(B().name)} ${plan.length} päevaga on läbitud.</p>`:todayDone?`<p class="dn"><i>✓</i>Tänane päev on tehtud.</p>`:''}
  <div class="cap2"><button id="go">${lab}</button>${canListen(bk,p.day)?`<button id="lis" aria-label="Kuula lõiku, ${lisMin(p)} min">${IC.play}${lisMin(p)} min</button>`:''}</div>
- ${first?'':`<div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div>`}</div>
+ ${first?'':`<div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div><p class="wkt" aria-hidden="true">${(n=>n?`${n===1?'1 päev':n+' päeva'} sel nädalal`:'Sel nädalal veel lugemata')(wk.filter(d=>ds.includes(d)).length)}</p>`}</div>
  ${psRida()}
  ${others.length?`<section class="hmo hos${HO.kavad?' on':''}">${hoH('kavad',`<span class="n">Pooleli kavad</span><small>${others.length}</small>`)}<div id="ho-kavad"${HO.kavad?'':' hidden'}><ul>${others.slice(0,HMO).map(k=>{const m=Object.keys(doneOf(k)).length;return `<li><button class="hmr" data-bk="${k}"><b>${esc(BOOKS[k].name)}</b><small>${m}/${DAYS(k)}<span class="sr"> päeva tehtud</span></small><span class="pb"><i style="width:${Math.round(m/DAYS(k)*100)}%"></i></span></button></li>`}).join('')}</ul>${others.length>HMO?`<button class="hma" id="hma">Kõik pooleli kavad (${others.length})</button>`:''}</div></section>`:''}
  ${a2hRow()}<div class="ftr">Tõlkest${infB('tolge','Tõlke kohta')}</div>${infT('tolge','Uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.')}</div></div>`;
@@ -625,29 +639,29 @@ function renderSess(){const p=S.p,st=S.step,d=done(),isDone=!!d[p.day];setBody(t
  if(st===1)c=`<p class="stp"><b>Loe või kuula</b>${infB('lugu','Salmide kohta')}</p>${infT('lugu',`${segs(p).some(([c])=>noteVerses(c).size)?'Allajoonitud salmil on tõlkemärkus. ':''}Puuduta salmi, et seda jagada või märkust näha.`)}<div class="text">${segs(p).map(([c,f,t])=>passage(c,f,t)).join('')}</div>`;
  if(st===2){const m=store.get('mode','w'),ak=B().pre+'ans-'+p.day;c=`<p class="stp"><b>Mõtle</b></p><p class="q">${esc(p.question)}</p>${p.step?`<p class="tee"><b>Tee:</b> ${esc(p.step)}</p>`:''}
   <div class="chips" role="group" aria-label="Kuidas mõtled">${[['w','Kirjutan'],['s','Ütlen valjult'],['t','Ainult mõtlen']].map(([k,t])=>`<button data-m="${k}" aria-pressed="${k===m}">${t}</button>`).join('')}</div>
-  ${m==='w'?`<textarea id="ans" aria-label="Sinu mõtted" placeholder="Paar rida on täiesti piisav."></textarea><p class="priv">${IC.lock}Jääb ainult sinu seadmesse, sinu päevikusse.</p>`:`<p class="calm">${m==='s'?'Ütle oma vastus valjult, Jumalale või iseendale. Võta aega, siis mine edasi.':'Jää hetkeks küsimuse juurde. Pole vaja midagi kirja panna.'}</p>`}`}
+  ${m==='w'?`<textarea id="ans" aria-label="Sinu mõtted" placeholder="Paar rida on täiesti piisav."></textarea><p class="priv">${IC.lock}<span>Jääb ainult sinu seadmesse, <button class="tx" id="pvl">sinu päevikusse</button>.</span></p>`:`<p class="calm">${m==='s'?'Ütle oma vastus valjult, Jumalale või iseendale. Võta aega, siis mine edasi.':'Jää hetkeks küsimuse juurde. Pole vaja midagi kirja panna.'}</p>`}`}
  if(st===3)c=`<p class="stp"><b>Palve</b></p><p class="pr prc">${esc(p.prayer)}</p>${isDone?`<p class="dn" style="margin-top:24px"><i>✓</i>See päev on juba tehtud.</p>`:''}`;
  $('#main').innerHTML=`<div class="wrap"><div class="seg4" aria-label="Samm ${st+1} / 4">${STEPS.map((t,i)=>`<i class="${i<st?'ok':i===st?'now':''}" title="${t}"></i>`).join('')}</div>
  <div class="sh"><button class="icb" id="sx" aria-label="Sulge päev">${IC.x}</button><b>${esc(p.title)}</b><button class="icb" id="aa" aria-label="Muuda teksti suurust">Aa</button></div>${c}</div>`;
  const lab=[`Loe lõiku`,`Edasi: mõtle`,`Edasi: palve`,isDone?'Valmis':'Lõpeta päev'][st];
  bar(st===1?`<div class="nav"><button class="rnd" id="bk" aria-label="Eelmine samm">${IC.back}</button>${playerHtml()}<button class="rnd fw" id="fw" aria-label="${lab}" title="${lab}">${IC.chev}</button></div>`:`<div class="nav"><button class="rnd" id="bk" aria-label="Eelmine samm" ${st?'':'disabled'}>${IC.back}</button><button class="pill" id="fw">${lab}</button></div>`);
  if(st===1){wirePlayer();startTip()}
- $('#sx').onclick=()=>{stopA();S=null;go('today')};$('#aa').onclick=font;
+ $('#sx').onclick=()=>{stopA();koju()};$('#aa').onclick=font;
  $('#bk').onclick=()=>stepTo(st-1);
- $('#fw').onclick=()=>{if(st<3)return stepTo(st+1);if(isDone){S=null;return go('today')}finish()};
- if(st===2){$$('.chips button').forEach(b=>b.onclick=()=>{store.set('mode',b.dataset.m);render()});const a=$('#ans');if(a){const ak=B().pre+'ans-'+p.day;a.value=store.get(ak,'');a.oninput=()=>store.set(ak,a.value)}}
+ $('#fw').onclick=()=>{if(st<3)return stepTo(st+1);if(isDone)return koju();finish()};
+ if(st===2){$$('.chips button').forEach(b=>b.onclick=()=>{store.set('mode',b.dataset.m);render()});const a=$('#ans');if(a){const ak=B().pre+'ans-'+p.day;a.value=store.get(ak,'');a.oninput=()=>store.set(ak,a.value);$('#pvl').onclick=()=>go('notes')}}
  if(st===1&&A.on)mark()}
-function finish(){const p=S.p,dd=done();dd[p.day]=today();store.set(B().pre+'done',dd);const ds=doneDates();if(!ds.includes(today())){ds.push(today());store.set('dates',ds)}if(!allDone()){const nx=nextDay();keepPic(nx.day);if(!nx.context)omaDay(B().own,nx).catch(()=>{})}stepTo(4)}
+function finish(){seaKava(bk);const p=S.p,dd=done();dd[p.day]=today();store.set(B().pre+'done',dd);const ds=doneDates();if(!ds.includes(today())){ds.push(today());store.set('dates',ds)}if(!allDone()){const nx=nextDay();keepPic(nx.day);if(!nx.context)omaDay(B().own,nx).catch(()=>{})}stepTo(4)}
 function renderFin(){const p=S.p,n=Object.keys(done()).length,nx=allDone()?null:nextDay();setBody(true);
  $('#main').innerHTML=`<div class="wrap"><div class="sh" style="padding-top:max(14px,env(safe-area-inset-top,0px))"><button class="icb" id="sx" aria-label="Sulge">${IC.x}</button><b></b><span style="width:44px"></span></div>
  <div class="fin"><small>${esc(B().short)}</small><div class="n">${n}<span> / ${plan.length}</span></div><h2>Päev ${p.day} tehtud</h2>${weekRow()}<p class="wkp">${weekText()}</p>
  <ul class="rows">${nx?`<li class="psec"><button class="per" id="nx">${imH(bk,nx.day)}<span class="n"><b>Järgmine: ${esc(nx.title)}</b><small>${ref(nx)} · umbes ${mins(nx)} min</small></span>${IC.chev}</button></li>`:`<li><button class="rowb" id="pick"><div>Kava on läbi<small>Vali järgmine raamat</small></div>${IC.chev}</button></li>`}</ul></div></div>`;
- bar(`<div class="nav"><button class="pill" id="home">Avalehele</button></div>`);
+ bar(`<div class="nav"><button class="pill" id="home">Täna</button></div>`);
  const close=()=>{S=null;go('today')};$('#sx').onclick=close;$('#home').onclick=close;
  const x=$('#nx');if(x)x.onclick=()=>startSess(nx,0);const pk=$('#pick');if(pk)pk.onclick=()=>{S=null;go('plan')}}
 
 /* ---- Kuulamine: salvestatud (TartuNLP hääl „Mari“) helina, varuks seadme hääl ---- */
-let HELI=null,heliViga=false;fetch('heli.json').then(r=>r.ok?r.json():null).then(j=>{HELI=j;refreshPlayer();homeAgain();if(view==='kuula'&&!S)renderKuula()}).catch(()=>{heliViga=true;if(view==='kuula'&&!S)renderKuula()});
+let HELI=null,heliViga=false;fetch('heli.json').then(r=>r.ok?r.json():null).then(j=>{HELI=j;refreshPlayer();homeAgain();const u=$('#rku');if(u&&kHas(bk)){u.hidden=false;kPtk(bk).catch(()=>{})}if(view==='kuula'&&!S)renderKuula()}).catch(()=>{heliViga=true;if(view==='kuula'&&!S)renderKuula()});
 /* kuulata saab, kui päeval on salvestus või seadmes on eesti hääl; muidu peidame nupu */
 function canListen(k,day){return !!(HELI&&HELI[k]&&HELI[k][day])||!!voice()}
 /* kuulamisnupul on lõigu enda pikkus, mitte kogu päeva aeg */
@@ -662,7 +676,7 @@ function playerHtml(){if(!canListen(bk,S.p.day))return `<div class="player none"
  const who=t?'Kuulan':et?esc(et.name.replace(/\s*\(.*\)/,'')):'Seadme hääl';
  const cur=t&&auSrc===src()?au.currentTime:0,pc=t?Math.min(100,cur/t.dur*100):q.length?k/q.length*100:0;
  return `<div class="player"><button class="pc" id="pp" aria-label="${A.on?'Peata':'Kuula'}">${A.on?IC.pause:IC.play}</button>
- <div class="inf"><b><span id="pv">Salm ${q[k]?.[0]??''}</span><span class="who"> · ${who}</span></b><span id="tt">${t?`${mmss(cur)} / ${mmss(t.dur)}`:`${q.length} salmi`}</span></div>
+ <div class="inf"><b><span id="pv">Salm ${q[k]?.[0]??''}</span>${A.on?`<span class="who"> · ${who}</span>`:''}</b><span id="tt">${t?`${mmss(cur)} / ${mmss(t.dur)}`:`${q.length} salmi`}</span></div>
  <button class="sk" id="pb" aria-label="Eelmine salm">${IC.prev}</button><button class="sk" id="nb" aria-label="Järgmine salm">${IC.next}</button><button class="rate" id="rt" aria-label="Kiirus">${A.rate}×</button><i class="pg" id="pgl" style="width:${pc}%"></i></div>`}
 function wirePlayer(){if(!$('#pp'))return;$('#pp').onclick=()=>A.on?stopA(true):play();$('#pb').onclick=()=>jump(-1);$('#nb').onclick=()=>jump(1);
  $('#rt').onclick=()=>{const R=[1,1.25,.85];A.rate=R[(R.indexOf(A.rate)+1)%R.length];au.playbackRate=A.rate;if(A.on&&!tim())play();else refreshPlayer()}}
@@ -719,7 +733,7 @@ function showNote(el,cx){endTip();store.set('vihje',1);closePop();const ch=/^\d+
  pop.style.left=L+scrollX+'px';pop.style.width=W+'px';pop.style.top=near.bottom+scrollY+12+'px';
  pop.style.setProperty('--ax',Math.max(18,Math.min(W-30,(cx??near.left+20)-L-6))+'px');
  $('#px').onclick=closePop;$('#px').focus({preventScroll:true});
- const pr=pop.getBoundingClientRect(),bt=($('.bar')?.getBoundingClientRect().top)||innerHeight-frTop();
+ const pr=pop.getBoundingClientRect(),bt=($('.bar')||$('.tabs')).getBoundingClientRect().top;
  if(pr.bottom>bt-12)scrollBy({top:Math.min(pr.bottom-bt+24,near.top-90),behavior:'smooth'})}
 document.addEventListener('click',e=>{const s=e.target.closest('.text .v');if(s&&!String(getSelection()||'').trim()){window._cy=e.clientY;showNote(s,e.clientX);e.stopPropagation();return}if(pop&&!e.target.closest('.pop'))closePop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.shv')){$('.shv').remove();return}if(e.key==='Escape'&&pop){closePop();return}
@@ -781,34 +795,37 @@ function dayGrid(d,cur){const bs=plan.map(p=>`<button class="${d[p.day]?'ok':cur
  const gs=[];for(let i=0;i<bs.length;i+=DGN)gs.push(`<div class="grid">${bs.slice(i,i+DGN).join('')}</div>`);
  return `<div class="dgw"><button class="icb" id="dgp" aria-label="Varasemad päevad">${IC.chev}</button><div class="dgs" id="dgs" role="group" aria-label="Kava päevad">${gs.join('')}</div><button class="icb" id="dgn" aria-label="Järgmised päevad">${IC.chev}</button></div>`}
 /* teised pooleliolevad kavad, viimati loetu ees */
-const pooleli=()=>{const v=k=>Object.values(doneOf(k)).map(String).sort().pop()||'';return PK.filter(k=>{const m=Object.keys(doneOf(k)).length;return k!==bk&&m&&m<DAYS(k)}).sort((a,b)=>v(b).localeCompare(v(a)))};
+const pooleli=(peale=bk)=>{const v=k=>Object.values(doneOf(k)).map(String).sort().pop()||'';return PK.filter(k=>{const m=Object.keys(doneOf(k)).length;return k!==peale&&m&&m<DAYS(k)}).sort((a,b)=>v(b).localeCompare(v(a)))};
 function wireDays(cur){const w=$('#dgs');if(!w)return;const gs=[...w.children],n=gs.length,x=i=>gs[i].offsetLeft-gs[0].offsetLeft;let at=-1;
  const upd=()=>{const l=w.scrollLeft,i=l>=w.scrollWidth-w.clientWidth-2?n-1:gs.reduce((a,_,j)=>Math.abs(x(j)-l)<Math.abs(x(a)-l)?j:a,0);if(i===at)return;at=i;$('#dgp').disabled=!i;$('#dgn').disabled=i===n-1};
  const mine=i=>w.scrollTo({left:x(i),behavior:'smooth'});
  $('#dgp').onclick=()=>mine(Math.max(0,at-1));$('#dgn').onclick=()=>mine(Math.min(n-1,at+1));
  w.scrollLeft=x(cur?Math.floor(plan.indexOf(cur)/DGN):0);upd();w.addEventListener('scroll',upd,{passive:true})}
 function renderPlan(){setBody();bar('');const d=done(),n=plan.filter(p=>d[p.day]).length,cur=allDone()?null:nextDay();
- const ks=[bk,...pooleli()];
- $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Kavad</h1>${infB('kava','Kuidas kavad töötavad')}</div>${infT('kava','Kavad on 4 kuni 48 päeva pikad ja igal kaval on oma edenemine. Päeva number näitab, kus sa kavas oled, mitte kalendripäeva. Vahele jäänud päev ei liiguta numbrit edasi.')}
- <ul class="plans">${ks.map(k=>{const b=BOOKS[k];
-  if(k!==bk){const m=Object.keys(doneOf(k)).length;return `<li><button class="prow" data-bk="${k}"><span class="pt"><b>${esc(b.name)}</b><small>${m}/${DAYS(k)} tehtud</small></span><span class="pb"><i style="width:${Math.round(Math.min(m,DAYS(k))/DAYS(k)*100)}%"></i></span>${IC.chev}</button></li>`}
-  return `<li class="pact"><div class="pach"><div class="pt"><b>${esc(b.name)}${subT(bk)}</b><small>${n}/${plan.length} tehtud${cur?'':' · läbitud'}</small></div>${cur?`<button class="pill" id="cont" aria-label="${n?'Jätka':'Alusta'}: päev ${cur.day}">${n?'Jätka':'Alusta'}</button>`:''}</div>
-  ${abiT(k)}${algT(k)}${dayGrid(d,cur)}
-  <p class="sel2" id="sel2">${cur?`Päev ${cur.day}: ${esc(cur.title)} · ${ref(cur)}`:`Kõik ${plan.length} päeva on tehtud. Vali allpool järgmine kava.`}</p>
-  ${b.own?omaCard(b.own):''}</li>`}).join('')}</ul>
- <div class="psecs"><div id="omas" hidden></div>${PSEC.map(([id,t,gs,im])=>{const ks=gs.flatMap(g=>g[1]),go=ks.filter(k=>{const m=Object.keys(doneOf(k)).length;return m&&m<DAYS(k)}).length,on=popn===id;
-  return secHtml(id,t,im,gs.map(([g,k])=>g?`<h3>${g}</h3><div class="ptls">${k.map(planTile).join('')}</div>`:k.map(planRow).join('')).join(''),on,go?`${go} pooleli`:'')}).join('')}</div>
- <div class="pnt"><button class="rowb" id="mynotes"><div>Minu päevik ja varukoopia</div>${IC.chev}</button>${infB('notes','Mis on Minu päevik ja varukoopia')}</div>${infT('notes','Siin on sinu mõtted koos kirjakohtadega ja salmid, mille oled märkinud. Samas saad oma edenemise varukoopiana salvestada ja teises seadmes taastada.')}</div>`;
- const os=$('#omas');if(OMA.length||OLEK.koosta){os.outerHTML=secHtml('oma','Minu kavad',OMA.length?[omaKey(OMA[0]),1]:['lk',10],omaBody(),popn==='oma')}else os.remove();
+ const a=algne(),pool=k=>{const m=Object.keys(doneOf(k)).length;return m&&m<DAYS(k)},ks=[...(pool(a)?[a]:[]),...pooleli(a)];
+ /* pooleli kavad on lühikesed read, puudutus avab ühe neist samas kohas. Kava, mida pole alustatud (või on läbi), on eraldi kaardina kõige üleval */
+ const on=ks.includes(bk)&&lahti===bk,eraldi=!ks.includes(bk);
+ const sisu=()=>`${abiT(bk)}${n?'':algT(bk)}${dayGrid(d,cur)}
+  <div class="pjt"><p class="sel2" id="sel2">${cur?`Päev ${cur.day}: ${esc(cur.title)}<small>${ref(cur)}</small>`:`Kõik ${plan.length} päeva on tehtud.`}</p>${cur?`<button class="pill" id="cont" aria-label="${n?'Jätka':'Alusta'}: päev ${cur.day}">${n?'Jätka':'Alusta'}</button>`:''}</div>
+  ${cur&&a!==bk&&pool(a)?`<p class="omn">Avalehel on praegu ${esc(BOOKS[a].name)}. See vahetub, kui vajutad „${n?'Jätka':'Alusta'}“.</p>`:''}${B().own?omaCard(B().own):''}`;
+ $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Kavad</h1><div class="r"><button class="tx" id="mynotes">Minu päevik</button>${infB('kava','Kuidas kavad töötavad')}</div></div>${infT('kava','Kavad on 4 kuni 48 päeva pikad ja igal kaval on oma edenemine. Päeva number näitab, kus sa kavas oled, mitte kalendripäeva. Vahele jäänud päev ei liiguta numbrit edasi.')}
+ ${eraldi?`<section class="pact"><div class="pt"><b>${esc(B().name)}${subT(bk)}</b><small>${n?`${n}/${plan.length} tehtud${cur?'':' · läbitud'}`:`${plan.length} päeva`}</small></div>${sisu()}</section>`:''}
+ ${ks.length?`<h2 class="rgh">Pooleli</h2><ul class="plans">${ks.map(k=>{const m=Object.keys(doneOf(k)).length,o=on&&k===bk;return `<li${o?' class="pact"':''}><button class="prow" data-bk="${k}" aria-expanded="${o}">${imH(k,Math.min(m+1,DAYS(k)))}<span class="pt"><b>${esc(BOOKS[k].name)}</b>${k===a?'<small>Avalehel</small>':''}</span><small>${m}/${DAYS(k)}<span class="sr"> päeva tehtud</span></small>${IC.chev}</button>${o?`<div class="pin">${sisu()}</div>`:''}</li>`}).join('')}</ul>`:''}
+ <h2 class="rgh">Kõik kavad</h2>
+ <div class="psecs"><div id="omas" hidden></div>${PSEC.map(([id,t,gs,im])=>{const ava=popn===id;
+  return secHtml(id,t,im,gs.map(([g,k])=>g?`<h3 class="rgh">${g}</h3><div class="rgd">${k.map(planTile).join('')}</div>`:k.map(planRow).join('')).join(''),ava)}).join('')}</div></div>`;
+ const os=$('#omas');if(OMA.length||OLEK.koosta){os.outerHTML=secHtml('oma','Minu kavad',['lk',10],omaBody(),popn==='oma',OLEK.koosta?'Loo endale sobiv lugemiskava':'')}else os.remove();
  wireOma();wireSecs(x=>popn=x);
- $$('.ptl,.per,.prow').forEach(b=>b.onclick=()=>{popn=null;load(b.dataset.bk,'plan')});
- wireDays(cur);$$('.grid button').forEach(b=>{const p=plan.find(x=>x.day==b.dataset.day);b.onclick=()=>startSess(p,0);b.onmouseenter=b.onfocus=()=>{$('#sel2').textContent=`Päev ${p.day}: ${p.title} · ${ref(p)}`}});
- const c=$('#cont');if(c)c.onclick=()=>startSess(cur,0);const mn=$('#mynotes');if(mn)mn.onclick=()=>go('notes')}
+ $$('.ptl,.per').forEach(b=>b.onclick=()=>{popn=null;lahti=b.dataset.bk;load(lahti,'plan')});
+ /* pooleli kava avaneb ja sulgub kohapeal */
+ $$('.prow').forEach(b=>b.onclick=()=>{const k=b.dataset.bk,kinni=lahti===k&&bk===k;lahti=kinni?null:k;load(kinni?algne():k,null,()=>{vaade=bk===algne()?null:bk;const y=scrollY;renderPlan();scrollTo(0,y);$(`.prow[data-bk="${k}"]`)?.focus({preventScroll:true})})});
+ wireDays(cur);$$('.grid button').forEach(b=>{const p=plan.find(x=>x.day==b.dataset.day);b.onclick=()=>startSess(p,0);b.onmouseenter=b.onfocus=()=>{$('#sel2').innerHTML=`Päev ${p.day}: ${esc(p.title)}<small>${ref(p)}</small>`}});
+ const c=$('#cont');if(c)c.onclick=()=>{seaKava(bk);startSess(cur,0)};$('#mynotes').onclick=()=>go('notes')}
 
 /* ---- Minu kavad: loomine, päevade kirjutamine, saatmine ----
  Serveriosa on kaustas server/. Kui seda või AI võtit pole (nt artefaktis), jääb loomine peitu. */
-const OLEK={koosta:false,tais:false,t:0};
-async function omaOlek(){if(Date.now()-OLEK.t<6e4)return;OLEK.t=Date.now();const enne=OLEK.koosta+'|'+OLEK.tais;try{const r=await fetch('/api/olek');if(!r.ok)throw 0;const x=await r.json();OLEK.koosta=x.koosta===true;OLEK.tais=x.tais===true}catch(e){OLEK.koosta=false}
+const OLEK={koosta:store.get('koosta',false)===true,tais:false,t:0};/* viimane teadaolev olek, et „Minu kavad“ oleks kohe näha ka aeglase ühendusega */
+async function omaOlek(){if(Date.now()-OLEK.t<6e4)return;OLEK.t=Date.now();const enne=OLEK.koosta+'|'+OLEK.tais;try{const r=await fetch('/api/olek');if(!r.ok)throw 0;const x=await r.json();OLEK.koosta=x.koosta===true;OLEK.tais=x.tais===true;store.set('koosta',OLEK.koosta)}catch(e){}
  if(enne!==OLEK.koosta+'|'+OLEK.tais&&view==='plan'&&!S){const y=scrollY;renderPlan();scrollTo(0,y)}}
 const VIGA={kuupiir:'Selle kuu kavad on täis. Uusi saab koostada järgmisel kuul.',paevapiir:'Tänane piir on täis. Proovi homme uuesti.',hoivatud:'AI on praegu hõivatud. Proovi mõne minuti pärast uuesti.',keeldus:'AI ei koostanud sellel teemal kava. Proovi kirjeldust teisiti sõnastada.',viited:'Sobivaid kirjakohti ei õnnestunud leida. Proovi kirjeldust teisiti sõnastada.',puudub:'Seda kava enam ei ole. Võib-olla lõpetas saatja jagamise.'};
 const vigaT=e=>VIGA[e]||'See ei õnnestunud. Kontrolli ühendust ja proovi uuesti.';
@@ -826,7 +843,7 @@ function wireOma(){omaOlek();const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=
  let kindel=false;on('omk',()=>{if(!kindel){kindel=true;$('#omk').textContent='Jah, kustuta jäädavalt';$('#omks').textContent='Kustuvad ka selle kava edenemine ja päevikumõtted.'+(p.jag&&p.jag.kustutus?' Saadetud link lakkab töötamast.':'');return}omaDel(p)})}
 function omaDel(p){const k=omaKey(p);if(p.jag&&p.jag.kustutus)api('jaga/'+p.jag.id,null,{method:'DELETE',headers:{'X-Kustutus':p.jag.kustutus}}).catch(()=>{});
  OMA.splice(OMA.indexOf(p),1);omaSave();try{Object.keys(localStorage).forEach(x=>{if(x.startsWith('ps-'+k+'-'))localStorage.removeItem(x)})}catch(e){}
- PK.splice(PK.indexOf(k),1);delete BOOKS[k];delete cache[k];omaMenu=false;bk='jh';popn=OMA.length?'oma':null;load('jh','plan')}
+ PK.splice(PK.indexOf(k),1);delete BOOKS[k];delete cache[k];omaMenu=false;if(kava===k)kava=null;if(vaade===k)vaade=null;bk='jh';popn=OMA.length?'oma':null;load(algne(),'plan')}
 /* pilt: kava päev, mille lõik sama kohta katab; allkiri ainult siis, kui selle salm on lõigu sees */
 async function omaPic(d){const [k,c]=chB(d.ch);let hea=null;
  for(const x of PK){const b=BOOKS[x];if(b.own||!(x===k||(b.books||[]).includes(k)))continue;let pl;try{pl=await planOf(x)}catch(e){continue}
@@ -852,7 +869,7 @@ function renderLoo(){setBody();bar('');const L=LOO,back=`<div class="hdr"><h1 cl
  $('#lom').onclick=()=>{const e=$('#loe');if(L.text.trim().length<3){e.textContent='Kirjuta enne paar sõna.';return t.focus()}if(!L.ok){e.textContent='Kava koostamiseks on vaja sinu luba kirjeldust kasutada.';return $('#lok').focus()}omaLoo()}}
 async function omaLoo(){const L=LOO,text=L.text.trim();L.busy=true;L.err='';renderLoo();scrollTo(0,0);
  try{const x=await api('kava',{text,days:L.days,luba:true}),p=await omaAdd({...x,text,abi:KRIIS.test(text)?1:0});LOO={text:'',days:7,ok:false,busy:false,err:''};omaDay(p,p.days[0]).catch(()=>{});
-  if(view==='loo'&&!S)load(omaKey(p),'plan');else if(view==='plan'&&!S)renderPlan()}
+  if(view==='loo'&&!S)load(omaKey(p),null,()=>{seaKava(bk);go('plan')});else if(view==='plan'&&!S)renderPlan()}
  catch(e){L.busy=false;L.err=vigaT(e);if(view==='loo'&&!S)renderLoo()}}
 const jagLink=id=>`https://piibel.tagahoov.ee/#kava-${id}`;
 function renderSaada(){const p=B().own;if(!p)return go('plan');setBody();bar('');const n=p.nimi||p.name,link=p.jag&&jagLink(p.jag.id),yks=p.days.filter(d=>!d.context).length;
@@ -873,12 +890,12 @@ function renderKutse(){if(!KUTSE)return go('plan');setBody();bar('');const {id,p
  $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">${p?esc(p.name):'Lugemiskava'}</h1>${err?`<p class="sub">${esc(err)}</p><button class="pill" id="kuo" style="margin-top:16px">Vaata Sela kavasid</button>`:!p?'<div role="status"><div class="wait"><i></i></div><p class="sub">Avan sulle saadetud kava</p></div>':`<p class="sub">Sulle saadeti lugemiskava, ${p.days.length} päeva. Iga päev on lõik Piiblist, mõte, küsimus ja palve. Kontot ei ole vaja.</p>
  <button class="pill w100" id="kul" style="margin-top:18px">${mul?'Ava kava':'Lisa minu kavadesse'}</button><p class="omn">Kava koostas AI, keegi ei ole seda üle vaadanud. Sinu edenemist ja päevikut saatja ei näe.</p>${p.raske?abiU():''}
  <ul class="kpv">${p.days.map(d=>`<li>${d.day}. ${esc(d.title)}<small>${esc(chLab(d.ch))}:${d.from}–${d.to}</small></li>`).join('')}</ul>`}</div>`;
- const o=$('#kuo');if(o)o.onclick=()=>go('plan');const l=$('#kul');if(l)l.onclick=async()=>{l.disabled=true;const q=mul||await omaAdd(p);load(omaKey(q),'plan')}}
+ const o=$('#kuo');if(o)o.onclick=()=>go('plan');const l=$('#kul');if(l)l.onclick=async()=>{l.disabled=true;const q=mul||await omaAdd(p);load(omaKey(q),null,()=>{seaKava(bk);go('plan')})}}
 
 /* ---- Loe ---- */
 /* Loe avaleht: Uue Testamendi raamatud on näha, teised osad on valiku taga, ükski raamat pole ette valitud ega avatud. Pooleli peatükk on ainult nupuna; v:1 = lugeja valitud koht (vanem kirje võis tekkida ka valimata) */
 function renderValik(){loadEnne();setBody();bar('');const r=store.get('read',null),b=r&&BOOKS[r.k],jatka=b&&!b.books&&r.c>=1&&r.c<=b.n&&(r.v||r.c>1);
- $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Loe</h1>${jatka?`<button class="pill o w100" id="jatka" style="margin-top:18px">Jätka: ${esc(b.gen)} ${r.c}</button>`:''}<div id="rval"></div></div>`;
+ $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Loe</h1>${jatka?`<button class="pill w100" id="jatka" style="margin-top:18px">Jätka: ${esc(b.gen)} ${r.c}</button>`:''}<div id="rval"></div></div>`;
  wireGrid($('#rval'),'ut',jatka?r:null,open);const j=$('#jatka');if(j)j.onclick=()=>go('read')}
 /* ---- „Enne lugemist“: sissejuhatus raamatu 1. peatüki ees ----
  enne.json: raamat -> {l: üks lause, t: lõigud, a: [[ptk, salm, viimane salm, viide, miks]], r: raske koht, q: [tsitaat, viide], m: lugemisaeg}.
@@ -892,17 +909,18 @@ function enneT(k,kinni){const e=ENNE&&ENNE[k];if(!e)return '';const g=BOOKS[k].g
  ${e.r?`<h3>Raske koht</h3><p>${esc(e.r)}</p>`:''}<blockquote>${esc(e.q[0]).replace(/\n/g,'<br>')}<small>${esc(g)} ${esc(e.q[1])}</small></blockquote></div>`}
 function wireEnne(k){const b=$('#enb');if(!b)return;b.onclick=()=>{const on=b.getAttribute('aria-expanded')!=='true',s=store.get('enne',{});b.setAttribute('aria-expanded',on);$('#ent').hidden=!on;s[k]=on?0:1;store.set('enne',s)};
  $$('#ent [data-a]').forEach(x=>x.onclick=()=>{const [c,v,w]=ENNE[k].a[x.dataset.a];open(k,c,v,w)})}
-function renderRead(vs){store.set('read',{k:bk,c:chap,v:1});setBody();bar('');const has=Object.keys(book).map(Number),nn=notesFor(chap).length;
- $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Loe</h1><button class="icb" id="aa" aria-label="Muuda teksti suurust">Aa</button></div>
- <div class="psec bkc"><button class="psh" id="bkp" aria-expanded="false" aria-controls="bkl" aria-label="${esc(B().name)}, vaheta raamatut">${imH(coverOf(bk))}<span class="t">${B().name}</span>${IC.chev}</button></div><div id="bkl" hidden></div><div id="rdb"><div class="chs" role="group" aria-label="Peatükk">${Array.from({length:B().n},(_,i)=>i+1).map(n=>`<button aria-pressed="${n===chap}" ${has.includes(n)?'':'disabled'} data-ch="${n}" aria-label="Peatükk ${n}">${n}</button>`).join('')}</div>
+function renderRead(vs){store.set('read',{k:bk,c:chap,v:1});setBody();bar('');const has=Object.keys(book).map(Number),nn=notesFor(chap).length,lab=bk==='ps'?`Psalm ${chap}`:`${B().gen.replace(/^(\d\.) /,'$1\u00a0')} ${chap}`;
+ $('#main').innerHTML=`<div class="wrap top"><div class="hdr rdh"><h1 class="ttl${lab.length>14?' pikk':''}"><button id="bkp" aria-expanded="false" aria-controls="bkl"><span>${esc(lab)}</span><span class="sr">, vaheta raamatut või peatükki</span>${IC.chev}</button></h1><div class="r"><button class="pill o" id="rku" aria-label="Kuula seda peatükki"${kHas(bk)?'':' hidden'}>${IC.play}Kuula</button><button class="icb" id="aa" aria-label="Muuda teksti suurust">Aa</button></div></div>
+ <div id="bkl" hidden></div><div id="rdb">
  ${chap===1?`<section class="enne" id="enne" aria-label="Enne lugemist">${enneT(bk,vs)}</section>`:''}
- <div class="rdk"><span>${bk==='ps'?'Psalm':'Peatükk'} ${chap}</span><span class="r">${nn?`${nn} ${nn===1?'tõlkemärkus':'tõlkemärkust'}`:''}${infB('salm','Salmide kohta')}</span></div>${infT('salm',`${nn?'Allajoonitud salmil on tõlkemärkus. ':''}Puuduta salmi, et ${nn?'näha märkust või ':''}jagada seda pildina.`)}
+ <div class="rdk"><span>${nn?`${nn} ${nn===1?'tõlkemärkus':'tõlkemärkust'}`:'Salmide kohta'}</span>${infB('salm','Salmide kohta')}</div>${infT('salm',`${nn?'Allajoonitud salmil on tõlkemärkus. ':''}Puuduta salmi, et ${nn?'näha märkust või ':''}jagada seda pildina.`)}
  <div class="text">${passage(chap,1,200)}</div>
  <div class="pn"><button class="pill o" id="pv" ${chap>1?'':'disabled'}>← ${chap>1?chap-1:''}</button><button class="pill o" id="nxc" ${chap<B().n&&has.includes(chap+1)?'':'disabled'}>${chap<B().n?chap+1:''} →</button></div></div></div>`;
  if(chap===1){if(ENNE)wireEnne(bk);else{const k=bk;loadEnne().then(()=>{const e=$('#enne');if(e&&bk===k&&!e.innerHTML){e.innerHTML=enneT(k,vs||scrollY>40);wireEnne(k)}})}}
- startTip();const pick=o=>{$('#bkl').hidden=!o;$('#rdb').hidden=o;$('#bkp').setAttribute('aria-expanded',o)};$('#bkp').onclick=()=>pick($('#bkl').hidden);wireGrid($('#bkl'),osaOf(bk),{k:bk,c:chap},(k,c)=>k===bk&&c===chap?pick(false):open(k,c));$('#aa').onclick=font;const set=c=>{chap=c;renderRead();scrollTo(0,0);sync()};
- $$('.chs button').forEach(b=>b.onclick=()=>set(+b.dataset.ch));$('#pv').onclick=()=>set(chap-1);$('#nxc').onclick=()=>set(chap+1);
- $('.chs [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});
+ startTip();const pick=o=>{$('#bkl').hidden=!o;$('#rdb').hidden=o;$('#bkp').setAttribute('aria-expanded',o);if(o)gridKoht($('#bkl'))};$('#bkp').onclick=()=>pick($('#bkl').hidden);wireGrid($('#bkl'),osaOf(bk),{k:bk,c:chap},(k,c)=>k===bk&&c===chap?pick(false):open(k,c),undefined,bk);$('#aa').onclick=font;const set=c=>{chap=c;renderRead();scrollTo(0,0);sync()};
+ /* heli koht laetakse ette, et iPhone lubaks mängida kohe vajutusega */
+ if(kHas(bk))kPtk(bk).catch(()=>{});$('#rku').onclick=()=>{kOpen(bk,chap,true,K&&K.k===bk&&K.c===chap?K.v:1);go('kuula')};
+ $('#pv').onclick=()=>set(chap-1);$('#nxc').onclick=()=>set(chap+1);
  if(vs){const [a,b]=Array.isArray(vs)?vs:[vs,vs],els=[];for(let i=a;i<=Math.min(b,a+300);i++){const el=document.getElementById(`v${chap}-${i}`);if(el)els.push(el)}
   if(els.length){els.forEach(x=>x.classList.add('flash'));if(els.length>2){els[0].scrollIntoView({block:'start'});scrollBy(0,-90)}else els[0].scrollIntoView({block:'center'});setTimeout(()=>els.forEach(x=>x.classList.remove('flash')),els.length>1?4000:2400)}}}
 
@@ -971,7 +989,7 @@ function renderKuula(){setBody();bar('');
  const uAva=o=>{$('#kul').hidden=!o;$('#kut').setAttribute('aria-expanded',o);if(o)$('#kul').scrollIntoView({block:'center'})};$('#kut').onclick=()=>uAva($('#kul').hidden);
  $$('#kul button').forEach(b=>b.onclick=()=>{const x=b.dataset.u;kErr='';uSea(x==='p'?x:+x);uAva(false);$('#kut').focus({preventScroll:true})});
  /* valik avaneb mängija asemel; heli mängib seni edasi */
- const vali=o=>{$('#kbl').hidden=!o;$('#kpl').hidden=o;$('#kbp').setAttribute('aria-expanded',o);if(o)wireGrid($('#kbl'),osaOf(K.k),{k:K.k,c:K.c},(k,c)=>{vali(false);scrollTo(0,0);$('#kbp').focus({preventScroll:true});if(k!==K.k||c!==K.c)kOpen(k,c,!kau.paused)},kHas)};
+ const vali=o=>{$('#kbl').hidden=!o;$('#kpl').hidden=o;$('#kbp').setAttribute('aria-expanded',o);if(o)wireGrid($('#kbl'),osaOf(K.k),{k:K.k,c:K.c},(k,c)=>{vali(false);scrollTo(0,0);$('#kbp').focus({preventScroll:true});if(k!==K.k||c!==K.c)kOpen(k,c,!kau.paused)},kHas,K.k),gridKoht($('#kbl'))};
  $('#kbp').onclick=()=>vali($('#kbl').hidden);
  $('#kpp').onclick=()=>{if(!kau.paused)return kau.pause();if(!kSegs().length)return kOpen(K.k,K.c,true,K.v);kPlay()};
  const samm=d=>()=>{const n=kNxt(d);if(n)kOpen(n[0],n[1],!kau.paused)};$('#kpv').onclick=samm(-1);$('#knx').onclick=samm(1);
@@ -992,8 +1010,13 @@ function kUpd(){if(view!=='kuula'||S||!K)return;if(!$('#kpp'))return renderKuula
 function renderFind(){setBody();bar('');loadIdx().catch(()=>{});
  $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Otsi</h1>
  <label class="search">${IC.srch}<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Sõna või viide, nt Jh 3:16–18" aria-label="Otsi salmi või sõna" value="${esc(lastQ)}"></label>
- <p class="sel2" id="st"></p><div class="res" id="res"></div><button class="pill o" id="more" style="width:100%;margin:20px 0" hidden>Näita rohkem</button></div>`;
- const q=$('#q');let t=null;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>search(q.value),220)};if(lastQ)search(lastQ)}
+ <div id="ots"></div><p class="sel2" id="st"></p><div class="res" id="res"></div><button class="pill o" id="more" style="width:100%;margin:20px 0" hidden>Näita rohkem</button></div>`;
+ const q=$('#q');let t=null;otsiTyhi();q.oninput=()=>{clearTimeout(t);otsiTyhi();t=setTimeout(()=>search(q.value),220)};if(lastQ)search(lastQ)}
+/* tühi otsing: viimased otsingud (salvestuvad, kui lugeja avab vaste) ja näited */
+function otsiTyhi(){const x=$('#ots'),q=$('#q');x.hidden=q.value.trim().length>1;if(x.hidden)return;const L=store.get('otsingud',[]),nupud=(t,a)=>`<h2 class="lbl">${t}</h2><div class="chips" role="group" aria-label="${t}">${a.map(y=>`<button>${esc(y)}</button>`).join('')}</div>`;
+ x.innerHTML=(L.length?nupud('Viimati otsitud',L):'')+nupud('Proovi näiteks',['Jh 3:16','Ps 23','armastus','ära karda']);
+ x.querySelectorAll('button').forEach(b=>b.onclick=()=>{q.value=b.textContent;otsiTyhi();search(q.value)})}
+function otsiMeelde(){const s=lastQ.trim();if(s.length>1)store.set('otsingud',[s,...store.get('otsingud',[]).filter(x=>x!==s)].slice(0,5))}
 function open(k,ch,v,v2){const after=()=>{chap=ch;store.set('read',{k,c:ch});go('read',v?[v,v2||v]:null)};if(k===bk)after();else load(k,null,after)}
 /* otsinguindeks: üks fail otsing.txt (#raamat, @peatükk, "salm tekst"), tehakse tööriistaga tools/otsinguindeks.py */
 const SK=[...new Set([...GRP.flatMap(g=>g[1]),...Object.keys(BOOKS)])].filter(k=>!BOOKS[k].books);
@@ -1043,7 +1066,7 @@ function showRes(all){const res=$('#res');if(!res)return;const out=all.slice(0,l
  const runs=[],cnt={};out.forEach((r,i)=>{const l=runs[runs.length-1];if(l&&l.k===r.k)l.r.push([r,i]);else runs.push({k:r.k,r:[[r,i]]})});all.forEach(r=>cnt[r.k]=(cnt[r.k]||0)+1);
  const by=out.length>1&&runs.length===new Set(runs.map(x=>x.k)).size,btn=([r,i])=>`<button data-i="${i}">${by?`<span class="sr">${esc(BOOKS[r.k].name)} </span>${r.ch}:${r.v}`:esc(r.head)}${r.snip?`<small>${r.snip}</small>`:''}</button>`;
  res.innerHTML=!out.length?'':by?runs.map(x=>`<section class="rgr"><h3><b>${esc(BOOKS[x.k].ab)}</b><span>${esc(BOOKS[x.k].name)}${BOOKS[x.k].apo?' · apokrüüf':''}</span><small>${cnt[x.k]}</small></h3>${x.r.map(btn).join('')}</section>`).join(''):`<section class="rgr">${out.map((r,i)=>btn([r,i])).join('')}</section>`;
- $$('#res button').forEach(b=>{const r=out[b.dataset.i];b.onclick=()=>open(r.k,r.ch,r.v,r.v2)});
+ $$('#res button').forEach(b=>{const r=out[b.dataset.i];b.onclick=()=>{otsiMeelde();open(r.k,r.ch,r.v,r.v2)}});
  const m=$('#more');if(m){m.hidden=all.length<=lim;m.onclick=()=>{const n=lim;lim+=60;showRes(all);$$('#res button')[n]?.focus({preventScroll:true})}}}
 async function search(raw){if(raw!==lastS)lim=60;lastQ=lastS=raw;const s=raw.trim(),st=$('#st');if(!st)return;if(s.length<2){st.textContent='';showRes([]);return}
  const R=parseRef(s);
@@ -1157,23 +1180,27 @@ function wireBackup(){const say=t=>{const e=$('#bkst');if(e)e.textContent=t},f=$
 
 /* ---- navigeerimine ja laadimine ---- */
 function render(){if(S)return renderSess();({today:renderHome,plan:renderPlan,valik:renderValik,read:renderRead,kuula:renderKuula,find:renderFind,notes:renderNotes,loo:renderLoo,saada:renderSaada,kutse:renderKutse})[view]()}
-function go(v,arg){const sb=store.get('book',null);if((v==='today'||v==='plan')&&(!BOOKS[bk].plan||(sb&&sb!==bk&&BOOKS[sb]))){const k=sb&&BOOKS[sb]&&BOOKS[sb].plan?sb:'jh';if(k!==bk||!BOOKS[bk].plan)return load(k,v)}
+function go(v,arg){if(v==='today')vaade=null;if(v==='today'||v==='plan'){const k=v==='plan'&&vaade&&BOOKS[vaade]?vaade:algne();if(k!==bk)return load(k,v)}
  if(v==='read'&&!arg){const r=store.get('read',null);if(r&&BOOKS[r.k]&&!BOOKS[r.k].books&&r.c>=1&&r.c<=BOOKS[r.k].n){if(r.k!==bk)return load(r.k,null,()=>go('read'));chap=r.c}}
  if(v==='read'&&BOOKS[bk].books)return load(BOOKS[bk].books[0],'read');closePop();stopA();if(v!=='kuula')kPaus();S=null;view=v;$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(['loo','saada','kutse'].includes(v)?'plan':v==='read'?'valik':v)?'page':'false'));
  if(v==='read')renderRead(arg);else render();if(!arg)scrollTo(0,0);sync()}
-$$('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+$$('.tabs button').forEach(b=>b.onclick=()=>{vaade=lahti=null;go(b.dataset.v)});
 function get(k){const b=BOOKS[k];if(!cache[k])cache[k]=Promise.all([b.books?Promise.all(b.books.map(x=>get(x))).then(a=>{const o={};a.forEach(([d],i)=>Object.keys(d).forEach(c=>o[b.books[i]+'-'+c]=d[c]));return o}):fetch(b.data).then(r=>{if(!r.ok)throw 0;return r.json()}),(b.own?Promise.resolve(b.own.days):b.plan?fetch(b.plan).then(r=>{if(!r.ok)throw 0;return r.json()}):Promise.resolve([]))]).catch(e=>{delete cache[k];throw e});return cache[k]}
-function load(k,v,cb){get(k).then(([x,y])=>{bk=k;if(BOOKS[k].plan&&(v==='today'||v==='plan'))store.set('book',k);book=x;plan=y;chap=1;S=null;if(cb)cb();else go(v||'today')}).catch(()=>{$('#main').innerHTML='<div class="wrap top"><p>Andmete laadimine ebaõnnestus. Proovi lehte uuesti laadida.</p></div>'})}
+function load(k,v,cb){get(k).then(([x,y])=>{bk=k;if(v==='today')seaKava(k);else if(v==='plan')vaade=k===algne()?null:k;book=x;plan=y;chap=1;S=null;if(cb)cb();else go(v||'today')}).catch(()=>{$('#main').innerHTML='<div class="wrap top"><p>Andmete laadimine ebaõnnestus. Proovi lehte uuesti laadida.</p></div>'})}
 try{speechSynthesis.onvoiceschanged=()=>{refreshPlayer();homeAgain()}}catch(e){}
 document.documentElement.style.setProperty('--fs',store.get('fs',18)+'px');
 const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return new Date(y,Math.floor(n/31)-1,n%31+1)};
 const easterTime=()=>{const t=new Date(),e=easter(t.getFullYear()),d=(t-e)/864e5;return d>=-14&&d<=8};
 /* jõuluaeg: 24. detsember kuni 6. jaanuar */
 const joulTime=()=>{const t=new Date(),m=t.getMonth(),d=t.getDate();return m===11?d>=24:m===0&&d<=6};
-function algne(){const k=store.get('book',Object.keys(store.get('done',{})).length?'mk':easterTime()?'lih':joulTime()?'joul':'jh');return BOOKS[k]&&BOOKS[k].plan?k:'jh'}
+/* avalehe kava; vaade = kava, mida lugeja Kavade lehel ainult vaatab. Avalehe kava vahetub alles siis, kui ta selle alustab */
+let kava=null,vaade=null,lahti=null;/* lahti = pooleli kava, mis on Kavade lehel avatud */
+function seaKava(k){kava=k;vaade=null;store.set('book',k)}
+function koju(){const oma=bk===algne();S=null;if(!oma)vaade=bk;go(oma?'today':'plan')}
+function algne(){const k=kava||store.get('book',Object.keys(store.get('done',{})).length?'mk':easterTime()?'lih':joulTime()?'joul':'jh');return BOOKS[k]&&BOOKS[k].plan?k:'jh'}
 function fromHash(){const j=/^#kava-([a-z0-9]{12})$/.exec(location.hash||'');if(j){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(algne(),null,()=>avaKutse(j[1]));return true}
- /* kava otselink #kava-ema (vihikute QR-kood) */const q=/^#kava-([a-z0-9]+)$/i.exec(location.hash||''),qk=q&&q[1].toLowerCase();if(qk&&Object.hasOwn(BOOKS,qk)&&BOOKS[qk].plan&&!BOOKS[qk].own){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(qk,'plan');return true}
- /* kava päeva otselink #kava-joul-1 avab kohe selle päeva lugemise (jõulutervituse nupp) */const r=/^#kava-([a-z0-9]+)-(\d+)$/i.exec(location.hash||''),rk=r&&r[1].toLowerCase();if(rk&&Object.hasOwn(BOOKS,rk)&&BOOKS[rk].plan&&!BOOKS[rk].own&&+r[2]>=1&&+r[2]<=DAYS(rk)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(rk,null,()=>{store.set('book',rk);go('today');const p=plan.find(x=>x.day===+r[2]);if(p)startSess(p,1)});return true}
+ /* kava otselink #kava-ema (vihikute QR-kood) */const q=/^#kava-([a-z0-9]+)$/i.exec(location.hash||''),qk=q&&q[1].toLowerCase();if(qk&&Object.hasOwn(BOOKS,qk)&&BOOKS[qk].plan&&!BOOKS[qk].own){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(qk,null,()=>{seaKava(qk);go('plan')});return true}
+ /* kava päeva otselink #kava-joul-1 avab kohe selle päeva lugemise (jõulutervituse nupp) */const r=/^#kava-([a-z0-9]+)-(\d+)$/i.exec(location.hash||''),rk=r&&r[1].toLowerCase();if(rk&&Object.hasOwn(BOOKS,rk)&&BOOKS[rk].plan&&!BOOKS[rk].own&&+r[2]>=1&&+r[2]<=DAYS(rk)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(rk,null,()=>{seaKava(rk);go('today');const p=plan.find(x=>x.day===+r[2]);if(p)startSess(p,1)});return true}
  const m=/^#([a-z0-9]+)\.(\d+)\.(\d+)$/i.exec(location.hash||'');if(!m)return false;const k=m[1].toLowerCase(),c=+m[2],v=+m[3];if(!BOOKS[k]||BOOKS[k].books||!BOOKS[k].data||c<1||c>BOOKS[k].n)return false;
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(k,null,()=>{chap=c;go('read',[v,v])});return true}
 addEventListener('hashchange',fromHash);
