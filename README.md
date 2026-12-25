@@ -16,6 +16,8 @@ Lingi eelvaate pilt on `site/jaga.png`, avakuva ikoonid `site/ikoon-*.png` ja `s
 
 Kui raamatute tekst muutub, tee otsingu failid uuesti: `python3 tools/otsinguindeks.py site` (`otsing.txt`) ja seejärel `python3 tools/sonavormid.py site` (`vormid.txt`, sõnavormid; vajab `pip install estnltk`).
 
+Raamatute sissejuhatused („Enne lugemist“, Loe-vaates 1. peatüki ees) on failis `site/enne.json`. Kui muudad salmi, mida sissejuhatus tsiteerib (väli `q`), muuda see ka seal.
+
 ## Oma kavad (serveriosa)
 
 Kaustas `server/` on väike Worker, mis vastab ainult aadressidel `/api/*`. See koostab kasutaja kirjelduse järgi lugemiskava ja hoiab kavu, mille kasutaja ise lingiga jagab. Kirjeldust ei salvestata.

@@ -168,6 +168,20 @@ textarea::placeholder{color:var(--dim)}
 .chs button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
 .chs button:disabled{opacity:.35;cursor:default}
 .rdk{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:18px 0 14px}
+.enne{margin:14px 0 22px;border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:clip}
+.enne:empty{display:none}
+.enh{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:10px 16px 10px 18px;border:0;background:none;text-align:left;font-size:16px;line-height:1.3}
+.enh:focus-visible{outline-offset:-5px;border-radius:20px}
+.enh .t{flex:1}.enh small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.enh>.ic{color:var(--mute);transform:rotate(90deg);transition:transform .2s}.enh[aria-expanded=true]>.ic{transform:rotate(-90deg)}
+.ent{padding:4px 18px 20px;font-size:calc(var(--fs,18px) - 1px);line-height:1.65;color:var(--text)}
+.ent p{margin:0 0 14px}.ent .enl{font-size:calc(var(--fs,18px) + 2px);line-height:1.45;color:var(--ink)}
+.ent h3{font:500 14px/1.3 "Instrument Sans",sans-serif;color:var(--ink);margin:22px 0 8px}
+.ena button{display:block;width:100%;min-height:44px;padding:11px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;line-height:1.4}
+.ena button:last-child{border-bottom:1px solid var(--line)}
+.ena b{font-weight:500;font-size:16px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.ena small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.ent blockquote{margin:22px 0 0;padding-left:14px;border-left:1px solid var(--rule);color:var(--ink)}.ent blockquote small{display:block;font-size:13px;color:var(--mute);margin-top:4px}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:30px 0}
 .pn .pill{font-size:15px}
 .pn .pill:disabled{opacity:.35;cursor:default}
@@ -796,15 +810,29 @@ function renderKutse(){if(!KUTSE)return go('plan');setBody();bar('');const {id,p
 
 /* ---- Loe ---- */
 /* Loe avaleht: Uue Testamendi raamatud on näha, Vana Testament kinni, ükski raamat pole ette valitud. Pooleli peatükk on ainult nupuna; v:1 = lugeja valitud koht (vanem kirje võis tekkida ka valimata) */
-function renderValik(){setBody();bar('');const r=store.get('read',null),b=r&&BOOKS[r.k],jatka=b&&!b.books&&r.c>=1&&r.c<=b.n&&(r.v||r.c>1);
+function renderValik(){loadEnne();setBody();bar('');const r=store.get('read',null),b=r&&BOOKS[r.k],jatka=b&&!b.books&&r.c>=1&&r.c<=b.n&&(r.v||r.c>1);
  $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Loe</h1><p class="sub">Vali raamat, mida tahad lugeda.</p>${jatka?`<button class="pill o w100" id="jatka" style="margin-top:18px">Jätka: ${esc(b.gen)} ${r.c}</button>`:''}${bookGrid('ut')}</div>`;
  wireSecs();$$('.ptl').forEach(x=>{x.removeAttribute('aria-current');x.onclick=()=>{store.set('read',{k:x.dataset.bk,c:1});load(x.dataset.bk,'read')}});const j=$('#jatka');if(j)j.onclick=()=>go('read')}
+/* ---- „Enne lugemist“: sissejuhatus raamatu 1. peatüki ees ----
+ enne.json: raamat -> {l: üks lause, t: lõigud, a: [[ptk, salm, viimane salm, viide, miks]], r: raske koht, q: [tsitaat, viide], m: lugemisaeg}.
+ Sissejuhatus on lahti; kinni pandud sissejuhatus jääb selle raamatu juures kinni (store 'enne'). */
+let ENNE=null,ENNEp=null;
+const loadEnne=()=>ENNEp||(ENNEp=fetch('enne.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{ENNE=j}).catch(()=>{ENNEp=null}));
+function enneT(k,kinni){const e=ENNE&&ENNE[k];if(!e)return '';const g=BOOKS[k].gen,on=!kinni&&!store.get('enne',{})[k];
+ return `<button class="enh" id="enb" aria-expanded="${on}" aria-controls="ent"><span class="t">Enne lugemist<small>Raamatu lugemine: ${esc(e.m)}</small></span>${IC.chev}</button>
+ <div class="ent" id="ent"${on?'':' hidden'}><p class="enl">${esc(e.l)}</p>${e.t.map(t=>`<p>${esc(t)}</p>`).join('')}
+ <h3>Kust alustada</h3><div class="ena">${e.a.map(([c,v,w,r,m],i)=>`<button data-a="${i}"><b>${esc(g)} ${esc(r)}</b><small>${esc(m)}</small></button>`).join('')}</div>
+ ${e.r?`<h3>Raske koht</h3><p>${esc(e.r)}</p>`:''}<blockquote>${esc(e.q[0]).replace(/\n/g,'<br>')}<small>${esc(g)} ${esc(e.q[1])}</small></blockquote></div>`}
+function wireEnne(k){const b=$('#enb');if(!b)return;b.onclick=()=>{const on=b.getAttribute('aria-expanded')!=='true',s=store.get('enne',{});b.setAttribute('aria-expanded',on);$('#ent').hidden=!on;s[k]=on?0:1;store.set('enne',s)};
+ $$('#ent [data-a]').forEach(x=>x.onclick=()=>{const [c,v,w]=ENNE[k].a[x.dataset.a];open(k,c,v,w)})}
 function renderRead(vs){store.set('read',{k:bk,c:chap,v:1});setBody();bar('');const has=Object.keys(book).map(Number),nn=notesFor(chap).length;
  $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Loe</h1><button class="icb" id="aa" aria-label="Muuda teksti suurust">Aa</button></div>
  <div class="psec bkc"><button class="psh" id="bkp" aria-expanded="false" aria-controls="bkl" aria-label="${esc(B().name)}, vaheta raamatut">${imH(coverOf(bk))}<span class="t">${B().name}</span>${IC.chev}</button></div><div id="bkl" hidden>${bookGrid(isVT(bk)?'vt':'ut')}</div><div id="rdb"><div class="chs" role="group" aria-label="Peatükk">${Array.from({length:B().n},(_,i)=>i+1).map(n=>`<button aria-pressed="${n===chap}" ${has.includes(n)?'':'disabled'} data-ch="${n}" aria-label="Peatükk ${n}">${n}</button>`).join('')}</div>
+ ${chap===1?`<section class="enne" id="enne" aria-label="Enne lugemist">${enneT(bk,vs)}</section>`:''}
  <div class="rdk"><span>${bk==='ps'?'Psalm':'Peatükk'} ${chap}</span><span class="r">${nn?`${nn} ${nn===1?'tõlkemärkus':'tõlkemärkust'}`:''}${infB('salm','Salmide kohta')}</span></div>${infT('salm',`${nn?'Allajoonitud salmil on tõlkemärkus. ':''}Puuduta salmi, et ${nn?'näha märkust või ':''}jagada seda pildina.`)}
  <div class="text">${passage(chap,1,200)}</div>
  <div class="pn"><button class="pill o" id="pv" ${chap>1?'':'disabled'}>← ${chap>1?chap-1:''}</button><button class="pill o" id="nxc" ${chap<B().n&&has.includes(chap+1)?'':'disabled'}>${chap<B().n?chap+1:''} →</button></div></div></div>`;
+ if(chap===1){if(ENNE)wireEnne(bk);else{const k=bk;loadEnne().then(()=>{const e=$('#enne');if(e&&bk===k&&!e.innerHTML){e.innerHTML=enneT(k,vs||scrollY>40);wireEnne(k)}})}}
  startTip();const pick=o=>{$('#bkl').hidden=!o;$('#rdb').hidden=o;$('#bkp').setAttribute('aria-expanded',o)};wireSecs();$('#bkp').onclick=()=>pick($('#bkl').hidden);$$('#bkl .ptl').forEach(b=>b.onclick=()=>{if(b.dataset.bk===bk)pick(false);else{store.set('read',{k:b.dataset.bk,c:1});load(b.dataset.bk,'read')}});$('#aa').onclick=font;const set=c=>{chap=c;renderRead();scrollTo(0,0);sync()};
  $$('.chs button').forEach(b=>b.onclick=()=>set(+b.dataset.ch));$('#pv').onclick=()=>set(chap-1);$('#nxc').onclick=()=>set(chap+1);
  $('.chs [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});
