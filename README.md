@@ -33,6 +33,28 @@ Kaustas `server/` on väike Worker, mis vastab ainult aadressidel `/api/*`. See 
 
 Kohapeal: `npm install`, `npm test` (võltsitud AI, raha ei kulu), `npm run dev`.
 
+## Konto (vabatahtlik sisselogimine)
+
+`server/konto.js` ja `server/kontoladu.js`: sisselogimine Google'i või Apple'iga ning telefoni ja arvuti sünkroonimine. Äpis on see `site/index.html` osa „Konto“, andmekaitse kirjeldus on lehel `site/privaatsus.html` (kontakt seal on piibel@tagahoov.ee).
+
+Kuni saladusi pole, on kõik kontoga seotu äpis peidus. Google ja Apple ilmuvad eraldi, kumbki siis, kui tema väärtused on olemas (Workers → sela → Settings → Variables and Secrets):
+
+| Nimi | Mis see on |
+| --- | --- |
+| `KONTO_VOTI` | juhuslik võti (`openssl rand -hex 32`). **Seda ei tohi muuta ega kaotada**: ilma selleta ei saa kontode andmeid lahti ega kontosid üles leida |
+| `GOOGLE_ID`, `GOOGLE_SALADUS` | Google Cloudi OAuth-klient (Web application), tagasisuunamine `https://piibel.tagahoov.ee/api/konto/google/tagasi` |
+| `APPLE_ID` | Services ID, tagasisuunamine `https://piibel.tagahoov.ee/api/konto/apple/tagasi` |
+| `APPLE_TIIM`, `APPLE_VOTI_ID`, `APPLE_VOTI` | Apple'i Team ID, võtme Key ID ja .p8 faili sisu. Apple'i lisamisel täienda ka privaatsuslehte (sisselogimine ja krüpteeritult hoitav Apple'i võti) |
+
+- Kuni `wrangler.jsonc`-is on `KONTO_PROOV` „1“, on konto äpis peidus ja seda näeb ainult see, kes avab https://piibel.tagahoov.ee/#konto
+- Nime ega e-posti ei salvestata. Google'i või Apple'i kasutajatunnusest hoitakse räsi, mis viitab juhuslikule konto tunnusele. Ühel kontol võib olla mõlemad.
+- Iga konto on omaette Durable Object Euroopa Liidus, kirjed on krüpteeritud (AES-GCM, võti tuletatakse `KONTO_VOTI`-st). See ei ole otspunktkrüpteerimine.
+- Päevik ja oma kavad lähevad serverisse ainult eraldi loal ja kustuvad sealt, kui luba tagasi võetakse. Konto kustutamine kustutab kõik ja tühistab Apple'i loa.
+- Kui sama kirjet muudeti kahes seadmes, jäävad päeviku mõlemad tekstid alles.
+- Kui kunagi tuleb koguduse profiil või annetused, viita juhuslikule konto tunnusele, aga hoia neid eraldi: annetuste raamatupidamisel on teised säilitusajad kui kustutataval kontol.
+
+Testid (`npm test`) kasutavad võltsitud Google'it ja Apple'it. Kohalik wrangler ei tunne Euroopa piirangut, seetõttu käivita see lisandiga `--var ANDMETE_KOHT:kohalik`.
+
 ## Litsents
 
 Tõlge, märkused, kavad ja illustratsioonid on projekti oma töö. Ühtegi autoriõigusega kaitstud tõlget (nt 1997 EPS) siin ei ole.
