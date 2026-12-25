@@ -35,7 +35,7 @@ Kohapeal: `npm install`, `npm test` (võltsitud AI, raha ei kulu), `npm run dev`
 
 ## Konto (vabatahtlik sisselogimine)
 
-`server/konto.js` ja `server/kontoladu.js`: sisselogimine Google'i või Apple'iga ning telefoni ja arvuti sünkroonimine. Äpis on see `site/index.html` osa „Konto“, andmekaitse kirjeldus on lehel `site/privaatsus.html` (enne avaldamist lisa sinna kontakt: otsi `KONTAKT-LISAMATA`).
+`server/konto.js` ja `server/kontoladu.js`: sisselogimine Google'i või Apple'iga ning telefoni ja arvuti sünkroonimine. Äpis on see `site/index.html` osa „Konto“, andmekaitse kirjeldus on lehel `site/privaatsus.html` (kontakt seal on piibel@tagahoov.ee).
 
 Kuni saladusi pole, on kõik kontoga seotu äpis peidus. Google ja Apple ilmuvad eraldi, kumbki siis, kui tema väärtused on olemas (Workers → sela → Settings → Variables and Secrets):
 
