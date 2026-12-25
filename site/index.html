@@ -533,7 +533,7 @@ function renderHome(){setBody();bar('');
  <div class="cap2"><button id="go">${lab}</button>${canListen(bk,p.day)?`<button id="lis" aria-label="Kuula lõiku, ${lisMin(p)} min">${IC.play}${lisMin(p)} min</button>`:''}</div>
  ${first?'':`<div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div>`}
  <ul class="path" aria-label="Päeva sammud">${STEPS.map((s,i)=>`<li><button data-st="${i}"><i></i>${esc(s.split(' ')[0])}</button></li>`).join('')}</ul>
- <div class="chips3">${[['plan','Kavad'],['valik','Loe Piiblit'],['kuula','Kuula Piiblit'],['find','Otsi'],...(noteKeys().length?[['notes','Minu päevik']]:[])].map(([v,l])=>`<button data-go="${v}">${l}</button>`).join('')}</div></div>
+ <div class="chips3">${[['plan','Kavad'],['valik','Loe Piiblit'],['find','Otsi'],...(noteKeys().length?[['notes','Minu päevik']]:[])].map(([v,l])=>`<button data-go="${v}">${l}</button>`).join('')}</div></div>
  ${others.length?`<section class="psec hmo"><div class="pbd"><h3>Pooleli kavad</h3>${others.map(([k])=>planRow(k)).join('')}</div></section>`:''}
  ${a2hRow()}<div class="ftr">Tõlkest${infB('tolge','Tõlke kohta')}</div>${infT('tolge','Uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.')}</div></div>`;
  keepPic(p.day);$('#go').onclick=()=>startSess(p,0);
