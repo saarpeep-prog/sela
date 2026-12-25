@@ -19,7 +19,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f1ec,#0b0b0c);--ink:light-dark(#161514,#ecebe8);--text:light-dark(#2b2a28,#cfcdc9);--mute:light-dark(#6b6966,#8d8b88);
---dim:light-dark(#706d68,#888580);--rule:light-dark(#9d9a94,#5f5d59);--line:light-dark(#dedbd4,#262628);--card:light-dark(#fbfaf7,#161617);--hl:light-dark(#e6e2d9,#2a2a2c)}
+--dim:light-dark(#706d68,#888580);--rule:light-dark(#9d9a94,#5f5d59);--line:light-dark(#dedbd4,#262628);--card:light-dark(#fbfaf7,#161617);--hl:light-dark(#e6e2d9,#2a2a2c);--mk:light-dark(#efe4b8,#3b3620)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -99,6 +99,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,.v.has:focus-vis
 /* tõlkemärkusega salmi all on õrn joon (Peebu otsus 24.12.2026, enne oli lõpus ring °) */
 .v.has{text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1px;text-underline-offset:5px}
 .v.say{background:var(--hl);box-shadow:0 0 0 3px var(--hl);border-radius:3px;color:var(--ink)}
+.v.mk{background:var(--mk);box-shadow:0 0 0 3px var(--mk);border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .v.flash{background:var(--hl);box-shadow:0 0 0 3px var(--hl);border-radius:3px}
 .text.focus .v:not(.sel){opacity:.3}
 .hint{font-size:13px;color:var(--dim);display:flex;gap:10px;align-items:center;margin:4px 0 0}
@@ -414,6 +415,9 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 .kft #kms:empty{display:none}.kft #kms{flex-basis:100%;text-align:center}.kft #kut.on{border-color:var(--ink)}
 .kul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}.kul[hidden]{display:none}
 .kul button{min-height:44px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:14px;padding:0 14px}
+/* salmi märkimine (25.12.2026) */
+.pop .vac{flex-wrap:wrap}.pop .vac #mrk{flex:1 0 100%}
+.nts .mkr{cursor:pointer}.mkr .na{margin-top:4px;color:var(--ink)}
 /* arvutis on äpp keskel raamis (24.12.2026). Leht kerib nagu enne: raam on fikseeritud mask, mis katab kõik enda ümber */
 @media(min-width:760px) and (min-height:600px){
 :root{--fr:clamp(16px,3.5vh,32px);--out:light-dark(#e3dfd6,#1d1d1f)}
@@ -537,10 +541,10 @@ function noteVerses(ch){const s=new Set();notesFor(ch).forEach(n=>{const [a,b]=S
 const isAdd=t=>/hilisem lisa|pikem lõpp/i.test(t);
 function supOf(c,v){const s=c.sup;if(!s)return 0;if(s==='1a')return v===1?2:0;const [a,b]=String(s).split('-').map(Number);return v>=a&&v<=(b||a)?1:0}
 function vtx(c,v,t){if(!B().poem||(B().poem===2&&!t.includes('\n')))return esc(t);const L=t.split('\n').map(esc),sp=supOf(c,v);return L.map((l,i)=>`<span class="ln${(sp===1||(sp===2&&i===0))?' st':''}${/^Sela$/.test(l)?' sela':''}">${l}</span>`).join('')}
-function passage(ch,from,to){const c=book[ch];if(!c)return '';const nv=noteVerses(ch);let h=(bk==='ps'&&from===1&&S)?`<h2 class="psh">Psalm ${ch}</h2>`:'';const h0=h;
+function passage(ch,from,to){const c=book[ch];if(!c)return '';const nv=noteVerses(ch),mk=mkAll();let h=(bk==='ps'&&from===1&&S)?`<h2 class="psh">Psalm ${ch}</h2>`:'';const h0=h;
  let cur=[...c.sections].filter(s=>s.start<=from).pop(),add=!!(cur&&isAdd(cur.title));
  for(let v=from;v<=to;v++){const sec=c.sections.find(s=>s.start===v);if(sec){add=isAdd(sec.title);h+=`${h&&h!==h0?'</p>':''}<h3${add?' class="add"':''}>${esc(sec.title)}</h3><p${add?' class="add"':''}>`}else if(h===h0)h+=`<p${add?' class="add"':''}>`;
-  const t=c.verses[v];if(t==null)continue;const n=nv.has(v);h+=`<span class="v${n?' has':''}${(B().poem===1||(B().poem&&t.includes('\n')))?' pv':''}" data-c="${ch}" data-v="${v}" id="v${ch}-${v}"${n?' tabindex="0" role="button"':''}><sup>${v}</sup>${vtx(c,v,t)}</span> `}
+  const t=c.verses[v];if(t==null)continue;const n=nv.has(v);h+=`<span class="v${n?' has':''}${mk[mkKey(ch,v)]?' mk':''}${(B().poem===1||(B().poem&&t.includes('\n')))?' pv':''}" data-c="${ch}" data-v="${v}" id="v${ch}-${v}"${n?' tabindex="0" role="button"':''}><sup>${v}</sup>${vtx(c,v,t)}</span> `}
  return h+'</p>'}
 function verseList(p){const q=[];segs(p).forEach(([ch,f,to])=>{for(let v=f;v<=to;v++){const t=book[ch]?.verses[v];if(t)q.push([v,t,ch])}});return q}
 function mins(p){let w=0;verseList(p).forEach(([,t])=>w+=t.split(/\s+/).length);return Math.max(2,Math.round(w/110))+3}
@@ -663,6 +667,11 @@ function stopA(keep){tok++;try{speechSynthesis.cancel()}catch(e){}A.on=false;au.
 
 /* ---- Märkuse kaart ---- */
 let pop=null;
+/* märgitud salmid: {"jh.3.16": kuupäev}; ainult selles seadmes ja varukoopias */
+const mkKey=(ch,v)=>{const x=chB(ch);return `${x?x[0]:bk}.${x?+x[1]:+ch}.${v}`};
+const mkAll=()=>{const m=store.get('margid',{});return m&&typeof m==='object'&&!Array.isArray(m)?m:{}};
+const mkOk=k=>{const x=/^([a-z0-9]+)\.(\d+)\.(\d+)$/.exec(k);return !!x&&Object.hasOwn(BOOKS,x[1])&&!!BOOKS[x[1]].data&&!BOOKS[x[1]].books&&+x[2]>=1&&+x[2]<=BOOKS[x[1]].n&&+x[3]>=1&&+x[3]<=200};
+function mkSea(ch,v){const m=mkAll(),k=mkKey(ch,v),on=!m[k];if(on)m[k]=today();else delete m[k];store.set('margid',m);$$('.text .v').forEach(e=>{if(e.dataset.c===String(ch)&&+e.dataset.v===v)e.classList.toggle('mk',on)})}
 function closePop(){if(pop){pop.remove();pop=null}$$('.text.focus').forEach(t=>t.classList.remove('focus'));$$('.v.sel').forEach(x=>x.classList.remove('sel'))}
 /* esimesel lugemisel ühe korra: vihje, et salmi saab puudutada; kaob ise, sulgemisel või salmi puudutamisel (ps-vihje) */
 let tipT=0;
@@ -677,8 +686,9 @@ function showNote(el,cx){endTip();store.set('vihje',1);closePop();const ch=/^\d+
  el.classList.add('sel');el.closest('.text').classList.add('focus');
  pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label',ns.length?'Tõlkemärkus':'Salm');
  pop.innerHTML=(ns.length?'':`<div class="hd"><small>${esc(chLab(ch))}:${v}</small><button class="icb" id="px" aria-label="Sulge">${IC.x}</button></div>`)+ns.map((n,i)=>`<div class="one"><div class="hd"><small>${chLab(ch,1)}:${esc(n.v)}${n.term?' · '+esc(n.term):''}</small>${i?'':`<button class="icb" id="px" aria-label="Sulge märkus">${IC.x}</button>`}</div>
- <h4>${BOOKS[(chB(ch)||[bk])[0]].apo?esc(n.title):`Miks ${esc(n.title)}?`}</h4><div class="cmp"><span>Meie</span><b>${esc(n.choice)}</b>${Object.entries(n.comparison||{}).map(([k,t])=>`<span>${esc(k)}</span><div>${esc(t)}</div>`).join('')}</div><p>${esc(n.reason)}</p></div>`).join('')+`<div class="vac"><button class="pill" id="shr">Jaga pildina</button><button class="pill o" id="cpv">Kopeeri salm</button></div>`;
+ <h4>${BOOKS[(chB(ch)||[bk])[0]].apo?esc(n.title):`Miks ${esc(n.title)}?`}</h4><div class="cmp"><span>Meie</span><b>${esc(n.choice)}</b>${Object.entries(n.comparison||{}).map(([k,t])=>`<span>${esc(k)}</span><div>${esc(t)}</div>`).join('')}</div><p>${esc(n.reason)}</p></div>`).join('')+`<div class="vac"><button class="pill o" id="mrk">${mkAll()[mkKey(ch,v)]?'Eemalda märge':'Märgi salm'}</button><button class="pill" id="shr">Jaga pildina</button><button class="pill o" id="cpv">Kopeeri salm</button></div>`;
  document.body.append(pop);
+ $('#mrk').onclick=()=>{closePop();mkSea(ch,v)};
  $('#shr').onclick=()=>{closePop();shareVerse(ch,v)};
  $('#cpv').onclick=()=>{const t=`${book[ch].verses[v]}\n(${chLab(ch)}:${v})`,b=$('#cpv');try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Kopeeritud'},()=>{b.textContent='Ei õnnestunud'})}catch(e){b.textContent='Ei õnnestunud'}};
  const w=el.closest('.wrap').getBoundingClientRect(),pad=parseFloat(getComputedStyle(el.closest('.wrap')).paddingLeft)||20,L=w.left+pad-8,W=w.width-2*pad+16;
@@ -764,7 +774,7 @@ function renderPlan(){setBody();bar('');const d=done(),n=plan.filter(p=>d[p.day]
   ${b.own?omaCard(b.own):''}</li>`}).join('')}</ul>
  <div class="psecs"><div id="omas" hidden></div>${PSEC.map(([id,t,gs,im])=>{const ks=gs.flatMap(g=>g[1]),go=ks.filter(k=>{const m=Object.keys(doneOf(k)).length;return m&&m<DAYS(k)}).length,on=popn===id;
   return secHtml(id,t,im,gs.map(([g,k])=>g?`<h3>${g}</h3><div class="ptls">${k.map(planTile).join('')}</div>`:k.map(planRow).join('')).join(''),on,go?`${go} pooleli`:'')}).join('')}</div>
- <div class="pnt"><button class="rowb" id="mynotes"><div>Minu päevik ja varukoopia</div>${IC.chev}</button>${infB('notes','Mis on Minu päevik ja varukoopia')}</div>${infT('notes','Siin on sinu mõtted koos kirjakohtadega. Samas saad oma edenemise varukoopiana salvestada ja teises seadmes taastada.')}</div>`;
+ <div class="pnt"><button class="rowb" id="mynotes"><div>Minu päevik ja varukoopia</div>${IC.chev}</button>${infB('notes','Mis on Minu päevik ja varukoopia')}</div>${infT('notes','Siin on sinu mõtted koos kirjakohtadega ja salmid, mille oled märkinud. Samas saad oma edenemise varukoopiana salvestada ja teises seadmes taastada.')}</div>`;
  const os=$('#omas');if(OMA.length||OLEK.koosta){os.outerHTML=secHtml('oma','Minu kavad',OMA.length?[omaKey(OMA[0]),1]:['lk',10],omaBody(),popn==='oma')}else os.remove();
  wireOma();wireSecs(x=>popn=x);
  $$('.ptl,.per,.prow').forEach(b=>b.onclick=()=>{popn=null;load(b.dataset.bk,'plan')});
@@ -1033,9 +1043,18 @@ function refOf(k,p){if(!p||!p.ch)return '';const L=c=>{const x=chB(String(c));re
  if(!p.toCh)return `${L(p.ch)}:${p.from}–${p.to}`;const a=chB(String(p.ch)),b=chB(String(p.toCh));return a&&b&&a[0]!==b[0]?`${L(p.ch)}:${p.from} – ${L(p.toCh)}:${p.to}`:`${L(p.ch)}:${p.from}–${chNum(String(p.toCh))}:${p.to}`}
 function quoteOf(data,p){if(!data||!p||!p.ch)return '';const c=data[p.ch];if(!c)return '';let t='';for(let v=p.from;v<=(p.toCh?999:p.to)&&t.length<170;v++){const x=c.verses[v];if(x)t+=(t?' ':'')+String(x).replace(/\s*\n\s*/g,' / ')}
  return t.length>180?t.slice(0,170).replace(/\s+\S*$/,'')+' …':t}
-async function renderNotes(){setBody();bar('');const ns=noteKeys();
- $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Minu päevik</h1>${ns.length?infB('pv','Päeviku kohta'):''}</div>${ns.length?infT('pv','Sinu mõtted päeva küsimustele koos kirjakohaga, uuemad eespool. Need on ainult selles seadmes.'):''}<p class="sub">${ns.length?`${ns.length} ${ns.length===1?'mõte':'mõtet'}`:'Siia kogunevad sinu mõtted päeva küsimustele koos kirjakohaga. Kirjuta „Mõtle” sammus paar rida ja need jäävad siia alles.'}</p><ul class="nts" id="nts"></ul>
- ${ns.length?`<div class="pn" style="grid-template-columns:1fr"><button class="pill o" id="cp">Kopeeri kogu päevik</button></div>`:''}<p class="foot" id="cpst" style="margin:0"></p>${backupHtml()}</div>`;wireBackup();
+let nTab='';
+const nChips=(a,b)=>b?`<div class="chips" role="group" aria-label="Päeviku osa" style="margin-top:16px"><button data-nt="m" aria-pressed="${nTab!=='s'}">Mõtted ${a}</button><button data-nt="s" aria-pressed="${nTab==='s'}">Märgitud salmid ${b}</button></div>`:'';
+const wireNChips=()=>$$('[data-nt]').forEach(b=>b.onclick=()=>{nTab=b.dataset.nt;renderNotes()});
+/* märgitud salmide loend: viimati märgitud eespool, puudutus avab salmi */
+async function renderMargid(a,ks){$('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Minu päevik</h1>${nChips(a,ks.length)}<ul class="nts" id="mks"></ul>${backupHtml()}</div>`;wireNChips();wireBackup();
+ const m=mkAll(),dat={};await Promise.all([...new Set(ks.map(k=>k.split('.')[0]))].map(k=>get(k).then(([d])=>dat[k]=d).catch(()=>{})));if(view!=='notes'||S||!$('#mks'))return;
+ const L=ks.map((k,i)=>{const [b,c,v]=k.split('.');return {b,c:+c,v:+v,d:m[k],i}}).sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:y.i-x.i);
+ $('#mks').innerHTML=L.map((x,i)=>{let t=dat[x.b]?.[x.c]?.verses[x.v]||'';if(BOOKS[x.b].poem&&dat[x.b]&&supOf(dat[x.b][x.c],x.v)===2)t=t.split('\n').slice(1).join('\n')||t;return `<li><button class="nt mkr" data-i="${i}"><small>${x.b==='ps'?'Psalm':esc(BOOKS[x.b].gen)} ${x.c}:${x.v}</small><span class="na">${esc(t)}</span></button></li>`}).join('');
+ $$('#mks .mkr').forEach(b=>b.onclick=()=>{const x=L[b.dataset.i];open(x.b,x.c,x.v)})}
+async function renderNotes(){setBody();bar('');const ns=noteKeys(),mks=Object.keys(mkAll()).filter(mkOk);if(!mks.length)nTab='';else if(!nTab&&!ns.length)nTab='s';if(nTab==='s')return renderMargid(ns.length,mks);
+ $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Minu päevik</h1>${ns.length?infB('pv','Päeviku kohta'):''}</div>${ns.length?infT('pv','Sinu mõtted päeva küsimustele koos kirjakohaga, uuemad eespool. Need on ainult selles seadmes.'):''}<p class="sub">${ns.length?`${ns.length} ${ns.length===1?'mõte':'mõtet'}`:'Siia kogunevad sinu mõtted päeva küsimustele koos kirjakohaga. Kirjuta „Mõtle” sammus paar rida ja need jäävad siia alles.'}</p>${nChips(ns.length,mks.length)}<ul class="nts" id="nts"></ul>
+ ${ns.length?`<div class="pn" style="grid-template-columns:1fr"><button class="pill o" id="cp">Kopeeri kogu päevik</button></div>`:''}<p class="foot" id="cpst" style="margin:0"></p>${backupHtml()}</div>`;wireBackup();wireNChips();
  if(!ns.length)return;
  const ks=[...new Set(ns.map(n=>n.k))],dat={};await Promise.all(ks.map(k=>get(k).then(r=>dat[k]=r).catch(()=>dat[k]=[null,[]])));
  if(view!=='notes'||S)return;
@@ -1090,15 +1109,16 @@ function showA2h(){const st=inApp?['Puuduta selle akna menüüd (•••) ja v
 
 /* ---- Varukoopia: edenemine ja päevik failina, taastamine liidab ega kirjuta midagi üle ---- */
 const DT=/^\d{4}-\d\d-\d\d$/;
-function bkKeys(){const o={dates:'dates',oma:'oma'};PK.forEach(k=>{o[BOOKS[k].pre+'done']='done'});return o}
+function bkKeys(){const o={dates:'dates',oma:'oma',margid:'margid'};PK.forEach(k=>{o[BOOKS[k].pre+'done']='done'});return o}
 function kindOf(x){const f=bkKeys()[x];if(f)return f;const m=/^(.*)ans-\d+$/.exec(x);return m&&PK.some(k=>BOOKS[k].pre===m[1])?'ans':null}
 function backup(){const d={};try{Object.keys(localStorage).forEach(x=>{if(!x.startsWith('ps-'))return;const k=x.slice(3);if(kindOf(k))d[k]=store.get(k,null)})}catch(e){}return {app:'sela',v:1,made:today(),data:d}}
-function mergeIn(j){if(!j||j.app!=='sela'||!j.data||typeof j.data!=='object')throw 0;let days=0,notes=0,kavad=0;
+function mergeIn(j){if(!j||j.app!=='sela'||!j.data||typeof j.data!=='object')throw 0;let days=0,notes=0,kavad=0,margid=0;
  if(Array.isArray(j.data.oma)){j.data.oma.map(omaOk).forEach(p=>{if(p&&!OMA.some(x=>x.id===p.id)){OMA.push(p);omaReg(p);kavad++}});if(kavad)omaSave()}
  Object.entries(j.data).forEach(([k,x])=>{const t=kindOf(k);if(t==='dates'&&Array.isArray(x))store.set(k,[...new Set([...doneDates(),...x.filter(d=>DT.test(d))])].sort());
   else if(t==='done'&&x&&typeof x==='object'){const c=store.get(k,{});Object.entries(x).forEach(([d,v])=>{if(/^\d+$/.test(d)&&DT.test(v)&&!c[d]){c[d]=v;days++}});if(Object.keys(c).length)store.set(k,c)}
-  else if(t==='ans'&&typeof x==='string'&&x.trim()){const c=String(store.get(k,''));if(c.includes(x))return;store.set(k,c.trim()&&!x.includes(c)?c+'\n\n'+x:x);notes++}});return {days,notes,kavad}}
-function backupHtml(){return `<section class="psec bkx"><div class="hdr"><h2>Varukoopia</h2>${infB('vk','Milleks varukoopia')}</div>${infT('vk','Edenemine ja päevik on ainult selles brauseris ning brauser võib need kustutada. Varukoopia fail hoiab need alles ja aitab need teise seadmesse viia.')}
+  else if(t==='margid'&&x&&typeof x==='object'){const m=mkAll();Object.entries(x).forEach(([q,d])=>{if(mkOk(q)&&DT.test(d)&&!m[q]){m[q]=d;margid++}});if(margid)store.set('margid',m)}
+  else if(t==='ans'&&typeof x==='string'&&x.trim()){const c=String(store.get(k,''));if(c.includes(x))return;store.set(k,c.trim()&&!x.includes(c)?c+'\n\n'+x:x);notes++}});return {days,notes,kavad,margid}}
+function backupHtml(){return `<section class="psec bkx"><div class="hdr"><h2>Varukoopia</h2>${infB('vk','Milleks varukoopia')}</div>${infT('vk','Edenemine, päevik ja märgitud salmid on ainult selles brauseris ning brauser võib need kustutada. Varukoopia fail hoiab need alles ja aitab need teise seadmesse viia.')}
  <div class="pn" style="margin:12px 0 0"><button class="pill o" id="bks">Salvesta</button><button class="pill o" id="bkr">Taasta</button></div><input type="file" id="bkf" accept=".json,.txt,application/json,text/plain" hidden><p class="foot" id="bkst" role="status" style="margin:12px 0 0"></p></section>`}
 function wireBackup(){const say=t=>{const e=$('#bkst');if(e)e.textContent=t},f=$('#bkf');
  $('#bks').onclick=async()=>{const b=backup();if(!Object.keys(b.data).length)return say('Siin pole veel midagi varundada.');
@@ -1109,7 +1129,7 @@ function wireBackup(){const say=t=>{const e=$('#bkst');if(e)e.textContent=t},f=$
   if(inApp)return say('Selles aknas ei saa faili salvestada. Ava Sela Safaris või Chrome’is.');
   const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);say('Varukoopia on allalaadimiste kaustas.')};
  $('#bkr').onclick=()=>f.click();
- f.onchange=async()=>{const x=f.files[0];f.value='';if(!x)return;try{const r=mergeIn(JSON.parse(await x.text()));await renderNotes();say(r.days||r.notes||r.kavad?`Taastatud: ${r.kavad?`${r.kavad} oma kava, `:''}${r.days} ${r.days===1?'päev':'päeva'} ja ${r.notes} ${r.notes===1?'mõte':'mõtet'}.`:'Kõik varukoopias olev on siin juba olemas.')}catch(e){say('See fail ei ole Sela varukoopia.')}}}
+ f.onchange=async()=>{const x=f.files[0];f.value='';if(!x)return;try{const r=mergeIn(JSON.parse(await x.text()));await renderNotes();say(r.days||r.notes||r.kavad||r.margid?`Taastatud: ${r.kavad?`${r.kavad} oma kava, `:''}${r.days} ${r.days===1?'päev':'päeva'} ja ${r.notes} ${r.notes===1?'mõte':'mõtet'}${r.margid?`, lisaks ${r.margid} ${r.margid===1?'märgitud salm':'märgitud salmi'}`:''}.`:'Kõik varukoopias olev on siin juba olemas.')}catch(e){say('See fail ei ole Sela varukoopia.')}}}
 
 /* ---- navigeerimine ja laadimine ---- */
 function render(){if(S)return renderSess();({today:renderHome,plan:renderPlan,valik:renderValik,read:renderRead,kuula:renderKuula,find:renderFind,notes:renderNotes,loo:renderLoo,saada:renderSaada,kutse:renderKutse})[view]()}
