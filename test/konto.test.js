@@ -40,7 +40,7 @@ before(async () => {
   kaust = mkdtempSync(join(tmpdir(), 'sela-konto-'));
   const pem = privateKey.export({ type: 'pkcs8', format: 'pem' }).replace(/\n/g, '\\n');
   const vars = {
-    KONTO_VOTI: 'testi-voti', ANDMETE_KOHT: 'kohalik', GOOGLE_ID: 'g-id', GOOGLE_SALADUS: 'g-saladus', APPLE_ID: 'ee.sela.veeb', APPLE_TIIM: 'TIIM', APPLE_VOTI_ID: 'KID', APPLE_VOTI: pem,
+    KONTO_VOTI: 'testi-voti', KONTO_PROOV: '0', ANDMETE_KOHT: 'kohalik', GOOGLE_ID: 'g-id', GOOGLE_SALADUS: 'g-saladus', APPLE_ID: 'ee.sela.veeb', APPLE_TIIM: 'TIIM', APPLE_VOTI_ID: 'KID', APPLE_VOTI: pem,
     GOOGLE_VAHETUS_URL: `http://localhost:${VOLTS}/google`, APPLE_VAHETUS_URL: `http://localhost:${VOLTS}/apple`, APPLE_TYHISTUS_URL: `http://localhost:${VOLTS}/tyhista`,
   };
   wrangler = spawn('npx', ['wrangler', 'dev', '--port', PORT, '--inspector-port', '0', '--persist-to', kaust, ...Object.entries(vars).flatMap(([k, v]) => ['--var', `${k}:${v}`])],

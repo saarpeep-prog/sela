@@ -1193,7 +1193,8 @@ function wireBackup(){const say=t=>{const e=$('#bkst');if(e)e.textContent=t},f=$
  Sünkroonimiseks jagatakse andmed väikesteks kirjeteks (d/jh-5, m/jh.3.16, a/jh-5 …). „Vari“ on iga kirje räsi viimasest
  ühisest seisust: selle järgi on näha, mis siin on muutunud. Kui sama kirjet muudeti mujal ka, pannakse mõlemad kokku. */
 const KT={google:false,apple:false,sees:false,paevik:false,viisid:[],...store.get('konto',{})};
-const kontoOn=()=>KT.google||KT.apple||KT.sees;
+/* prooviajal (KONTO_PROOV) näeb kontot ainult see, kes on selles brauseris avanud aadressi …/#konto */
+const kontoOn=()=>KT.sees||(KT.google||KT.apple)&&(!KT.proov||store.get('kontoproov',0)===1);
 const ktSave=()=>store.set('konto',KT);
 const PNIMI={google:'Google',apple:'Apple'};
 const isiklik=k=>/^([ao]\/|d\/oma)/.test(k);
@@ -1268,7 +1269,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden?syT:Date.no
 addEventListener('online',synk);
 
 /* kes on sees; küsitakse serverilt lehe avamisel ja pärast sisselogimist */
-async function kontoSeis(){try{const x=await api('konto'),enne=kontoOn()+'|'+KT.sees;Object.assign(KT,{google:x.google===true,apple:x.apple===true,sees:x.sees===true});
+async function kontoSeis(){try{const x=await api('konto'),enne=kontoOn()+'|'+KT.sees;Object.assign(KT,{google:x.google===true,apple:x.apple===true,sees:x.sees===true,proov:x.proov===true});
   if(KT.sees){Object.assign(KT,{paevik:x.paevik===true,viisid:x.viisid,viide:x.viide});const s=syVana();if(!s)alustaSynk(x.nr)}ktSave();
   if(enne!==kontoOn()+'|'+KT.sees&&!S&&(view==='today'&&$('#go')||view==='notes'||view==='konto')){const y=scrollY;render();scrollTo(0,y)}}catch(e){}}
 const alustaSynk=nr=>store.set('synk',{viide:KT.viide,rev:0,nr:nr||0,n:0,vari:{}});
@@ -1341,7 +1342,7 @@ let kava=null,vaade=null,lahti=null;/* lahti = pooleli kava, mis on Kavade lehel
 function seaKava(k){kava=k;vaade=null;store.set('book',k)}
 function koju(){const oma=bk===algne();S=null;if(!oma)vaade=bk;go(oma?'today':'plan')}
 function algne(){const k=kava||store.get('book',Object.keys(store.get('done',{})).length?'mk':easterTime()?'lih':joulTime()?'joul':'jh');return BOOKS[k]&&BOOKS[k].plan?k:'jh'}
-function fromHash(){const ko=/^#konto(?:-(sees|viga|katkes|teine|seotud))?$/.exec(location.hash||'');if(ko){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}ktTeade=ko[1]||'';load(algne(),null,async()=>{go('konto');await kontoSeis();if(view==='konto'&&!S)renderKonto();synk()});return true}
+function fromHash(){const ko=/^#konto(?:-(sees|viga|katkes|teine|seotud))?$/.exec(location.hash||'');if(ko){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}ktTeade=ko[1]||'';store.set('kontoproov',1);load(algne(),null,async()=>{go('konto');await kontoSeis();if(view==='konto'&&!S)renderKonto();synk()});return true}
  const j=/^#kava-([a-z0-9]{12})$/.exec(location.hash||'');if(j){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(algne(),null,()=>avaKutse(j[1]));return true}
  /* kava otselink #kava-ema (vihikute QR-kood) */const q=/^#kava-([a-z0-9]+)$/i.exec(location.hash||''),qk=q&&q[1].toLowerCase();if(qk&&Object.hasOwn(BOOKS,qk)&&BOOKS[qk].plan&&!BOOKS[qk].own){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(qk,null,()=>{seaKava(qk);go('plan')});return true}
  /* kava päeva otselink #kava-joul-1 avab kohe selle päeva lugemise (jõulutervituse nupp) */const r=/^#kava-([a-z0-9]+)-(\d+)$/i.exec(location.hash||''),rk=r&&r[1].toLowerCase();if(rk&&Object.hasOwn(BOOKS,rk)&&BOOKS[rk].plan&&!BOOKS[rk].own&&+r[2]>=1&&+r[2]<=DAYS(rk)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(rk,null,()=>{seaKava(rk);go('today');const p=plan.find(x=>x.day===+r[2]);if(p)startSess(p,1)});return true}

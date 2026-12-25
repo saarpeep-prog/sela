@@ -191,7 +191,7 @@ export async function konto(req, env, tee, { json, viga, juhuslik, lubatud }) {
   const valjas = () => kypsisega(viga('sisse', 401), pane(SESS, '', 0));
 
   if (tee === '' && req.method === 'GET') {
-    const x = { google: PAKKUJAD.google.on(env), apple: PAKKUJAD.apple.on(env), sees: false };
+    const x = { google: PAKKUJAD.google.on(env), apple: PAKKUJAD.apple.on(env), sees: false, ...(env.KONTO_PROOV === '1' ? { proov: true } : {}) };
     const y = s && (await s.ladu.ulevaade(s.voti));
     if (!y) return json(x);
     const r = json({ ...x, sees: true, ...y });
