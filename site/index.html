@@ -14,6 +14,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="ikoon-192.png"><link rel="apple-touch-icon" href="ikoon-180.png"><link rel="manifest" href="sela.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Sela">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161617">
+<script>/* lugeja valitud kujundus enne esimest joonistust; ilma valikuta järgib Sela seadme seadet */
+function teemaPane(){let t='';try{t=JSON.parse(localStorage.getItem('ps-teema'))}catch(e){}const d=document.documentElement;t==='light'||t==='dark'?d.dataset.theme=t:delete d.dataset.theme;
+document.querySelectorAll('meta[name=theme-color]').forEach((m,i)=>m.content=(t==='light'?0:t==='dark'?1:i)?'#161617':'#fbfaf7')}teemaPane()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -450,6 +453,13 @@ body::after{content:"";position:fixed;z-index:15;pointer-events:none;top:var(--f
 .player .sk{width:38px;height:44px}.player .rate{height:44px}
 @media(max-width:429px){.player .who{display:none}}
 @media(max-width:374px){.player .sk{width:32px}}
+/* avalehe ikooni menüü */
+.home .frame{position:relative}
+.mnu{position:absolute;z-index:9;width:min(300px,calc(100vw - 32px));border:1px solid var(--line);border-radius:var(--r3);background:light-dark(#fff,#1f1f21);box-shadow:0 18px 44px rgb(0 0 0 / .18);overflow:clip;text-align:left}
+.mrw{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:9px 14px 9px 16px;border:0;background:none;color:var(--ink);text-align:left;text-decoration:none;font-size:16px;line-height:1.3}
+.mrw span{flex:1}.mrw small{display:block;font-size:13px;color:var(--mute);margin-top:1px}.mrw .ic{width:18px;height:18px;color:var(--mute)}.mrw:focus-visible{outline-offset:-4px;border-radius:var(--r3)}
+.mth{padding:12px 16px 14px}.mrw+.mth,.mth+.mrw{border-top:1px solid var(--line)}
+.mth p{margin:0 0 8px;font-size:13px;color:var(--mute)}.mth .chips{flex-wrap:nowrap;gap:6px;margin:0}.mth .chips button{flex:1 1 auto;min-height:44px;padding:0 8px}
 /* konto (25.12.2026) */
 .brand .r{display:flex;align-items:center;gap:4px}.brand:has(#kon){align-items:center;min-height:44px;margin:-8px 0}.brand #kon{margin-right:-11px;color:var(--ink)}
 .brand #kon[data-sees]{position:relative}.brand #kon[data-sees]::after{content:"";position:absolute;right:5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--sel);border:2px solid var(--bg)}
@@ -602,7 +612,7 @@ function renderHome(){setBody();bar('');
  const cp=cap(p.day),m=cp.match(/^(.+?)\s+·\s+(.+)$/);
  const ds=doneDates(),t=today(),wk=weekDays();
  const lab=fin?'Loe uuesti':todayDone?'Jätka järgmisega':first?'Alusta kava':'Alusta päeva';
- $('#main').innerHTML=`<div class="home"><div class="frame"><div class="wrap"><div class="brand"><b>Sela</b><div class="r"><small>${first?'Piibel iga päev':esc(dt.charAt(0).toUpperCase()+dt.slice(1))}</small>${kontoNupp()}</div></div><div class="pic">${ill(p.day)}</div></div></div>
+ $('#main').innerHTML=`<div class="home"><div class="frame"><div class="wrap"><div class="brand"><b>Sela</b><div class="r"><small>${first?'Piibel iga päev':esc(dt.charAt(0).toUpperCase()+dt.slice(1))}</small>${menuuNupp()}</div></div><div class="pic">${ill(p.day)}</div></div></div>
  <div class="wrap"><div class="hm"><small>${first?`Soovitame alustada · ${esc(B().name)} ${plan.length} päevaga`:`${esc(B().name)} · päev ${p.day} / ${plan.length}`}</small>
  <h1>${esc(p.title)}</h1>
  ${first?`<p class="ln">Mõni minut päevas: taust, lõik, üks küsimus ja palve. Võid ka lihtsalt Piiblit lugeda.</p>`:m?`<p class="ln">${esc(m[2])}<cite>${esc(m[1])}</cite></p>`:''}
@@ -614,7 +624,7 @@ function renderHome(){setBody();bar('');
  ${a2hRow()}<div class="ftr">Tõlkest${infB('tolge','Tõlke kohta')}${kontoOn()?'<a class="lk" href="/privaatsus">Privaatsus</a>':''}</div>${infT('tolge','Uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.')}</div></div>`;
  keepPic(p.day);$('#go').onclick=()=>startSess(p,0);
  const ls=$('#lis');if(ls)ls.onclick=()=>{startSess(p,1);play()};
- wireA2h();wireHo();wireKontoNupp('today');
+ wireA2h();wireHo();wireMenuu();
  $$('.hmr').forEach(b=>b.onclick=()=>load(b.dataset.bk,'today'));
  const al=$('#hma');if(al)al.onclick=()=>go('plan')}
 
@@ -1274,13 +1284,30 @@ async function kontoSeis(){try{const x=await api('konto'),enne=kontoOn()+'|'+KT.
   if(enne!==kontoOn()+'|'+KT.sees&&!S&&(view==='today'&&$('#go')||view==='notes'||view==='konto')){const y=scrollY;render();scrollTo(0,y)}}catch(e){}}
 const alustaSynk=nr=>store.set('synk',{viide:KT.viide,rev:0,nr:nr||0,n:0,vari:{}});
 const onAndmeid=()=>{const o=KT.paevik;KT.paevik=true;const n=Object.keys(kirjed()).some(k=>k[0]!=='s');KT.paevik=o;return n};
-function tyhjenda(){syP=true;try{Object.keys(localStorage).forEach(x=>{if(x.startsWith('ps-')&&!['ps-fs','ps-konto'].includes(x))localStorage.removeItem(x)})}catch(e){}}
+function tyhjenda(){syP=true;try{Object.keys(localStorage).forEach(x=>{if(x.startsWith('ps-')&&!['ps-fs','ps-teema','ps-konto'].includes(x))localStorage.removeItem(x)})}catch(e){}}
 
 const GLOGO='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 const ALOGO='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
 const PLOGO={google:GLOGO,apple:ALOGO};
 const INIM='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-3.7 3.7-5.6 7.2-5.6s6.3 1.9 7.2 5.6"/></svg>';
-const kontoNupp=()=>kontoOn()?`<button class="icb" id="kon" aria-label="${KT.sees?'Konto, sisse logitud':'Konto ja sünkroonimine'}"${KT.sees?' data-sees':''}>${INIM}</button>`:'';
+/* avalehe ikooni menüü: konto, kujundus ja toetamine. Kujundus töötab ka ilma kontota ja kehtib ainult selles seadmes */
+const TOETA=false;/* „Toeta Selat“ rida jääb peitu, kuni toetamise leht (vaade „toeta“) ja makse on olemas */
+const TEEMAD=[['','Automaatne'],['light','Hele'],['dark','Tume']];
+let menuu=null;
+const menuuNupp=()=>`<button class="icb" id="kon" aria-haspopup="true" aria-expanded="${!!menuu}" aria-label="Menüü: ${kontoOn()?'konto ja ':''}kujundus${KT.sees?', sisse logitud':''}"${KT.sees?' data-sees':''}>${INIM}</button>`;
+function menuuKinni(fookus){if(!menuu)return;menuu.remove();menuu=null;const b=$('.brand #kon');if(b){b.setAttribute('aria-expanded',false);if(fookus)b.focus()}}
+function menuuLahti(){const b=$('#kon'),t=store.get('teema','');menuu=document.createElement('div');menuu.className='mnu';b.setAttribute('aria-expanded',true);
+ menuu.innerHTML=`${kontoOn()?`<button class="mrw" id="mko"><span>${KT.sees?'Konto':'Logi sisse'}<small>${KT.sees?'Sünkroonimine on sees':'Telefonis ja arvutis sama seis'}</small></span>${IC.chev}</button>`:''}
+ <div class="mth"><p id="mtl">Kujundus</p><div class="chips" role="group" aria-labelledby="mtl">${TEEMAD.map(([v,n])=>`<button data-teema="${v}" aria-pressed="${v===t}">${n}</button>`).join('')}</div></div>
+ ${TOETA?`<button class="mrw" id="mto"><span>Toeta Selat</span>${IC.chev}</button>`:''}`;
+ b.closest('.brand').after(menuu);/* kohe ikooni järel, et klaviatuuriga liikumine oleks loogiline */
+ const x=b.getBoundingClientRect(),f=menuu.offsetParent.getBoundingClientRect();menuu.style.top=x.bottom-f.top+2+'px';menuu.style.right=f.right-x.right+8+'px';
+ const k=menuu.querySelector('#mko');if(k)k.onclick=()=>{menuuKinni();kontoAva('today')};const to=menuu.querySelector('#mto');if(to)to.onclick=()=>go('toeta');
+ menuu.querySelectorAll('[data-teema]').forEach(c=>c.onclick=()=>{store.set('teema',c.dataset.teema);teemaPane();menuu.querySelectorAll('[data-teema]').forEach(y=>y.setAttribute('aria-pressed',y===c))})}
+const wireMenuu=()=>{const oli=!!menuu;menuu=null;const b=$('#kon');b.onclick=()=>menuu?menuuKinni():menuuLahti();if(oli)menuuLahti()};
+document.addEventListener('click',e=>{if(menuu&&!menuu.contains(e.target)&&!e.target.closest('#kon')){e.preventDefault();e.stopPropagation();menuuKinni()}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menuuKinni(true)});
+addEventListener('storage',e=>{if(e.key==='ps-teema')teemaPane()});
 let ktKust='today',ktTeade='',ktNous=false,ktLahti='';
 const kontoAva=kust=>{ktKust=kust;ktTeade='';ktLahti='';go('konto')};
 const wireKontoNupp=kust=>{const b=$('#kon');if(b)b.onclick=()=>kontoAva(kust)};
@@ -1324,7 +1351,7 @@ const ktReload=()=>location.replace(location.pathname);
 
 /* ---- navigeerimine ja laadimine ---- */
 function render(){if(S)return renderSess();({today:renderHome,plan:renderPlan,valik:renderValik,read:renderRead,kuula:renderKuula,find:renderFind,notes:renderNotes,loo:renderLoo,saada:renderSaada,kutse:renderKutse,konto:renderKonto})[view]()}
-function go(v,arg){if(v==='today')vaade=null;if(v==='today'||v==='plan'){const k=v==='plan'&&vaade&&BOOKS[vaade]?vaade:algne();if(k!==bk)return load(k,v)}
+function go(v,arg){menuu=null;if(v==='today')vaade=null;if(v==='today'||v==='plan'){const k=v==='plan'&&vaade&&BOOKS[vaade]?vaade:algne();if(k!==bk)return load(k,v)}
  if(v==='read'&&!arg){const r=store.get('read',null);if(r&&BOOKS[r.k]&&!BOOKS[r.k].books&&r.c>=1&&r.c<=BOOKS[r.k].n){if(r.k!==bk)return load(r.k,null,()=>go('read'));chap=r.c}}
  if(v==='read'&&BOOKS[bk].books)return load(BOOKS[bk].books[0],'read');closePop();stopA();if(v!=='kuula')kPaus();S=null;view=v;$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(['loo','saada','kutse'].includes(v)?'plan':v==='read'?'valik':v==='konto'?(ktKust==='notes'?'plan':'today'):v)?'page':'false'));
  if(v==='read')renderRead(arg);else render();if(!arg)scrollTo(0,0);sync()}
