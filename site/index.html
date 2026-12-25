@@ -252,6 +252,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .osad{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 .osad button{flex:none;min-height:44px;padding:0;border:0;background:none;font-size:16px;color:var(--mute);white-space:nowrap}
 .osad button[aria-pressed=true]{color:var(--ink);font-weight:500;box-shadow:inset 0 -1.5px var(--ink)}
+.osad:not(:has(:nth-child(3))){justify-content:flex-start;gap:28px}
 .osad+.sub{margin:14px 0 16px}
 .rgh{margin:0;padding:20px 0 6px;font-size:13px;font-weight:400;color:var(--mute)}
 .rgd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px}
@@ -268,7 +269,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 /* ühine stiil teistel lehtedel (24.12.2026) */
 .psec .im .wc,.psec .im .ilph{display:block}
 .per{border-radius:13px}.pbd .per:first-of-type{margin-top:0}
-.bkc{margin-top:16px}.bkc .psh[aria-expanded=true]>.ic{transform:rotate(-90deg)}#bkl{margin-top:10px}
+.bkc{margin-top:16px}.bkc .psh[aria-expanded=true]{background:var(--hl)}.bkc .psh[aria-expanded=true]>.ic{transform:rotate(-90deg)}#bkl{margin-top:10px}
 .chs button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .rdk{align-items:center;margin:8px 0 4px}.rdk .r{display:flex;align-items:center;margin-right:-12px}.rdk+.inft{margin:0 0 14px}
 .stp{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:12px 0 4px}
@@ -392,13 +393,7 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 .how{margin:4px 6px 0;padding-left:1.3em;font-size:15px;line-height:1.5}.how li+li{margin-top:8px}
 .shv p.hown{text-align:left;margin:14px 6px 0}
 /* Kuula: raamat, peatükk ja mängija ühel ekraanil (25.12.2026) */
-.ksl{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:8px;margin:16px 0 0}
-.ksl label{font-size:13px;color:var(--mute)}
-.ksl span{position:relative;display:block;margin-top:4px}
-.ksl select{appearance:none;-webkit-appearance:none;width:100%;height:54px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:500 clamp(16px,4.3vw,17px) "Instrument Sans",system-ui,sans-serif;padding:0 32px 0 14px;text-overflow:ellipsis;cursor:pointer}
-.ksl select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.ksl option,.ksl optgroup{background:var(--card);color:var(--ink)}
-.ksl .ic{position:absolute;right:9px;top:17px;width:20px;height:20px;transform:rotate(90deg);pointer-events:none;color:var(--mute)}
+.kbk .psh{min-height:64px;padding-left:18px;font-weight:500}.kbk .psh small{font-weight:400}#kbl{margin-top:10px}
 .kpl{--bg:var(--card);margin:14px 0 0;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:8px 18px 16px}
 .kpl .pic{max-width:min(300px,38vh);margin:0 auto}
 .krg{appearance:none;-webkit-appearance:none;display:block;width:100%;height:36px;margin:4px 0 0;background:none;cursor:pointer}
@@ -487,14 +482,14 @@ const osaOf=k=>BOOKS[k].apo?'apo':GRP.slice(0,5).some(g=>g[1].includes(k))?'vt':
 const APOT='Need vanad juudi raamatud on Piibli kreeka tõlkes, aga mitte heebrea Piiblis. Katoliku ja õigeusu kirik loevad enamikku neist Piibli osana. Luterlikus traditsioonis on need kasulik lugemine, aga õpetust neile ei rajata.';
 const OSAD=[['vt','Vana Testament',GRP.slice(0,5)],['ut','Uus Testament',GRP.slice(5,8)],['apo','Apokrüüfid',GRP.slice(8)]];
 /* osa: vt, ut või apo; lahti: raamat, mille peatükid on näha; koht: viimati loetud {k,c} või null */
-function bookGrid(osa,lahti,koht){const [,,gs]=OSAD.find(o=>o[0]===osa);
+function bookGrid(osa,lahti,koht,sobib){const jarg=o=>o[2].map(([g,ks])=>[g,ks.filter(sobib)]).filter(g=>g[1].length),gs=jarg(OSAD.find(o=>o[0]===osa));
  const ptk=k=>`<div class="rpt" role="group" aria-label="${esc(BOOKS[k].name)}, peatükid">${Array.from({length:BOOKS[k].n},(_,i)=>i+1).map(c=>`<button data-c="${c}" aria-label="Peatükk ${c}"${koht&&koht.k===k&&koht.c===c?' aria-current="true"':''}>${c}</button>`).join('')}</div>`;
- return `<div class="osad" role="group" aria-label="Piibli osa">${OSAD.map(([id,t])=>`<button data-osa="${id}" aria-pressed="${id===osa}">${t}</button>`).join('')}</div>${osa==='apo'?`<p class="sub">${APOT}</p>`:''}
+ return `<div class="osad" role="group" aria-label="Piibli osa">${OSAD.filter(o=>jarg(o).length).map(([id,t])=>`<button data-osa="${id}" aria-pressed="${id===osa}">${t}</button>`).join('')}</div>${osa==='apo'?`<p class="sub">${APOT}</p>`:''}
  ${gs.map(([g,ks])=>{const o=ks.indexOf(lahti),e=o<0?-1:Math.min(ks.length-1,o-o%3+2);
   return `${osa==='apo'?'':`<h2 class="rgh">${g}</h2>`}<div class="rgd">${ks.map((k,i)=>{const b=BOOKS[k];return `<button class="rmt" data-bk="${k}"${b.n>1?` aria-expanded="${i===o}"`:''} aria-label="${esc(b.name)}, ${b.n} ${b.n===1?'peatükk':'peatükki'}"><span><b>${esc(b.ab)}</b><small>${b.n} ptk</small></span><span class="n">${esc((PNM[k]||[])[1]||b.short.replace(/^\d\. /,''))}</span></button>${i===e?ptk(lahti):''}`}).join('')}</div>`}).join('')}`}
-/* box: element, kuhu valik joonistatakse; vali(raamat, peatükk) avab peatüki */
-function wireGrid(box,osa,koht,vali){let lahti=null;
- const joonista=()=>{box.innerHTML=bookGrid(osa,lahti,koht);
+/* box: element, kuhu valik joonistatakse; vali(raamat, peatükk) avab peatüki; sobib(raamat): kas raamatut näidata */
+function wireGrid(box,osa,koht,vali,sobib=()=>true){let lahti=null;
+ const joonista=()=>{box.innerHTML=bookGrid(osa,lahti,koht,sobib);
   box.querySelectorAll('[data-osa]').forEach(b=>b.onclick=()=>{osa=b.dataset.osa;lahti=null;joonista();box.querySelector(`[data-osa=${osa}]`).focus({preventScroll:true})});
   box.querySelectorAll('.rmt').forEach(b=>b.onclick=()=>{const k=b.dataset.bk;if(BOOKS[k].n===1)return vali(k,1);
    const y=b.getBoundingClientRect().top;lahti=lahti===k?null:k;joonista();const u=box.querySelector(`.rmt[data-bk="${k}"]`);u.focus({preventScroll:true});
@@ -922,24 +917,23 @@ function renderKuula(){setBody();bar('');
  if(!HELI){$('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Kuula</h1><p class="sub">${heliViga?'Helide laadimine ebaõnnestus. Kontrolli internetiühendust ja ava leht uuesti.':'Laen…'}</p></div>`;return}
  if(!K){const r=store.get('kuula',null),ok=r&&KB.includes(r.k)&&kHas(r.k)&&Number.isInteger(r.c)&&r.c>=1&&r.c<=BOOKS[r.k].n;return ok?kOpen(r.k,r.c,false,+r.v||1):kOpen(kHas('jh')?'jh':KB.find(kHas),1,false)}
  $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Kuula</h1><p class="sub">Vali raamat ja peatükk. Lugemine jätkub järjest, kuni sa selle peatad.</p>
- <div class="ksl"><label>Raamat<span><select id="kbk">${GRP.map(([g,ks])=>{const L=ks.filter(kHas);return L.length?`<optgroup label="${esc(g)}">${L.map(k=>`<option value="${k}">${esc(BOOKS[k].name)}</option>`).join('')}</optgroup>`:''}).join('')}</select>${IC.chev}</span></label>
- <label><b id="kcl" style="font-weight:400"></b><span><select id="kch"></select>${IC.chev}</span></label></div>
- <div class="kpl"><div class="pic" id="kpc" aria-hidden="true"></div>
+ <div class="psec bkc kbk"><button class="psh" id="kbp" aria-expanded="false" aria-controls="kbl"><span class="t"><span id="kbn"></span><small id="kcl"></small></span>${IC.chev}</button></div><div id="kbl" hidden></div>
+ <div class="kpl" id="kpl"><div class="pic" id="kpc" aria-hidden="true"></div>
  <input class="krg" id="krg" type="range" min="0" step="1" value="0" aria-label="Koht peatükis"><div class="ktm"><span id="kt1"></span><span id="ksv"></span><span id="kt2"></span></div>
  <div class="kct"><button id="kpv">${IC.prev}Eelmine</button><button class="kpp" id="kpp"></button><button id="knx">${IC.next}Järgmine</button></div>
  <div class="kft"><span id="kms" role="status"></span><button id="krt"></button></div></div></div>`;
- $('#kbk').onchange=e=>kOpen(e.target.value,1,!kau.paused);$('#kch').onchange=e=>kOpen(K.k,+e.target.value,!kau.paused);
+ /* valik avaneb mängija asemel; heli mängib seni edasi */
+ const vali=o=>{$('#kbl').hidden=!o;$('#kpl').hidden=o;$('#kbp').setAttribute('aria-expanded',o);if(o)wireGrid($('#kbl'),osaOf(K.k),{k:K.k,c:K.c},(k,c)=>{vali(false);scrollTo(0,0);$('#kbp').focus({preventScroll:true});if(k!==K.k||c!==K.c)kOpen(k,c,!kau.paused)},kHas)};
+ $('#kbp').onclick=()=>vali($('#kbl').hidden);
  $('#kpp').onclick=()=>{if(!kau.paused)return kau.pause();if(!kSegs().length)return kOpen(K.k,K.c,true,K.v);kPlay()};
  const samm=d=>()=>{const n=kNxt(d);if(n)kOpen(n[0],n[1],!kau.paused)};$('#kpv').onclick=samm(-1);$('#knx').onclick=samm(1);
  const R=$('#krg');R.oninput=()=>{kDrag=true;kUpd()};R.onchange=()=>{kDrag=false;let x=+R.value;const q=kSegs();let i=0;while(i<q.length-1&&x>=q[i].e-q[i].s){x-=q[i].e-q[i].s;i++}if(!q[i])return;const on=!kau.paused;kSeek(i,Math.min(q[i].e-.3,q[i].s+x));kSave();if(on)kPlay();kUpd()};
  $('#krt').onclick=()=>{const L=[1,1.25,.85];A.rate=L[(L.indexOf(A.rate)+1)%L.length];kau.defaultPlaybackRate=kau.playbackRate=A.rate;kUpd()};
  kUpd()}
-/* uuendab ainult muutunut, et avatud rippmenüü ei sulguks */
+/* uuendab ainult muutunut, et avatud raamatuvalik ei sulguks */
 function kUpd(){if(view!=='kuula'||S||!K)return;if(!$('#kpp'))return renderKuula();const set=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t};
- const b=$('#kbk'),c=$('#kch'),R=$('#krg'),g=kSegs()[K.i],L=kLen(),x=kDrag?+R.value:kPos(),on=!kau.paused;
- if(b.value!==K.k)b.value=K.k;
- if(c.dataset.k!==K.k){c.dataset.k=K.k;c.innerHTML=Array.from({length:BOOKS[K.k].n},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}
- if(+c.value!==K.c)c.value=K.c;set('#kcl',K.k==='ps'?'Psalm':'Peatükk');
+ const R=$('#krg'),g=kSegs()[K.i],L=kLen(),x=kDrag?+R.value:kPos(),on=!kau.paused;
+ set('#kbn',BOOKS[K.k].name);set('#kcl',`${K.k==='ps'?'Psalm':'Peatükk'} ${K.c}`);
  const pc=$('#kpc'),pi=g?g.pk+':'+g.d:'';if(g&&(pc.dataset.i!==pi||(window.ILP&&pc.querySelector('.ilph')))){pc.dataset.i=pi;pc.innerHTML=ill(g.d,g.pk)}else if(!g&&!pc.firstChild)pc.innerHTML='<div class="ilph"></div>';
  R.max=Math.max(1,Math.floor(L));if(!kDrag)R.value=x;R.style.setProperty('--p',(L?Math.min(100,x/L*100):0)+'%');R.setAttribute('aria-valuetext',`${mmss(x)} / ${mmss(L)}`);
  set('#kt1',mmss(x));set('#kt2',mmss(L));set('#ksv',`Salm ${K.v}`);set('#kms',kErr);set('#krt',`Kiirus ${String(A.rate).replace('.',',')}×`);
