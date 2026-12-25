@@ -410,6 +410,10 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 .kft{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:10px 0 0;font-size:14px;color:var(--mute)}
 .kft button{flex:none;min-height:44px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:14px;padding:0 16px}
 @media(max-height:700px){.kpl .pic{max-width:180px}}
+/* Kuula: unetaimer (25.12.2026) */
+.kft #kms:empty{display:none}.kft #kms{flex-basis:100%;text-align:center}.kft #kut.on{border-color:var(--ink)}
+.kul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}.kul[hidden]{display:none}
+.kul button{min-height:44px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:14px;padding:0 14px}
 /* arvutis on äpp keskel raamis (24.12.2026). Leht kerib nagu enne: raam on fikseeritud mask, mis katab kõik enda ümber */
 @media(min-width:760px) and (min-height:600px){
 :root{--fr:clamp(16px,3.5vh,32px);--out:light-dark(#e3dfd6,#1d1d1f)}
@@ -898,13 +902,20 @@ function kOpen(k,c,on,v){const my=++kTok,ready=()=>{K={k,c,i:0,t:0,v:1};const q=
   kErr='';if(on)kSeek(i,t);else{kau.pause();K.i=i;K.t=t;K.v=v||1;kSrc=''}kSave();if(on)kPlay();kUpd()};
  if(KD[k])return ready();K={k,c,i:0,t:0,v:v||1};kUpd();
  kPtk(k).then(()=>{if(my===kTok)ready()},()=>{if(my!==kTok)return;kau.pause();kErr='Laadimine ebaõnnestus. Kontrolli internetiühendust ja proovi uuesti.';kUpd()})}
-function kPaus(){if(!K)return;K.t=kSrc&&kau.readyState>0?kau.currentTime:K.t;kau.pause();kMeedia(true)}
+/* unetaimer: UT = 0 (väljas), 'p' (peatüki lõpuni) või kellaaeg millisekundites. Lukus ekraaniga loeb aega heli enda timeupdate */
+let UT=0,uTik=0;
+function uSea(x){UT=x==='p'?x:x?Date.now()+x*6e4:0;kau.volume=1;clearInterval(uTik);if(UT&&UT!=='p')uTik=setInterval(()=>{uKas();kUpd()},5000);kUpd()}
+function uKas(){if(!UT||UT==='p')return false;const j=UT-Date.now();if(j>0){if(!kau.paused)kau.volume=Math.min(1,Math.max(.05,j/12000));return false}
+ const on=!kau.paused;kau.pause();uSea(0);if(on){kSave();kErr='Unetaimer peatas lugemise.';kUpd()}return true}
+const uNimi=()=>!UT?'Unetaimer':UT==='p'?'Peatüki lõpuni':`Veel ${Math.max(1,Math.ceil((UT-Date.now())/6e4))} min`;
+function kPaus(){if(!K)return;uSea(0);K.t=kSrc&&kau.readyState>0?kau.currentTime:K.t;kau.pause();kMeedia(true)}
 /* fail sai läbi või peatüki lõpp on käes: edasi järgmisse lõiku, peatükki või raamatusse */
 function kEdasi(){const q=kSegs(),vana=kSrc;if(K.i<q.length-1){kSeek(K.i+1,q[K.i+1].s);return kPlay()}
- const n=kNxt(1);if(!n){kOpen(K.k,K.c,false);return}
+ const n=kNxt(1);if(!n){uSea(0);kOpen(K.k,K.c,false);return}
+ if(UT==='p'){uSea(0);kOpen(n[0],n[1],false);kErr='Unetaimer peatas lugemise peatüki lõpus.';return kUpd()}
  const g=KD[n[0]]&&KD[n[0]][n[1]]&&KD[n[0]][n[1]][0];
  if(g&&g.f===vana&&!kau.ended){K={k:n[0],c:n[1],i:0,t:g.s,v:g.v[0][0]};kSave();kMeedia();kUpd()}else kOpen(n[0],n[1],true)}
-kau.ontimeupdate=()=>{const g=kSegs()[K?K.i:0];if(!g||kSrc!==g.f||kau.seeking||!kau.readyState)return;const t=kau.currentTime;K.t=t;
+kau.ontimeupdate=()=>{const g=kSegs()[K?K.i:0];if(!g||kSrc!==g.f||kau.seeking||!kau.readyState)return;const t=kau.currentTime;K.t=t;if(uKas())return;
  if(t>=g.e&&!kau.ended&&!kau.paused&&g.e<kau.duration-.5)return kEdasi();
  const v=(g.v.filter(x=>x[1]<=t+.05).pop()||g.v[0])[0];if(v!==K.v){K.v=v;kSave()}kUpd()};
 kau.onended=()=>{if(K)kEdasi()};
@@ -921,7 +932,10 @@ function renderKuula(){setBody();bar('');
  <div class="kpl" id="kpl"><div class="pic" id="kpc" aria-hidden="true"></div>
  <input class="krg" id="krg" type="range" min="0" step="1" value="0" aria-label="Koht peatükis"><div class="ktm"><span id="kt1"></span><span id="ksv"></span><span id="kt2"></span></div>
  <div class="kct"><button id="kpv">${IC.prev}Eelmine</button><button class="kpp" id="kpp"></button><button id="knx">${IC.next}Järgmine</button></div>
- <div class="kft"><span id="kms" role="status"></span><button id="krt"></button></div></div></div>`;
+ <div class="kft"><span id="kms" role="status"></span><button id="krt"></button><button id="kut" aria-expanded="false" aria-controls="kul"></button></div>
+ <div class="kul" id="kul" role="group" aria-label="Unetaimer" hidden>${[[10,'10 min'],[20,'20 min'],[30,'30 min'],[60,'1 tund'],['p','Peatüki lõpuni'],[0,'Väljas']].map(([x,t])=>`<button data-u="${x}">${t}</button>`).join('')}</div></div></div>`;
+ const uAva=o=>{$('#kul').hidden=!o;$('#kut').setAttribute('aria-expanded',o);if(o)$('#kul').scrollIntoView({block:'center'})};$('#kut').onclick=()=>uAva($('#kul').hidden);
+ $$('#kul button').forEach(b=>b.onclick=()=>{const x=b.dataset.u;kErr='';uSea(x==='p'?x:+x);uAva(false);$('#kut').focus({preventScroll:true})});
  /* valik avaneb mängija asemel; heli mängib seni edasi */
  const vali=o=>{$('#kbl').hidden=!o;$('#kpl').hidden=o;$('#kbp').setAttribute('aria-expanded',o);if(o)wireGrid($('#kbl'),osaOf(K.k),{k:K.k,c:K.c},(k,c)=>{vali(false);scrollTo(0,0);$('#kbp').focus({preventScroll:true});if(k!==K.k||c!==K.c)kOpen(k,c,!kau.paused)},kHas)};
  $('#kbp').onclick=()=>vali($('#kbl').hidden);
@@ -936,7 +950,7 @@ function kUpd(){if(view!=='kuula'||S||!K)return;if(!$('#kpp'))return renderKuula
  set('#kbn',BOOKS[K.k].name);set('#kcl',`${K.k==='ps'?'Psalm':'Peatükk'} ${K.c}`);
  const pc=$('#kpc'),pi=g?g.pk+':'+g.d:'';if(g&&(pc.dataset.i!==pi||(window.ILP&&pc.querySelector('.ilph')))){pc.dataset.i=pi;pc.innerHTML=ill(g.d,g.pk)}else if(!g&&!pc.firstChild)pc.innerHTML='<div class="ilph"></div>';
  R.max=Math.max(1,Math.floor(L));if(!kDrag)R.value=x;R.style.setProperty('--p',(L?Math.min(100,x/L*100):0)+'%');R.setAttribute('aria-valuetext',`${mmss(x)} / ${mmss(L)}`);
- set('#kt1',mmss(x));set('#kt2',mmss(L));set('#ksv',`Salm ${K.v}`);set('#kms',kErr);set('#krt',`Kiirus ${String(A.rate).replace('.',',')}×`);
+ set('#kt1',mmss(x));set('#kt2',mmss(L));set('#ksv',`Salm ${K.v}`);set('#kms',kErr);set('#krt',`Kiirus ${String(A.rate).replace('.',',')}×`);set('#kut',uNimi());$('#kut').classList.toggle('on',!!UT);
  const p=$('#kpp'),s=on?'1':'0';if(p.dataset.s!==s){p.dataset.s=s;p.innerHTML=on?IC.pause:IC.play;p.setAttribute('aria-label',on?'Peata':'Kuula')}
  $('#kpv').disabled=!kNxt(-1);$('#knx').disabled=!kNxt(1)}
 
