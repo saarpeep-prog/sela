@@ -15,7 +15,18 @@ export class Ladu extends DurableObject {
       CREATE TABLE IF NOT EXISTS loendur (paev TEXT NOT NULL, voti TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (paev, voti));
       CREATE TABLE IF NOT EXISTS jagatud (id TEXT PRIMARY KEY, kava TEXT NOT NULL, kustutus TEXT NOT NULL, loodud TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS seade (nimi TEXT PRIMARY KEY, vaartus TEXT NOT NULL);
-      CREATE TABLE IF NOT EXISTS stat (paev TEXT NOT NULL, voti TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (paev, voti));`);
+      CREATE TABLE IF NOT EXISTS stat (paev TEXT NOT NULL, voti TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (paev, voti));
+      CREATE TABLE IF NOT EXISTS identiteet (rasi TEXT PRIMARY KEY, konto TEXT NOT NULL);`);
+  }
+
+  /** Sisselogimise räsi -> konto tunnus. Tagastab olemasoleva konto või seob räsi antud tunnusega. */
+  identiteet(rasi, konto) {
+    this.sql.exec('INSERT INTO identiteet VALUES (?, ?) ON CONFLICT DO NOTHING', rasi, konto);
+    return this.sql.exec('SELECT konto FROM identiteet WHERE rasi = ?', rasi).one().konto;
+  }
+
+  unustaKonto(konto) {
+    this.sql.exec('DELETE FROM identiteet WHERE konto = ?', konto);
   }
 
   /** Serveri enda allkirjavõti, mis tekib esimesel korral. */

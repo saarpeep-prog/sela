@@ -1,5 +1,6 @@
 {
   // Sela: staatiline sait kaustast site/ ja väike serveriosa (server/) kasutaja oma kavade jaoks.
+  // Sisselogimise saladused (KONTO_VOTI, GOOGLE_…, APPLE_…) on samuti ainult Cloudflare'is, vt README. Ilma nendeta on konto peidus.
   // ANTHROPIC_API_KEY on Cloudflare'i saladus, seda siia ei kirjutata. Ilma võtmeta on kavade koostamine lihtsalt peidus.
   "name": "sela",
   "main": "server/index.js",
@@ -10,9 +11,9 @@
     "run_worker_first": ["/api/*"]
   },
   "durable_objects": {
-    "bindings": [{ "name": "LADU", "class_name": "Ladu" }]
+    "bindings": [{ "name": "LADU", "class_name": "Ladu" }, { "name": "KONTO", "class_name": "Konto" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ladu"] }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ladu"] }, { "tag": "v2", "new_sqlite_classes": ["Konto"] }],
   // Cloudflare’i lehel lisatud muutujad jäävad avaldamisel alles.
   "keep_vars": true,
   "vars": { "KUUPIIR_USD": "10" }

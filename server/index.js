@@ -1,12 +1,14 @@
 import { kysi, Viga } from './ai.js';
 import { LOENDI_SKEEM, PAEVA_SKEEM, loendiJuhis, paevaJuhis } from './juhis.js';
+import { konto } from './konto.js';
 import { ilmaValedeta, kontrolliPaevi, lyhike, peatykk, valedTsitaadid } from './kontroll.js';
 import { RAAMATUD } from './viited.js';
 
+export { Konto } from './kontoladu.js';
 export { Ladu } from './ladu.js';
 
 /*
- * Sela serveriosa: kasutaja oma lugemiskavad.
+ * Sela serveriosa: kasutaja oma lugemiskavad ja vabatahtlik konto (/api/konto…, vt konto.js).
  *   GET    /api/olek       kas kavu saab praegu koostada
  *   POST   /api/kava       kirjeldus ja pikkus -> kava nimi ja päevade kirjakohad
  *   POST   /api/paev       ühe päeva taust, küsimus ja palve
@@ -128,6 +130,11 @@ const kavaSobib = (k) =>
 async function api(req, env, ctx, tee) {
   const ladu = env.LADU.getByName('sela');
   const piir = Number(env.KUUPIIR_USD) * 1e6;
+
+  if (tee === 'konto' || tee.startsWith('konto/')) {
+    const lubatud = async () => ladu.loenda(`konto:${await kylastaja(req, ladu)}`, 50);
+    return konto(req, env, tee.slice(5), { json, viga, juhuslik, lubatud });
+  }
 
   if (tee === 'olek' && req.method === 'GET') {
     if (!env.ANTHROPIC_API_KEY || !(piir > 0)) return json({ koosta: false });
