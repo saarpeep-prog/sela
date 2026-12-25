@@ -413,7 +413,7 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 .hoh .n{flex:1;min-width:0}.hoh small{font-size:13px;color:var(--mute)}.hoh>.ic{flex:none;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.hoh[aria-expanded=true]>.ic{transform:rotate(-90deg)}
 .hoh q{quotes:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:3px;font-size:16px;line-height:1.4}
 .hos.on .hoh q{display:block;font-size:19px;line-height:1.45;margin-top:6px}
-#ho-salm{padding:2px 0 18px}#ho-salm h3{margin:12px 0 4px;font-size:13px;font-weight:400;color:var(--mute)}#ho-salm p{margin:0;font-size:16px;line-height:1.6;color:var(--text)}#ho-salm .pv{color:var(--ink)}
+#ho-salm{padding:2px 0 18px}#ho-salm h3{margin:14px 0 6px;font-size:15px;font-weight:600;color:var(--ink)}#ho-salm p{margin:0;font-size:16px;line-height:1.6;color:var(--text)}#ho-salm .kp{margin-top:20px;padding:16px 18px 18px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}#ho-salm .kp h3{margin-top:0}#ho-salm .kp p{color:var(--ink)}
 #ho-salm .ro{display:flex;gap:8px;margin-top:18px}#ho-salm .ro .pill{flex:1;padding:0 12px}#ho-kavad{padding-bottom:10px}
 /* arvutis on äpp keskel raamis (24.12.2026). Leht kerib nagu enne: raam on fikseeritud mask, mis katab kõik enda ümber */
 @media(min-width:760px) and (min-height:600px){
@@ -621,7 +621,7 @@ const HO={salm:false,kavad:false};
 const hoH=(k,t)=>`<button class="hoh" data-ho="${k}" aria-expanded="${HO[k]}" aria-controls="ho-${k}">${t}${IC.chev}</button>`;
 function psRida(){const q=paevaSalm();if(!q)return '';const [,,,,t,m,p]=q;
  return `<section class="hmo hos${HO.salm?' on':''}">${hoH('salm',`<span class="n"><small>Päeva salm · ${esc(psRef(q))}</small><q>${esc(t)}</q></span>`)}
- <div id="ho-salm"${HO.salm?'':' hidden'}><h3>Mõtisklus</h3><p>${esc(m)}</p><h3>Palve</h3><p class="pv">${esc(p)}</p><div class="ro"><button class="pill o" id="psj">Jaga pildina</button><button class="pill o" id="psl">Loe peatükki</button></div></div></section>`}
+ <div id="ho-salm"${HO.salm?'':' hidden'}><h3>Mõtisklus</h3><p>${esc(m)}</p><div class="kp"><h3>Palve</h3><p>${esc(p)}</p></div><div class="ro"><button class="pill o" id="psj">Jaga pildina</button><button class="pill o" id="psl">Loe peatükki</button></div></div></section>`}
 function wireHo(){$$('[data-ho]').forEach(b=>b.onclick=()=>{const k=b.dataset.ho,o=HO[k]=!HO[k];b.setAttribute('aria-expanded',o);$('#ho-'+k).hidden=!o;b.closest('.hos').classList.toggle('on',o)});
  const q=paevaSalm(),j=$('#psj'),l=$('#psl');if(!q||!j)return;const [k,c,a,b]=q;l.onclick=()=>open(k,c,a,b);j.onclick=()=>get(k).then(([d])=>shareVerse(c,a,b,{k,d})).catch(()=>{})}
 
