@@ -1,5 +1,7 @@
-aabel aabeli aabeliga
-aabel-beet-maakas aabel-beet-maaka
+aabel aabeli aabeliga aabelis
+aabel-beet-maakas aabel-beet-maaka aabel-beet-maakani
+aabel-keramim aabel-keramimini
+aabel-keramimi aabel-keramimini
 aabel-mehola aabel-meholast
 aabel-meholan aabel-meholani
 aabel-sittimin aabel-sittimini
@@ -14,7 +16,6 @@ aak aakist
 aakan aakani
 aaki aakist
 aakis aakise aakisega aakisele
-aakor aakori
 aaloe aaloega
 aaloepuu aaloepuud
 aalus aalusisse aalusist
@@ -27,7 +28,6 @@ aamos aamose aamosele
 aamose aamosele
 aamots aamotsi
 aaner aaneri
-aar aari
 aare aarded aardeid aardeks aaretega
 aaron aaroni aaroniga aaronilt aaronit
 aaroni aaroniga aaronilt aaronit
@@ -52,14 +52,10 @@ abarim abarimi abarimist
 abarimi abarimist
 abatükk abatüki
 abd abdi
+abdeel abdeeli
 abdiel abdieli
 abdon abdoni abdonit
 abdoni abdonit
-abel abelis
-abel-beet-maakas abel-beet-maaka
-abel-bet-maakas abel-bet-maakani
-abel-keramim abel-keramimini
-abel-keramimi abel-keramimini
 abi abiga abiks abis abita appi
 abiasaf abiasafi
 abib abibi
@@ -80,6 +76,7 @@ abihail abihaili
 abihu abihud
 abija abijale
 abijam abijami
+abikaasa abikaasat
 abiline abilise abilised abiliseks abilisele abilist abiliste abilistele abilistest
 abimees abimehe
 abimelek abimeleki abimelekist
@@ -122,6 +119,7 @@ admin admini
 adoni-bezek adoni-bezeki
 adonija adonijat
 adonikam adonikami
+adoraim adoraimi
 adramaa adramaad
 adramüttion adramüttioni
 adratera adraterade adrateradest adraterasid
@@ -166,7 +164,6 @@ ahhaia ahhaias ahhaiasse
 ahi ahju ahjude ahjudesse ahjuks ahjus ahjust
 ahieser ahieseri
 ahihu ahihud
-ahiilud ahiiludi
 ahikam ahikami
 ahilud ahiludi
 ahimaas ahimaasi
@@ -183,9 +180,8 @@ ahisamak ahisamaki
 ahisamakk ahisamaki
 ahistama ahista ahistab ahistan ahistanud ahistas ahistataks ahistatakse ahistati ahistatud ahistavad
 ahistatu ahistatud ahistatuna
-ahistus ahistuse ahistused ahistuses ahistusest ahistust ahistuste ahistustes
+ahistus ahistuse ahistused ahistuses ahistusest ahistusse ahistust ahistuste ahistustes
 ahitofel ahitofeli
-ahitub ahitubi
 ahituub ahituubi ahituubile
 ahjutahm ahjutahma
 ahlab ahlabi
@@ -200,8 +196,8 @@ ahvatlema ahvatleb ahvatleda ahvatlevad
 ahvatlus ahvatlusse
 aiamets aiametsa
 aiaonn aiaonni
+aiapeenar aiapeenrad
 aiataim aiataimedest aiataimest
-aijalonin aijalonini
 aijat aijatisse
 aijati aijatisse
 aimama aimanud
@@ -223,6 +219,7 @@ ajini ajinist
 ajja ajjas
 ajjalon ajjaloni ajjalonis ajjalonisse
 ajjaloni ajjalonis ajjalonisse
+ajjalonin ajjalonini
 ajutine ajutised
 akaatsia akaatsiaid
 akaatsiapuu akaatsiapuud akaatsiapuust
@@ -230,7 +227,6 @@ akbor akbori akborit
 akbori akborit
 akeldama akeldamaks
 aken akendeni akendest akna aknad aknal aknale aknast
-akis akise
 akka akkad
 akkub akkubi
 aknai aknaid
@@ -241,7 +237,7 @@ aksib aksibi
 ala alad aladel aladele aladelt alaga alal alale alani
 alaealine alaealised
 alaline alalise alaliseks alalisele alalist
-alam alamad alamaks alamateks
+alam alamad alamateks
 alam-beet-hooroni alam-beet-hooronist
 alamott alamoti
 alandama alanda alandab alandad alandada alandage alandaks alandaksime alandamast alandan alandanud alandas alandasid alandasime alandasin alandata alandatakse alandati alandatud alandatuks
@@ -284,7 +280,6 @@ allon alloni
 alluma allu allub alluda alluge allugu alluks alluksite allunud allus allute alluvad
 allumatu allumatuid allumatutele
 allumatus allumatuses
-allumine allumises
 allutama allutanud allutas allutatud
 alluv alluvad
 alläär alläärde alläärel
@@ -315,7 +310,7 @@ alustama alusta alustab alustades alustage alustanud alustas alustasid alustasit
 alusvanker alusvankrid alusvankrite
 amalek amaleki amalekide amalekidega amalekilt amalekis
 amaleki amalekide amalekidega amalekilt amalekis amalekit
-amalekk amaleki amalekid amalekilt amalekis amalekkide
+amalekk amaleki amalekid amalekilt amalekis
 amasja amasjaga
 amb ammuga
 ambuma ammub ammutama
@@ -374,7 +369,7 @@ andreas andrease andreasele andreast
 ankur ankru ankrud ankruid ankrut
 anna annakski annas
 annas annase
-anne ande anded annetest
+anne ande anded
 annetus annetuse annetusega annetuseks annetust
 annetuskast annetuskasti annetuskastide
 antav antava antavas
@@ -402,17 +397,17 @@ arad aradi
 arah arahi
 aram arami aramilt aramist
 aram-maakas aram-maakast
-aram-naharaim aram-naharaimi
-aramea arameast
+aram-naharaim aram-naharaimi aram-naharaimist
+aram-naharaimi aram-naharaimist
 arami aramilt aramist
-aramlane aramlase aramlased aramlasi aramlast aramlaste aramlastele aramlastest
+aramlane aramlase aramlased aramlasest aramlasi aramlast aramlaste aramlastele aramlastest
 aramlas aramlased
 ararat ararati
 araratt ararati
 ardlane ardlaste
-arel arelist
-areli arelist
-arelilane arelilaste
+areel areelist
+areeli areelist
+areelilane areelilaste
 areopaak areopaagi areopaagile
 aretas aretase
 arg ara arad araks argade
@@ -492,7 +487,7 @@ arv arvu arvul arvule arvult arvus
 arvad arvadi
 arvadlane arvadlased
 arvama arva arvab arvad arvake arvaks arvaku arvamata arvan arvanud arvas arvasid arvasime arvasin arvata arvatagu arvataks arvatakse arvate arvates arvati arvatud arvavad
-arvamus arvamusest arvamusi
+arvamus arvamusest arvamuste
 arve arveid arvele arvesse arvet
 arvestama arvesta arvestab arvestagu arvestamata arvestas arvestata arvestatagu arvestatakse
 arvukam arvukamaks
@@ -503,7 +498,6 @@ asaf asafi asafilt
 asafi asafilt
 asaja asajat
 asareel asareeli
-asarhaddon asarhaddoni
 asas asasi
 asbel asbelist
 asbeli asbelist
@@ -555,7 +549,6 @@ assuris assurist
 assuur assuuri
 assüürlane assüürlased assüürlaste assüürlastega
 astang astangu astangud astanguni astangust
-astarot astaroti
 astarte astarted
 astartei astarteid
 aste astel astet astme astmeid astmel
@@ -564,7 +557,7 @@ astmeline astmeliseks
 astuma astu astub astud astuda astuge astugem astugu astuks astuksin astunud astus astusid astusin astute astuvad
 astumine astumiseks
 asuala asualade
-asukas asukad asukale asukatele
+asukas asukad asukatele
 asula asulad asulate asulates asulatesse
 asuma asu asub asuda asuge asugem asugu asuks asuksin asumas asun asunud asus asusid asusime asutakse asute asuvad
 asumine asumisele
@@ -585,7 +578,6 @@ atarim atarimi
 atarot-addar atarot-addarisse atarot-addarist
 atarot-addari atarot-addarisse atarot-addarist
 atarotin atarotini
-atarott atarotti
 ateena ateenani ateenas ateenasse ateenast
 ateenlane ateenlased
 ater ateri
@@ -604,7 +596,7 @@ aukartus aukartuse aukartusega aukartuses aukartust
 aukoht aukohad aukohale aukohtadel aukohti
 auline aulise aulisest aulisi aulist
 aunimi aunime
-aus ausa ausad ausate ausatega ausatele
+aus ausa ausad ausaid ausate ausatega ausatele
 ausai ausaid
 ausam ausamad
 ausameelne ausameelsed ausameelsete ausameelsetele
@@ -612,7 +604,7 @@ austama austa austab austad austada austage austagu austaks austaksid austaksin 
 austatu austatuks
 austus austuse austusega austuses austust
 austusväärne austusväärseks
-ausus aususe aususega aususes ausust
+ausus aususe aususega ausust
 auväärne auväärse auväärsed auväärseks auväärseteks
 auväärsem auväärsemaid
 ava avast
@@ -637,8 +629,8 @@ avva avvast
 avvalas avvalased
 avvi avvid avvide
 ašera ašerasid
-ašerapost ašeraposte ašeraposti ašerapostid ašerapostide ašerapostidest
-aštarot aštarotis
+ašerapost ašeraposte ašeraposti ašerapostid ašerapostidest
+aštarot aštaroti aštarotis
 aštaroti aštarotis
 aštarott aštarotis
 aššurlane aššurlased
@@ -664,19 +656,14 @@ baalaki baalakiga baalakit
 baalat baalati
 baale-juudas baale-juudasse
 baali baalid baalide baalidele baaliga
-baan baani
 baana baanaga
 baarak baaraki baarakiga
 baaraki baarakiga
 baarakis baarakist
 baaruk baaruki baarukilt
 baaruki baarukilt
-baasan baasani baasanis
-baasani baasanis
-baasanis baasanist
 babülon babüloni babülonis babülonist
 babüloni babülonis babülonist
-babüloon babülooni
 babüloonlane babüloonlased babüloonlasi babüloonlaste
 baesa baesaga
 bahurim bahurimi bahurimis bahurimist
@@ -698,11 +685,9 @@ barsabane barsabaseks
 barsillai barsillaid
 basan basani basanis basanist basanit
 basani basanis basanist basanit
-basemat basemati
-basematt basemati
+basanis basanist
 bat bati
 batima batis
-batt batti
 bedad bedadi
 beelsebul beelsebuli beelsebuliks
 beelsebuli beelsebuliks
@@ -805,9 +790,6 @@ betonim betonimini
 betonimi betonimini
 betsaida betsaidaks betsaidasse betsaidast
 betuel betueli
-bezek bezekis
-bezeki bezekis
-bezekk bezekis
 bigta bigtat
 bigtan bigtanist
 bigtani bigtanist
@@ -842,16 +824,15 @@ daariusen daariuseni
 daatan daatani daatanit
 daatani daatanit
 dabbesett dabbesetti
+daberat daberati
 daberatin daberatini
 dagon dagoni
 dalmaatsia dalmaatsiasse
-damasku damaskusse
 damaskus damaskuse damaskusega damaskuses damaskusesse damaskusest damaskust
 dan dani danini danis
 dani danini danis
 danin danini
 dareikosk dareikose
-dariku darikut
 datlikook datlikoogi
 debir debiri debirist
 debiri debirist
@@ -881,7 +862,6 @@ diison diisoni
 diivan diivani diivanitel
 dimon dimoni
 dioskuur dioskuuride
-dobrat dobrati
 dodan dodanid
 dodani dodanid
 dofka dofkasse dofkast
@@ -901,7 +881,7 @@ ebajumalapreester ebajumalapreestrid ebajumalapreestrite
 ebajumalateenistus ebajumalateenistuse ebajumalateenistuses
 ebajumalatempel ebajumalatemplis
 ebakindel ebakindlale
-ebapuhas ebapuhtast
+ebapuhas ebapuhast ebapuhtaks ebapuhtast
 ebapüha ebapühadele
 ebaõiglane ebaõiglase
 ebe ebed
@@ -926,7 +906,6 @@ eeden eedeni eedenis eedenisse eedenist
 eefa eefat
 eefas eefast
 eefod eefodi
-eefraim eefraimi
 eehu eehud
 eehud eehudi
 eel eeli eelile
@@ -935,13 +914,11 @@ eelam eelami eelamisse
 eelami eelamisse
 eelamlane eelamlased
 eelarvamus eelarvamuseta
-eelat eelati eelatisse eelatist
-eelati eelatisse eelatist
 eeli eelile
 eelija eelijalt eelijat
 eelim eelimi eelimisse eelimist
 eelimi eelimisse eelimist
-eelis eeliseks eelist eelistele
+eelis eelist eelistele
 eelistama eelista eelistaks eelistanud eelistas eelistate eelistavad
 eelistamine eelistamisega
 eelkuju eelkujuks
@@ -952,7 +929,7 @@ eelonlane eelonlaste
 eemaldama eemalda eemaldab eemaldagu eemaldas eemaldatakse eemaldatud
 eemalduma eemaldunud
 eemlane eemlased eemlasi eemlasteks
-een-door een-doori
+een-dor een-dori
 een-eglaim een-eglaimini
 een-eglaimi een-eglaimini
 een-ged een-gedi
@@ -978,7 +955,6 @@ eeskodas eeskodasid
 eeskodasi eeskodasid
 eeskuju eeskujuks eeskujul
 eesliin eesliinile
-eeslisu eeslisul
 eeslisälg eeslisälgude eeslisälu
 eesmine eesmise
 eesmärk eesmärgi eesmärgile eesmärki
@@ -1050,18 +1026,19 @@ eksitus eksituse eksituses eksitusest eksitusse
 ekslema ekslemas eksles ekslesid ekslevad
 ekslemine ekslemise
 ekslev ekslevad
+ekstaas ekstaasi ekstaasis
 el-berit el-beriti
 elama ela elab elad elada elades elage elagem elagi elagu elaks elaksid elaksime elaksin elaksite elame elan elanud elas elasid elasime elasin elasite elatakse elate elategi elatud elavad
 elamine elamise elamiseks
 elamu elamule elamus elamusse elamust elamut
 elamus elamusse elamust
 elanik elanike elanikega elanikele elanikelt elanikest elaniketa elanikke elanikku elanikud elanikuta
-elat elati elatisse elatist
+elat elati elatisse
 elatama elata elatanud
 elatanud elatanuks
-elati elatisse elatist
+elati elatisse
 elatis elatise elatiseks elatisse elatist
-elatt elatisse elatist
+elatt elatisse
 elatuma elatud elatuksid elatuvad
 elav elava elavaid elavaks elaval elavale elavana elavast elavat elavate elavatele elavates elavatest
 elavnema elavnes
@@ -1096,7 +1073,6 @@ ellujäänu ellujäänuid ellujäänut ellujäänute
 elmadam elmadami
 elnaam elnaami
 elnatan elnatani
-elo eloni
 elpaal elpaali
 elsaba elsabad
 eltola eltolad
@@ -1185,6 +1161,7 @@ ergutama ergutage
 eriline erilise eriliseks erilist
 erinema erine erineb
 eristama eristab eristada eristaks
+esarhaddon esarhaddoni
 ese eseme esemed esemega esemeid esemel esemele
 esel eseli
 esiisa esiisad esiisade esiisadega esiisadel esiisadele esiisadelt esiisasid
@@ -1204,11 +1181,10 @@ eskol eskoli
 eslisälg eslisälu
 esmasaagis esmasaagist
 esmasaak esmasaagi
-esmasvili esmasvilja esmasviljadest esmasviljaks esmasviljast
+esmasvili esmasvilja esmasviljad esmasviljade esmasviljadest esmasviljaks esmasviljast
 esmasündinu esmasündinud esmasündinuid esmasündinuks esmasündinule esmasündinult esmasündinuna esmasündinuni esmasündinust esmasündinut esmasündinute esmasündinutelt
 esmasünnitaja esmasünnitajal
 esmasünniõigus esmasünniõiguse esmasünniõigusest esmasünniõigust
-esmavili esmavilja esmaviljad esmaviljade
 esra esral esrale
 estaol estaoli estaolist
 estaoli estaolist
@@ -1236,7 +1212,6 @@ eufrat eufrati eufratini eufratist eufratit
 eufrati eufratit
 eunike eunikes
 eunuhh eunuhhe eunuhhi eunuhhid eunuhhidele eunuhhidest eunuhhist
-evangeelium evangeeliumi evangeeliumiga
 evangelist evangelistideks
 eškol eškoli
 fanuel fanueli
@@ -1263,9 +1238,7 @@ gaad gaadi gaadil gaadist
 gaadi gaadil gaadist
 gaadlane gaadlased gaadlasi gaadlaste gaadlastega gaadlastel gaadlastele gaadlastest
 gaal gaali
-gaalal gaalali
 gaareb gaarebi
-gaas gaasi
 gaat gaadi gaadil gaadist
 gaaš gaaši
 gaašš gaaši
@@ -1290,7 +1263,6 @@ gamliel gamlieli
 gammadlane gammadlased
 garmlane garmlase
 garnison garnisonid
-gasan gasani
 gasell gaselli gasellid gasellide
 gat gati gatis gatist
 gat-hefer gat-heferist
@@ -1304,8 +1276,8 @@ geba gebas gebast
 gebal gebali
 gebim gebimi
 gedalja gedaljaga
-gedeera gedeeras
 geder gederi
+gedera gederas
 gederot gederoti
 gederott gederoti
 gedor gedori gedorist
@@ -1313,14 +1285,10 @@ gedori gedorist
 geehas geehasiga
 geehasi geehasiga
 geera geerat
-geliilot geliilotitesse
-geliiloti geliilotitesse
-geliilotite geliilotitesse
 gemall gemalli
-gennesearet genneseareti
-genneseret genneseretis
+genneseret gennesereti genneseretis
 gennesereti genneseretis
-genneserett genneseretis genneseretti
+genneserett gennesereti genneseretis genneseretti
 genubat genubati
 gerar gerari gerarini gerarisse gerarist
 gerari gerarini gerarisse gerarist
@@ -1339,7 +1307,6 @@ gesur gesuri gesurisse
 gesuri gesurisse
 gesuris gesurist
 gesurlane gesurlasi gesurlaste
-gesuurlane gesuurlaste
 gibbar gibbari
 gibbeton gibbetoni gibbetonis gibbetonist
 gibbetoni gibbetonis gibbetonist
@@ -1351,28 +1318,26 @@ gibeoni gibeonini gibeonis gibeonist
 gibeonlane gibeonlased gibeonlasi gibeonlaste gibeonlastelt
 gibeonlas gibeonlased
 giblilane giblilased giblilaste
-gideon gideoni gideonist
-gideoni gideonist
+gideon gideoni
 gidom gidomini
 gidomi gidomini
-gihon gihonist
-gihoni gihonist
 giiah giiahi
-giideon giideoni giideonil
-giideoni giideonil
+giideon giideoni giideonil giideonist
+giideoni giideonil giideonist
 giididu giideoni
-giihon giihoni
+giihon giihoni giihonist
+giihoni giihonist
 giilo giilost
 giilolane giilolase
 giinat giinati
 gilboa gilboal
 gilea gilead
-gilead gileadi gileadis gileadist
-gileadi gileadis gileadist
+gilead gileadi gileadiga gileadis gileadist
+gileadi gileadiga gileadis gileadist
 gileadimaa gileadimaad gileadimaale gileadimaalt
 gileadlane gileadlase gileadlased gileadlaste
 gileadlas gileadlased
-gileat gileadi gileadis gileadist
+gileat gileadi gileadiga gileadis gileadist
 gilgal gilgali gilgalis gilgalisse gilgalist
 gilgali gilgalis gilgalisse gilgalist
 gilgalin gilgalini
@@ -1381,8 +1346,6 @@ girgaaslane girgaaslased girgaaslaste
 girslane girslaste
 gisonlane gisonlase
 gittaim gittaimi
-gittajim gittajimis
-gittajimi gittajimis
 gittit gittiti
 gobi gobis
 goijim goijimi
@@ -1420,8 +1383,6 @@ haarim haarimi
 haarunen haaruse
 haarus haaruse
 haasem haasemi
-haasor haasori haasoris
-haasori haasoris
 haav haava haavad haavade haavadega haavadele haavadest haavale haavast haavu
 haavama haavab haavan haavanud haavas haavasid haavata haavate haavati haavatud
 haavatu haavatud haavatuna haavatute
@@ -1484,7 +1445,7 @@ haljendus haljendust
 hall halle halli hallid hallide hallil
 hallipäine hallipäiseks
 halloohes halloohesi
-hallpea hallpeal
+hallpea hallpealt
 halvama halvatud
 halvatu halvatule halvatuna halvatut
 halvatud halvatuid
@@ -1545,9 +1506,10 @@ harhas harhase
 hari harjale
 haridus hariduse
 harija harijad harijate harijatega harijatele
-harima harib harid harida harige hariks harinud haris harisid haritakse harivad
+harima harib harid harida harige hariks harinud haris haritakse hariti harivad
 harimatu harimatud harimatutest
 harimine harimiseks
+hariv harivate
 harjuma harjunud harjuvad
 harjutama harjuta harjutanud
 harjutamine harjutamise harjutamisest
@@ -1626,13 +1588,12 @@ heeleklane heeleklaste
 heelenen heelesele
 heeles heelesele
 heelon heeloni
-hefer heferi
 hein heinast heintega
 heinamaa heinamaad heinamaale
 heitlema heitles
 heitma heida heidab heidad heidaks heidaksin heidaksite heidame heidan heidate heidavad heidetagu heidetaks heidetakse heideti heidetud heita heites heitis heitke heitkem heitku heitmas heitnud heitsid heitsin heitsite
 heituma heituge
-hekk hekke
+hekk heki
 helam helamisse
 helami helamisse
 helbeline helbelist
@@ -1640,7 +1601,7 @@ helbon helboni
 heldai heldailt
 helde helded
 heldus heldusest
-hele heleda heledad heledal
+hele heleda heledad heledaks heledal
 heledam heledamaks
 helef helefist
 helefi helefist
@@ -1708,12 +1669,13 @@ himustama himusta himustab himustaks himustanud himustas himustasid himustasin h
 hind hinda hinna hinnaga hinnaks hinnast
 hindama hinda hindab hindaksime hindas hinnake hinnaku hinnata hinnatud
 hing hinge hinged hingede hingedel hingedele hingega hingeks hingel hingele hingelt hingena hinges hingest hingi
-hingama hingab hingas hingata hingatud
+hingama hingab hingas hingata
 hingamine hingamise hingamisse hingamist
 hingamisaasta hingamisaastad hingamisaastal hingamisaastatel
 hingamisaeg hingamisaega
 hingamispaik hingamispaika
 hingamispäev hingamispäeva hingamispäevad hingamispäevade hingamispäevadel hingamispäevaks hingamispäeval hingamispäevale hingamispäevast hingamispäevi
+hingatu hingatud
 hingav hingavat
 hinge hinged hingega hingeks hingel hingele hingelt hingena hinges hingest
 hingeahastus hingeahastuses hingeahastust
@@ -1721,6 +1683,7 @@ hingekand hingekannad
 hingekanna hingekannad
 hingekibedus hingekibedusega
 hingeline hingelist
+hingetõmme hingetõmbega
 hingeõhk hingeõhku hingeõhkugi hingeõhu hingeõhule
 hingus hinguse hingusega hingusest
 hink hingus
@@ -1735,7 +1698,7 @@ hirmus hirmsa hirmsat
 hirmutama hirmutab hirmutad hirmutada hirmutagem hirmutagu hirmutaks hirmutas hirmutasid hirmutavad
 hirmutegu hirmutegudega
 hirmutis hirmutised
-hirmutus hirmutused hirmutusi
+hirmutus hirmutused hirmutusi hirmutuste
 hirmuäratav hirmuäratavad hirmuäratavaid hirmuäratavate
 hirnuma hirnub hirnute
 hirnumine hirnumisest hirnumist
@@ -1777,11 +1740,11 @@ hoole hoolde
 hooletu hooletud
 hooletus hooletusse hooletust
 hoolima hooli hoolib hoolid hooligu hooliks hooliksid hoolinud hoolis hoolisime hoolita hoolivat
-hoolimatu hoolimatud hoolimatuid
+hoolimatu hoolimatuid
 hoolitsema hoolitse hoolitseb hoolitsed hoolitseda hoolitsege hoolitsegu hoolitseks hoolitseksid hoolitseme hoolitsen hoolitsenud hoolitses hoolitsesid hoolitsevad
 hoone hooned hooneid hoonet hoonete hoonetele
 hoop hoobi hoobid hoobiga hoope hoopi hoopidega
-hoor hoora hoorad hooradega hooradele hooraks hoorana hooras hoorast hoori hooride
+hoor hoora hoorad hooradega hooradele hooraga hooraks hoorana hooras hoori hooride
 hoora hoorat
 hooraja hoorajad hoorajaid hoorajate hoorajatega hoorajatele
 hooralune hooraluse
@@ -1789,22 +1752,20 @@ hooralus hooraluse
 hoorama hoorab hoorakem hooraksid hooranud hooras hoorasid hoorata hoorates hooravad
 hooramine hooramise hooramisele hooramist
 hooranaine hooranaise
-hooranu hooranud
 hoorapalk hoorapalgad hoorapalgaks hoorapalgast hoorapalka
 hooreb hoorebi hoorebil hoorebis hoorebist
 hoorebi hoorebil hoorebis hoorebist
 hoori hooride
-hoorlane hoorlased
 hooronlane hooronlase
 hoorus hooruse hoorusega hoorusele hooruses hoorusest hoorust
 hoosea hooseale
-hoov hoovi hoovini hoovis
 hor hori
 hor-hagidgad hor-hagidgadisse hor-hagidgadist
 hor-hagidgadi hor-hagidgadisse hor-hagidgadist
 hores horesis horesisse
 horesi horesis horesisse
-horiit horiitide
+horiid horiidid
+horiit horiidid horiitide
 horm horma hormaks hormani hormas
 horma hormas
 horonaim horonaimi
@@ -1819,10 +1780,10 @@ hukkama hukata hukataks hukati hukkab hukkaks hukkan hukkas hukkasin
 hukkamine hukkamise hukkamiseks hukkamisele
 hukkamõist hukkamõistu
 hukkamõistmine hukkamõistmise hukkamõistmiseks
-hukkokin hukkokini
 hukkuma hukkub hukkud hukkuda hukkuge hukkugem hukkugu hukkuks hukkumas hukkume hukkun hukkunud hukkus hukkusid hukkute hukkuvad
 hukkumine hukkumise hukkumiseks
 hukkuv hukkuvatest
+hukokin hukokini
 hukutama hukutab hukutad hukutada hukutas
 hukutanu hukutanud
 hulk hulga hulgaga hulgal hulgale hulgana
@@ -1964,7 +1925,7 @@ idakallas idakaldal
 idakülg idakülje idaküljel idaküljele idaküljeni idaküljest
 idamaa idamaadel idamaale idamaalt
 idamaalane idamaalaste
-idameri idamereni idamerre
+idameri idamereni
 idamägi idamägedest
 idanema idane idaneb
 idaosa idaosaga
@@ -1978,12 +1939,12 @@ iga ea eaga eas igaks igal igale igalt igas igasse igast igat
 iga-aastane iga-aastast
 igapäevaelu igapäevaelust
 igapäevane igapäevase igapäevasel igapäevases igapäevasest igapäevast igapäevaste
-igasugune igasuguse igasugused igasuguseid igasuguseks igasugusele igasuguses igasugusest igasugust igasuguste igasugusteks igasugustele
+igasugune igasuguse igasugused igasuguseid igasuguseks igasuguses igasugusest igasugust igasuguste igasugusteks igasugustele
 igatsema igatse igatseb igatsed igatsedes igatsege igatseksid igatseme igatsen igatsenud igatses igatsesid igatsesin igatsesite igatseta igatsetakse igatsete igatsetud igatsevad
 igatsus igatsuse igatsusega igatsusest igatsust
 igavene igavese igavesed igaveseks igavesel igavesele igaveses igavesest igavesi igavesse igavest igaveste igavestes igavestesse
 igavik igaviku igavikust
-igaüks igaühe igaühega igaühel igaühele igaühelt igaühest igaüht igaühte
+igaüks igaühe igaühega igaühel igaühele igaühelt igaüht igaühte
 igivana igivanad
 iha ihad ihade ihadesse ihas
 ihaldama ihalda ihaldab ihaldad ihaldada ihaldaksime ihaldanud ihaldas ihaldasid ihaldatakse ihaldate ihaldavad
@@ -2009,7 +1970,6 @@ iidne iidsetest
 iieser iieserist
 iieseri iieserist
 iieserlane iieserlaste
-iijon iijoni
 iikabo iikabod
 iikabod iikabodi
 iiob iiobi iiobiga iiobil iiobit
@@ -2034,6 +1994,7 @@ ijje-abarimi ijje-abarimis ijje-abarimisse
 ijjim ijjimist
 ijjimi ijjimist
 ijon ijoni
+ikalduma ikaldub
 ike iket iketest ikke ikked ikkeks ikkes ikkesse
 ikkepuu ikkepuud
 ikkes ikkesi
@@ -2070,15 +2031,15 @@ imema imeb imed imeda imeksite imenud imetaks imete imevad
 imepärane imepärased imepärast
 imestama imesta imestad imestades imestage imestas imestasid imestate imestavad
 imestuma imestunud
-imetaja imetajad imetajaid
+imetaja imetajad
 imetama imeta imetab imetada imetanud imetas imetavad
-imetav imetavate imetavatele
+imetav imetavaid imetavate imetavatele
 imetegija imetegijad
 imetegu imetegude imetegudega imetegudele imetegudest imetegusid imeteod
 imetlema imetletud
 imetäht imetähti
 imev imeva
-imik imiku imikud imikuid imikul imikut imikute
+imik imiku imikud imikuid imikult imikut imikute
 immaanue immaanuel
 immer immeri immerist
 immeri immerist
@@ -2104,7 +2065,7 @@ inimloomus inimloomuse inimloomuses
 inimluu inimluid inimluudega
 inimröövel inimröövlitele
 inimveri inimvere
-innukas innuka innukad innukaks
+innukas innukad innukaks innukale
 innukus innukuse innukuselt innukuses innukust
 intress intressi intressiga
 intriigimeister intriigimeistriks
@@ -2116,9 +2077,9 @@ isakodu isakodus
 isamaa isamaad
 isand isanda isandad isandaga isandaid isandaiks isandaks isandal isandale isandalt isandast isandat isandate isandatele
 isandus isanduse isandused
-isane isase isast
+isane isase isased isast
 isapärand isapärandi
-isasloom isaslooma isasloomad
+isasloom isaslooma
 isastalleke isastallekese isastallekest
 isatall isatalle
 isatapja isatapjatele
@@ -2152,7 +2113,7 @@ istutatu istutatut
 istutus istutuseks
 istutuspai istutuspaiga
 istutuspeenar istutuspeenrast
-istuv istuvate
+istuv istuva istuvate
 itaalia itaaliasse itaaliast
 itiel itieli
 itk itku itkudes itkuks
@@ -2161,7 +2122,6 @@ itkema itkesid
 itkulaul itkulaulu itkulaulude itkulauludes
 itkunaine itkunaised
 ittai ittaid
-jaabe jaabesse
 jaabes jaabesi jaabesis jaabesisse
 jaabes-gilea jaabes-gilead
 jaabes-gilead jaabes-gileadi jaabes-gileadist
@@ -2206,7 +2166,7 @@ jagama jaga jagab jagad jagada jagades jagage jagagu jagaks jagaksid jagaksin ja
 jagamatu jagamatuks
 jagamine jagamise
 jagunema jagune jaguneb jagunes jagunesid
-jahas jahase jahasi jahasis
+jahas jahasi jahasis
 jahasi jahasis
 jahasie jahasiel
 jahasiel jahasieli
@@ -2232,7 +2192,6 @@ jair jairi
 jairunen jairusele
 jairus jairusele
 jaksama jaksa jaksab jaksad jaksaksite jaksan jaksanud jaksavad
-jalajälg jalajäljele
 jalakarv jalakarvad
 jalakas jalakad
 jalakett jalaketid
@@ -2246,7 +2205,7 @@ jalatäis jalatäit
 jalaväelane jalaväelast
 jalavägi jalaväest
 jalg jala jalad jalaga jalal jalale jalas jalast jalga jalgade jalgadega jalgadeks jalgadel jalgadele jalgadelt jalgadeni jalgades jalgadest jalge jalgu jalul jalule jalust
-jalgealune jalgealuse jalgealuseks jalgealust
+jalgealune jalgealuse jalgealuseks jalgealusele jalgealust
 jalus jaluse jalused jaluste
 jalutama jalutas
 jaluts jalutsis
@@ -2272,12 +2231,11 @@ jatnie jatniel
 jattir jattiris
 jattiri jattiris
 jearim jearimi
-jebus jebuse jebusesse jebusi
+jebus jebuse jebusesse
 jebuuslane jebuuslase jebuuslased jebuuslasi jebuuslaste jebuuslastele jebuuslastest
 jedaja jedajalt
 jediae jediael
 jediael jediaeli
-jeditun jedituni
 jedutun jedutuni jedutunil jedutunist
 jedutuni jedutunil jedutunist
 jeeriko jeerikosse jeerikost jeerikot
@@ -2359,8 +2317,6 @@ jokneam jokneami
 joktan joktani
 joktee jokteel
 jokšan jokšani
-jooahanen jooahase
-jooahas jooahase
 joobnu joobnuks
 joobnud joobnuks
 joobuma joobuge joobunud joobuvad
@@ -2413,7 +2369,6 @@ joosija joosijast joosijat
 joosnuma joosnud
 joosua joosuaga joosual
 joota jootad
-jootam jootami
 jootma joodab joodaksite joodame joodan joodavad joodeti joota jootis jootsid jootsin jootsite
 jootmine jootmise
 jooturenn jooturennidesse
@@ -2425,7 +2380,7 @@ joppe joppes joppesse
 jordan jordani jordanini jordanis jordanisse jordanist jordanit
 jordani jordanini jordanis jordanisse jordanist jordanit
 jordani-tagune jordani-taguse
-jordani-äärne jordani-äärsetesse
+jordani-äärne jordani-äärsetele
 jordanin jordanini
 jorkeam jorkeami
 josaba josabad
@@ -2542,7 +2497,7 @@ järgima järgib järgida järgides järgige järginud järgis järgisid järgiv
 järglane järglase järglased järglaseks järglasele järglases järglaseta järglasi järglast järglaste järglastega järglasteks järglastel järglastele järglastes järglastest
 järglaskond järglaskonda järglaskonna
 järgmine järgmise järgmised järgmiseks järgmisel järgmisele järgmises järgmisi
-järgnema järgne järgneb järgned järgneda järgnege järgnegu järgnemas järgnen järgnenud järgnes järgnesid järgnesin järgnevad
+järgnema järgne järgneb järgned järgneda järgnege järgnegu järgneks järgnemas järgnen järgnenud järgnes järgnesid järgnesin järgnevad
 järgnenu järgnenutest
 järgnev järgneva järgneval järgnevast
 järjekord järjekorras
@@ -2581,7 +2536,7 @@ jõhker jõhkra
 jõledus jõledust
 jõllitama jõllitavad
 jõnglane jõnglased
-jõud jõu jõude jõudu jõuga jõuks jõul jõule jõult jõuni jõus jõusse jõust
+jõud jõu jõudu jõuga jõuks jõul jõule jõult jõuni jõus jõusse jõust
 jõudma jõua jõuab jõuad jõuaks jõuaksid jõuaksime jõuaksin jõuame jõuan jõuate jõuavad jõuda jõudes jõudis jõudku jõudmas jõudnud jõudsid jõudsime jõudsin jõudsite
 jõuetu jõuetud jõuetuks jõuetule jõuetut
 jõuk jõugu jõuguga jõugul jõugule jõugus
@@ -2639,7 +2594,7 @@ kaasvõitleja kaasvõitlejale
 kabi kabjad kabjaga kapjadega
 kabjaplagin kabjaplagina
 kabseelis kabseelist
-kabul kabuli kabulist
+kabul kabuli kabulini
 kade kadedad kadedaks
 kadedus kadeduses kadedusest kadedust
 kades kadesi kadesis kadesist
@@ -2654,7 +2609,7 @@ kadumatu kadumatule kadumatuna kadumatust
 kadumatus kadumatuse kadumatusega
 kadunu kadunut
 kaduv kaduva kaduvana kaduvast
-kaduvus kaduvuse kaduvusele
+kaduvus kaduvuse
 kaebama kaeba kaebab kaebamas kaeban kaebasid kaebavad kaevake kaevanud kaevata kaevatakse kaevates kaevati kaevatud
 kaebehüüd kaebehüüdu kaebehüüdude
 kaebehüüdmine kaebehüüdmise
@@ -2684,7 +2639,6 @@ kaftorlane kaftorlased
 kagunurk kagunurka
 kahanema kahane kahaneb kahaneda kahanege kahanevad
 kaheaastane kaheaastased
-kahekeelne kahekeelsed
 kahekordne kahekordse kahekordsed
 kaheksa kaheksale kaheksas
 kaheksakümmend kaheksakümne
@@ -2698,7 +2652,7 @@ kahekümneaastane kahekümneaastased kahekümneaastastest
 kahekümnes kahekümnenda kahekümnendal kahekümnendast
 kahemeelne kahemeelsed
 kahemõtteline kahemõttelised
-kahepalgeline kahepalgelisi
+kahepalgeline kahepalgelised kahepalgelisi
 kahepoolne kahepoolsete
 kahesarveline kahesarvelise
 kahesugune kahesugused kahesuguseid kahesugusest kahesugust
@@ -2714,7 +2668,7 @@ kahjurõõm kahjurõõmuga
 kahjustama kahjustaks kahjustan kahjustas kahjustatud kahjustavad
 kahjustus kahjustuse kahjustuseks kahjustusi kahjustust
 kahjutu kahjutuks
-kahmama kahmab kahmavad
+kahmama kahmab kahmaks kahmavad
 kahtlema kahelnud kahtle kahtleb kahtlesid kahtlevad
 kahtlus kahtlused
 kahtlustav kahtlustava
@@ -2723,7 +2677,6 @@ kahvatama kahvatagu kahvatas
 kahvatu kahvatuks
 kahvatum kahvatumaks
 kahvel kahvlid kahvliga kahvlite
-kaiafas kaiafase
 kaifas kaifase
 kaigas kaigast
 kain kaine kaini kainile kainilt
@@ -2809,7 +2762,7 @@ kandev kandvad kandvaid kandvat kandvate
 kandja kandjad kandjaks kandjat kandjate
 kandlemängija kandlemängijate
 kandma kanda kandis kandke kandkem kandku kandmas kandmast kandnud kandsid kandsin kandsite kanna kannab kannaks kannaksid kannaksime kannaksin kannaksite kanname kannan kannate kannavad kantagu kantaks kantakse kanti kantud
-kandmine kandmist
+kandmine kandmise kandmist
 kaneel kaneeli kaneeliga
 kang kangid
 kangas kangad kangaid kangasse kangast kangaste
@@ -2832,7 +2785,7 @@ kannel kandle kandled kandlega kandleid kandlel kannelde kanneldega kannelt
 kannupoiss kannupoisid
 kannus kannust
 kannustama kannustas
-kant kandi kanti
+kant kanti
 kantav kantava
 kants kantsi
 kantu kantuna
@@ -2852,7 +2805,8 @@ kargate kargates
 kari karid karidele karja karjad karjade karjadega karjadel karjadele karjaga karjal karjale karjas karjast
 karikas karika karikad karikaga karikaks karikasse karikast karikat karikate
 karikatäis karikatäie
-kariloom karilooma kariloomad kariloomade kariloomadega kariloomadele kariloomale kariloomi
+kariloom karilooma kariloomad kariloomade kariloomadega kariloomadele kariloomi
+kariloomaliik kariloomaliigist
 karistaja karistajad
 karistama karista karistab karistad karistada karistagu karistamata karistan karistanud karistas karistasid karistasin karistatakse karistatud karistavad
 karistamine karistamise karistamiseks
@@ -2893,7 +2847,7 @@ kartma karda kardab kardad kardaks kardaksid kardaksin kardaksite kardame kardan
 kartmatu kartmatuks
 kartus kartuse kartusega kartuses kartust
 karu karud karul karule
-karv karva karvad
+karv karva karvad karvast
 karvane karvase karvased karvases karvast
 kasluhlane kasluhlased
 kassia kassiat
@@ -2908,7 +2862,7 @@ kastma kasta kastab kastad kastaks kastaksid kastan kastes kastetud kastis kastk
 kastuma kastusid
 kasu kasuks kasust
 kasuahne kasuahned
-kasulik kasulikud
+kasulik kasulikke kasulikud
 kasutama kasuta kasutab kasutad kasutada kasutades kasutage kasutagu kasutaks kasutaksid kasutanud kasutas kasutasid kasutataks kasutatakse kasutati kasutatud kasutavad
 kasutu kasutud
 kasutus kasutuse
@@ -2972,7 +2926,8 @@ kede kedes
 kedemot kedemoti
 kedemott kedemoti
 keder ketra
-kedes kedese kedesesse kedesest kedesi
+kedes kedesi kedesisse kedesist
+kedesi kedesisse kedesist
 kedorlaomer kedorlaomeri
 kedraja kedrajad
 keedar keedari keedarisse
@@ -2988,6 +2943,7 @@ keelama keela keelab keelake keelaksid keelan keelanud keelas keelasid keelasime
 keelav keelavad
 keeld keelu keelule keelust
 keelduma keeldu keeldub keeldud keelduge keeldus keeldusid keeldusite keeldute keelduvad
+keelepeks keelepeksu
 keelepeksja keelepeksjad keelepeksjat keelepeksjate
 keelpill keelpillid keelpillide keelpillidega keelpillidel keelpilliga
 keema keeb keeda
@@ -2997,7 +2953,6 @@ keeris keerise keeriseks keerises
 keerlema keerleb keerles keerlevad
 keerub keerubeid keerubi keerubid keerubil keerubist keerubit keerubite keerubitele
 keerubi keerubist
-keerubid keerubide
 keerutama keerutatud
 keetma keedavad keedetagu keedetakse keedeti keedetud keeta keetis keetke keetsid keetsime
 keev keeva keevast keevat
@@ -3155,17 +3110,17 @@ kinnistuma kinnistus
 kinnitama kinnita kinnitab kinnitad kinnitada kinnitage kinnitagu kinnitaks kinnitaksid kinnitame kinnitan kinnitanud kinnitas kinnitasid kinnitasime kinnitasin kinnitatakse kinnitati kinnitatud kinnitavad
 kinnitamine kinnitamiseks
 kinnitus kinnitused kinnituseks kinnitust
-kir kirist
+kir kirisse kirist
 kir-hareset kir-haresetis
 kir-hareseti kir-haresetis
 kir-haresett kir-haresetis
-kir-heres kir-herese kir-heresi
+kir-heres kir-heresi
 kiratsema kiratseb kiratsevad
 kirdetorm kirdetormiks
 kirg kired kirest kirgede kirgedele
 kirgas kirkal kirkana kirkas kirkast
 kirglik kirglikus
-kiri kirist kirja kirjad kirjade kirjadega kirjades kirjaga kirjas kirjast kirju
+kiri kirisse kirist kirja kirjad kirjade kirjadega kirjades kirjaga kirjas kirjast kirju
 kiristama kiristab kiristasid kiristavad
 kirjakoht kirjakohast kirjakohta
 kirjalik kirjalikule
@@ -3207,7 +3162,6 @@ kiskuma kiskuda kiskudes kiskuge kiskunud kiskus kiskusid kiskusin kiskusite kis
 kislev kislevi
 kisloon kislooni
 kislot-tabor kislot-tabori
-kiss kissi
 kissitama kissitab
 kistud kistu
 kitkuma kitku kitkuda kitkume kitkun kitkusin kitkuta kitkute kitkuti
@@ -3303,7 +3257,6 @@ kohalolija kohalolijatele
 kohalolnu kohalolnud
 kohane kohase kohased kohasest
 kohanema kohanege
-kohatu kohatute
 kohi kohina
 kohin kohina kohinas kohinat
 kohisema kohiseb kohisegu kohisevad
@@ -3322,7 +3275,6 @@ kohtuma kohtuda kohtun kohtunud kohtus kohtusid kohtuvad
 kohtumine kohtumisele kohtumist
 kohtumispaik kohtumispaiga kohtumispaigad kohtumispaika
 kohtumistelk kohtumistelgi kohtumistelgiga kohtumistelgiks kohtumistelgis kohtumistelgist kohtumistelki
-kohtumõiste kohtumõistes
 kohtumõistja kohtumõistjad kohtumõistjaga kohtumõistjaid kohtumõistjaks kohtumõistjale kohtumõistjalt kohtumõistjat kohtumõistjate kohtumõistjatega kohtumõistjateks kohtumõistjatele
 kohtumõistmine kohtumõistmise kohtumõistmised kohtumõistmiseks kohtumõistmist kohtumõistmiste kohtumõistmistega
 kohtunik kohtunikke kohtuniku kohtunikud kohtunikuks
@@ -3331,7 +3283,7 @@ kohtupaik kohtupaigas
 kohtupäev kohtupäevad kohtupäevaks kohtupäeval
 kohtusaal kohtusaali
 kohtuseadus kohtuseaduste
-kohtuteener kohtuteenrid kohtuteenritele
+kohtuteener kohtuteenri kohtuteenrid kohtuteenritele
 kohtutroon kohtutroonid
 kohtuvastane kohtuvastasega
 kohus kohtu kohtuga kohtuks kohtule kohtus kohtusse kohtust kohtute kohust kohut
@@ -3359,9 +3311,10 @@ kokkutulekupäev kokkutulekupäeval
 kolima kolige kolinud
 kolin kolina
 koljat koljati
-kolla kolladest
+koll kollidest
 kollakas kollakat
 kolle koldest
+kolli kollidest
 kolm kolme kolmeks kolmel kolmele kolmeni kolmes kolmest
 kolmanda kolmandaga
 kolmandik kolmandikku kolmandiku kolmandikul
@@ -3398,7 +3351,7 @@ koolmekoht koolmekohast koolmekohtadel koolmekohtadeni
 koonal koonla
 koondama koonda koondada
 koonduma koonduvad
-koopia koopiad
+koopia koopiad koopiat
 koor koore koores koori koorist koort
 koorem koorma koormad koormaid koormaks koormast koormat
 koorima koorib koorinud kooris kooritud
@@ -3441,7 +3394,7 @@ korratu korratuid
 korratus korratuse
 korrus korruse korrusega korrusel korrusele korruselt korruses korrust
 korrus-korrus korrus-korruselt
-korter korteris
+korter korteris korterisse
 korts kortsuta
 korv korvi korvidesse korviga korvis korvist
 korvitäis korvitäit
@@ -3466,16 +3419,14 @@ kraav kraavi kraavis
 kramp krambid krampides
 kreeka kreekasse
 kreeklane kreeklase kreeklased kreeklasel kreeklasele kreeklasi kreeklast kreeklaste kreeklastega kreeklastele
-kreet kreetide
 kreeta kreetale kreetalt
 kreetalane kreetalased
 kreetalas kreetalased
-kreeti kreetide
 kreetlane kreetlased kreetlaste
 kriit kriidiga
 krispus krispuse
 kristall kristalli kristallist
-kristlane kristlasena kristlasteks
+kristlane kristlaseks kristlasena kristlasteks
 kristus kristuse kristusega kristuseks kristusel kristusele kristuselt kristuses kristusesse kristusest kristuseta kristust
 krohv krohvile
 krohvima krohvitakse krohvitud
@@ -3576,7 +3527,7 @@ kuningannaema kuningannaemale
 kuningannaseisus kuningannaseisuse
 kuningaorg kuningaorgu
 kuningapalee kuningapaleele kuningapalees kuningapaleesse kuningapaleest
-kuningapoeg kuningapoegade kuningapoegi kuningapoja kuningapojad kuningapojale
+kuningapoeg kuningapoegade kuningapoegi kuningapoja kuningapojad kuningapojal kuningapojale
 kuningas kuninga kuningad kuningaga kuningaid kuningaks kuningal kuningale kuningalt kuningana kuningani kuningast kuningat kuningata kuningate kuningatega kuningatele kuningatelt kuningatest
 kuningasoo kuningasoost
 kuningasugu kuningasoost
@@ -3603,16 +3554,13 @@ kurjategu kurjategude
 kurjem kurjemad
 kurjus kurjuse kurjusega kurjusele kurjuses kurjusest kurjusi kurjust
 kurk kurke
-kurn kurnad
-kurna kurnad
-kurnama kurna kurnab kurnad kurnaks kurnanud kurnas kurnasid kurnate kurnatud
+kurnama kurna kurnab kurnad kurnanud kurnas kurnasid kurnate kurnatud
 kurnav kurnava
 kurt kurdid kurdiks kurti kurtide
 kurtma kurdan
 kurvastama kurvastab kurvastada kurvastage kurvastaks kurvastan kurvastanud kurvastas kurvastasid kurvastavad
 kurvastanu kurvastanud
 kurvastus kurvastust
-kuslas kuslased kuslasi kuslaste
 kustuma kustu kustub kustuda kustuks kustumas kustunud kustus kustusid kustuvad
 kustumatu kustumatusse
 kustutama kustuta kustutab kustutad kustutada kustutage kustutaks kustutaksid kustutan kustutanud kustutas kustutasid kustutasin kustutatagu kustutataks kustutatakse kustutatud kustutavad
@@ -3669,7 +3617,7 @@ kuumus kuumuse kuumuses kuumusest kuumust
 kuune kuust
 kuupuhastus kuupuhastuse
 kuurüvedus kuurüveduse
-kuus kuue kuueks kuuel kuues kuuest kuusi
+kuus kuue kuueks kuuel kuues kuuest
 kuusan-risataim kuusan-risataimi kuusan-risataimist
 kuusan-risataimi kuusan-risataimist
 kuuskümmend kuuekümne kuuekümnest kuutkümmend
@@ -3685,7 +3633,7 @@ kuš kuši kušis
 kuši kušis
 kušin kušini
 kušlane kušlast
-kušlas kušlase kušlased kušlasele kušlasest
+kušlas kušlase kušlased kušlasele kušlasest kušlasi kušlaste
 kušš kuši kušis
 kyros kyrose kyrosele
 kyrose kyrosele
@@ -3707,7 +3655,7 @@ käimla käimlasse
 käinu käinute
 käituma käitu käitub käituda käitunud käitus käitusid käitusime käitusin käituvad
 käitumine käitumises käitumist
-käiv käiva käivat
+käiv käivat
 känd kännu kännust
 känguma kängub
 känk kängu
@@ -3725,6 +3673,7 @@ kärn kärna
 kärnane kärnaseks
 kärp kärbi
 kärpima kärbita
+kärpimisnuga kärpimisnoaga kärpimisnugadeks
 kärsitu kärsitute
 käse käseks
 käsi käe käed käega käel käele käes käest käeta käte kätega kätel kätele kätelt kätes kätest kätt kätte
@@ -3742,7 +3691,7 @@ käskima käsib käsid käsiksite käsime käsin käsivad käskida käskige käs
 käskjalg käskjala käskjalad käskjalale käskjalga käskjalgade käskjalgadega käskjalgadele käskjalgu
 käskkiri käskkirjad
 käsn käsna
-käsutama käsutaks käsutatud
+käsutama käsutaks
 käsutus käsutuses
 käsuõpetaja käsuõpetajad käsuõpetajatelt käsuõpetajatest
 kätepanemine kätepanemise
@@ -3771,7 +3720,7 @@ kõigepüham kõigepühamale
 kõigevägevam kõigevägevama kõigevägevamaga kõigevägevamale kõigevägevamalt kõigevägevamani kõigevägevamast kõigevägevamat
 kõigutama kõiguta kõigutab kõigutada kõigutagu kõigutas kõigutatakse kõigutate kõigutati kõigutatud kõigutavad
 kõigutusohver kõigutusohvri kõigutusohvrid kõigutusohvriks kõigutusohvrina
-kõik kõigega kõigeks kõigel kõigele kõiges kõigesse kõigest kõigi kõigiga kõigiks kõigil kõigile kõigilt kõigis kõigisse kõigist kõiguta kõike kõiki kõikide kõikidel kõikidesse
+kõik kõigega kõigeks kõigel kõigele kõiges kõigest kõigi kõigiga kõigiks kõigil kõigile kõigilt kõigis kõigisse kõigist kõiguta kõike kõiki kõikide kõikidel kõikidesse
 kõiksugune kõiksuguse kõiksugused kõiksuguste
 kõikuma kõigu kõigub kõiguks kõigun kõiguvad kõikub kõikuda kõikumata kõikunud kõikusid
 kõikumatu kõikumatud
@@ -3789,7 +3738,7 @@ kõlistama kõlistavad
 kõlisti kõlistitega
 kõlvatu kõlvatud kõlvatuks kõlvatut
 kõlvatud kõlvatuks
-kõlvatus kõlvatuses kõlvatusest kõlvatusse
+kõlvatus kõlvatuses kõlvatusse
 kõmin kõminat
 kõmisema kõmises
 kõmisev kõmisevate
@@ -3817,7 +3766,7 @@ kõrbešaakal kõrbešaakalitele
 kõrbi kõrbid
 kõrg kõrgidele
 kõrge kõrged kõrgeks kõrgel kõrges kõrgesse kõrgest kõrget kõrgete kõrgetel
-kõrgeausligu kõrgeauslikku
+kõrgeauline kõrgeaulist
 kõrgeim kõrgeima kõrgeimale
 kõrgem kõrgemad kõrgemail kõrgemaks kõrgemal
 kõrgendama kõrgendatud
@@ -3877,7 +3826,7 @@ kööme köömned köömneid köömnest köömnete
 köömen köömned köömneid köömnest köömnete
 küdema köeti köetud
 kühmuline kühmuliste
-kükitama kükitab kükitada kükitate
+kükitama kükitab kükitada
 kükitav kükitavad
 küla külad külade küladega küladele küladeni külades küladesse küladest külas külasid külast külla
 külaline külalised külaliseks külalisele külalisi külaliste külalistele külalistena
@@ -3900,17 +3849,17 @@ küllusaasta küllusaastal küllusaastat
 külm külma külmad külmaga külmal külmas
 külv külvi
 külvaja külvajale külvajast
-külvama külva külvab külvad külvake külvaku külvan külvanud külvas külvasid külvasin külvata külvatakse külvate külvates külvatud külvavad
+külvama külva külvab külvad külvake külvaku külvan külvanud külvas külvasid külvasin külvata külvatakse külvate külvatud külvavad
 külviaeg külviajani
 külvipõld külvipõllud
 külviseeme külviseemet külviseemne külviseemnele
 kümme kümmet kümne kümned kümneid kümneks kümnes kümnest kümnete
 kümnekeelne kümnekeelse kümnekeelsel
 kümnelinnamaa kümnelinnamaad kümnelinnamaal kümnelinnamaalt
-kümnendik kümnendikest kümnendikku kümnendiku kümnendikud kümnendikust
+kümnendik kümnendikku kümnendiku kümnendikust
 kümnepealik kümnepealikeks
 kümnes kümnenda kümnendal
-kümnis kümnise kümnised kümnisest kümnist kümniste
+kümnis kümnise kümnised kümnisest kümnist kümniste kümnistest
 küna künad
 kündja kündjad
 kündma kündke kündmas kündnud künna künnab künnavad künta küntakse
@@ -3964,9 +3913,8 @@ laagerduma laagerdunud laagerduvad
 laagripaik laagripaigad
 laak laakist
 laaki laakist
-laakinen laakise laakises laakisesse laakisest
-laakis laakise laakises laakisesse laakisest laakisi laakisist
-laakisi laakisist
+laakinen laakise laakisele laakises laakisesse laakisest
+laakis laakise laakisele laakises laakisesse laakisest
 laas laanest
 laastama laastab laastan laastanud laastas laastasid laastasime laastata laastatud laastatuks
 laastamine laastamise laastamised
@@ -3975,10 +3923,9 @@ laastatud laastatuks
 laastav laastavad
 laatsaru laatsarust
 laatsarus laatsaruse laatsarust
-labane labaseks labast
 labidas labida labidad
 lada ladani
-laduma ladugu ladus laon laotakse laotud
+laduma ladugu ladus laon laotud
 laegas laegast laeka laekaga laekale laekas laekasse laekast
 lael laeli
 laen laenu
@@ -3988,7 +3935,7 @@ laenav laenavad
 laenuandja laenuandjal
 laetala laetalad
 laev laeva laevad laevade laevadega laevadel laevadele laevadelt laevadest laevaga laeval laevale laevalt laevani laevas laevast laevu
-laevahukk laevahukku laevahukus
+laevahukk laevahukus
 laevanina laevaninast
 laevaomanik laevaomanikku
 laevapera laevaperast
@@ -4039,7 +3986,7 @@ laiem laiemaks
 laiendama laienda laiendab laiendada laiendaksid laiendan laiendanud
 laienema laiene laieneb laienenud laienes
 laiguline laigulised laigulisi
-laik laigu laigud laigul
+laik laigu laigud laiguks laigul
 laim laimu
 laimaja laimajad laimajaid laimajatena
 laimama laima laimab laimad laimas laimata laimataks laimatakse laimates laimavad
@@ -4107,7 +4054,7 @@ lase lasete
 lask lasku
 laskkuma laskku
 laskma lase laseb lased laseks laseksid laseksin laseme lasen lasete lasevad lasi lasid lasime lasin lasite laske laskis laskmast lasknud lasksid lasksin lasta lastakse lastes lasti lastud
-laskuma laskub laskuda laskuge laskugem laskumas laskume laskunud laskus laskusid laskusime laskusin laskuvad
+laskuma laskub laskuda laskuge laskugem laskumas laskume laskunud laskus laskusid laskusime laskusin laskute laskuvad
 laskumine laskumisel
 lassaron lassaroni
 last lastile
@@ -4123,7 +4070,7 @@ laudvooder laudvoodriga
 laug laud laugudele laugudelt
 laul laule laulu laulud laulude lauludega lauludele lauluga laulus
 laulik laulikud laulikute
-laulja lauljad lauljaid lauljale lauljat lauljate lauljatel lauljatele lauljatest
+laulja lauljad lauljaid lauljale lauljat lauljate lauljatega lauljatel lauljatele lauljatest
 lauljanna lauljannad lauljannasid
 lauljatar lauljatarite
 laulma laula laulab laulad laulaks laulaksid laulame laulan laulate laulavad laulda lauldakse lauldes lauldi lauldud laulge laulgu laulis laulmas laulnud laulsid laulsime
@@ -4134,7 +4081,7 @@ laup laubal laubalt laupa
 lause laused lauses lauset
 lausuma lausu lausus laususid
 lausumine lausumist
-laut laudas laudast lauta
+laut laudad laudas laudast lauta
 lavats lavatsite
 lea leaga leale
 leannott leannoti
@@ -4229,10 +4176,9 @@ lesknaine lesknaise lesknaised lesknaisele lesknaisi lesknaist
 lest lestale
 letušlane letušlased
 leumlane leumlased
-lev levi
 levi leviks
 leviatan leviatani
-leviit leviidi leviidid leviidile leviite leviiti leviitide leviitidega leviitidel leviitidele leviitidelt leviitidest
+leviit leviidi leviidid leviidile leviidist leviite leviiti leviitide leviitidega leviitidel leviitidele leviitidelt leviitidest
 leviitlik leviitliku
 levima levib levige leviks levimas levinud levis levisid levitama levivad
 levitama levita levitab levitamas levitamast levitas levitasid levitavad
@@ -4242,7 +4188,7 @@ libna libnasse libnast
 libnilane libnilaste
 ligidane ligidaseks ligidast
 ligimene ligimese ligimesega ligimesel ligimesele ligimeselt ligimest ligimeste ligimestega ligimestelt
-liha lihaga lihaks lihal lihast
+liha lihaga lihaks lihast
 lihalik lihalike lihalikest lihaliku lihalikud
 lihapott lihapottide
 lihas lihase lihastes
@@ -4315,6 +4261,7 @@ linnaväljak linnaväljakul linnaväljakule linnaväljakut
 linnavärav linnavärava linnaväravaid linnaväravale linnaväravas linnaväravasse linnaväravast linnaväravat linnaväravate
 linnaülem linnaülemad linnaülemate
 linnuke linnukesega
+linnuliik linnuliigist
 linnupüüdja linnupüüdjad
 linnus linnuse linnused linnuseks linnuses
 linnutiib linnutiiba
@@ -4350,7 +4297,7 @@ lohutus lohutuseks lohutust
 lohutuskarikas lohutuskarikat
 loid loiud loiuks
 loise loises
-loits loitsude
+loits loitsude loitsuga
 loitsija loitsijate
 loitsima loitsib
 lokk lokkides
@@ -4361,7 +4308,7 @@ lomp lombid
 lonkama lonkas lonkate
 lonkav lonkava lonkavast
 lonkima lonkides
-loobuma loobu loobub loobuda loobume loobunud
+loobuma loobu loobub loobuda loobugem loobume loobunud
 lood loo loodiga loogi loos loost
 loode loodet loote
 loodinöör loodinööriks
@@ -4417,6 +4364,7 @@ luhit luhiti
 luhitt luhiti
 luhtuma luhtuvad
 lukk luku lukud lukus
+luksus luksuses
 lukustama lukusta lukustas lukustasid lukustatud lukustavad
 lukustanu lukustanud
 lukustatu lukustatuna
@@ -4469,7 +4417,7 @@ läik läigiks
 läikiv läikiva läikivaks läikivast
 läkitaja läkitajatele
 läkitama läkita läkitab läkitagu läkitan läkitanud läkitas läkitasid läkitasin läkitati läkitatud läkitavad
-läkitatu läkitatuna
+läkitatu läkitatud läkitatuna
 lämbumine lämbumist
 lämmatama lämmatas lämmatasid lämmatatud lämmatavad
 lärm lärmi lärmita
@@ -4483,7 +4431,6 @@ lävevalvur lävevalvuritest
 lävi läve lävede lävedel lävel lävele lävelt
 läänekaar läänekaareni
 läänekülg läänekülje lääneküljel lääneküljele lääneküljeni
-läänemeri läänemereni läänemerre
 läänepiir läänepiiriks läänepiirini läänepiirist
 läänepoolne läänepoolse läänepoolsel läänepoolsele läänepoolsesse läänepoolsest
 läänetuul läänetuuleks
@@ -4495,7 +4442,7 @@ lõbujanu lõbujanus
 lõbulaul lõbulaule
 lõbuloss lõbulossides
 lõbumaja lõbumajas
-lõbus lõbusas lõbusat
+lõbus lõbusas
 lõbustama lõbustaks
 lõbutseja lõbutsejate
 lõbutsema lõbutsedes lõbutseksid lõbutsenud lõbutsesid
@@ -4584,7 +4531,6 @@ lüpsikaamel lüpsikaamelit
 lüpsilehm lüpsilehma
 lüstra lüstras
 lüstrass lüstrasse
-lüüra lüürasid
 maa maad maade maadel maadele maadelt maadeni maades maadesse maadest maaga maaks maal maale maalt maani maas maasse maast maid mail mailt maist
 maa-ala maa-alaks maa-alal maa-alale maa-alalt maa-alast
 maa-alune maa-alusesse
@@ -4597,7 +4543,6 @@ maailm maailma maailmad maailmaga maailmale maailmas maailmast
 maailmavalitseja maailmavalitsejate
 maajuut maajuudid
 maak maaki
-maakalane maakalase
 maakas maaka maakalt maakat
 maakatlas maakatlase maakatlasi maakatlaste
 maakir maakiri maakirist
@@ -4647,6 +4592,7 @@ magusam magusamad
 magusus magususest
 mahajäetu mahajäetuna
 mahajäetud mahajäetuks
+mahajäänu mahajäänuks
 mahalalel mahalaleli
 mahalatt mahalati
 mahalöödu mahalöödud mahalööduid
@@ -4791,7 +4737,6 @@ meelehärm meelehärmi meelehärmist
 meelekoht meelekohad
 meelelahutus meelelahutust
 meelepaha meelepahaga meelepahas
-meeleparandus meeleparanduse meeleparandusele
 meelepärane meelepärased meelepäraseid meelepäraseks meelepärasel meelepärasena
 meelespeetav meelespeetavaks
 meelevald meelevalda meelevaldade meelevaldadele meelevaldadelt meelevalla meelevallad meelevallaga meelevallale meelevallast
@@ -4815,6 +4760,7 @@ mefiboset mefiboseti mefibosetil
 mefiboseti mefibosetil
 mefibosett mefiboseti mefibosetil mefibosetti
 megiddo megiddos megiddosse megiddost
+meheiga meheeas
 mehejõud mehejõu mehejõus
 mehetabeel mehetabeeli
 mehevend mehevenna
@@ -4843,7 +4789,6 @@ merelaht merelahest
 mereliiv mereliiva
 mereloom mereloomad mereloomi
 meremees meremeestega meremehed meremehi
-merepõhi merepõhja
 mererand mereranna mererannal mererannale
 mererannik mererannikul mererannikule mererannikut
 merereis merereisi
@@ -4860,7 +4805,7 @@ mesilane mesilased
 mesillemitt mesillemiti
 mesillemot mesillemoti
 mesillemott mesillemoti
-mesopotaamia mesopotaamias mesopotaamiast
+mesopotaamia mesopotaamias
 messian messiani
 messias messia messiaga messiaks messiasele messiast messiat
 mesullam mesullami
@@ -4907,7 +4852,7 @@ mikmetat mikmetatist
 mikmetati mikmetatist
 mikmetatin mikmetatini
 mikr mikri
-mileeto mileetosse
+mileto miletosse
 miletos miletosesse miletosest
 miletose miletosesse miletosest
 miljon miljonit
@@ -4915,7 +4860,7 @@ milkom milkomi
 milline millise millised milliseid millisele milliselt millises millisesse millisest millist milliste millistele millistesse
 millo millot
 millos millost
-mina ma me meid meie meiega meiegi meieni meieta meil meile meilegi meilt meis meisse meist minagi minat mind mindki minu minuga minugi minul minule minulgi minult minuni minus minusse minust minuta mu mul mulle mult
+mina ma me meid meie meiega meiegi meieni meieta meil meile meilegi meilt meis meisse meist minagi mind mindki minu minuga minugi minul minule minulgi minult minuni minus minusse minust minuta mu mul mulle mult
 mineja minejal minejatelt
 minek minekule minekut
 minema lähe läheb lähed läheks läheksid läheksime läheksin läheksite läheme lähen lähete lähevad lähme läinud läks läksid läksime läksin läksite läkski mindi mine minemas minemast minemata minevat minge mingem mingu minna minnakse minnes
@@ -4947,7 +4892,7 @@ mitredat mitredati
 mitredatt mitredati
 mitspa mitspas mitspast
 mitspe mitspesse
-mitu mitme mitmeks mitmel mitut
+mitu mitmeks mitmel mitut
 mitüleene mitüleenesse
 mnason mnasoni
 moab moabe moabi moabid moabide moabilt moabis moabisse
@@ -5012,7 +4957,7 @@ muserdama muserdab muserdatud
 must musta mustad mustaks
 mustkööme mustköömned mustköömneid
 mustköömen mustköömned mustköömneid
-mustus mustuse mustusesse
+mustus mustuse
 mutt muttidele
 muu muid muud muude muudel muuga muuks muul muule muus muust
 muul muula muulad muulade muuladega muulasid muulidel
@@ -5055,7 +5000,7 @@ mäletseja mäletsejate
 mäletsema mäletse mäletseb mäletsevad
 mäletsev mäletsevad
 mänd männi
-mäng mängu mängust
+mäng mängu
 mängima mängi mängib mängid mängida mängides mängige mängigu mängime mängin mänginud mängis mängisime mängisin mängitakse mängivad
 mängimine mängimiseks
 mära märaga
@@ -5109,7 +5054,7 @@ mõni mõnd mõnda mõndagi mõne mõned mõnede mõnedel mõnedele mõnedki mõ
 mõningas mõningaid
 mõra mõraks
 mõranema mõranenud
-mõrsja mõrsjat
+mõrsja mõrsjale mõrsjat
 mõrtsukas mõrtsuka mõrtsukad mõrtsukal mõrtsukate mõrtsukatele
 mõrv mõrva mõrvad mõrvadest
 mõrvama mõrvavad
@@ -5117,7 +5062,7 @@ mõrvar mõrvari mõrvarid
 mõte mõtet mõtete mõtetega mõtetes mõtetest mõtte mõtted mõttega mõtteid mõttes mõttesse
 mõtisklema mõtiskle mõtiskleb mõtiskleda mõtiskledes mõtisklege mõtiskleme mõtisklen mõtiskles mõtiskleti
 mõtlema mõelda mõeldes mõeldud mõelge mõelgem mõelgu mõelnud mõtelge mõtle mõtleb mõtled mõtlegi mõtleksid mõtleksin mõtlen mõtles mõtlesid mõtlesime mõtlesin mõtlesite mõtlete mõtlevad
-mõtlematu mõtlematult
+mõtlematu mõtlematud mõtlematult
 mõtlemine mõtlemisele mõtlemises mõtlemist
 mõttekäik mõttekäike
 mõttelaad mõttelaadi
@@ -5153,7 +5098,7 @@ mühama mühavad
 mühin mühina
 mühisema mühisevad
 mülgas mülkasse
-münt mündi mündid mündist
+münt mündi mündid mündist münti
 müra mürasse
 mürdipõõsas mürdipõõsaste
 mürge mürgelt
@@ -5198,8 +5143,6 @@ naaboti naabotiga naabotil
 naabrinaine naabrinaised naabrinaiselt
 naabrus naabruses
 naadab naadabi
-naafat-door naafat-dooris
-naafat-doori naafat-dooris
 naahanen naahase naahasele
 naahas naahase naahasele
 naahor naahori
@@ -5238,9 +5181,8 @@ nahalieli nahalielist
 nahalol nahaloli
 naham nahami
 nahaman nahamani
-nahas nahasi
 nahb nahbi
-nahk naha nahad nahaga nahal nahale nahas nahast nahka nahkadest nahku
+nahk naha nahad nahaga nahal nahale nahast nahka nahkadest nahku
 nahkhiir nahkhiirt nahkhiirtele
 nahklähker nahklähkri nahklähkrid nahklähkrist nahklähkrit nahklähkritesse
 nahkrõivas nahkrõivad
@@ -5304,7 +5246,7 @@ neid neidu neidude neidudele neidusid neiud neiuga neiule
 neiel neielit
 neieli neielit
 neits neitsisid
-neitsi neitsid neitsiga neitsiks neitsil neitsile neitsina neitsisid neitsist neitsit neitsite
+neitsi neitsid neitsiga neitsiks neitsile neitsilt neitsina neitsisid neitsist neitsit neitsite
 neitsilikkus neitsilikkuse
 neitsima neitsisid
 neitsipõli neitsipõlve
@@ -5317,7 +5259,6 @@ nelinurk nelinurga
 nelinurkne nelinurkse nelinurksed nelinurksete
 nelipühapäev nelipühapäevaks
 nelipühin nelipühini
-nelisada neljasada
 neliteist neljateistkümne neljateistkümnes
 neljajalgne neljajalgsed neljajalgseid neljajalgsete
 neljakümneaastane neljakümneaastaseks
@@ -5329,7 +5270,6 @@ neljateistkümnes neljateistkümnenda neljateistkümnendal neljateistkümnendat
 nemuel nemuelist
 nemueli nemuelist
 nemuellane nemuellaste
-ner neri
 nereus nereust
 nergal nergali
 netaim netaimis
@@ -5387,11 +5327,11 @@ nisu nisuga nisust
 nisujahu nisujahust
 nisulõikus nisulõikuse
 niue niuded niudeilt niudeis niudeist niudele niuetel niuetele
-nob nobi
+nob nobi nobis
 nobah nobahist
 nobahi nobahist
 nobe nobedaks
-nof nofi
+nobi nobis
 nofahin nofahini
 nokk nokas nokka
 nokkima nokivad nokkida nokkisid
@@ -5403,9 +5343,8 @@ nooletuppe nooletupped
 noomima noomi noomib noomida noomides noomige noomigu noomiks noomin noominud noomis noomitakse noomivad
 noomimine noomimiseks noomimisest
 noomitus noomituse noomitused noomitusi noomitust
-noop noobis
 noor noore noored noorel noorele noorena noorest noori noort noorte noortega noortele noortest
-noorem noorema nooremad nooremaid nooremaks nooremale nooremat
+noorem noorema nooremad nooremaid nooremale nooremat
 noorim noorima noorimaga noorimast
 noorkuu noorkuud noorkuude
 noorkuune noorkuust
@@ -5428,7 +5367,6 @@ nuhk nuhid
 nuhtlema nuhelnud nuhtleb nuhtlen nuhtles nuhtlesin nuhtlevad
 nuhtlus nuhtluse nuhtlused nuhtlusega nuhtluseks nuhtluses nuhtlusesse nuhtlusest nuhtlusi nuhtlust nuhtluste nuhtlustega
 nuhtluspäev nuhtluspäeval
-nuhutama nuhutate
 nui nuiad nuiadega nuiaga
 nupp nuppe nuppude nupu nupud
 nurgakivi nurgakivid nurgakiviks
@@ -5486,18 +5424,16 @@ näljane näljase näljased näljaseks näljasele näljasena näljastele
 näljapäev näljapäevil
 närbuma närbu närbub närbuda närbuks närbume närbusid närbute närbuvad
 närbunu närbunud
-närima närib närid närida närisid närivad
+närima närib närid närida närimata närisid närivad
 närtsima närtsi närtsib närtsime närtsinud närtsivad
 närtsimatu närtsimatut
 närtsiv närtsivale närtsivat
 näsima näsivad
-nõbu nõo
 nõder nõdra
 nõdrausuline nõdrausulised
 nõelama nõelab
 nõelasilm nõelasilma
 nõges nõgesed nõgeste
-nõgu nõo
 nõiamoor nõiamoori
 nõid nõia nõiad nõida nõidade nõidu
 nõiduma nõidunud nõidus nõiub
@@ -5539,7 +5475,7 @@ nöör nööri nöörid nööridega nööridest nööriga
 nööripikkus nööripikkuse nööripikkust
 nühkima nühiti
 nülgima nülgida nülgigu nülgisid nülite
-nüri nürid nüriks
+nüri nürid
 nüüdne nüüdsest
 ob obil
 obed-edom obed-edomi obed-edomist obed-edomit
@@ -5571,7 +5507,7 @@ ohi ohja ohjad ohjes
 ohje ohjes
 ohjeldama ohjelda ohjeldab ohjeldada
 ohjeldamatu ohjeldamatud ohjeldamatuks
-ohjeldamatus ohjeldamatusele ohjeldamatust
+ohjeldamatus ohjeldamatusele ohjeldamatusest ohjeldamatust
 ohkama ohates ohka ohkab ohkad ohkame ohkan ohkas ohkate ohkavad
 ohkamine ohkamise ohkamisega ohkamisel ohkamisest ohkamist ohkamistega
 ohkav ohkavad
@@ -5618,7 +5554,7 @@ okastihnik okastihnikutesse
 okran okrani
 oks oksa oksad oksade oksi okste okstega okstel okstelt okstes
 okse okses okset
-oksendama oksendad oksendage oksendaks oksendas
+oksendama oksendab oksendad oksendage oksendaks oksendas
 olema oldi ole oled olegi oleks oleksid oleksime oleksin oleksingi oleksite oleksitegi olemas olemast oleme olemegi olen olengi olete olevat olge olgem olgu oli olid oligi olime olin olite olla olles olnud olnudki on ongi pole polegi poleks polnud
 olemasolev olemasolevad olemasolevaks
 olematu olematuks
@@ -5658,9 +5594,6 @@ onüüha onüühat
 oobe oobed
 oobed oobedi
 oode ootel
-oofir oofiri
-oog oogi
-ook oogi
 oome oomega
 oomer oomeriga oomerit
 oomeri oomeriga oomerit
@@ -5672,7 +5605,6 @@ ootama oodake oodaku oodanud oodata oodates oodati oota ootab ootad ootaksin oot
 ootamine ootamisest ootamist
 ootus ootusega ootuses ootusest
 orb orbude orbudeks orvuks
-oreb orebi
 org orgu orgude orgudega orgudele orgudes orgudesse orgusid oru orud oruga oruks oruni orus orust
 ori orja orjad orjade orjadega orjadeks orjadele orjadena orjadest orjaks orjal orjale orjana orjast orje
 orion orioni
@@ -5754,13 +5686,14 @@ paddan-arami paddan-aramis paddan-aramist
 paddanis paddanist
 padi padjaga padjal
 paduvesi paduveele
+paduvihm paduvihma
 pael paela paelad paelaga paelast paeltega
 pagan paganad paganadki paganaid paganate paganatega paganatele paganatelt paganateni paganatesse paganatest
 paganrahvas paganrahvad paganrahvaid paganrahvaste paganrahvastega paganrahvastele
 pagar pagarite
 pagari pagarideks
 pagema pageb pagen pagenud pagesid
-pagendama pagendanud
+pagendama pagendanud pagendasin
 pagendatu pagendatud pagendatute pagendatutele
 pagendatud pagendatuks
 pagendus pagenduse pagenduseni pagendusest pagendusse pagendust
@@ -5768,6 +5701,7 @@ pagie pagiel
 pagiel pagieli
 pagulus pagulusse
 paha pahaks
+pahaaimamatu pahaaimamatusse
 pahaloomuline pahaloomulised
 pahandama pahanda pahandad pahandaks pahandas pahandasid
 pahandu pahandusid
@@ -5775,13 +5709,15 @@ pahandusi pahandusid
 pahane pahased pahaseks
 pahat-moab pahat-moabi
 pahat-moap pahat-moabi
+pahatahtlik pahatahtlike
 pahatahtlikkus pahatahtlikkusega pahatahtlikkust
 paheline pahelist
 pahelisus pahelisuse pahelisust
 pahem pahemal
 pahk pahkade
 pahkluu pahkluud pahkluudeni
-pahmama pahmab pahmamast
+pahmama pahmab
+pahmav pahmava
 pahmima pahmida
 pahur pahura
 paigu paigul
@@ -5792,7 +5728,7 @@ painutama painuta painutab painutas painutatakse painutavad
 pais paisuks
 paisanu paisanud
 paise paised paiseid paisest paiset paisete paisetega paisetest
-paiskama paisanud paisata paisatakse paisati paisatud paiskab paiskad paiskan paiskas paiskasin paiskate
+paiskama paisanud paisata paisatakse paisati paisatud paiskab paiskad paiskan paiskas paiskasin paiskate paiskavad
 paiskuma paiskub paiskus paiskusid
 paistetama paistetab paistetanud
 paistetus paistetuse paistetuses
@@ -5843,7 +5779,7 @@ palt palti
 paltiel paltieli
 palu palud
 paluke palukese palukesest palukesi
-paluma palu palub palud paluda paludes paluge palugu paluks paluksid paluksime paluksin palumas palume palun palunud palus palusid palusime palusin palusingi palusite palutakse palute paluti paluvad
+paluma palu palub palud paluda paludes paluge palugu paluks paluksid paluksime paluksin palumas palume palun palunud palus palusid palusime palusin palusingi palusite palutakse palute paluti palutud paluvad
 palve palved palvega palvegi palveid palveks palvel palvele palves palvest palvet palvete palvetega palvetele palvetes palvetest
 palvekarp palvekarbid
 palvekoda palvekojaks palvekojas
@@ -5913,7 +5849,7 @@ patune patuse patused patuseid patuseks patusele patusena patuses patuste patust
 patuohver patuohvreid patuohvri patuohvrid patuohvriks patuohvrile patuohvrina patuohvrit patuohvrite patuohvritest
 patustama patustab patustada patustaks patustamast patustanud patustasid
 patustamine patustamiseks
-paulus pauluse paulusega paulusel paulusele pauluselt paulust
+paulus pauluse paulusega pauluseks paulusel paulusele pauluselt paulust
 pea pead peade peadega peadeks peadel peadele peades peadest peaga peana peas peast pähe päid
 peaehe peaehte peaehted
 peaingel peaingli
@@ -5922,16 +5858,16 @@ peakate peakatted peakatteks
 pealagi pealae pealaed pealael pealaele pealaeni pealaest
 pealekäimine pealekäimise
 pealepanemine pealepanemise pealepanemisest
-pealik pealike pealikega pealikeks pealikel pealikele pealikke pealikku pealiku pealikud pealikuga pealikuks pealikule pealikust pealikut pealikute pealikutega pealikutele pealikutelt
+pealik pealike pealikega pealikeks pealikel pealikele pealikke pealikku pealiku pealikud pealikuks pealikule pealikust pealikut pealikute pealikutega pealikutele pealikutelt
 pealisrõivas pealisrõiva
 pealmine pealmise pealmist
 pealtnägija pealtnägijad
 pealuu pealuuks
 pealuuase pealuuasemeks
 peamees peameeste peameestele peamehed peameheks peamehel peamehi
-peamähis peamähised
+peamähis peamähise peamähised peamähisele
+peamähk peamähis
 peaots peaotsa peaotsas
-peapreester peapreestri
 peatama peatas peatasid peatasin peatatud
 peats peatsis peatsisse peatsist
 peatuma peatu peatub peatuda peatuge peatugu peatun peatunud peatus peatusid
@@ -5943,7 +5879,7 @@ peegel peeglid peeglist peeglitest
 peegeldama peegeldab peegeldame
 peeker peekrid
 peen peene peened peeneks peenesse peenest peent peentes peentest
-peenar peenrad peenras
+peenar peenras
 peenestama peenestab peenestas peenestasin
 peenete peenetes
 peenike peenikese
@@ -5988,7 +5924,7 @@ pelikan pelikani
 penie peniel
 penuel penueli penuelist
 penueli penuelist
-peo peod peos peost
+peo peod peost
 peojuht peojuhile
 peopesa peopesad peopesadele peopesadesse peopesaga peopesal
 peor peori
@@ -6000,9 +5936,9 @@ pereliige pereliikmed pereliikmete
 peremees peremeeste peremehe peremehega peremehele
 perenaine perenaise
 pererahvas pererahva pererahvast
-pereslane pereslaste
 perets peretsi peretsist
 peretsi peretsist
+peretslane peretslaste
 pergamon pergamoni
 perge pergesse pergest
 perges pergeses
@@ -6028,7 +5964,6 @@ pettekujutlus pettekujutlusi
 pettsima pettsid
 pettuma pettunud pettusid
 pettus pettuse pettusega pettusele pettuses pettusest pettusi pettust
-pettusmäng pettusmängu
 petuel petueli
 pi-beset pi-beseti
 pi-besett pi-beseti
@@ -6041,7 +5976,7 @@ pidalitõbi pidalitõve pidalitõves pidalitõvest
 pidalitõbine pidalitõbise pidalitõbised pidalitõbiseid pidalitõbiseks pidalitõbisel pidalitõbisena pidalitõbist
 pidama pea peab pead peaks peaksid peaksime peaksin peaksite peame pean peate peavad peeta peetaks peetakse peeti peetud pidada pidades pidage pidagem pidagu pidamast pidamata pidanud pidas pidasid pidasin pidasite pidavat pidi pidid pidime pidin pidite
 pidamine pidamises pidamisest
-pidu peo peod peos peost
+pidu peo peod peost
 pidulaud pidulauas
 pidulik pidulikest pidulikku pidulikule
 pidupäev pidupäeva pidupäevad pidupäevaks pidupäeval pidupäevale
@@ -6085,7 +6020,6 @@ piiramisrõngas piiramisrõngasse
 piiramistorn piiramistorne piiramistornid
 piiramisvall piiramisvalle piiramisvalli piiramisvallid piiramisvallide
 piire piirdeid
-piiriala piirialal
 piirikivi piirikive
 piirilinn piirilinnadest
 piirimärk piirimärki
@@ -6125,6 +6059,7 @@ pilkesõna pilkesõnaks
 pill pille pilli pillid pillide pillidega
 pillama pillab pillanud pillas pillasid pillasin pillata
 pillimees pillimehed
+pillimäng pillimängust
 pilliroog pilliroo pilliroogu pilliroost
 pilliroopaat pilliroopaadid
 pilliroosoo pilliroosood
@@ -6132,7 +6067,7 @@ pilliroosugu pilliroosood
 pillutama pilluta pillutab pillutad pillutage pillutan pillutanud pillutas pillutasid pillutatagu pillutatakse pillutati pillutatud pillutavad
 pillutatu pillutatuna
 pilv pilve pilved pilvede pilvedega pilvedel pilvedele pilvedeni pilvedes pilvedesse pilvedest pilvega pilvel pilvele pilvest pilvi
-pilvepimedus pilvepimeduse pilvepimeduses pilvepimedust
+pilvepimedus pilvepimeduse pilvepimeduses
 pilvesammas pilvesambas pilvesambast pilvesammast
 pilvine pilvisel
 pilvitu pilvitul
@@ -6161,7 +6096,6 @@ pisipõnn pisipõnnidele
 pistaatsiapähkel pistaatsiapähkleid
 pistma pista pistab pistavad pistetagu pistetud pistis pistku
 pistodamees pistodameest
-pistrik pistrikku
 pitom pitomi
 pitsat pitsati pitsatile pitsatit
 pitsatsõrmus pitsatsõrmuse pitsatsõrmusega pitsatsõrmustega
@@ -6175,8 +6109,6 @@ plaatanioks plaatanioksi
 plaksutama plaksutab plaksutage plaksutagu plaksutasid plaksutavad
 plaksutav plaksutavad
 plank plangud
-pleet pleetide
-pleeti pleetide
 pleetlane pleetlased pleetlaste
 plekk plekid plekina plekita plekki
 poeg poega poegade poegadega poegadeks poegadel poegadele poegadelt poegadest poegi poja pojad pojaga pojaks pojal pojale pojalt pojas pojasse pojast pojata
@@ -6249,13 +6181,7 @@ prohvetikuulutus prohvetikuulutuse prohvetikuulutused prohvetikuulutust
 prohvetinaine prohvetinaise
 prohvetisõna prohvetisõnu
 prohvetlik prohvetlike prohvetlikku prohvetliku prohvetlikus
-pronks pronksi pronksist
-pronksahel pronksahelaisse
-pronksaltar pronksaltari
-pronkshärg pronkshärgade pronkshärja
-pronksriist pronksriistad
-pronkssamba pronkssambad
-pronkssammas pronkssambad
+pronks pronksist
 proov proovile
 proovima proovida proovis proovisid proovitakse proovitaksegi proovitud
 pross prosse
@@ -6275,7 +6201,6 @@ prügimägi prügimäelt
 psalm psalme psalmide psalmides psalmis
 ptolemainen ptolemaisesse
 publius publiuse
-pudel pudeli
 pudenema pudeneb pudenevad
 pugema pugenud
 puhang puhangust
@@ -6338,7 +6263,6 @@ purpurrõivas purpurrõivad
 purpursinine purpursinise
 purskama purskab purskas
 purskuma purskub
-purssima pursid
 pursuva pursuvad
 purunema puruneb puruneda purunege purunemas purunenud purunes purunesid purunevad
 purustama purusta purustab purustad purustada purustage purustagu purustan purustanud purustas purustasid purustasin purustatakse purustate purustati purustatud purustavad
@@ -6508,7 +6432,7 @@ põrand põranda põrandal põrandalt põrandast
 põrgu põrgus põrgusse põrgust
 põrgulaps põrgulapse
 põrgutuli põrgutulle
-põrkama põrganud põrkasid põrkavad
+põrkama põrganud põrkab põrkasid põrkavad
 põrm põrmu põrmuks põrmule põrmus põrmust
 põsk põsed põske põskedel
 põu põue põues põuest
@@ -6524,7 +6448,7 @@ pöörama pööra pöörab pöörad pöörake pööraks pööraksin pööraku p�
 pöörane pöörases
 pööratav pööratavat
 pöörduma pöördu pöördub pöördud pöörduda pöördudes pöörduge pöördugem pöördugu pöörduks pöörduksid pöörduksime pöörduksin pöörduksite pöördumast pöördume pöördumegi pöördun pöördunud pöördus pöördusid pöördusime pöördusin pöördusite pöördute pöörduvad
-pöördumine pöördumise pöördumisele pöördumiseni pöördumises pöördumisest pöördumist
+pöördumine pöördumise pöördumisele pöördumiseni pöördumises pöördumist
 pöördunu pöördunuks
 pöörduv pöörduvast
 pöörguma pöörgu
@@ -6544,7 +6468,6 @@ püham pühama pühamad pühamaid pühamaks pühamas pühamasse pühamast püham
 pühamu pühamud pühamuid pühamuks pühamul pühamule pühamus pühamusse pühamust pühamut pühamute
 pühaohver pühaohvri
 pühapaik pühapaigad pühapaiku
-pühapäev pühapäeval
 pühasaal pühasaali pühasaalil
 pühasammas pühasammast
 pühendama pühendada pühendage pühendagu pühendamata pühendan pühendanud pühendas pühendasid pühendatud
@@ -6553,7 +6476,7 @@ pühendumine pühendumisest
 pühendus pühenduse
 pühendusaeg pühendusaja pühendusajaks
 pühendustõotus pühendustõotuse
-püherdama püherda püherdagu püherdavad
+püherdama püherda püherdage püherdagu püherdavad
 pühim pühima pühimat
 pühitsema pühitse pühitseb pühitseda pühitsege pühitsegu pühitseks pühitseksid pühitsen pühitsenud pühitses pühitsesid pühitsesin pühitsetaks pühitsetakse pühitsete pühitseti pühitsetud pühitsevad
 pühitsemine pühitsemise pühitsemiseks pühitsemisele pühitsemist
@@ -6570,7 +6493,7 @@ püstitama püstita püstitage püstitan püstitanud püstitas püstitasid püst
 püü püüd
 püüdepael püüdepaelaks
 püüdja püüdjad
-püüdlema püüdle püüdleb püüdlen püüelnud
+püüdlema püüdle püüdleb püüdlen püüdlete püüelnud
 püüdlus püüdlustest
 püüdma püüa püüab püüad püüaks püüame püüamegi püüan püüate püüavad püüda püüdes püüdis püüdke püüdkem püüdku püüdnud püüdsid püüdsime püüdsin püüdsite püütaks püütakse
 püük püügiks
@@ -6592,12 +6515,12 @@ raamaturull raamaturullis
 raamistama raamistatud
 raamistuskivi raamistuskive
 raamjas raamja
-raamot raamotit
-raamot-gilead raamot-gileadi
-raamot-gileat raamot-gileadi
+raamot-gilea raamot-gilead
+raamot-gilead raamot-gileadi raamot-gileadisse
+raamot-gileadi raamot-gileadisse raamot-gileadit
+raamot-gileat raamot-gileadi raamot-gileadisse
 raamot-negev raamot-negevis
-raamoti raamotit
-raamott raamoti raamotisse
+raamott raamoti
 raamtrumm raamtrummi
 raasuke raasukesi
 rabba rabbasse rabbast rabbat
@@ -6654,6 +6577,7 @@ rahvavürst rahvavürsti
 rahvus rahvuse rahvused rahvusele rahvusest rahvuste rahvustele rahvustest
 raibe raibet raipe
 raidkuju raidkujudega
+raifan raifani
 raisakotkas raisakotkad raisakotkal raisakotkast
 raiskama raisanud raisata raiskab
 raiuma raiu raiub raiud raiuda raiuge raiugu raiume raiun raiunud raius raiusid raiusin raiuta raiutaks raiutakse raiute raiutud raiuvad
@@ -6698,6 +6622,7 @@ ratsu ratsudel ratsudele
 ratsutaja ratsutajaid
 ratsutama ratsutab ratsutada ratsutades ratsutame ratsutanud ratsutas ratsutasid ratsutasin ratsutate ratsutavad
 ratsutamine ratsutamiseks
+rauasulatusahi rauasulatusahju rauasulatusahjust
 raud raua rauaga rauast rauda raudu
 raudahel raudahelate
 raudese raudesemed raudesemega raudesemeteks
@@ -6719,7 +6644,6 @@ raudsamba raudsambaks
 raudsammas raudsambaks
 raudsarv raudsarved
 raudsoomus raudsoomused
-raudsulatusahi raudsulatusahju raudsulatusahjust
 raudsulg raudsulega
 raudsõjavanker raudsõjavankrid raudsõjavankrit
 raudtööriist raudtööriista
@@ -6739,7 +6663,6 @@ rebima rebi rebib rebida rebigem rebigu rebiks rebin rebinud rebis rebisid rebis
 reegel reeglite
 reeh reehe
 reehe reehega
-reekab reekabi
 reetja reetjad
 reetma reeda reedab reedavad reedetakse reedetud reeta reetis reetnud reetsin
 reetmine reetmise
@@ -6748,7 +6671,6 @@ reeturi reeturid
 reeturlik reeturlikule
 refaiim refaiimid refaiimide refaiimideks refaiimidest
 refaiimi refaiimide
-refaim refaimi
 refidim refidimis refidimisse refidimist
 refidimi refidimis refidimisse refidimist
 regem-melek regem-meleki
@@ -6801,7 +6723,7 @@ riietatud riietatult
 riietuma riietu riietud riietuda riietuge riietugu riietus
 riietus riietuse riietusega riietuseks riietuses riietust
 riigiasi riigiasjades
-riik riigi riigis
+riik riigi riigid riigis
 riismed riismetega
 riist riista riistad riistade riistadega riistadest riistu
 riisuma riisu riisub riisud riisuda riisuge riisume riisunud riisusid riisutakse riisute riisuti riisutud riisuvad
@@ -6848,23 +6770,21 @@ ristiveri ristivere
 ristuv ristuvad
 ritma ritmasse ritmast
 ritsikas ritsikad ritsikaid
-riugas riukaid
+riugas riugastega
 riuka riukadele
 rivistama rivistatud
 rivistuma rivistunud rivistusid
 roaohver roaohvreid roaohvri roaohvrid roaohvriga roaohvriks roaohvrile roaohvrini roaohvrist roaohvrit roaohvrite roaohvritega
-roe roojast
 rogelim rogelimist
 rogelimi rogelimist
 rohekas rohekate
 roheline rohelised rohelisele rohelist rohelistel
 rohelus rohelust
-rohendama rohendab rohendaks
 rohi rohtu rohtudega rohu rohuga rohul rohule
 rohima rohib
 rohke rohked rohkeid rohkeks rohkete rohketes
 rohkem rohkemaks rohkemgi
-rohkendama rohkendab
+rohkendama rohkendab rohkendaks
 rohkus rohkuse
 rohttaim rohttaimedele
 rohumaa rohumaad
@@ -6878,9 +6798,9 @@ rood roode
 roog roa roast rooga roogade roogadest
 roojane roojased roojaste
 roojus roojust
-roojusus roojususest
 rooma roomas roomast roomat
 roomaja roomajad roomajaid roomajat roomajate roomajatest
+roomajaliik roomajaliigist
 roomama roomab roomas
 roomav roomavad
 roomlane roomlased roomlaste roomlastel
@@ -6909,7 +6829,6 @@ rutt ruti rutile rutist
 ruttama rutake rutta ruttab ruttaksin ruttan ruttas ruttasid ruttavad
 ruuben ruubeni ruubenist
 ruubenlane ruubenlase ruubenlased ruubenlasi ruubenlaste ruubenlastele
-ruubenlas ruubenlased
 ruum ruumi ruumid ruumide ruumidesse ruumini ruumis
 ruuma ruumast
 ruumikas ruumikad
@@ -6975,7 +6894,7 @@ röövel röövleid röövli röövlid röövlit röövlite röövlitelt
 röövhunt röövhundid
 röövija röövijate
 röövik röövikud röövikutele
-röövima röövib röövida röövinud röövis röövisid röövitaks röövitakse röövite röövitud röövivad
+röövima röövib röövida rööviks röövinud röövis röövisid röövitaks röövitakse röövite röövitud röövivad
 röövimine röövimisele röövimist
 röövitav röövitavat
 röövitu röövitut
@@ -6984,7 +6903,7 @@ röövlijõuk röövlijõugud röövlijõukude
 röövlikoobas röövlikoopa röövlikoopaks
 röövlind röövlindudele röövlinnud
 röövsaak röövsaagiks röövsaaki
-röövsalk röövsalga röövsalgad röövsalka röövsalkade röövsalku
+röövsalk röövsalga röövsalgad röövsalka röövsalku
 rühm rühma rühmade rühmadele rühmadena rühmades rühmadesse rühmale
 rümp rümbaga
 ründaja ründajad
@@ -7036,13 +6955,11 @@ saamueli saamueliga saamuelini saamuelist saamuelit
 saamuelinen saamuelist
 saamuelis saamuelist
 saanannim saanannimi
-saanoah saanoahi saanoahis
-saanoahi saanoahis
 saanu saanutele
 saar saare saared saarel saarelt saart saarte saarteks saartel saartele
 saara saaraga saaral
 saarai saaraid
-saaraim saaraimis
+saaraim saaraimi saaraimis
 saaraimi saaraimis
 saarlane saarlased
 saaron saaroni
@@ -7160,7 +7077,8 @@ sandaalirihm sandaalirihma
 sandalirihm sandalirihma
 sandistama sandistavad
 sanherib sanheribi
-sanoah sanoahi
+sanoah sanoahi sanoahis
+sanoahi sanoahis
 sapp sapi sapiga sapist sappi
 sarar sarari
 sardes sardese sardeses sardesesse
@@ -7171,7 +7089,7 @@ saretan saretani
 sarid saridist
 saridi saridist
 sarikas sarikatest
-sarnane sarnase sarnased sarnaseks sarnasena sarnases sarnast
+sarnane sarnased sarnaseks sarnasena sarnases sarnast
 sarnanema sarnaneb sarnaneksime
 sarv sarve sarved sarvede sarvedega sarvedel sarvedele sarvedeni sarvedest sarvel sarvele sarvi
 sarvehääl sarvehäält
@@ -7256,6 +7174,8 @@ sefer seferi
 sefon sefonist
 sefoni sefonist
 sefonlane sefonlaste
+sefufam sefufamist
+sefufami sefufamist
 segadus segaduse segaduses segadusse segadust
 segama sega segab segage segagem segan seganud segas segasid segatud segavad
 segamine segamise segamisel
@@ -7297,7 +7217,7 @@ sela-hammahlekoti sela-hammahlekotiks
 selah selahi
 selas selast
 sele seled
-selemja selemjat
+selemja selemjal
 seletama seleta seletab seletada seletaks seletame seletan seletanud seletas seletasid
 seletus seletuse seletused seletuses seletusi seletust
 seletuskiri seletuskirjas
@@ -7353,7 +7273,7 @@ sepp sepa sepad seppa seppadega
 serah serahi serahist
 serahi serahist
 serahlane serahlaste
-seraja serajat
+seraja serajal
 sere sered seres
 sered seredi seredist
 sereda seredast
@@ -7361,11 +7281,10 @@ seredi seredist
 seredlane seredlaste
 seres serese seresele
 seror serori
-serubbaabe serubbaabel
 serubbaabel serubbaabeli serubbaabeliga serubbaabelile
 serubbaabeli serubbaabeliga serubbaabelile
 serug serugi
-serv serva serval servale servani servas servast servi
+serv serva servades serval servale servani servas servast servi
 serveerima serveeriti
 sesak sesaki
 sesakk sesaki
@@ -7392,10 +7311,6 @@ sigimatu sigimatut
 siginema sigine sigineks
 sigitama sigitab sigitad sigitanud
 sigiv sigiva sigivat sigivate sigivatest
-sihor sihorist
-sihor-libnat sihor-libnatit
-sihor-libnati sihor-libnatit
-sihori sihorist
 siht sihi sihid
 sihtima sihib sihivad
 sihtmärk sihtmärki
@@ -7411,7 +7326,10 @@ siiflane siiflased
 siiflas siiflased
 siihon siihoni siihoniga siihonile siihonit
 siihoni siihoniga siihonile siihonit
-siihor siihori
+siihor siihori siihorist
+siihor-libnat siihor-libnatit
+siihor-libnati siihor-libnatit
+siihori siihorist
 siil siilide
 siilanen siilasega siilasele siilast
 siilas siilase siilasega siilasele siilast
@@ -7465,12 +7383,10 @@ silmarõõm silmarõõmu
 silmasalv silmasalvi
 silmatera silmateral
 silmitsema silmitseb
-siloah siloahi
 silt sildi silti
 siluma silud
 silvanus silvanuse
 simatlas simatlased
-simbel simblite
 simeat simeati
 simeilas simeilaste
 simon simoni
@@ -7513,7 +7429,7 @@ sisemine sisemise sisemised sisemisel sisemisele sisemises sisemisse sisemist
 sisemus sisemuse sisemuses sisemusse sisemust
 sisenema siseneti
 sisepühamu sisepühamusse
-sisikond sisikonda sisikonna sisikonnad sisikonnaga sisikonnal sisikonnas
+sisikond sisikonda sisikonna sisikonnaga sisikonnal sisikonnas
 sisim sisimas sisimast
 sisisema sisiseb
 sisseastuja sisseastujad
@@ -7553,7 +7469,6 @@ solvang solvangu solvangutes
 solvuma solvunud
 somer someri
 soo sood sooga soole soolt soos soost
-sooba soobast
 soobakk soobaki
 soobal soobali
 sooda soodale
@@ -7593,7 +7508,6 @@ sorekk soreki
 sort sorti
 sosin sosina sosinaks sosinat
 sosistama sosistab sosistanud sosistasid sosistati sosistavad
-sosistamine sosistamist
 sosthenes sosthenese
 staadion staadioni staadionil
 stahhü stahhüst
@@ -7605,8 +7519,6 @@ stepp stepi stepis
 stoik stoikute
 subae subael
 subael subaeli
-sufam sufamist
-sufami sufamist
 sufamlane sufamlaste
 suga soa soani
 sugema soetama
@@ -7629,7 +7541,7 @@ suhtlema suhelda suheldes suhelge suhelnud suhtleks
 suhtuma suhtu suhtuda suhtunud suhtus suhtusid
 suits suitsu suitsuga suitsuna suitsust
 suitsema suitseb suitsed suitseksid suitses suitsevad
-suitsev suitsevat
+suitsev suitseva suitsevat
 suitsuma suitsuks suitsutaks suitsutama
 suitsupilv suitsupilvi
 suitsusammas suitsusamba suitsusambad suitsusambaid suitsusambana
@@ -7657,19 +7569,17 @@ sumatlas sumatlased
 summ summa
 sundima sundis sundisid sundisin sundisite sunni sunnib sunnid sunnin sunnita sunnite sunniti sunnitud sunnivad
 sundtöö sundtööde
-sunem sunemi sunemisse
-sunemi sunemisse
 sunnitöö sunnitööd sunnitööga sunnitööle
 sunnitööline sunnitöölised sunnitöölisteks
 supipott supipotti
 supp suppi
 suppim suppimi
 surelik surelike surelikest surelikku surelikud surelikus
-surema sure sureb sured sureks sureksime suremas suremast sureme suren surete surevad surgu suri surid suridki surnud surra surres
+surema sure sureb sured sureks sureksime suremas suremast sureme suren surete surevad surgu suri surid surnud surra surres
 surematus surematusega
 suremine suremist
 suretama suretan
-surija surijad surijate
+surija surijad
 surm surma surmaga surmaks surmal surmale surmani surmas surmast
 surmahirm surmahirmu surmahirmud
 surmakramp surmakrambid
@@ -7720,7 +7630,6 @@ suuline suulised
 suunama suunab suunatud
 suund suuna suunas suunast
 suunduma suundus suundusid
-suunem suunemi
 suunilane suunilaste
 suunis suunist
 suur suurde suure suured suurega suureks suurel suurele suurelt suures suurest suuri suurt suurte suurtel suurtele suurtes suurtesse suurtest
@@ -7732,7 +7641,6 @@ suurem suurema suuremad suuremaid suuremaks suuremal suuremale suuremalt suurema
 suurendama suurenda suurendab suurendanud
 suurenema suureneb
 suurim suurima suurimani suurimat suurimate
-suurin suurini
 suurkohus suurkohtu suurkohtuga suurkohtul suurkohtule suurkohtus suurkohtusse suurkohtust
 suurkuningas suurkuninga suurkuningale
 suurmees suurmeeste suurmehed
@@ -7753,10 +7661,7 @@ suvemaja suvemajaga
 suvepalav suvepalavas
 suvevili suvevilja
 suvi suve suvel
-suvine suvisel
-suvivili suvivilja
-suviviljakakk suviviljakakku
-syrakuusa syrakuusas
+suvine suvisel suvist
 syrtis syrtise
 säde sädemed
 sädelema sädeleb
@@ -7791,7 +7696,7 @@ sõelatäht sõelatähtede
 sõeluma sõelub sõeluda sõelun
 sõim sõimes sõimesse sõimu sõimuga sõimust
 sõimaja sõimajad
-sõimama sõima sõimad sõimanud sõimas sõimasid sõimata sõimatakse sõimati sõimavad
+sõimama sõimad sõimanud sõimas sõimasid sõimatakse sõimati sõimavad
 sõit sõidu sõite sõitu
 sõitja sõitjad
 sõitlema sõidelgu sõidelnud sõitle sõitleb sõitled sõitlen sõitles sõitlesid sõitlesin
@@ -7889,7 +7794,7 @@ sügav sügava sügavad sügavaid sügavas sügavasse sügavatesse sügavatest
 sügavaim sügavaima sügavaimas sügavaimasse sügavaimast sügavaimatesse
 sügavam sügavamal sügavamale sügavamas sügavamasse
 sügavik sügavike sügavikes sügavikku sügaviku sügavikud sügavikuga sügavikule sügavikus sügavikust
-sügavune sügavusi sügavust sügavustes
+sügavune sügavusi sügavust
 sügavus sügavuse sügavused sügavusega sügavuseni sügavuses sügavusest sügavusse sügavust sügavuste sügavustes sügavustesse sügavustest
 sügelik sügelikku sügeliku
 sügeline sügelisega
@@ -7925,6 +7830,7 @@ sünnitus sünnituseni sünnitust
 sünnituskivi sünnituskivide
 sünnitusvalu sünnitusvalud sünnitusvalude sünnitusvaludes sünnitusvaludest sünnitusvalusid
 sünt sündiski
+sürakuusa sürakuusas
 süsi söe söed söele süte sütel
 süttima süttib süttigu süttiks süttinud süttis süttisid
 süvend süvenditena
@@ -7946,8 +7852,7 @@ süütegu süütegude süütegudega süütegudel süütegudes süütegudest sü�
 süütepann süütepanni
 süütu süütud süütuid süütuks süütut süütute
 süütunne süütunnet
-süütus süütuses
-taabor taabori
+süütus süütuses süütust
 taamar taamari taamaril taamarist taamarit
 taamari taamaril taamarist taamarit
 taamarinen taamarist
@@ -7983,12 +7888,13 @@ taevavägi taevaväe taevaväele taevaväeni taevaväge
 taevavõlv taevavõlvi taevavõlvis
 tagaajaja tagaajajad tagaajajate
 tagaajamine tagaajamise tagaajamiselt tagaajamist
+tagajärg tagajärjel
 tagakamber tagakambris
 tagakiusaja tagakiusajad tagakiusajatele
 tagakiusamine tagakiusamise tagakiusamisega tagakiusamisi tagakiusamist tagakiusamistes
 tagakülg tagaküljel tagaküljele
 taganeja taganejad
-taganema tagane taganeb taganeda taganedes taganege taganegu taganeks taganenud taganes taganesid taganevad
+taganema tagane taganeb taganeda taganege taganegu taganeks taganenud taganes taganesid taganevad
 taganemine taganemise taganemised taganemisest taganemisi taganemisse taganemist
 tagaosa tagaosad
 tagaots tagaotsa tagaotsad
@@ -8009,13 +7915,13 @@ tahe tahet tahte tahtega tahtel tahtele tahtes tahtest
 tahikauss tahikausid
 tahinõu tahinõusid
 tahke tahket
-tahpanhes tahpanhese tahpanhesis
+tahpanhes tahpanhesi tahpanhesis
 tahpanhesi tahpanhesis
 tahpenes tahpenese
 taht tahi tahti
 tahtim-hods tahtim-hodsi
 tahtma taha tahab tahad tahaks tahaksid tahaksime tahaksin tahaksite tahakski tahame tahan tahate tahavad tahtis tahtnud tahtsid tahtsime tahtsin tahtsingi tahtsite
-tahtmine tahtmise tahtmisega tahtmisest tahtmist
+tahtmine tahtmise tahtmisele tahtmisest tahtmist
 tahuma tahub tahumata tahusid tahutud
 tahvel tahvlid tahvlile tahvlit tahvlitel tahvlitele tahvlitesse
 tai taina
@@ -8044,7 +7950,7 @@ talitaja talitajale
 talitama talita talitad talitame talitan talitanud talitas talitasid talitasin talitavad
 tall talled tallede tallega tallele tallesid talleta tallides
 tallaja tallajate
-tallama tallab tallake tallaksite tallame tallan tallanud tallas tallasid tallasin tallata tallataks tallatakse tallate tallati tallatud tallavad
+tallama tallab tallake tallaks tallaksite tallame tallan tallanud tallas tallasid tallasin tallata tallataks tallatakse tallate tallati tallatud tallavad
 tallamine tallamise
 tallav tallava
 talleke tallekesed tallekesi tallekest
@@ -8101,7 +8007,7 @@ targim targimad
 tark targa targad targaks targal targale tarka tarkade tarkadega tarkadele tarku
 tarkus tarkuse tarkusega tarkuseks tarkusel tarkusele tarkuselt tarkuses tarkusest tarkuseta tarkust
 tarkusesõna tarkusesõnad
-tarsis tarsise tarsisesse tarsisest tarsisi
+tarsis tarsise tarsisesse tarsisest
 tarsos tarsose tarsoses tarsosesse tarsosest
 tarsose tarsoses tarsosesse tarsosest
 tarve tarbe tarbeks
@@ -8121,20 +8027,17 @@ tavaline tavalise tavalised tavaliseks tavalisel tavalisest tavalist
 teade teadetega teated
 teadja teadjad teadjaid teadjatelt
 teadma tea teab tead teada teades teadis teadke teadku teadmata teadnud teadnudki teadsid teadsime teadsin teadsite teagi teaks teaksid teaksime teaksin teaksite teame tean teata teataks teatakse teatama teate teatud teavad
-teadmatu teadmatud
 teadmatus teadmatuse teadmatuses teadmatusest
 teadmine teadmise teadmised teadmisega teadmiseks teadmisel teadmisele teadmises teadmisest teadmiseta teadmisi teadmist teadmistes
 teadmisterikas teadmisterikkad
 teatama teatab teatad teatada teatage teatagu teataksin teatamas teatame teatan teatanud teatas teatasid teatatakse teatati teatavad
 teatav teatavaks
 teater teatrisse
-tebes tebesisse
-tebesi tebesisse
+tebes tebesis tebesisse
+tebesi tebesis tebesisse
 tebet tebeti
 tebett tebeti
 tee teed teede teedel teedele teedelt teedest teel teele teelt teest teeta teid teidki teilegi
-teebes teebesis
-teebesi teebesis
 teejuht teejuhid
 teekaaslane teekaaslaste
 teekond teekonda teekonna teekonnal teekonnale teekonnalt teekonnast
@@ -8161,7 +8064,7 @@ teenijatüdruk teenijatüdruku teenijatüdrukud teenijatüdrukuid teenijatüdruk
 teenima teeni teenib teenid teenida teenides teenige teenigem teenigu teeniks teeniksid teeniksime teeniksin teeniksite teenimas teenimast teenime teenin teeninud teenis teenisid teenisin teenisite teenitaks teenitakse teenite teenitud teenivad
 teenimine teenimise teenimiseks teenimisel teenimisele teenimisest teenimisi teenimist
 teenimistöö teenimistöödega teenimistööks teenimistöös
-teenistus teenistuse teenistuseks teenistusele teenistuselgi teenistuses teenistusest teenistusi teenistusse teenistust
+teenistus teenistuse teenistuseks teenistusel teenistusele teenistuselgi teenistuses teenistusest teenistusi teenistusse teenistust
 teenistusjärjekord teenistusjärjekorda
 teenistuskord teenistuskorda teenistuskordade teenistuskordadesse teenistuskorra teenistuskorrad
 teenistuspäev teenistuspäevad
@@ -8196,7 +8099,7 @@ teineteise teineteisega teineteisele teineteisest teineteist
 teisaldama teisaldada
 teisejärguline teisejärgulist
 teisene teisest
-teistsugune teistsuguse teistsugused teistsugust
+teistsugune teistsuguse teistsugused teistsuguseks teistsugust
 teke tekke
 tekitama tekitada tekitas tekitasid tekitatud tekitavad
 tekitav tekitava
@@ -8236,7 +8139,6 @@ templihoone templihooneid
 templihoor templihoora templihoorad templihooradega templihooride
 templimaks templimaksu
 templiröövel templiröövlid
-templisaal templisaali
 templiteener templiteenreid templiteenrid templiteenrile templiteenrit templiteenrite templiteenritele templiteenritest
 templiteenistus templiteenistuses
 templiuks templiuksed
@@ -8277,9 +8179,8 @@ tervitama tervita tervitab tervitada tervitage tervitan tervitas tervitasid terv
 tervitus tervitused tervitusi tervitust
 tervitussuudlus tervitussuudlust
 tessaloonika tessaloonikasse tessaloonikast
-tessaloonikalane tessaloonikalased
 tessaloonikas tessaloonika tessaloonikasse tessaloonikast
-tessalooniklane tessalooniklaste
+tessalooniklane tessalooniklased tessalooniklaste
 tiberias tiberiase tiberiasest
 tibhat tibhatist
 tibhati tibhatist
@@ -8335,10 +8236,10 @@ tirsas tirsast
 tirts tirtsud
 tirtsuparv tirtsuparved
 tirtsuvastne tirtsuvastsed tirtsuvastseid
-tisbilane tisbilase tisbilasele
-tišbilane tišbilasele
+tišbilane tišbilase tišbilasele
 toah toahi
 tob tobi
+tobi tobist
 tobija tobijalt tobijat
 toetaja toetajad toetajaid toetajat
 toetama toeta toetab toetad toetada toetage toetagu toetaks toetan toetanud toetas toetasid
@@ -8386,16 +8287,16 @@ toomas toomale
 toomine toomise toomiseks
 toon toone
 toonekurg toonekure toonekurge
-toop toobi toobist toopi
+toop toopi
 toores toored tooreid toorest
 tootma toodaks tootku
 toppima topib
-tore toredaid
 toredus toreduse toredust
 torkama torgaku torganud torgata torgatakse torgatud torka torkab torkaks torkan torkas torkasid torkavad
 torkav torkavat
 torkima torkis
 torm tormi tormidest tormiga tormis
+tormakas tormakad
 tormama torma tormab tormake tormame tormanud tormas tormasid tormati tormavad
 tormima tormin
 tormimürin tormimürina
@@ -8417,6 +8318,7 @@ trompet trompetit
 troon trooni troonid troonidel troonidelt trooniks troonil troonile troonilt troonist troonita
 troonima troonib troonid
 troonisaal troonisaali troonisaalis
+troonitaoline troonitaolise
 troost troosti troostiga troostiks troostis
 troostima troostiks
 trotsima trotsivad
@@ -8428,7 +8330,6 @@ truudusemurdmine truudusemurdmise
 truudusetu truudusetud truudusetuid truudusetus truudusetute
 truudusetus truudusetuse truudusetusele truudusetuses truudusetust
 truudusvanne truudusvande
-tröst trösti
 trööst trööstiks
 trööstija trööstijad trööstijat
 trööstima trööstib trööstid trööstida trööstige trööstin trööstinud trööstitakse trööstitud trööstivad
@@ -8438,12 +8339,12 @@ trööstiv trööstivatel trööstivatest
 trügima trügib
 tsitter tsitri
 tuba toa toad toani toas toast tuppa
-tubal tubali
 tubli tublisid
 tugev tugeva tugevad tugevaid tugevaks tugeval tugevas tugevast tugevat
 tugevaim tugevaimad tugevaimal
 tugevam tugevamad tugevamaks tugevamate
 tugevdama tugevdab tugevdada tugevdage tugevdanud tugevdas tugevdasid tugevdavad
+tugevnema tugevnes
 tugevus tugevuse
 tugi toe toeks tuge
 tugijalg tugijalad tugijalga
@@ -8463,7 +8364,6 @@ tuhmvalge tuhmvalged
 tuikuma tuiguvad tuikusid
 tuim tuima tuimad
 tuju tujus tujust
-tujukas tujukatele
 tukastama tukasta
 tukastus tukastust
 tukiots tukiotsa
@@ -8535,6 +8435,7 @@ tupp tupes tupest tuppe
 turban turbani turbanid
 turg turgudel turud turul turult turuni
 turteltuvi turteltuvid
+turtsuma turtsute
 turuhoone turuhoonet
 turuplats turuplatsi turuplatsidel turuplatsidele turuplatsil turuplatsile turuplatsilt
 turvaline turvalist
@@ -8609,7 +8510,7 @@ tänukoor tänukoori tänukoorid
 tänulaul tänulaule tänulaulu tänulaulude
 tänulik tänulikud tänulikus
 tänuohver tänuohvreid tänuohvri tänuohvriks tänuohvrit tänuohvritega
-tänupalve tänupalveid tänupalvele tänupalvet
+tänupalve tänupalveid tänupalvele
 täpe täppe
 täpes täppe
 täpiline täpilised täpilisi
@@ -8646,9 +8547,8 @@ tõrv tõrva tõrvaga
 tõrvik tõrviku tõrvikud tõrvikuid tõrvikute
 tõsi tõe tõega tõeks tõele tões tõesse tõest tõtt
 tõsidus tõsiduse
-tõsteand tõsteanni tõsteannid
-tõsteanne tõsteande tõsteandeks tõsteannetega tõsteannetest
-tõsteohver tõsteohvri tõsteohvrid tõsteohvriks tõsteohvrina tõsteohvrit
+tõsteand tõsteandi tõsteandidega tõsteandidest tõsteanni tõsteannid tõsteanniks tõsteannina
+tõsteanne tõsteande
 tõstetu tõstetut
 tõstma tõsta tõstab tõstad tõstaks tõstaksin tõstame tõstan tõstate tõstavad tõstes tõstetakse tõsteti tõstetud tõstis tõstke tõstkem tõstku tõstmast tõstnud tõstsid tõstsin
 tõttama tõtaku tõtanud tõtta tõttas tõttasid
@@ -8666,7 +8566,6 @@ tölner tölnereid tölnerid tölneridki tölnerit tölnerite tölneritega
 töö töid tööd tööde töödeks töödes tööga tööks tööl tööle töölt tööna töös tööst
 tööaeg tööaja
 tööala tööalal
-töödejuhataja töödejuhatajate
 tööjuhataja tööjuhatajatele
 tööjuht tööjuhtide
 tööline töölise töölised töölisena töölisi tööliste töölistega töölistele töölistelt
@@ -8675,6 +8574,7 @@ tööpäev tööpäeval tööpäevi
 tööpõld tööpõldu
 tööriist tööriista
 töötama töötab töötada töötades töötagu töötan töötanud töötas töötasid töötasime töötasin
+töötav töötava
 töötegija töötegijad töötegijaid töötegijal töötegijate
 töötleja töötlejad
 töötlema töödeldud töötleb
@@ -8685,7 +8585,6 @@ tüdinema tüdineks
 tüdruk tüdruku tüdrukud tüdrukuid tüdrukul tüdrukule tüdrukut tüdrukutele
 tühermaa tühermaad tühermaaks tühermaal tühermaale
 tühhik tühhikus
-tühhiko tühhikos
 tühhiku tühhikus
 tühhikus tühhikuse
 tühi tühja tühjad tühjade tühjadest tühjaks tühjal tühjana tühjast tühje
@@ -8694,13 +8593,12 @@ tühimik tühimiku
 tühine tühised tühiseid tühiseks tühisele tühises tühisest tühiste tühistel tühistele tühistest
 tühisem tühisemaid tühisemast
 tühistama tühista tühistab tühistada tühistanud tühistas tühistatakse tühistate tühistati
-tühisus tühisuse tühisusena tühisust tühisuste
+tühisus tühisuse tühisusele tühisusena tühisust tühisuste
 tühjendama tühjenda tühjendada tühjendas tühjendasid tühjendavad
 tühjenema tühjeneb tühjenesid
 tühjus tühjuse tühjusega tühjusele tühjuses
 tükeldama tükeldas tükeldasin tükeldate
 tükk tüki tükid tükiks tükis tükist tükki tükkide tükkideks tükkidel
-tülgastama tülgastab
 tülgastuma tülgastusid
 tüli tülid tülidest tülis tülisid tülisse tülist
 tülitama tülita tülitad tülitada tülitaks
@@ -8722,7 +8620,7 @@ tüürlane tüürlased
 tüürlaps tüürlastele
 tüüros tüürose tüürosel tüürosele tüüroselt tüürosest tüürost
 tüürose tüürosel tüürosele tüüroselt tüürosest
-tüürosin tüürosini
+tüürosen tüüroseni
 tüütama tüüdanud tüütab tüütas
 uba ube
 udu udust
@@ -8791,7 +8689,7 @@ usaldusamet usaldusametis usaldusametisse
 usaldusväärne usaldusväärsed usaldusväärseid usaldusväärseks usaldusväärsest usaldusväärsetele usaldusväärsetelt
 usin usina usinate
 usk usku usu usuga usul usule usus usust usuta
-usklik usklike usklikele usklikke usklikku uskliku usklikud usklikuks usklikul usklikust
+usklik usklike usklikele usklikke usklikku uskliku usklikud usklikuks usklikul
 uskmatu uskmatuga uskmatuid uskmatusse uskmatut uskmatute uskmatutega uskmatutele
 uskmatus uskmatuse uskmatuses uskmatusse uskmatust
 uskuma uskuda uskuge uskunud uskus uskusid uskusin uskusite usu usub usud usuks usuksid usuksime usuksite usume usun usutakse usute usuti usutud usuvad
@@ -8815,7 +8713,7 @@ uuendama uuenda uuendad uuendada uuendades uuendame uuendas uuendatakse uuendava
 uuendamine uuendamise
 uuenema uueneb
 uuestisünd uuestisünni
-uufas uufasest uufasi
+uufas uufase uufasest
 uulam uulami
 uur uuri uurile
 uurendama uurenda uurendab uurendasid
@@ -8846,8 +8744,7 @@ vaatlema vaadelge vaadelnud vaatleb vaatlesin vaatlevad
 vaba vabad vabade vabadena vabaks vabale vabana vabas vabast vabu
 vabadus vabaduse vabadusele vabadusest vabadusse vabadust
 vabakslastu vabakslastute
-vabandama vabanda vabandades
-vabandamine vabandamise
+vabandama vabanda vabandasid
 vabandus vabandust
 vabanema vabane vabaneb vabanevad
 vabanemine vabanemist
@@ -8877,11 +8774,12 @@ vaevatud vaevatu vaevatule vaevatute
 vaevleja vaevlejad vaevlejaid
 vaevlema vaevle vaevleb vaevleks vaevles vaevlesime vaevlevad
 vaga vagad vagade vagadele vagaks vagasid
-vagadus vagadusega vagaduses vagadust
+vagadus vagadusega vagaduses
 vagel vaglad
 vagu vagusid vaod
 vahe vahet
 vaheaeg vaheajata
+vaheldumine vaheldumist
 vaheline vahelise
 vahemees vahemeest vahemehe
 vahemüür vahemüüri
@@ -8917,7 +8815,7 @@ vaim vaime vaimu vaimud vaimude vaimudega vaimudel vaimudele vaimudelt vaimudest
 vaimuanne vaimuande
 vaimujõud vaimujõudude
 vaimulik vaimulike vaimulikele vaimulikest vaimulikke vaimulikku vaimuliku vaimulikud vaimulikuks vaimulikult vaimulikus vaimulikust
-vaimustus vaimustuses vaimustusse
+vaimustus vaimustuses
 vaip vaiba vaibad vaibale vaibast vaipa vaipadega vaipadel vaipu
 vajadus vajaduste
 vajalik vajalikud vajalikuks
@@ -8987,9 +8885,9 @@ valitud valitu
 valjad valjastega valjasteni
 valjem valjemaks
 valk valgusse
-vall valli vallid vallina
+vall valli vallid valliga vallina
 vallaline vallalise vallaliseks vallalist vallalistele
-vallikraav vallikraaviga
+vallaslaps vallaslapsed
 vallutama vallutab vallutada vallutagu vallutaks vallutamast vallutanud vallutas vallutasid vallutasime vallutatakse vallutate vallutati vallutatud vallutavad
 vallutamine vallutamist
 valmidus valmiduse
@@ -8999,7 +8897,6 @@ valmisolek valmisoleku valmisolekut
 valmistama valmista valmistab valmistad valmistada valmistage valmistagu valmistaksime valmistame valmistan valmistanud valmistas valmistasid valmistasin valmistatagu valmistatakse valmistati valmistatud valmistavad
 valmistuma valmistu valmistub valmistuge valmistumata valmistusid valmistusime valmistuvad
 valmistuspäev valmistuspäeva
-valssima valssige
 valu valud valude valudega valudes valudest valuga valule valusid valust
 valus valusad valusaks valusat valusate
 valutama valutab valutada valutas
@@ -9010,8 +8907,7 @@ valve valveks valvel valvesse valvet
 valvekamber valvekambreid valvekambri valvekambrid valvekambrite valvekambritel
 valvekohustus valvekohustuste
 valvepost valveposti valvepostil valvepostile valvepostist
-valvepostkond valvepostkonda
-valvepostkonn valvepostkonna
+valvesalk valvesalga valvesalka
 valvetorn valvetornis valvetornist
 valveülesanne valveülesanded
 valvur valvureid valvuri valvurid valvuriks valvurile valvurit valvurite valvuritega
@@ -9035,7 +8931,6 @@ vangikindlus vangikindlusesse
 vangikoda vangikojast vangikotta
 vangikong vangikongi vangikongist
 vangikoobas vangikoopas
-vangiköis vangiköie
 vangimaja vangimajaks
 vangiminek vangimineku
 vangipõli vangipõlve vangipõlvele vangipõlvest
@@ -9046,7 +8941,7 @@ vangistaja vangistajad vangistajate
 vangistama vangistab vangistada vangistatud
 vangistatu vangistatud
 vangistus vangistusi vangistust
-vangivalvur vangivalvuri vangivalvurit
+vangivalvur vangivalvurit
 vangiviidu vangiviidud vangiviiduid vangiviidute vangiviidutele
 vangivõtja vangivõtjate
 vangla vanglas vanglasse vanglast vanglat vanglate vanglates vanglatesse
@@ -9118,7 +9013,7 @@ varjama varja varjab varjad varjake varjaksid varjaku varjame varjan varjanud va
 varjatu varjatuks
 varjatud varjatu varjatuna varjatut
 varjav varjava
-varjualune varjualuses varjualustes
+varjualune varjualuses
 varjuline varjulisse varjulistes
 varjuma varjub varjuda
 varjupaik varjupaiga varjupaigaks varjupaigas varjupaika
@@ -9149,6 +9044,7 @@ vaskalus vaskaluse vaskalust
 vaskanum vaskanumate
 vaskese vaskesemeid vaskesemeteks
 vaskhaak vaskhaaki
+vaskhärg vaskhärgade vaskhärja
 vaskjalus vaskjalused vaskjalust
 vaskkiiver vaskkiivri
 vaskkilp vaskkilbid
@@ -9167,8 +9063,8 @@ vaskrest vaskresti
 vaskriist vaskriistad vaskriistadega
 vaskriiv vaskriividega
 vaskrõngas vaskrõngast
-vasksammas vasksammast
-vasksepp vaskseppade
+vasksamba vasksambad
+vasksammas vasksambad vasksammast
 vasktaldrik vasktaldrikuid
 vasktelg vasktelgedega
 vasktoru vasktorud
@@ -9179,7 +9075,7 @@ vaskvõrk vaskvõrgust
 vast vasti vastiga
 vastama vasta vastab vastad vastake vastaks vastaksin vastakski vastaku vastamast vastame vastan vastanud vastas vastasid vastasime vastasin vastasite vastata vastatakse vastate vastati vastavad
 vastandama vastandab
-vastane vastase vastased vastasega vastaseid vastaseks vastasel vastasele vastast vastaste vastastele vastastelt vastastest
+vastane vastase vastased vastasega vastaseid vastaseks vastasel vastasele vastast vastaste vastastel vastastele vastastest
 vastasava vastasavani
 vastaskülg vastasküljele
 vastastikune vastastikusel
@@ -9223,7 +9119,7 @@ veen veeni
 veenduma veenduda veendunud veendusid
 veendumus veendumusega veendumusele
 veenev veenvad veenvate
-veenma veena veenavad veenda veennud veensid
+veenma veena veenda veennud veensid
 veenmine veenmisega
 veenvam veenvamaks
 veenvus veenvust
@@ -9255,6 +9151,7 @@ veinikoda veinikotta
 veinikuumus veinikuumusest
 veinilähker veinilähkri veinilähkrid veinilähkriga veinilähkrit
 veinisurutis veinisurutise veinisurutises
+veinitõrs veinitõrred
 veinivaru veinivarud veinivarude
 veiniäädikas veiniäädikat
 veis veise veised veiseid veist veiste veistega veistele veistelt veistest
@@ -9329,12 +9226,12 @@ vihkamine vihkamisega vihkamises vihkamisest vihkamist
 vihm vihma vihmad vihmade vihmaga vihmaks vihmal vihmale
 vihmahoog vihmahooge
 vihmane vihmasel
-vihmasabin vihmasabina
 vihmasadu vihmasadudega vihmasaju vihmasajud
 vihmavaling vihmavalingu vihmavalingud vihmavalingule
 vihmavesi vihmavett
 viht vihaga vihal vihale vihalt vihas vihasse vihast vihata vihid vihte
 viibima viibi viibib viibinud viibis
+viibiv viibivad
 viide viite
 viidu viidute viidutest
 viiekümneaastane viiekümneaastased viiekümneaastaseid
@@ -9385,18 +9282,20 @@ viivitamine viivitamise
 vikerkaar vikerkaare
 vilama vilamas
 vildakas vildaka
-vile vileda vilet vileta
+vile vilet vileta
 vilemängija vilemängijad
 vilepill vilepille vilepilli vilepilliga
 vilepuhuja vilepuhujaid
 vilets viletsa viletsad viletsaid viletsale viletsast viletsat viletsate viletsatele
 viletsam viletsamaid
-viletsus viletsuse viletsused viletsusega viletsusele viletsuses viletsusest viletsusse viletsust viletsuste viletsustes viletsustest
+viletsus viletsuse viletsused viletsusega viletsusele viletsuses viletsusest viletsust viletsuste viletsustes viletsustest
 vili vilja viljad viljadega viljadest viljaga viljaks viljale viljana viljas viljasse viljast vilju
-vilist viliste vilisteid vilisti vilistid vilistide vilistidega vilistidel vilistidele vilistidelt vilistidest vilistiga vilistile vilistisid vilistist vilistite vilistitega vilistitelt
+vilis viliste
+vilist viliste vilisteid vilisti vilistid vilistide vilistidega vilistidel vilistidele vilistidelt vilistidest vilistiga vilistile vilistisid vilistist
 vilistama vilistab vilistan vilistatakse vilistavad
 vilistamine vilistamise
 vilistav vilistavad
+vilisti vilistidel
 viljaait viljaaidad
 viljaandam viljaandamit
 viljahakk viljahakid
@@ -9428,10 +9327,8 @@ vill villa villast
 villa villast
 villane villase villasel villasest
 viluma vilunud
-vinkel vinkliga
 vinnastama vinnastagu vinnastan vinnastas vinnastate vinnastavad
 vinnaste vinnastest
-vinnastusnuga vinnastusnugadeks
 virguma virgu
 viskama visake visaku visanud visata visataks visatakse visates visati visatud viska viskab viskad viskame viskan viskas viskasid viskasin viskavad
 viskeoda viskeodaga
@@ -9465,7 +9362,7 @@ väejuht väejuhi väejuhtidest
 väeleer väeleeri
 väeline väelise
 väeosa väeosad väeosade väeosas
-väepealik väepealike väepealikeks väepealikke väepealiku väepealikud väepealikuks väepealikul väepealikule väepealikute väepealikutele
+väepealik väepealike väepealikeks väepealikke väepealiku väepealikud väepealikuga väepealikuks väepealikul väepealikule väepealikute väepealikutele
 väesalk väesalga väesalgad väesalgale väesalkade väesalkadest
 väeti väetid väetile väetite väetitele
 väeüksus väeüksuste väeüksustega
@@ -9526,7 +9423,7 @@ välkuma välguvad välkuda välkusid
 välkuv välkuva
 vältima vältida
 värav värava väravad väravaga väravaid väravaist väraval väravale väravani väravas väravasse väravast väravat väravate väravatele väravateni väravates väravatesse väravatest
-väravakäik väravakäigu
+väravakäik väravakäigu väravakäiku
 väravariiv väravariivi väravariivid
 väravasissepääs väravasissepääsu
 väravasuu väravasuuni
@@ -9535,7 +9432,6 @@ väravauks väravauksi väravauste
 väravavaht väravavahid väravavahile väravavahte väravavahtide väravavahtideks väravavahtidele väravavahtidest
 väravavaip väravavaiba
 väravavalvur väravavalvurid väravavalvuriga
-väravaväljak väravaväljakule
 värin värinaga värinasse
 värisema värise väriseb värised värisedes värisege värisegu väriseksid värisen värises värisesid värisetaks värisete värisevad
 värisev väriseva
@@ -9558,6 +9454,7 @@ väänlema väänle väänlen
 väärastuma väärastunud
 vääratama vääratab
 väärikas väärikate
+väärikus väärikuses
 vääriline väärilise väärilised vääriliseks
 väärima vääri väärib väärinud väärisid väärivad
 vääriskivi vääriskive vääriskivid
@@ -9580,7 +9477,7 @@ võidukas võidukatel
 võidupärg võidupärga võidupärja
 võidurongkäik võidurongkäigus
 võidurõõm võidurõõmuga
-võidutsema võidutseda
+võidutsema võidutseb võidutseda
 võim võimu võimud võimudele võimuga võimule võimusse
 võima võib võid võidakse võiks võiksid võiksime võiksin võiksite võime võin võinud võinuks võis võisid võite võivad
 võimalus võimaluse võimaluseks võimalust võimaluste
@@ -9608,6 +9505,7 @@ võitma võida võidab võidad võidate võidavad võidetaks võita võitis või
 võitu võituid võitule võitut
 võituli võitule
 võlakiri võlakirja
+võlanõue võlanõudest
 võlapant võlapantidega
 võlausaldaja võlausaldajal võlausaldajatest
 võlg võla võlad võlgade võlgu
@@ -9681,18 +9579,17 @@ zeusi zeusiks
 äike äikese äikest
 äikene äikese äikest
 äikesehääl äikesehäälega
-äikesepilv äikesepilved äikesepilvele
+äikesepilv äikesepilved
 äikesepoeg äikesepojad
 äkiline äkilise äkilisega äkilist
 ämber ämbris ämbritest
 ämblikuvõrk ämblikuvõrku
 ämm ämma ämmaga ämmale
 ämmaemand ämmaemandad ämmaemandatega ämmaemandatele
-äpardlaps äpardlapsed
 ära äragi ärge ärgem ärgu ärme
 äraaetud äraaetu
 ärakiri ärakirja
-äratama ärata äratab äratada äratage äratan äratanud äratas äratasid äratasime äratasin äratata äratatakse äratati äratatud äratavad
+äratama ärata äratab äratada äratage ärataksin äratan äratanud äratas äratasid äratasime äratasin äratata äratatakse äratati äratatud äratavad
 äraviimine äraviimiseks
 äravõtmine äravõtmisest
 ärev ärevaks
@@ -9833,14 +9730,13 @@ zeusi zeusiks
 üheksas üheksanda üheksandal üheksandas
 üheksateistkümnes üheksateistkümnendal
 ühendama ühenda ühendada ühendas ühendatagu ühendatud
-ühendusvaip ühendusvaiba
 ühes üheski
 ühest ühestki
 ühesugune ühesugused
 ühesuurune ühesuurused
 üheteistkümnes üheteistkümnenda üheteistkümnendal
 ühine ühise ühiseks ühises ühisest ühist
-ühinema ühineda ühinegu ühineksid ühinenud ühines ühinesid ühinevad
+ühinema ühineb ühineda ühinegu ühineksid ühinenud ühines ühinesid ühinevad
 ühte ühtegi
 ühtsus ühtsuse ühtsuseks ühtsusele ühtsust
 üks ühe ühed ühegi üheks ühekski ühel ühele ühelegi ühelgi ühelt ühes üheski ühest ühestki üheta üht ühtedele ühtedes ühtegi ühtesid ühtki ükski
@@ -9866,9 +9762,8 @@ zeusi zeusiks
 ülejääk ülejäägi
 ülejäänu ülejäänust ülejäänut ülejäänutele
 ülekohtune ülekohtuse ülekohtused ülekohtuseid ülekohtusel ülekohtust ülekohtuste ülekohtustele
-ülekohtutegija ülekohtutegijad
+ülekohtutegija ülekohtutegijad ülekohtutegijate
 ülekohus ülekohtu ülekohtuga ülekohtul ülekohtule ülekohtus ülekohtust ülekohut
-ülekuub ülekuue
 ülekuulamine ülekuulamist
 ülem ülema ülemad ülemaid ülemaks ülemale ülemalt ülemani ülemast ülemat ülemata ülemate ülematega ülemateks ülematel ülematele ülematest
 ülem-beet-hooroni ülem-beet-hooronini
@@ -9877,7 +9772,7 @@ zeusi zeusiks
 ülemine ülemise ülemised ülemisele ülemises ülemisest ülemisse ülemist ülemiste ülemistest
 ülemjoogikallaja ülemjoogikallajale
 ülempagar ülempagari
-ülempreester ülempreestri ülempreestrid ülempreestriks ülempreestrile ülempreestrina ülempreestrit ülempreestrite ülempreestriteks ülempreestritel ülempreestritele ülempreestritelt
+ülempreester ülempreestri ülempreestrid ülempreestriks ülempreestrile ülempreestrina ülempreestrit ülempreestrite ülempreestritega ülempreestriteks ülempreestritel ülempreestritele ülempreestritelt
 ülemus ülemuse
 ülemväejuht ülemväejuhi
 ülendama ülendab ülendada ülendage ülendagu ülendaks ülendan ülendanud ülendas ülendatakse ülendatud
@@ -9902,7 +9797,6 @@ zeusi zeusiks
 üliapostel üliapostlitele
 ülik üliku ülikud ülikuid ülikule ülikute ülikutega ülikutel ülikutele ülikutest
 ülikas ülika
-ülikond ülikonda
 ülikunaine ülikunaised ülikunaisi
 ülistama ülista ülistab ülistada ülistades ülistage ülistagu ülistamas ülistan ülistas ülistasid ülistasin ülistatud ülistavad
 ülistus ülistuseks
@@ -9929,18 +9823,17 @@ zeusi zeusiks
 ütlematu ütlematuid
 ütlus ütluse ütlused ütlusest ütlust ütluste
 üür üürile
-üürike üürikesed üürikeseks
+üürike üürikeseks
 üürima üürimaks üüritud
 šaakal šaakalid šaakalite
-šaarajim šaarajimi
 šafir šafiri
 šaht šahti
 šefela šefelas šefelast
 šeminitt šeminiti
 šigjonot šigjonoti
 šigjonott šigjonoti
-šunem šunemist
-šunemi šunemist
+šunem šunemi šunemisse šunemist
+šunemi šunemisse šunemist
 šunemis šunemist
 šuur šuuri
 šuurin šuurini
