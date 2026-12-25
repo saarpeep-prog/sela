@@ -418,6 +418,14 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 /* salmi märkimine (25.12.2026) */
 .pop .vac{flex-wrap:wrap}.pop .vac #mrk{flex:1 0 100%}
 .nts .mkr{cursor:pointer}.mkr .na{margin-top:4px;color:var(--ink)}
+/* avalehe lahtiklikitavad osad: päeva salm ja pooleli kavad (25.12.2026) */
+.hos{margin-top:0;padding:0}.hm+.hos{margin-top:22px}
+.hoh{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 0;border:0;background:none;color:var(--ink);text-align:left;font-size:15px}
+.hoh .n{flex:1;min-width:0}.hoh small{font-size:13px;color:var(--mute)}.hoh>.ic{flex:none;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.hoh[aria-expanded=true]>.ic{transform:rotate(-90deg)}
+.hoh q{quotes:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:3px;font-size:16px;line-height:1.4}
+.hos.on .hoh q{display:block;font-size:19px;line-height:1.45;margin-top:6px}
+#ho-salm{padding:2px 0 18px}#ho-salm h3{margin:12px 0 4px;font-size:13px;font-weight:400;color:var(--mute)}#ho-salm p{margin:0;font-size:16px;line-height:1.6;color:var(--text)}#ho-salm .pv{color:var(--ink)}
+#ho-salm .ro{display:flex;gap:8px;margin-top:18px}#ho-salm .ro .pill{flex:1;padding:0 12px}#ho-kavad{padding-bottom:10px}
 /* arvutis on äpp keskel raamis (24.12.2026). Leht kerib nagu enne: raam on fikseeritud mask, mis katab kõik enda ümber */
 @media(min-width:760px) and (min-height:600px){
 :root{--fr:clamp(16px,3.5vh,32px);--out:light-dark(#e3dfd6,#1d1d1f)}
@@ -580,13 +588,28 @@ function renderHome(){setBody();bar('');
  ${fin?`<p class="dn"><i>✓</i>${esc(B().name)} ${plan.length} päevaga on läbitud.</p>`:todayDone?`<p class="dn"><i>✓</i>Tänane päev on tehtud.</p>`:''}
  <div class="cap2"><button id="go">${lab}</button>${canListen(bk,p.day)?`<button id="lis" aria-label="Kuula lõiku, ${lisMin(p)} min">${IC.play}${lisMin(p)} min</button>`:''}</div>
  ${first?'':`<div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div>`}</div>
- ${others.length?`<section class="hmo"><h2>Pooleli kavad</h2><ul>${others.slice(0,HMO).map(k=>{const m=Object.keys(doneOf(k)).length;return `<li><button class="hmr" data-bk="${k}"><b>${esc(BOOKS[k].name)}</b><small>${m}/${DAYS(k)}<span class="sr"> päeva tehtud</span></small><span class="pb"><i style="width:${Math.round(m/DAYS(k)*100)}%"></i></span></button></li>`}).join('')}</ul>${others.length>HMO?`<button class="hma" id="hma">Kõik pooleli kavad (${others.length})</button>`:''}</section>`:''}
+ ${psRida()}
+ ${others.length?`<section class="hmo hos${HO.kavad?' on':''}">${hoH('kavad',`<span class="n">Pooleli kavad</span><small>${others.length}</small>`)}<div id="ho-kavad"${HO.kavad?'':' hidden'}><ul>${others.slice(0,HMO).map(k=>{const m=Object.keys(doneOf(k)).length;return `<li><button class="hmr" data-bk="${k}"><b>${esc(BOOKS[k].name)}</b><small>${m}/${DAYS(k)}<span class="sr"> päeva tehtud</span></small><span class="pb"><i style="width:${Math.round(m/DAYS(k)*100)}%"></i></span></button></li>`}).join('')}</ul>${others.length>HMO?`<button class="hma" id="hma">Kõik pooleli kavad (${others.length})</button>`:''}</div></section>`:''}
  ${a2hRow()}<div class="ftr">Tõlkest${infB('tolge','Tõlke kohta')}</div>${infT('tolge','Uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.')}</div></div>`;
  keepPic(p.day);$('#go').onclick=()=>startSess(p,0);
  const ls=$('#lis');if(ls)ls.onclick=()=>{startSess(p,1);play()};
- wireA2h();
+ wireA2h();wireHo();
  $$('.hmr').forEach(b=>b.onclick=()=>load(b.dataset.bk,'today'));
  const al=$('#hma');if(al)al.onclick=()=>go('plan')}
+
+/* ---- Päeva salm: kavast eraldi salm, mõtisklus ja palve ----
+ paevasalm.json tehakse tööriistaga tools/paevasalmid.py; kirje on [raamat, peatükk, salm, viimane salm, tekst, mõtisklus, palve] */
+let PSM=null;fetch('paevasalm.json').then(r=>r.ok?r.json():null).then(j=>{PSM=j;if(!S&&view==='today'&&book&&$('#go'))renderHome();}).catch(()=>{});
+function paevaSalm(){if(!PSM)return null;const x=new Date(),f=PSM.paev[ymd(x).slice(5)];return f||PSM.ring[Math.floor(Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())/864e5)%PSM.ring.length]}
+const psRef=([k,c,a,b])=>`${k==='ps'?'Psalm':BOOKS[k].gen} ${c}:${a}${b>a?'–'+b:''}`;
+/* avalehe lahtiklikitavad osad; HO = mis on lahti */
+const HO={salm:false,kavad:false};
+const hoH=(k,t)=>`<button class="hoh" data-ho="${k}" aria-expanded="${HO[k]}" aria-controls="ho-${k}">${t}${IC.chev}</button>`;
+function psRida(){const q=paevaSalm();if(!q)return '';const [,,,,t,m,p]=q;
+ return `<section class="hmo hos${HO.salm?' on':''}">${hoH('salm',`<span class="n"><small>Päeva salm · ${esc(psRef(q))}</small><q>${esc(t)}</q></span>`)}
+ <div id="ho-salm"${HO.salm?'':' hidden'}><h3>Mõtisklus</h3><p>${esc(m)}</p><h3>Palve</h3><p class="pv">${esc(p)}</p><div class="ro"><button class="pill o" id="psj">Jaga pildina</button><button class="pill o" id="psl">Loe peatükki</button></div></div></section>`}
+function wireHo(){$$('[data-ho]').forEach(b=>b.onclick=()=>{const k=b.dataset.ho,o=HO[k]=!HO[k];b.setAttribute('aria-expanded',o);$('#ho-'+k).hidden=!o;b.closest('.hos').classList.toggle('on',o)});
+ const q=paevaSalm(),j=$('#psj'),l=$('#psl');if(!q||!j)return;const [k,c,a,b]=q;l.onclick=()=>open(k,c,a,b);j.onclick=()=>get(k).then(([d])=>shareVerse(c,a,b,{k,d})).catch(()=>{})}
 
 /* ---- Päeva voog ---- */
 const A={on:false,i:0,rate:1};
@@ -709,8 +732,8 @@ addEventListener('resize',closePop);
 
 /* ---- Salmi jagamine pildina: salm + päeva puulõige + Sela logo ---- */
 function covers(p,key,v,k){const P=(c,x)=>{const b=chB(String(c));return (b?BOOKS[k].books.indexOf(b[0])*1000+ +b[1]:+c)*1000+x};const q=P(key,v);return q>=P(p.ch,p.from)&&q<=P(p.toCh||p.ch,p.to)}
-async function picFor(ch,v){if(!window.ILP)return '';if(S&&S.p)return ill(S.p.day,bk);if(B().apo)return ill(1,bk);
- const cs=[[bk,ch]];Object.keys(BOOKS).forEach(k=>{if(BOOKS[k].books&&BOOKS[k].books.includes(bk)&&!BOOKS[k].own)cs.push([k,bk+'-'+ch])});
+async function picFor(ch,v,bk0=bk){if(!window.ILP)return '';if(S&&S.p)return ill(S.p.day,bk);if(BOOKS[bk0].apo)return ill(1,bk0);
+ const cs=[[bk0,ch]];Object.keys(BOOKS).forEach(k=>{if(BOOKS[k].books&&BOOKS[k].books.includes(bk0)&&!BOOKS[k].own)cs.push([k,bk0+'-'+ch])});
  for(const [k,key] of cs){if(!BOOKS[k].plan)continue;let pl;try{pl=await planOf(k)}catch(e){continue}const p=pl.find(p=>covers(p,key,v,k));if(p)return ILP.svg(p.day,k)}
  const k=(cs.find(([k])=>BOOKS[k].plan)||['jh'])[0],n=+chNum(String(ch))||1;return ILP.svg((n-1)%DAYS(k)+1,k)||ILP.svg(1,'jh')}
 function svgImg(sv,C){const st=`<style>.i{fill:${C.ink}}.p{fill:${C.bg}}.si{fill:none;stroke:${C.ink}}.sp{fill:none;stroke:${C.bg}}</style>`;
@@ -735,11 +758,12 @@ let DLN=null;setTimeout(()=>{try{window.claude&&claude.use&&claude.use('download
 const toBlob=cv=>new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(0),'image/png')}catch(e){no(e)}});
 /* salmi otselink: piibel.tagahoov.ee/#jh.3.16 (raamat.peatükk.salm) */
 const vLink=(ch,v)=>{const x=chB(ch);return `https://piibel.tagahoov.ee/#${x?x[0]:bk}.${x?+x[1]:+ch}.${v}`};
-async function shareVerse(ch,v){let t=book[ch]?.verses[v];if(!t)return;if(B().poem&&supOf(book[ch],v)===2)t=t.split('\n').slice(1).join('\n')||t;const lab=`${chLab(ch)}:${v}`,abl=`${chLab(ch,1)}:${v}`;
+/* src = {k, d}: raamat, mis ei ole parajasti avatud (päeva salm) */
+async function shareVerse(ch,v,v2,src){const bk0=src?src.k:bk,D=src?src.d:book,poem=BOOKS[bk0].poem,cq=src?`${bk0}-${ch}`:ch;let t=D[ch]?.verses[v];if(!t)return;if(poem&&supOf(D[ch],v)===2)t=t.split('\n').slice(1).join('\n')||t;for(let i=v+1;i<=v2;i++)t+=(poem?'\n':' ')+D[ch].verses[i];const vv=v2>v?`${v}–${v2}`:v,lab=`${chLab(cq)}:${vv}`,abl=`${chLab(cq,1)}:${vv}`;
  const ov=document.createElement('div');ov.className='shv';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Jaga salmi pildina');
  ov.innerHTML=`<div class="bx"><div class="hd"><span>${esc(lab)}</span><button class="icb" id="shx" aria-label="Sulge">${IC.x}</button></div><p>Teen pilti…</p></div>`;
  document.body.append(ov);const close=()=>ov.remove();$('#shx').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
- let blob=null;try{const sv=await picFor(ch,v);blob=await toBlob(await verseCanvas(t,lab,sv)).catch(async()=>toBlob(await verseCanvas(t,lab,'',false)))}catch(e){}
+ let blob=null;try{const sv=await picFor(ch,v,bk0);blob=await toBlob(await verseCanvas(t,lab,sv)).catch(async()=>toBlob(await verseCanvas(t,lab,'',false)))}catch(e){}
  if(!ov.isConnected)return;if(!blob){ov.querySelector('p').textContent='Pildi tegemine ei õnnestunud selles brauseris.';return}
  const name=`sela-${abl.replace(/[^0-9a-zõäöü]+/gi,'-').toLowerCase()}.png`,url=URL.createObjectURL(blob),file=new File([blob],name,{type:'image/png'});
  let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
@@ -747,7 +771,7 @@ async function shareVerse(ch,v){let t=book[ch]?.verses[v];if(!t)return;if(B().po
  <div class="ro">${can?`<button class="pill" id="shs">Jaga</button>`:''}<a class="pill${can?' o':''}" id="shd" href="${url}" download="${name}">Salvesta pilt</a></div><p id="shm">${can?'':'Telefonis saad pilti ka pikalt vajutades salvestada või jagada.'}</p>`;
  $('#shx').onclick=()=>{close();URL.revokeObjectURL(url)};
  $('#shd').onclick=e=>{if(!DLN)return;e.preventDefault();DLN.save({filename:name,data:blob}).then(()=>{$('#shm').textContent='Pilt on salvestatud.'},er=>{const c=er&&er.code;$('#shm').textContent=c==='declined'?'':c==='rate_limited'?'Proovi hetke pärast uuesti.':'Salvestamine ei õnnestunud siin. Telefonis saad pilti pikalt vajutades salvestada.'})};
- const sb=$('#shs');if(sb)sb.onclick=()=>navigator.share({files:[file],title:lab,text:`${lab}\nLoe Selas: ${vLink(ch,v)}`}).catch(e=>{if(e&&e.name!=='AbortError')$('#shm').textContent='Jagamine ei õnnestunud. Salvesta pilt ja jaga seda ise.'})}
+ const sb=$('#shs');if(sb)sb.onclick=()=>navigator.share({files:[file],title:lab,text:`${lab}\nLoe Selas: ${vLink(cq,v)}`}).catch(e=>{if(e&&e.name!=='AbortError')$('#shm').textContent='Jagamine ei õnnestunud. Salvesta pilt ja jaga seda ise.'})}
 
 /* ---- Kavad ---- */
 /* pooleliolev kava: korraga 7 päeva, ülejäänud küljele kerides või nooltega */

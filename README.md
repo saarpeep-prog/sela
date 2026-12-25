@@ -18,6 +18,10 @@ Kui raamatute tekst muutub, tee otsingu failid uuesti: `python3 tools/otsinguind
 
 Raamatute sissejuhatused („Enne lugemist“, Loe-vaates 1. peatüki ees) on failis `site/enne.json`. Kui muudad salmi, mida sissejuhatus tsiteerib (väli `q`), muuda see ka seal.
 
+## Päeva salm
+
+Avalehe päeva salmid, mõtisklused ja palved on failis `tools/paevasalm.txt`. Pärast selle või raamatute teksti muutmist tee `site/paevasalm.json` uuesti: `python3 tools/paevasalmid.py`.
+
 ## Oma kavad (serveriosa)
 
 Kaustas `server/` on väike Worker, mis vastab ainult aadressidel `/api/*`. See koostab kasutaja kirjelduse järgi lugemiskava ja hoiab kavu, mille kasutaja ise lingiga jagab. Kirjeldust ei salvestata.
