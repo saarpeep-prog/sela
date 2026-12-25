@@ -248,7 +248,11 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 .frame{--bg:var(--card)}
 textarea{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px}
 .calm,.prc{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:18px}
-.hmo{margin-top:24px;text-align:left}
+.hmo{margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+.hmo h2{margin:0 0 2px;font-size:13px;font-weight:400;color:var(--mute)}.hmo ul{list-style:none;margin:0;padding:0}
+.hmr{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left}
+.hmr b{flex:1;min-width:0;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hmr small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.hma{min-height:44px;padding:0;border:0;background:none;font-size:13px;color:var(--mute);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
 .ftr{display:flex;align-items:center;justify-content:center;margin-top:24px;font-size:13px;color:var(--dim)}.ftr+.inft{margin:0 0 20px;text-align:center}
 .fin .rows .per{margin:0;padding:8px 14px 8px 8px}
 .res{display:grid;gap:10px}
@@ -322,13 +326,6 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 .wkm i{width:6px;height:6px;border-radius:50%;background:var(--line)}
 .wkm i.ok{background:var(--ink)}.wkm i.now{background:none;box-shadow:inset 0 0 0 1.3px var(--ink)}
 .wkm i.now.ok{background:var(--ink)}
-.path{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 0;padding:0;position:relative}
-.path:before{content:"";position:absolute;top:21px;left:12.5%;right:12.5%;height:1px;background:var(--line)}
-.path button{width:100%;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 0 6px;font-size:12px;color:var(--mute)}
-.path button i{position:relative;width:11px;height:11px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.3px var(--rule)}
-.path button:hover{color:var(--ink)}
-.chips3{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.chips3 button{min-height:36px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;background:none;padding:0 14px}
 .hm+.rows{margin-top:22px}
 .cap2{display:inline-flex;align-items:stretch;height:46px;margin:18px 0 0;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 30px -14px rgb(0 0 0 / .35);white-space:nowrap;overflow:hidden}
 .cap2 button{border:0;background:none;display:flex;align-items:center;gap:8px;padding:0 20px;font-size:15px;font-weight:500;color:var(--ink)}
@@ -491,12 +488,13 @@ function setBody(sess,rdg){endTip();document.body.classList.toggle('sess',!!sess
 function bookChips(){return `<div class="chip2" role="group" aria-label="Vali raamat">${PK.map(k=>[k,BOOKS[k]]).map(([k,b])=>`<button data-bk="${k}" aria-pressed="${k===bk}">${esc(b.short)}</button>`).join('')}</div>`}
 function wireChips(){$$('.chip2 button').forEach(b=>b.onclick=()=>{if(b.dataset.bk!==bk)load(b.dataset.bk,view)});$('.chip2 [aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
 
-/* ---- Täna ---- */
+/* ---- Täna: ainult tänane päev ja lühike pooleliolevate kavade loend. Kavad, Loe ja Otsi on alaribal, päevik Kavade all (Peep, 25.12.2026) ---- */
+const HMO=3;
 function renderHome(){setBody();bar('');
  const p=nextDay(),fin=allDone(),todayDone=doneDates().includes(today());
  const first=!PK.some(k=>Object.keys(doneOf(k)).length);
  const dt=new Date().toLocaleDateString('et-EE',{weekday:'long',day:'numeric',month:'long'});
- const others=PK.filter(k=>k!==bk).map(k=>[k,Object.keys(doneOf(k)).length]).filter(([k,n])=>n>0&&n<DAYS(k)).sort((a,b)=>b[1]-a[1]);
+ const others=pooleli();
  const cp=cap(p.day),m=cp.match(/^(.+?)\s+·\s+(.+)$/);
  const ds=doneDates(),t=today(),wk=weekDays();
  const lab=fin?'Loe uuesti':todayDone?'Jätka järgmisega':first?'Alusta kava':'Alusta päeva';
@@ -506,17 +504,14 @@ function renderHome(){setBody();bar('');
  ${first?`<p class="ln">Mõni minut päevas: taust, lõik, üks küsimus ja palve. Võid ka lihtsalt Piiblit lugeda.</p>`:m?`<p class="ln">${esc(m[2])}<cite>${esc(m[1])}</cite></p>`:''}
  ${fin?`<p class="dn"><i>✓</i>${esc(B().name)} ${plan.length} päevaga on läbitud.</p>`:todayDone?`<p class="dn"><i>✓</i>Tänane päev on tehtud.</p>`:''}
  <div class="cap2"><button id="go">${lab}</button>${canListen(bk,p.day)?`<button id="lis" aria-label="Kuula lõiku, ${lisMin(p)} min">${IC.play}${lisMin(p)} min</button>`:''}</div>
- ${first?'':`<div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div>`}
- <ul class="path" aria-label="Päeva sammud">${STEPS.map((s,i)=>`<li><button data-st="${i}"><i></i>${esc(s.split(' ')[0])}</button></li>`).join('')}</ul>
- <div class="chips3">${[['plan','Kavad'],['valik','Loe Piiblit'],['find','Otsi'],...(noteKeys().length?[['notes','Minu päevik']]:[])].map(([v,l])=>`<button data-go="${v}">${l}</button>`).join('')}</div></div>
- ${others.length?`<section class="psec hmo"><div class="pbd"><h3>Pooleli kavad</h3>${others.map(([k])=>planRow(k)).join('')}</div></section>`:''}
+ ${first?'':`<div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div>`}</div>
+ ${others.length?`<section class="hmo"><h2>Pooleli kavad</h2><ul>${others.slice(0,HMO).map(k=>{const m=Object.keys(doneOf(k)).length;return `<li><button class="hmr" data-bk="${k}"><b>${esc(BOOKS[k].name)}</b><small>${m}/${DAYS(k)}<span class="sr"> päeva tehtud</span></small><span class="pb"><i style="width:${Math.round(m/DAYS(k)*100)}%"></i></span></button></li>`}).join('')}</ul>${others.length>HMO?`<button class="hma" id="hma">Kõik pooleli kavad (${others.length})</button>`:''}</section>`:''}
  ${a2hRow()}<div class="ftr">Tõlkest${infB('tolge','Tõlke kohta')}</div>${infT('tolge','Uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.')}</div></div>`;
  keepPic(p.day);$('#go').onclick=()=>startSess(p,0);
  const ls=$('#lis');if(ls)ls.onclick=()=>{startSess(p,1);play()};
  wireA2h();
- $$('.path button').forEach(b=>b.onclick=()=>startSess(p,+b.dataset.st));
- $$('.per').forEach(b=>b.onclick=()=>load(b.dataset.bk,'today'));
- $$('.chips3 button').forEach(b=>b.onclick=()=>go(b.dataset.go))}
+ $$('.hmr').forEach(b=>b.onclick=()=>load(b.dataset.bk,'today'));
+ const al=$('#hma');if(al)al.onclick=()=>go('plan')}
 
 /* ---- Päeva voog ---- */
 const A={on:false,i:0,rate:1};
