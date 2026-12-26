@@ -1352,7 +1352,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menuuKinni(true)});
 addEventListener('storage',e=>{if(e.key==='ps-teema')teemaPane()});
 /* ---- Toeta Selat: makse käib Stripe'i lehel, Sela ise makseandmeid ei näe. Stripe'i konto omanik on OÜ Tagahoov ---- */
 const MAKSE={kuu:{5:'7sYbJ2faZ5ov7GE0a06Zy00',10:'8x2dRa3sh2cj9OM5uk6Zy01',25:'14A00kgf3g39bWU3mc6Zy02'},kord:'6oUbJ24wleZ5e525uk6Zy03'};
-const PORTAAL='';/* Stripe'i kliendiportaali link (https://billing.stripe.com/p/login/…), kus toetaja saab igakuise makse ise lõpetada */
+const PORTAAL='https://billing.stripe.com/p/login/7sYbJ2faZ5ov7GE0a06Zy00';/* Stripe'i kliendiportaali link (https://billing.stripe.com/p/login/…), kus toetaja saab igakuise makse ise lõpetada */
 const makseUrl=(kuu,eur)=>`https://buy.stripe.com/${kuu?MAKSE.kuu[eur]:MAKSE.kord}?locale=et${!kuu&&eur?`&prefilled_amount=${eur*100}`:''}`;
 let tKuu=true,tEur=10;/* tEur 0 = toetaja kirjutab ühekordse summa ise Stripe'i lehel */
 const wireToeta=()=>{const b=$('#tos');if(b)b.onclick=()=>go('toeta')};
