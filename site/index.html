@@ -470,7 +470,7 @@ body::after{content:"";position:fixed;z-index:15;pointer-events:none;top:var(--f
 .brand .r{display:flex;align-items:center;gap:4px}.brand:has(#kon){align-items:center;min-height:44px;margin:-8px 0}.brand #kon{margin-right:-11px;color:var(--ink)}
 .brand #kon[data-sees]{position:relative}.brand #kon[data-sees]::after{content:"";position:absolute;right:5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--sel);border:2px solid var(--bg)}
 .pill.pk:not(.o):not(.g){width:100%;min-height:48px;gap:10px;background:light-dark(#fff,#131314);border-color:light-dark(#747775,#8e918f);color:light-dark(#1f1f1f,#e3e3e3);box-shadow:none}
-.kos{margin-top:20px;padding:14px 16px 16px}.kos h2{margin:0;font-size:16px;font-weight:600}.kos .omn{margin-top:6px}.kos .chk{margin-top:14px}.kos #kopm:empty{display:none}
+.kos{margin-top:20px;padding:14px 16px 16px}.kos h2{margin:0;font-size:16px;font-weight:600}.kos .omn{margin-top:6px}.kos .chk{margin-top:14px}.kos #kopm:empty,#kts:empty,#koe:empty{display:none}.kos>.chk:first-child{margin-top:0}.kin{margin-top:14px;font-size:15px}
 .kov{display:flex;gap:24px;margin-top:18px}.lk{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule);display:inline-flex;align-items:center;min-height:44px}
 /* toetamine (26.12.2026) */
 .ftr{gap:18px}.ftr>.inf{margin:0 -12px 0 -18px}.ftr>button.lk{padding:0;border:0;background:none;font-size:13px}
@@ -1369,7 +1369,7 @@ function renderToeta(){setBody();bar('');
  $$('[data-kuu]').forEach(b=>b.onclick=()=>{tKuu=b.dataset.kuu==='true';if(tKuu&&!tEur)tEur=10;uuesti(`[data-kuu="${tKuu}"]`)});
  $$('[data-eur]').forEach(b=>b.onclick=()=>{tEur=+b.dataset.eur;uuesti(`[data-eur="${tEur}"]`)})}
 let ktKust='today',ktTeade='',ktNous=false,ktLahti='';
-const kontoAva=kust=>{ktKust=kust;ktTeade='';ktLahti='';go('konto')};
+const kontoAva=kust=>{ktKust=kust;ktTeade='';ktLahti='';ktInfo=false;go('konto')};
 const wireKontoNupp=kust=>{const b=$('#kon');if(b)b.onclick=()=>kontoAva(kust)};
 /* päevikulehe kaart */
 const kontoKaart=()=>!kontoOn()?'':`<section class="psec bkx"><div class="hdr"><h2>${KT.sees?'Sünkroonimine on sees':'Telefonis ja arvutis sama seis'}</h2></div>
@@ -1378,27 +1378,31 @@ const kontoKaart=()=>!kontoOn()?'':`<section class="psec bkx"><div class="hdr"><
 /* kuhu mõtted jäävad: päeva „Mõtle“ sammus, päevikus ja kava loomisel */
 const kusPaevik=(a,b)=>KT.sees&&KT.paevik?b:a;
 const TEATED={sees:'Oled sisse logitud.',seotud:'Teine sisselogimisviis on lisatud.',katkes:'Sisselogimine jäi pooleli.',viga:'Sisselogimine ei õnnestunud. Proovi uuesti.',teine:'See konto on Selas juba eraldi kasutusel ja seda ei saa siia lisada.'};
-const seisuTekst=()=>syViga==='ruum'?'Selle brauseri mälu on täis, kõike ei saanud siia tuua.':syViga==='tais'?'Konto maht on täis, uusi muudatusi ei saanud salvestada.':syViga?'Praegu ei saanud ühendust. Sela proovib hiljem uuesti.':syViimati?`Sünkroonitud kell ${new Date(syViimati).toLocaleTimeString('et-EE',{hour:'2-digit',minute:'2-digit'})}`:'Sünkroonin';
+/* lehel on esialgu ainult hädavajalik, ülejäänu avaneb noole alt */
+let ktInfo=false;
+const infoHtml=(t,h)=>`<button class="hoh kin" id="kin" aria-expanded="${ktInfo}" aria-controls="kint"><span class="n">${t}</span>${IC.chev}</button><div id="kint"${ktInfo?'':' hidden'}>${h}</div>`;
+const seisuTekst=()=>syViga==='ruum'?'Selle brauseri mälu on täis, kõike ei saanud siia tuua.':syViga==='tais'?'Konto maht on täis, uusi muudatusi ei saanud salvestada.':syViga?'Praegu ei saanud ühendust. Sela proovib hiljem uuesti.':'';
 const kontoSeisuRida=()=>{const e=$('#kts');if(e)e.textContent=seisuTekst()};
 function renderKonto(){setBody();bar('');const pais=`<div class="hdr"><h1 class="ttl">Konto</h1><button class="icb" id="kox" aria-label="Sulge">${IC.x}</button></div>`,s=syVana(),teine=KT.sees&&s&&s.viide!==KT.viide,
-  teade=ktTeade?`<p class="sub" role="status">${TEATED[ktTeade]}</p>`:'',priv='<p class="omn"><a class="lk" href="/privaatsus">Kuidas Sela andmeid hoiab</a></p>';
+  teade=ktTeade&&!(KT.sees&&ktTeade==='sees')?`<p class="sub" role="status">${TEATED[ktTeade]}</p>`:'',priv='<p class="omn"><a class="lk" href="/privaatsus">Loe täpsemalt</a></p>';
  const nupp=(p,t)=>`<button class="pill pk" data-p="${p}">${PLOGO[p]}${t}</button>`;
  let h;if(teine)h=`${teade}<p class="fl">Selles seadmes on teise kontoga seotud andmed</p><p class="sub">Mida nendega teha?</p><div class="omr"><button class="pill w100" id="kol">Lisa need sellele kontole</button><button class="pill o w100" id="kou">Kustuta siit ja lae minu konto</button><button class="tx" data-v="valju">Logi välja</button></div>`;
- else if(!KT.sees)h=`${teade}<p class="sub">Loe telefonis ja jätka arvutis sealt, kus pooleli jäi. Konto on vabatahtlik: Sela töötab ka ilma selleta.</p>
-  ${inApp?'<p class="calm" style="margin-top:18px">Selles aknas ei saa sisse logida. Ava Sela Safaris või Chrome’is.</p>':`<label class="chk"><input type="checkbox" id="kno"${ktNous?' checked':''}><span>Luban Selal hoida minu lugemisandmeid<small>Loetud päevad, märgitud salmid ja pooleli koht. Need võivad näidata sinu usulisi veendumusi, seetõttu küsime luba. Päevikut me ilma eraldi loata ei võta ning loa saad alati tagasi võtta.</small></span></label>
+ else if(!KT.sees)h=`${teade}<p class="sub">Loe telefonis ja jätka arvutis sealt, kus pooleli jäi.</p>
+  ${inApp?'<p class="calm" style="margin-top:18px">Selles aknas ei saa sisse logida. Ava Sela Safaris või Chrome’is.</p>':`<label class="chk"><input type="checkbox" id="kno"${ktNous?' checked':''}><span>Luban Selal meeles pidada, mida ma loen ja märgin</span></label>
   <div class="omr" style="margin-top:20px">${['google','apple'].filter(p=>KT[p]).map(p=>nupp(p,`Jätka ${PNIMI[p]}’iga`)).join('')}</div><p class="sub" id="koe" role="alert"></p>`}
-  <p class="omn">Sinu nime ega e-posti aadressi Sela ei salvesta.</p>${priv}`;
+  ${infoHtml('Mida sisselogimine teeb?',`<p class="omn">Sela jätab meelde loetud päevad, märgitud salmid ja koha, kus lugemine pooleli jäi. Nii näed sama seisu igas seadmes, kus sisse logid.</p><p class="omn">Need andmed võivad näidata sinu usulisi veendumusi, seetõttu küsime luba. Loa saad alati tagasi võtta. Päevik jääb ainult sinu seadmesse, kuni sa ise teisiti valid.</p><p class="omn">Sinu nime ega e-posti aadressi Sela ei salvesta. Konto on vabatahtlik, Sela töötab ka ilma selleta.</p>${priv}`)}`;
  else{const lisa=['google','apple'].filter(p=>KT[p]&&!KT.viisid.includes(p));
-  h=`${teade}<p class="sub">Sisse logitud: ${KT.viisid.map(p=>PNIMI[p]).join(' ja ')}<br><span id="kts" role="status">${seisuTekst()}</span></p>
-  <section class="psec kos"><h2>Mida hoitakse kontol</h2><p class="omn">Loetud päevad, märgitud salmid ja pooleli koht.</p>
-  <label class="chk"><input type="checkbox" id="kop"${KT.paevik?' checked':''}><span>Ka päevik ja minu kavad<small>Sinu mõtted ja enda loodud kavad koos kirjeldusega. Neid hoitakse serveris krüpteeritult. Kui lülitad välja, kustuvad need serverist, aga jäävad sinu seadmetesse.</small></span></label><p class="omn" id="kopm" role="status"></p></section>
+  h=`${teade}<p class="sub">Sisse logitud: ${KT.viisid.map(p=>PNIMI[p]).join(' ja ')}. Sinu lugemine on igas seadmes samas kohas.</p><p class="sub" id="kts" role="status">${seisuTekst()}</p>
+  <section class="psec kos">
+  <label class="chk"><input type="checkbox" id="kop"${KT.paevik?' checked':''}><span>Hoia ka minu päevikut ja kavu kontol</span></label><p class="omn" id="kopm" role="status"></p></section>
   ${lisa.length?`<section class="psec kos"><h2>Teises seadmes teine konto?</h2><p class="omn">Kui kasutad seal ${PNIMI[lisa[0]]}’i kontot, lisa see siia. Siis avab kumbki sama Sela konto.</p><div class="omr">${lisa.map(p=>nupp(p,`Lisa ${PNIMI[p]}`)).join('')}</div></section>`:''}
+  ${infoHtml('Mida kontol hoitakse?',`<p class="omn">Loetud päevad, märgitud salmid ja pooleli koht.</p><p class="omn">Kui valid ka päeviku ja kavad, hoitakse seal sinu mõtteid ja enda loodud kavasid koos kirjeldusega. Andmed on krüpteeritud. Kui võtad valiku maha, kustuvad need kontolt, aga jäävad sinu seadmetesse.</p>${priv}`)}
   <div class="kov"><button class="tx" data-v="valju" aria-expanded="${ktLahti==='valju'}">Logi välja</button><button class="tx" data-v="kustuta" aria-expanded="${ktLahti==='kustuta'}">Kustuta konto</button></div>
   ${ktLahti==='kustuta'?`<div class="omr"><p class="omn">Serverist kustuvad kohe kõik selle konto andmed ja kõik seadmed logitakse välja. Sellesse seadmesse jääb kõik alles.</p><button class="pill o w100" id="kok">Kustuta konto jäädavalt</button></div>`:''}`}
  if(KT.sees&&ktLahti==='valju')h+=`<div class="omr"><button class="pill o w100" id="kvj">Logi välja, andmed jäävad siia</button><button class="pill o w100" id="kvk">Logi välja ja kustuta siit seadmest</button><p class="omn">${teine?'Selle seadme andmeid ei ole sellele kontole lisatud.':KT.paevik?'Võõras arvutis vali kustutamine.':'Võõras arvutis vali kustutamine. Päevik ja sinu kavad on ainult selles seadmes ning kustuvad siis jäädavalt.'}</p></div>`;
- $('#main').innerHTML=`<div class="wrap top">${pais}${h}${KT.sees?`<p class="sub" id="koe" role="alert"></p>${teine?'':priv}`:''}</div>`;
+ $('#main').innerHTML=`<div class="wrap top">${pais}${h}${KT.sees?`<p class="sub" id="koe" role="alert"></p>`:''}</div>`;
  const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f},say=t=>{const e=$('#koe');if(e)e.textContent=t};
- on('kox',()=>go(ktKust));const n=$('#kno');if(n)n.onchange=()=>{ktNous=n.checked;say('')};
+ on('kox',()=>go(ktKust));on('kin',()=>{ktInfo=!ktInfo;$('#kin').setAttribute('aria-expanded',ktInfo);$('#kint').hidden=!ktInfo});const n=$('#kno');if(n)n.onchange=()=>{ktNous=n.checked;say('')};
  $$('.pk').forEach(b=>b.onclick=()=>{if(!KT.sees&&!ktNous){say('Sisselogimiseks on vaja sinu luba andmeid hoida.');return n.focus()}location.href=`/api/konto/${b.dataset.p}/alusta?${KT.sees?'seo':'nous'}=1`});
  $$('[data-v].tx').forEach(b=>b.onclick=()=>{ktLahti=ktLahti===b.dataset.v?'':b.dataset.v;ktTeade='';const v=b.dataset.v;renderKonto();$(`[data-v="${v}"].tx`)?.focus()});
  on('kol',()=>{alustaSynk();ktTeade='';renderKonto();synk()});on('kou',()=>{tyhjenda();ktReload()});
