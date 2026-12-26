@@ -192,7 +192,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 #more[hidden]{display:none}
 .res small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
 .res small.mks{color:var(--dim);margin-top:6px}
-#mof .lbl{display:block;margin:22px 0 0;font-size:15px;font-weight:600;color:var(--ink)}#mof .omn{margin-top:4px}#mof .search{margin-top:10px;padding-right:6px}#mof #mop{margin-top:8px}
+.moh{display:flex;align-items:center;justify-content:space-between;margin:12px -12px 0 0}.moh .lbl{margin:0;font-size:15px;font-weight:600;color:var(--ink)}.moh+.inft{margin:0 0 10px}.moh+.inft .lk{display:inline;min-height:0;padding:0;font-size:inherit}#mof .omn{margin-top:0}#mof .search{margin-top:10px;padding-right:6px}
 #mob{flex:none;min-height:38px;padding:0 16px;border:0;border-radius:999px;background:var(--sel);color:var(--selt);font-size:14px;font-weight:500}
 #mor>*:first-child{margin-top:18px}
 .res mark{background:var(--hl);color:var(--ink);border-radius:3px;padding:0 2px}
@@ -1049,9 +1049,8 @@ const MVIGA={kuupiir:'Mõtte järgi otsingu selle kuu piir on täis. Sõna järg
 const moteSees=()=>MOTE.busy||MOTE.err||MOTE.out;
 function moteMaha(){Object.assign(MOTE,{busy:false,err:'',out:null,raske:false});MOTE.nr++}
 function moteKast(){const x=$('#mot');if(!x)return;if(!OLEK.otsi){x.innerHTML='';return}if(x.firstChild)return;
- x.innerHTML=`<form id="mof"><label class="lbl" for="mq">Või otsi mõtte järgi</label><p class="omn" id="moh">Kui sa täpset sõna ei mäleta, kirjelda salmi oma sõnadega.</p>
- <div class="search"><input id="mq" enterkeyhint="search" autocomplete="off" maxlength="300" aria-describedby="moh mop" placeholder="Nt füüsiline jõud ja Jumala vägi" value="${esc(MOTE.text)}"><button id="mob">Otsi</button></div>
- <p class="omn" id="mop">Kirjeldus saadetakse Anthropicu AI-le, kes hoiab seda tavaliselt kuni 30 päeva.</p></form>`;
+ x.innerHTML=`<div class="moh"><label class="lbl" for="mq">Või otsi mõtte järgi</label>${infB('motte','Kuidas mõtte järgi otsing töötab')}</div>${infT('motte','Sinu kirjelduse järgi otsib sobivaid salme Anthropicu AI, kes hoiab kirjeldust tavaliselt kuni 30 päeva. Ära kirjuta siia teiste inimeste nimesid. <a class="lk" href="/privaatsus">Privaatsus</a>')}<form id="mof"><p class="omn" id="moh">Kui sa täpset sõna ei mäleta, kirjelda salmi oma sõnadega.</p>
+ <div class="search"><input id="mq" enterkeyhint="search" autocomplete="off" maxlength="300" aria-describedby="moh" placeholder="Nt füüsiline jõud ja Jumala vägi" value="${esc(MOTE.text)}"><button id="mob">Otsi</button></div></form>`;
  $('#mq').oninput=e=>{MOTE.text=e.target.value;moteAbi()};$('#mof').onsubmit=e=>{e.preventDefault();moteOtsi()};moteAbi()}
 function moteAbi(){const x=$('#moa');if(!x)return;const on=KRIIS.test(MOTE.text)||MOTE.raske;if(on!==!!x.firstChild)x.innerHTML=on?abiU():''}
 function moteUi(){const x=$('#mor'),M=MOTE;if(!x)return;moteAbi();otsiTyhi();
