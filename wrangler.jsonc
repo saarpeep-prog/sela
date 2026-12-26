@@ -11,11 +11,12 @@
     "run_worker_first": ["/api/*"]
   },
   "durable_objects": {
-    "bindings": [{ "name": "LADU", "class_name": "Ladu" }, { "name": "KONTO", "class_name": "Konto" }]
+    "bindings": [{ "name": "LADU", "class_name": "Ladu" }, { "name": "KONTO", "class_name": "Konto" }, { "name": "KOGUDUSED", "class_name": "Kogudused" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ladu"] }, { "tag": "v2", "new_sqlite_classes": ["Konto"] }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ladu"] }, { "tag": "v2", "new_sqlite_classes": ["Konto"] }, { "tag": "v3", "new_sqlite_classes": ["Kogudused"] }],
   // Cloudflare’i lehel lisatud muutujad jäävad avaldamisel alles.
   "keep_vars": true,
   // KONTO_PROOV "1": konto on äpis peidus kõigi eest, kes pole avanud aadressi …/#konto. Avalikuks tegemisel kustuta see.
-  "vars": { "KUUPIIR_USD": "10", "KONTO_PROOV": "1" }
+  // KOGUDUS_PROOV "1": „Minu kogudus“ on äpis peidus kõigi eest, kes pole avanud aadressi …/#kogudus või koguduse linki.
+  "vars": { "KUUPIIR_USD": "10", "KONTO_PROOV": "1", "KOGUDUS_PROOV": "1" }
 }

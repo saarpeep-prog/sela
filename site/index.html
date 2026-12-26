@@ -470,6 +470,14 @@ body::after{content:"";position:fixed;z-index:15;pointer-events:none;top:var(--f
 .brand .r{display:flex;align-items:center;gap:4px}.brand:has(#kon){align-items:center;min-height:44px;margin:-8px 0}.brand #kon{margin-right:-11px;color:var(--ink)}
 .brand #kon[data-sees]{position:relative}.brand #kon[data-sees]::after{content:"";position:absolute;right:5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--sel);border:2px solid var(--bg)}
 .pill.pk:not(.o):not(.g){width:100%;min-height:48px;gap:10px;background:light-dark(#fff,#131314);border-color:light-dark(#747775,#8e918f);color:light-dark(#1f1f1f,#e3e3e3);box-shadow:none}
+/* minu kogudus */
+.kgr .hoh>.ic{transform:none}.kgr .n>span{display:block;margin-top:2px;font-size:16px;line-height:1.4}
+.kgt h2{margin:4px 0 0;font-size:22px;font-weight:500;line-height:1.25}.kgm{margin:8px 0 0;line-height:1.55;color:var(--text)}.kgt .pill{margin-top:14px}.kgh{margin:26px 0 8px;font-size:16px;font-weight:600}
+.kgu{list-style:none;margin:12px 0 0;padding:0;border:1px solid var(--line);border-radius:var(--r3);background:var(--card);overflow:hidden}.kgh+.kgu{margin-top:0}.kgu li+li{border-top:1px solid var(--line)}
+.kgu button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 16px;border:0;background:none;text-align:left}.kgu button:focus-visible{outline-offset:-4px;border-radius:var(--r3)}.kgu [aria-current]{background:var(--hl)}
+.kgu i{width:16px;font-style:normal;color:var(--mute)}.kgu span{flex:1}.kgu b{display:block;font-weight:500;line-height:1.35}.kgu small{font-size:14px;color:var(--mute)}.kgu .ic{width:18px;height:18px;color:var(--mute)}
+.kgp{list-style:none;margin:0;padding:0}.kgp li{display:flex;gap:14px;padding:8px 0;border-top:1px solid var(--line)}.kgp li:first-child{border:0}.kgp li>span:first-child{width:108px;flex:none;white-space:nowrap;color:var(--mute)}.kgp small{display:block;font-size:14px;color:var(--mute)}
+#kgo{margin:4px 0 0;padding-left:22px;line-height:1.55;color:var(--text)}#kgo li{margin-bottom:10px}.kgs{margin-top:22px}.kgs sup{margin-right:4px;font-size:11px;line-height:0;color:var(--mute)}.kgs .kgl{margin:0 0 10px;white-space:pre-line}
 .kos{margin-top:20px;padding:14px 16px 16px}.kos h2{margin:0;font-size:16px;font-weight:600}.kos .omn{margin-top:6px}.kos .chk{margin-top:14px}.kos #kopm:empty,#kts:empty,#koe:empty{display:none}.kos>.chk:first-child{margin-top:0}.kin{margin-top:14px;font-size:15px}
 .kov{display:flex;gap:24px;margin-top:18px}.lk{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule);display:inline-flex;align-items:center;min-height:44px}
 </style>
@@ -625,12 +633,13 @@ function renderHome(){setBody();bar('');
  ${fin?`<p class="dn"><i>✓</i>${esc(B().name)} ${plan.length} päevaga on läbitud.</p>`:todayDone?`<p class="dn"><i>✓</i>Tänane päev on tehtud.</p>`:''}
  <div class="cap2"><button id="go">${lab}</button>${canListen(bk,p.day)?`<button id="lis" aria-label="Kuula lõiku, ${lisMin(p)} min">${IC.play}${lisMin(p)} min</button>`:''}</div>
  ${first?'':`<div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div><p class="wkt" aria-hidden="true">${(n=>n?`${n===1?'1 päev':n+' päeva'} sel nädalal`:'Sel nädalal veel lugemata')(wk.filter(d=>ds.includes(d)).length)}</p>`}</div>
+ ${kgRida()}
  ${psRida()}
  ${others.length?`<section class="hmo hos${HO.kavad?' on':''}">${hoH('kavad',`<span class="n">Pooleli kavad</span><small>${others.length}</small>`)}<div id="ho-kavad"${HO.kavad?'':' hidden'}><ul>${others.slice(0,HMO).map(k=>{const m=Object.keys(doneOf(k)).length;return `<li><button class="hmr" data-bk="${k}"><b>${esc(BOOKS[k].name)}</b><small>${m}/${DAYS(k)}<span class="sr"> päeva tehtud</span></small><span class="pb"><i style="width:${Math.round(m/DAYS(k)*100)}%"></i></span></button></li>`}).join('')}</ul>${others.length>HMO?`<button class="hma" id="hma">Kõik pooleli kavad (${others.length})</button>`:''}</div></section>`:''}
  ${a2hRow()}<div class="ftr">Tõlkest${infB('tolge','Tõlke kohta')}<a class="lk" href="/privaatsus">Privaatsus</a></div>${infT('tolge','Uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.')}</div></div>`;
  keepPic(p.day);$('#go').onclick=()=>startSess(p,0);
  const ls=$('#lis');if(ls)ls.onclick=()=>{startSess(p,1);play()};
- wireA2h();wireHo();wireMenuu();
+ wireA2h();wireHo();wireKgRida();wireMenuu();
  $$('.hmr').forEach(b=>b.onclick=()=>load(b.dataset.bk,'today'));
  const al=$('#hma');if(al)al.onclick=()=>go('plan')}
 
@@ -1330,12 +1339,12 @@ let menuu=null;
 const menuuNupp=()=>`<button class="icb" id="kon" aria-haspopup="true" aria-expanded="${!!menuu}" aria-label="Menüü: ${kontoOn()?'konto ja ':''}kujundus${KT.sees?', sisse logitud':''}"${KT.sees?' data-sees':''}>${INIM}</button>`;
 function menuuKinni(fookus){if(!menuu)return;menuu.remove();menuu=null;const b=$('.brand #kon');if(b){b.setAttribute('aria-expanded',false);if(fookus)b.focus()}}
 function menuuLahti(){const b=$('#kon'),t=store.get('teema','');menuu=document.createElement('div');menuu.className='mnu';b.setAttribute('aria-expanded',true);
- menuu.innerHTML=`${kontoOn()?`<button class="mrw" id="mko"><span>${KT.sees?'Konto':'Logi sisse'}<small>${KT.sees?'Sünkroonimine on sees':'Telefonis ja arvutis sama seis'}</small></span>${IC.chev}</button>`:''}
+ menuu.innerHTML=`${kontoOn()?`<button class="mrw" id="mko"><span>${KT.sees?'Konto':'Logi sisse'}<small>${KT.sees?'Sünkroonimine on sees':'Telefonis ja arvutis sama seis'}</small></span>${IC.chev}</button>`:''}${kgOn()?`<button class="mrw" id="mkg"><span>Minu kogudus<small>${esc(kgMinu()?.nimi||'Jutluseseeria ja nädala lugemised')}</small></span>${IC.chev}</button>`:''}
  <div class="mth"><p id="mtl">Kujundus</p><div class="chips" role="group" aria-labelledby="mtl">${TEEMAD.map(([v,n])=>`<button data-teema="${v}" aria-pressed="${v===t}">${n}</button>`).join('')}</div></div>
  ${TOETA?`<button class="mrw" id="mto"><span>Toeta Selat</span>${IC.chev}</button>`:''}`;
  b.closest('.brand').after(menuu);/* kohe ikooni järel, et klaviatuuriga liikumine oleks loogiline */
  const x=b.getBoundingClientRect(),f=menuu.offsetParent.getBoundingClientRect();menuu.style.top=x.bottom-f.top+2+'px';menuu.style.right=f.right-x.right+8+'px';
- const k=menuu.querySelector('#mko');if(k)k.onclick=()=>{menuuKinni();kontoAva('today')};const to=menuu.querySelector('#mto');if(to)to.onclick=()=>go('toeta');
+ const k=menuu.querySelector('#mko');if(k)k.onclick=()=>{menuuKinni();kontoAva('today')};const kg=menuu.querySelector('#mkg');if(kg)kg.onclick=()=>go('kogudus');const to=menuu.querySelector('#mto');if(to)to.onclick=()=>go('toeta');
  menuu.querySelectorAll('[data-teema]').forEach(c=>c.onclick=()=>{store.set('teema',c.dataset.teema);teemaPane();menuu.querySelectorAll('[data-teema]').forEach(y=>y.setAttribute('aria-pressed',y===c))})}
 const wireMenuu=()=>{const oli=!!menuu;menuu=null;const b=$('#kon');b.onclick=()=>menuu?menuuKinni():menuuLahti();if(oli)menuuLahti()};
 document.addEventListener('click',e=>{if(menuu&&!menuu.contains(e.target)&&!e.target.closest('#kon')){e.preventDefault();e.stopPropagation();menuuKinni()}},true);
@@ -1386,11 +1395,66 @@ function renderKonto(){setBody();bar('');const pais=`<div class="hdr"><h1 class=
  on('kok',async()=>{$('#kok').disabled=true;try{await api('konto',null,{method:'DELETE'});KT.sees=false;KT.paevik=false;ktSave();try{localStorage.removeItem('ps-synk')}catch(e){}ktLahti='';renderKonto();say('Konto on kustutatud. Siin seadmes on kõik alles.')}catch(e){say('Kustutamine ei õnnestunud. Proovi uuesti.');$('#kok').disabled=false}})}
 const ktReload=()=>location.replace(location.pathname);
 
+/* ---- Minu kogudus: koguduse käimasolev jutluseseeria, nädala lugemised ja kodugrupi küsimused (/api/kogudus, vt server/kogudus.js) ----
+ Server ei tea, kes millise koguduse valis: valik (ps-kogudus) ja loetu (ps-kogudus-loetud) on ainult selles seadmes ning kontot ei ole vaja.
+ Prooviajal (KOGUDUS_PROOV) näeb seda ainult see, kes on avanud aadressi …/#kogudus või koguduse lingi. */
+const KG={list:null,andmed:null,err:'',j:-1,q:'',proov:true,grupp:false};
+const kgOn=()=>!!store.get('kogudus',null)||!KG.proov||store.get('kogudusproov',0)===1;
+const kgMinu=()=>store.get('kogudus',null);
+async function kgLoend(){try{const x=await api('kogudus');KG.list=x.kogudused;KG.proov=x.proov===true;KG.err=''}catch(e){KG.err='Koguduste loendit ei õnnestunud laadida. Kontrolli ühendust ja proovi uuesti.'}}
+/* viimane seis jääb meelde, et lugemised oleksid näha ka ühenduseta */
+async function kgLae(){const m=kgMinu();if(!m)return;if(!KG.andmed||KG.andmed.id!==m.id)KG.andmed=store.get('kogudus-andmed',null);if(KG.andmed&&KG.andmed.id!==m.id)KG.andmed=null;
+ try{const x=await api('kogudus/'+m.id);if(kgMinu()?.id!==m.id)return;KG.andmed=x;KG.err='';store.set('kogudus-andmed',x)}catch(e){KG.err=e==='puudub'?'Seda kogudust Selas enam ei ole.':'Praegu ei saanud ühendust. Näed viimati laaditud seisu.'}}
+const kgPaev=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return ymd(d)};
+/* praegune nädal: viimane pühapäev, mille lugemised on avanenud */
+function kgNadal(){const s=KG.andmed?.seeria;if(!s)return null;const i=s.pyhapaevad.findLastIndex(p=>p.lugemised);if(i<0)return null;const p=s.pyhapaevad[i],L=p.lugemised.map((x,j)=>({...x,kuup:kgPaev(p.kuup,j+1),voti:`${s.id}:${x.ch}:${x.from}`})),t=today();return {s,i,p,L,t:L.findIndex(x=>x.kuup===t)}}
+const kgLoetud=()=>store.get('kogudus-loetud',[]);
+const kgRef=x=>`${chLab(x.ch,1)}:${x.from}${x.to>x.from?'–'+x.to:''}`;
+const kgKp=s=>new Date(s+'T12:00').toLocaleDateString('et-EE',{day:'numeric',month:'long'});
+/* avalehe rida, kui kogudus on valitud */
+function kgRida(){const m=kgMinu();if(!m)return '';const w=kgNadal(),x=w&&w.L[w.t];return `<section class="hmo hos kgr"><button class="hoh" id="kgr"><span class="n"><small>Minu kogudus${w?' · '+esc(w.s.nimi):''}</small><span>${esc(x?x.title:m.nimi)}</span></span>${IC.chev}</button></section>`}
+function wireKgRida(){const b=$('#kgr');if(b)b.onclick=()=>go('kogudus')}
+function kgVali(k){store.set('kogudus',{id:k.id,nimi:k.nimi,koht:k.koht});KG.andmed=null;KG.err='';go('kogudus')}
+function renderValikog(){setBody();bar('');const m=kgMinu();
+ $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Vali oma kogudus</h1><button class="icb" id="kgx" aria-label="Sulge">${IC.x}</button></div><p class="sub">Siis näed Selas oma koguduse jutluseseeriat ja nädala lugemisi.</p>
+ <label class="fl" for="kgq">Koguduse nimi või koht</label><input class="txi" id="kgq" type="search" autocomplete="off" value="${esc(KG.q)}"><div id="kgl"></div>
+ ${m?`<button class="tx" id="kge" style="margin-top:12px">Eemalda ${esc(m.nimi)}</button>`:''}<p class="omn">Valik jääb ainult sellesse seadmesse. Pastor ei näe, kes koguduse valis, mida sa loed ega mida päevikusse kirjutad.</p></div>`;
+ const joon=()=>{const e=$('#kgl');if(!e)return;if(!KG.list){e.innerHTML=KG.err?`<p class="sub">${KG.err}</p><button class="pill" id="kgu" style="margin-top:12px">Proovi uuesti</button>`:'<div role="status"><div class="wait"><i></i></div></div>';const u=$('#kgu');if(u)u.onclick=()=>{KG.err='';renderValikog()};return}
+  const q=KG.q.trim().toLocaleLowerCase('et'),L=KG.list.filter(k=>`${k.nimi} ${k.koht}`.toLocaleLowerCase('et').includes(q));
+  e.innerHTML=L.length?`<ul class="kgu">${L.map(k=>`<li><button data-id="${k.id}"><span><b>${esc(k.nimi)}</b><small>${esc(k.koht)}</small></span>${IC.chev}</button></li>`).join('')}</ul>`:`<p class="sub">${KG.list.length?'Sellist kogudust Selas veel ei ole.':'Selas ei ole veel ühtegi kogudust.'}</p>`;
+  e.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>kgVali(KG.list.find(k=>k.id===b.dataset.id)))};
+ $('#kgq').oninput=e=>{KG.q=e.target.value;joon()};$('#kgx').onclick=()=>go(m?'kogudus':'today');const x=$('#kge');if(x)x.onclick=()=>{['kogudus','kogudus-andmed','kogudus-loetud'].forEach(k=>localStorage.removeItem('ps-'+k));KG.andmed=null;go('today')};
+ joon();if(!KG.list&&!KG.err)kgLoend().then(()=>{if(view==='valikog'&&!S)joon()})}
+function renderKogudus(laaditud){const m=kgMinu();if(!m)return renderValikog();setBody();bar('');
+ if(laaditud!==true)kgLae().then(()=>{if(view==='kogudus'&&!S){const y=scrollY;renderKogudus(true);scrollTo(0,y)}});
+ const a=KG.andmed?.id===m.id?KG.andmed:null,s=a?.seeria,w=kgNadal(),L=w?w.L:[],loe=kgLoetud(),x=w&&w.L[w.t],jarg=s&&s.pyhapaevad.find(p=>!p.lugemised);
+ const paevN=x&&new Date(x.kuup+'T12:00').toLocaleDateString('et-EE',{weekday:'long'});
+ $('#main').innerHTML=`<div class="wrap top"><p class="sub" style="margin:0">Minu kogudus · ${esc(m.nimi)}</p><h1 class="ttl" style="margin-top:4px">${esc(s?s.nimi:m.nimi)}</h1>
+ ${w?`<p class="sub">Pühapäev ${w.i+1}/${s.pyhapaevad.length} · ${esc(w.p.title)}, ${esc(kgRef(w.p))}</p>`:s?`<p class="sub">${esc(s.idee)}</p>`:''}
+ ${KG.err?`<p class="sub" role="status">${KG.err}</p>`:''}
+ ${!a?(laaditud===true?'':'<div role="status"><div class="wait"><i></i></div></div>'):!s?'<p class="sub" style="margin-top:16px">Praegu ei ole koguduses ühtegi seeriat pooleli. Uus ilmub siia, kui pastor selle avaldab.</p>':''}
+ ${x?`<section class="pact kgt"><p class="sub" style="margin:0">Täna, ${paevN} · ${esc(kgRef(x))}</p><h2>${esc(x.title)}</h2><p class="kgm">${esc(x.mote)}</p><button class="pill w100" data-j="${w.t}">${loe.includes(x.voti)?'Loe uuesti':'Loe tänast lõiku'}</button></section>`:''}
+ ${L.length?`<h2 class="kgh">Selle nädala lugemised</h2><ul class="kgu">${L.map((l,j)=>`<li><button data-j="${j}"${j===w.t?' aria-current="date"':''}><i>${'ETKNRL'[j]}</i><span><b>${esc(l.title)}</b><small>${esc(kgRef(l))}</small></span>${loe.includes(l.voti)?'<small>✓ Loetud</small>':IC.chev}</button></li>`).join('')}</ul>`:''}
+ ${w&&w.p.grupp.length?`<section class="hmo hos" style="border:0;padding:0;margin-top:16px"><button class="hoh" id="kgg" aria-expanded="${KG.grupp}" aria-controls="kgo"><span class="n"><b>Kodugrupi küsimused</b></span>${IC.chev}</button><ol id="kgo"${KG.grupp?'':' hidden'}>${w.p.grupp.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></section>`:''}
+ ${jarg?`<h2 class="kgh">${w?'Järgmised pühapäevad':'Tulevad pühapäevad'}</h2><ul class="kgp">${s.pyhapaevad.filter(p=>!p.lugemised).map(p=>`<li><span>${kgKp(p.kuup)}</span><span>${esc(p.title)}<small>${esc(kgRef(p))}</small></span></li>`).join('')}</ul>${w?'':'<p class="omn">Nädala lugemised avanevad pühapäeval kell 13.</p>'}`:''}
+ <button class="tx" id="kgv" style="margin-top:20px">Vaheta kogudust</button></div>`;
+ $$('[data-j]').forEach(b=>b.onclick=()=>{KG.j=+b.dataset.j;go('koglug')});$('#kgv').onclick=()=>go('valikog');
+ const g=$('#kgg');if(g)g.onclick=()=>{KG.grupp=!KG.grupp;g.setAttribute('aria-expanded',KG.grupp);$('#kgo').hidden=!KG.grupp}}
+function renderKoglug(){const w=kgNadal(),x=w&&w.L[KG.j];if(!x)return renderKogudus();setBody();bar('');const [k,c]=chB(x.ch);
+ $('#main').innerHTML=`<div class="wrap top"><div class="sh"><button class="icb" id="kgx" aria-label="Sulge lugemine">${IC.x}</button><b>${esc(w.s.nimi)}</b><span style="width:44px"></span></div>
+ <p class="sub" style="margin:14px 0 0">${esc(chLab(x.ch))}:${x.from}${x.to>x.from?'–'+x.to:''}</p><h1 class="ttl" style="margin:4px 0 0">${esc(x.title)}</h1><p class="kgm">${esc(x.mote)}</p>
+ <div class="text kgs" id="kgs"><div role="status"><div class="wait"><i></i></div></div></div>
+ <h2 class="kgh">Mõtle</h2><p class="kgm" style="margin-top:0">${esc(x.kysimus)}</p><button class="pill w100" id="kgd" style="margin-top:22px">${kgLoetud().includes(x.voti)?'Tagasi nädala juurde':'Loetud'}</button><button class="tx" id="kga">Ava terve peatükk</button></div>`;
+ $('#kgx').onclick=()=>go('kogudus');$('#kga').onclick=()=>open(k,+c,x.from,x.to);
+ $('#kgd').onclick=()=>{const l=kgLoetud();if(!l.includes(x.voti)){store.set('kogudus-loetud',[...l,x.voti].slice(-300));const ds=doneDates();if(!ds.includes(today()))store.set('dates',[...ds,today()])}go('kogudus')};
+ get(k).then(([d])=>{const e=$('#kgs');if(!e||view!=='koglug')return;let h='';for(let v=x.from;v<=x.to;v++){const t=d[c]?.verses[v];if(t)h+=t.includes('\n')?`<p class="kgl"><sup>${v}</sup>${esc(t)}</p>`:`<span><sup>${v}</sup>${esc(t)} </span>`}e.innerHTML=h})
+ .catch(()=>{const e=$('#kgs');if(e)e.innerHTML='<p class="sub">Kirjakohta ei õnnestunud laadida. Kontrolli ühendust ja proovi uuesti.</p>'})}
+
 /* ---- navigeerimine ja laadimine ---- */
-function render(){if(S)return renderSess();({today:renderHome,plan:renderPlan,valik:renderValik,read:renderRead,kuula:renderKuula,find:renderFind,notes:renderNotes,loo:renderLoo,saada:renderSaada,kutse:renderKutse,konto:renderKonto})[view]()}
+function render(){if(S)return renderSess();({today:renderHome,plan:renderPlan,valik:renderValik,read:renderRead,kuula:renderKuula,find:renderFind,notes:renderNotes,loo:renderLoo,saada:renderSaada,kutse:renderKutse,konto:renderKonto,kogudus:renderKogudus,valikog:renderValikog,koglug:renderKoglug})[view]()}
 function go(v,arg){menuu=null;if(v==='today')vaade=null;if(v==='today'||v==='plan'){const k=v==='plan'&&vaade&&BOOKS[vaade]?vaade:algne();if(k!==bk)return load(k,v)}
  if(v==='read'&&!arg){const r=store.get('read',null);if(r&&BOOKS[r.k]&&!BOOKS[r.k].books&&r.c>=1&&r.c<=BOOKS[r.k].n){if(r.k!==bk)return load(r.k,null,()=>go('read'));chap=r.c}}
- if(v==='read'&&BOOKS[bk].books)return load(BOOKS[bk].books[0],'read');closePop();stopA();if(v!=='kuula')kPaus();S=null;view=v;$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(['loo','saada','kutse'].includes(v)?'plan':v==='read'?'valik':v==='konto'?(ktKust==='notes'?'plan':'today'):v)?'page':'false'));
+ if(v==='read'&&BOOKS[bk].books)return load(BOOKS[bk].books[0],'read');closePop();stopA();if(v!=='kuula')kPaus();S=null;view=v;$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(['loo','saada','kutse'].includes(v)?'plan':v==='read'?'valik':v==='konto'?(ktKust==='notes'?'plan':'today'):['kogudus','valikog','koglug'].includes(v)?'today':v)?'page':'false'));
  if(v==='read')renderRead(arg);else render();if(!arg)scrollTo(0,0);sync()}
 $$('.tabs button').forEach(b=>b.onclick=()=>{vaade=lahti=null;go(b.dataset.v)});
 function get(k){const b=BOOKS[k];if(!cache[k])cache[k]=Promise.all([b.books?Promise.all(b.books.map(x=>get(x))).then(a=>{const o={};a.forEach(([d],i)=>Object.keys(d).forEach(c=>o[b.books[i]+'-'+c]=d[c]));return o}):fetch(b.data).then(r=>{if(!r.ok)throw 0;return r.json()}),(b.own?Promise.resolve(b.own.days):b.plan?fetch(b.plan).then(r=>{if(!r.ok)throw 0;return r.json()}):Promise.resolve([]))]).catch(e=>{delete cache[k];throw e});return cache[k]}
@@ -1407,6 +1471,7 @@ function seaKava(k){kava=k;vaade=null;store.set('book',k)}
 function koju(){const oma=bk===algne();S=null;if(!oma)vaade=bk;go(oma?'today':'plan')}
 function algne(){const k=kava||store.get('book',Object.keys(store.get('done',{})).length?'mk':easterTime()?'lih':joulTime()?'joul':'jh');return BOOKS[k]&&BOOKS[k].plan?k:'jh'}
 function fromHash(){const ko=/^#konto(?:-(sees|viga|katkes|teine|seotud))?$/.exec(location.hash||'');if(ko){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}ktTeade=ko[1]||'';store.set('kontoproov',1);load(algne(),null,async()=>{go('konto');await kontoSeis();if(view==='konto'&&!S)renderKonto();synk()});return true}
+ /* #kogudus avab koguduste loendi, #kogudus-… valib kohe koguduse (pastori jagatud link) */const g=/^#kogudus(?:-([a-z0-9]{12}))?$/.exec(location.hash||'');if(g){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}store.set('kogudusproov',1);load(algne(),null,async()=>{if(!g[1])return go('kogudus');try{kgVali(await api('kogudus/'+g[1]))}catch(e){go('valikog')}});return true}
  const j=/^#kava-([a-z0-9]{12})$/.exec(location.hash||'');if(j){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(algne(),null,()=>avaKutse(j[1]));return true}
  /* kava otselink #kava-ema (vihikute QR-kood) */const q=/^#kava-([a-z0-9]+)$/i.exec(location.hash||''),qk=q&&q[1].toLowerCase();if(qk&&Object.hasOwn(BOOKS,qk)&&BOOKS[qk].plan&&!BOOKS[qk].own){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(qk,null,()=>{seaKava(qk);go('plan')});return true}
  /* kava päeva otselink #kava-joul-1 avab kohe selle päeva lugemise (jõulutervituse nupp) */const r=/^#kava-([a-z0-9]+)-(\d+)$/i.exec(location.hash||''),rk=r&&r[1].toLowerCase();if(rk&&Object.hasOwn(BOOKS,rk)&&BOOKS[rk].plan&&!BOOKS[rk].own&&+r[2]>=1&&+r[2]<=DAYS(rk)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(rk,null,()=>{seaKava(rk);go('today');const p=plan.find(x=>x.day===+r[2]);if(p)startSess(p,1)});return true}
@@ -1416,6 +1481,7 @@ addEventListener('hashchange',fromHash);
 const kontolt=/^#konto/.test(location.hash);
 if(!fromHash())load(algne(),'today');
 /* alles pärast esimese kava laadimist, muidu kirjutaks see kontolt tulnud pooleli kava üle */
+kgLoend().then(()=>KG.list&&!KG.proov&&view==='today'&&!S&&menuu&&(menuuKinni(),menuuLahti()));if(kgMinu())kgLae().then(()=>{if(view==='today'&&!S&&$('#kgr')&&!menuu){$('#kgr').closest('.kgr').outerHTML=kgRida();wireKgRida()}});
 if(!kontolt)get(algne()).catch(()=>{}).then(()=>setTimeout(()=>kontoSeis().then(synk),0));
 }
 </script>
