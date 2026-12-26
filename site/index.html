@@ -192,8 +192,10 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 #more[hidden]{display:none}
 .res small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
 .res small.mks{color:var(--dim);margin-top:6px}
-.moh{display:flex;align-items:center;justify-content:space-between;margin:12px -12px 0 0}.moh .lbl{margin:0;font-size:15px;font-weight:600;color:var(--ink)}.moh+.inft{margin:0 0 10px}.moh+.inft .lk{display:inline;min-height:0;padding:0;font-size:inherit}#mof .omn{margin-top:0}#mof .search{margin-top:10px;padding-right:6px}
-#mob{flex:none;min-height:38px;padding:0 16px;border:0;border-radius:999px;background:var(--sel);color:var(--selt);font-size:14px;font-weight:500}
+.mov{font-size:14px;color:var(--mute);margin:2px 0 0;padding-left:2px}.mov .tx{font-size:14px;min-height:44px;margin:0}
+#mof{display:flex;align-items:center;gap:12px;margin:0 0 6px 2px;padding-left:14px;border-left:2px solid var(--line)}#mof[hidden]{display:none}
+#mq{flex:1;min-width:0;min-height:40px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);padding:0;font:16px "Instrument Sans",sans-serif;outline:0}#mq:focus{border-color:var(--ink)}#mq::placeholder{color:var(--dim)}
+#mob{min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font-size:15px;font-weight:600}
 #mor>*:first-child{margin-top:18px}
 .res mark{background:var(--hl);color:var(--ink);border-radius:3px;padding:0 2px}
 .lbl{font-size:13px;color:var(--mute);margin:24px 0 10px}
@@ -625,7 +627,7 @@ function renderHome(){setBody();bar('');
  ${first?'':`<div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div><p class="wkt" aria-hidden="true">${(n=>n?`${n===1?'1 päev':n+' päeva'} sel nädalal`:'Sel nädalal veel lugemata')(wk.filter(d=>ds.includes(d)).length)}</p>`}</div>
  ${psRida()}
  ${others.length?`<section class="hmo hos${HO.kavad?' on':''}">${hoH('kavad',`<span class="n">Pooleli kavad</span><small>${others.length}</small>`)}<div id="ho-kavad"${HO.kavad?'':' hidden'}><ul>${others.slice(0,HMO).map(k=>{const m=Object.keys(doneOf(k)).length;return `<li><button class="hmr" data-bk="${k}"><b>${esc(BOOKS[k].name)}</b><small>${m}/${DAYS(k)}<span class="sr"> päeva tehtud</span></small><span class="pb"><i style="width:${Math.round(m/DAYS(k)*100)}%"></i></span></button></li>`}).join('')}</ul>${others.length>HMO?`<button class="hma" id="hma">Kõik pooleli kavad (${others.length})</button>`:''}</div></section>`:''}
- ${a2hRow()}<div class="ftr">Tõlkest${infB('tolge','Tõlke kohta')}${kontoOn()?'<a class="lk" href="/privaatsus">Privaatsus</a>':''}</div>${infT('tolge','Uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.')}</div></div>`;
+ ${a2hRow()}<div class="ftr">Tõlkest${infB('tolge','Tõlke kohta')}<a class="lk" href="/privaatsus">Privaatsus</a></div>${infT('tolge','Uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.')}</div></div>`;
  keepPic(p.day);$('#go').onclick=()=>startSess(p,0);
  const ls=$('#lis');if(ls)ls.onclick=()=>{startSess(p,1);play()};
  wireA2h();wireHo();wireMenuu();
@@ -1039,25 +1041,30 @@ function renderFind(){setBody();bar('');loadIdx().catch(()=>{});
 function otsiTyhi(){const x=$('#ots'),q=$('#q');x.hidden=q.value.trim().length>1||!!moteSees();if(x.hidden)return;const L=store.get('otsingud',[]),nupud=(t,a)=>`<h2 class="lbl">${t}</h2><div class="chips" role="group" aria-label="${t}">${a.map(y=>`<button>${esc(y)}</button>`).join('')}</div>`;
  x.innerHTML=(L.length?nupud('Viimati otsitud',L):'')+nupud('Proovi näiteks',['Jh 3:16','Ps 23','armastus','ära karda']);
  x.querySelectorAll('button').forEach(b=>b.onclick=()=>{q.value=b.textContent;otsiTyhi();search(q.value)})}
-function otsiMeelde(){const s=lastQ.trim();if(s.length>1)store.set('otsingud',[s,...store.get('otsingud',[]).filter(x=>x!==s)].slice(0,5))}
+function otsiMeelde(){loeSona(1);const s=lastQ.trim();if(s.length>1)store.set('otsingud',[s,...store.get('otsingud',[]).filter(x=>x!==s)].slice(0,5))}
 function open(k,ch,v,v2){const after=()=>{chap=ch;store.set('read',{k,c:ch});go('read',v?[v,v2||v]:null)};if(k===bk)after();else load(k,null,after)}
-/* ---- mõtte järgi otsing: teine otsingukast sõnaotsingu all. Lugeja kirjeldab salmi oma sõnadega, AI (server/, /api/otsi) pakub kohad, tekst tuleb Sela tõlkest.
+/* ---- mõtte järgi otsing: teisejärguline otsing, mis avaneb sõnaotsingu all olevast lingist. Lugeja kirjeldab salmi oma sõnadega, AI (server/, /api/otsi) pakub kohad, tekst tuleb Sela tõlkest.
  Tulemuste ala on kahe kasti peale ühine ja näitab viimati kasutatud otsingut: mõtteotsing tühjendab sõnakasti, sõna kirjutamine võtab mõtteotsingu vasted maha.
  out: viimased leitud kohad, et need oleksid salmi juurest tagasi tulles alles; nr: ainult viimase päringu vastus läheb arvesse ---- */
-const MOTE={text:'',busy:false,err:'',out:null,raske:false,nr:0};
+const MOTE={text:'',lahti:false,busy:false,err:'',out:null,raske:false,nr:0};
 const MVIGA={kuupiir:'Mõtte järgi otsingu selle kuu piir on täis. Sõna järgi saad edasi otsida.',keeldus:'Sellele kirjeldusele vastust ei tulnud. Proovi teisiti sõnastada.'};
 const moteSees=()=>MOTE.busy||MOTE.err||MOTE.out;
 function moteMaha(){Object.assign(MOTE,{busy:false,err:'',out:null,raske:false});MOTE.nr++}
-function moteKast(){const x=$('#mot');if(!x)return;if(!OLEK.otsi){x.innerHTML='';return}if(x.firstChild)return;
- x.innerHTML=`<div class="moh"><label class="lbl" for="mq">Või otsi mõtte järgi</label>${infB('motte','Kuidas mõtte järgi otsing töötab')}</div>${infT('motte','Sinu kirjelduse järgi otsib sobivaid salme Anthropicu AI, kes hoiab kirjeldust tavaliselt kuni 30 päeva. Ära kirjuta siia teiste inimeste nimesid. <a class="lk" href="/privaatsus">Privaatsus</a>')}<form id="mof"><p class="omn" id="moh">Kui sa täpset sõna ei mäleta, kirjelda salmi oma sõnadega.</p>
- <div class="search"><input id="mq" enterkeyhint="search" autocomplete="off" maxlength="300" aria-describedby="moh" placeholder="Nt füüsiline jõud ja Jumala vägi" value="${esc(MOTE.text)}"><button id="mob">Otsi</button></div></form>`;
+function moteKast(){const x=$('#mot');if(!x)return;if(!OLEK.otsi){x.innerHTML='';return}if(x.firstChild)return;const on=MOTE.lahti;
+ x.innerHTML=`<p class="mov">Ei mäleta täpset sõna? <button class="tx" id="mov" aria-expanded="${on}" aria-controls="mof">Otsi mõtte järgi</button></p>
+ <form id="mof"${on?'':' hidden'}><input id="mq" enterkeyhint="search" autocomplete="off" maxlength="300" aria-label="Kirjelda salmi oma sõnadega" placeholder="Kirjelda salmi oma sõnadega" value="${esc(MOTE.text)}"><button id="mob">Otsi</button></form>`;
+ $('#mov').onclick=()=>{const l=MOTE.lahti=!MOTE.lahti;$('#mov').setAttribute('aria-expanded',l);$('#mof').hidden=!l;if(l)$('#mq').focus()};
  $('#mq').oninput=e=>{MOTE.text=e.target.value;moteAbi()};$('#mof').onsubmit=e=>{e.preventDefault();moteOtsi()};moteAbi()}
+/* loendur: ainult see, kumba otsingut kasutati (/api/stat), mitte otsingu tekst. Sõnaotsing läheb arvesse, kui sõna on kaks sekundit muutmata või lugeja avab vaste */
+let otsT=null,otsL='';
+const loeOtsing=k=>{if(OLEK.otsi)fetch('/api/stat',{method:'POST',body:k}).catch(()=>{})};
+function loeSona(kohe){clearTimeout(otsT);const s=lastQ.trim();if(s.length<2||s===otsL)return;const f=()=>{if(lastQ.trim()===s&&s!==otsL){otsL=s;loeOtsing('otsi-sona')}};if(kohe)f();else otsT=setTimeout(f,2000)}
 function moteAbi(){const x=$('#moa');if(!x)return;const on=KRIIS.test(MOTE.text)||MOTE.raske;if(on!==!!x.firstChild)x.innerHTML=on?abiU():''}
 function moteUi(){const x=$('#mor'),M=MOTE;if(!x)return;moteAbi();otsiTyhi();
  x.innerHTML=M.busy?'<div class="wait"><i></i></div><p class="sub">Otsin salme, mis seda mõtet kannavad.</p>':M.err?`<p class="sub">${esc(M.err)}</p>`:M.out&&!M.out.length?'<p class="sub">Sobivat kohta ei leidnud. Proovi mõtet teisiti kirjeldada.</p>':'';
  if(moteSees()){lim=60;$('#st').textContent='';showRes(M.out||[])}}
 async function moteOtsi(){const M=MOTE,text=M.text.trim();if(text.length<3)return $('#mq').focus();if(M.busy)return;
- moteMaha();M.busy=true;const nr=M.nr;lastQ=lastS='';$('#q').value='';$('#mq').blur();moteUi();
+ moteMaha();M.busy=true;const nr=M.nr;lastQ=lastS='';$('#q').value='';$('#mq').blur();moteUi();loeOtsing('otsi-motte');
  let out=null,err='',raske=false;
  try{const [x]=await Promise.all([api('otsi',{text}),loadIdx().catch(()=>{})]);raske=x.raske===true;
   out=x.kohad.filter(d=>BOOKS[d.k]).map(d=>{const v2=d.to>d.from?d.to:null,lab=`${BOOKS[d.k].gen} ${d.ch}:${d.from}${v2?'–'+v2:''}`;return {...refItem({k:d.k,ch:d.ch,v:d.from,v2,lab}),head:lab,miks:d.miks}})}
@@ -1113,7 +1120,7 @@ function showRes(all){const res=$('#res');if(!res)return;const out=all.slice(0,l
  res.innerHTML=!out.length?'':by?runs.map(x=>`<section class="rgr"><h3><b>${esc(BOOKS[x.k].ab)}</b><span>${esc(BOOKS[x.k].name)}${BOOKS[x.k].apo?' · apokrüüf':''}</span><small>${cnt[x.k]}</small></h3>${x.r.map(btn).join('')}</section>`).join(''):`<section class="rgr">${out.map((r,i)=>btn([r,i])).join('')}</section>`;
  $$('#res button').forEach(b=>{const r=out[b.dataset.i];b.onclick=()=>{otsiMeelde();open(r.k,r.ch,r.v,r.v2)}});
  const m=$('#more');if(m){m.hidden=all.length<=lim;m.onclick=()=>{const n=lim;lim+=60;showRes(all);$$('#res button')[n]?.focus({preventScroll:true})}}}
-async function search(raw){if(raw!==lastS)lim=60;lastQ=lastS=raw;const s=raw.trim(),st=$('#st');if(!st)return;if(s.length>1&&moteSees()){moteMaha();moteUi()}if(moteSees())return;if(s.length<2){st.textContent='';showRes([]);return}
+async function search(raw){if(raw!==lastS)lim=60;lastQ=lastS=raw;const s=raw.trim(),st=$('#st');if(!st)return;if(s.length>1&&moteSees()){moteMaha();moteUi()}if(moteSees())return;loeSona();if(s.length<2){st.textContent='';showRes([]);return}
  const R=parseRef(s);
  if(!IDX){const l=R?[]:scan(localRows(),s),n=l.length;showRes(R?[refItem(R)]:l);st.textContent=R?'':`Otsin kõigist raamatutest…${n?` Avatud raamatus ${n} vastet.`:''}`;
   try{await loadIdx()}catch(e){if(lastQ===raw&&$('#st')&&!R)$('#st').textContent=n?`Avatud raamatus ${n} vastet. Teiste raamatute laadimine ebaõnnestus.`:'Otsingu laadimine ebaõnnestus. Proovi uuesti.';return}

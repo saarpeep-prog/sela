@@ -185,6 +185,8 @@ test('jõulutervituse statistika loeb ainult lubatud sündmusi', async () => {
   assert.equal((await saada('ava-edasi')).status, 200);
   assert.equal((await saada('ava-edasi')).status, 200);
   assert.equal((await saada('saada-nimega')).status, 200);
+  assert.equal((await saada('otsi-sona')).status, 200);
+  assert.equal((await saada('otsi-motte')).status, 200);
   assert.equal((await saada('Mari')).status, 400);
   assert.equal((await saada('ava-peep', 'https://muu.example')).status, 403);
   const x = await (await fetch(`${URL_}/api/stat`)).json();

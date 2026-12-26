@@ -25,8 +25,9 @@ const PAEVAPIIR = { kava: 3, paev: 90, jaga: 20, otsi: 20 };
 // Mõtte järgi otsing peatub, kui see osa kuupiirist on täis, et kavade koostamiseks jääks samuti raha.
 const OTSINGU_OSA = 0.7;
 const MAX_KEHA = 200_000;
-// Jõulutervituse sündmused, mida loetakse (ainult arvud): saatmine nimega/nimeta, avamine ja jõululoo juurde minek Peebu või edasisaadetud lingilt.
-const STAT = ['saada-nimega', 'saada-nimeta', 'ava-peep', 'ava-edasi', 'loe-peep', 'loe-edasi'];
+// Sündmused, mida loetakse (ainult arvud). Jõulutervitus: saatmine nimega/nimeta, avamine ja jõululoo juurde minek Peebu või edasisaadetud lingilt.
+// Otsi leht: kumba otsingut kasutati (sõna või mõtte järgi), ilma otsingu tekstita.
+const STAT = ['saada-nimega', 'saada-nimeta', 'ava-peep', 'ava-edasi', 'loe-peep', 'loe-edasi', 'otsi-sona', 'otsi-motte'];
 const tallinnaPaev = (t = Date.now()) => new Date(t + 2 * 3600e3).toISOString().slice(0, 10);
 
 const json = (x, status = 200) =>
