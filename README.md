@@ -30,6 +30,10 @@ Peatükid ja salmid on inglise failides Sela numeratsiooniga, et lingid ja märg
 
 Avalehe päeva salmid, mõtisklused ja palved on failis `tools/paevasalm.txt`. Pärast selle või raamatute teksti muutmist tee `site/paevasalm.json` uuesti: `python3 tools/paevasalmid.py`.
 
+## Kronoloogiline Piibel
+
+`site/kronoloogiline-kava.json` on 365 päeva kava, milles iga Piibli salm on täpselt üks kord. Päeva väli `os` on lõikude loend `[raamat, 1. peatükk, viimane peatükk, algussalm?, lõpusalm?]` ja ei sõltu keelest: teise keele jaoks piisab samade päevade teisest failist, kus on `title`, `context`, `question` ja `prayer`. Raamatud laetakse alles päeva avamisel (`jup` BOOKS-i kirjes). Heli pannakse kokku raamatukavade päevahelidest, eraldi salvestusi ei ole.
+
 ## Oma kavad (serveriosa)
 
 Kaustas `server/` on väike Worker, mis vastab ainult aadressidel `/api/*`. See koostab kasutaja kirjelduse järgi lugemiskava ja hoiab kavu, mille kasutaja ise lingiga jagab. Kirjeldust ei salvestata.
