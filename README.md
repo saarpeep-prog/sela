@@ -32,7 +32,7 @@ Avalehe päeva salmid, mõtisklused ja palved on failis `tools/paevasalm.txt`. P
 
 ## Kronoloogiline Piibel
 
-`site/kronoloogiline-kava.json` on 365 päeva kava, milles iga Piibli salm on täpselt üks kord. Päeva väli `os` on lõikude loend `[raamat, 1. peatükk, viimane peatükk, algussalm?, lõpusalm?]` ja ei sõltu keelest: teise keele jaoks piisab samade päevade teisest failist, kus on `title`, `context`, `question` ja `prayer`. Raamatud laetakse alles päeva avamisel (`jup` BOOKS-i kirjes). Heli pannakse kokku raamatukavade päevahelidest, eraldi salvestusi ei ole.
+`site/kronoloogiline-kava.json` on 365 päeva kava, milles iga Piibli salm on täpselt üks kord. Päeva väli `os` on lõikude loend `[raamat, 1. peatükk, viimane peatükk, algussalm?, lõpusalm?]` ja ei sõltu keelest. Inglise versioon on samade päevade kohta failis `site/kronoloogiline-kava.en.json`: `title`, `context`, `question`, `prayer`, `ref` (kirjakoht ingliskeelse Piibli numbritega) ja `cap` (pildi allkiri). Keele valik on ühine Loe-lehega (`ps-keel`), inglise keeles kuulata ei saa. Raamatud laetakse alles päeva avamisel (`jup` BOOKS-i kirjes). Heli pannakse kokku raamatukavade päevahelidest, eraldi salvestusi ei ole.
 
 ## Oma kavad (serveriosa)
 

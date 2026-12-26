@@ -27,3 +27,12 @@ test('erinev numeratsioon on märgitud', () => {
   assert.equal(loe('en/malakia.json')[3].nr[19], '4:1');
   assert.match(loe('en/johannes.json')[3].verses[16], /^For God so loved the world/);
 });
+
+test('kronoloogilise kava inglise versioonis on kõik 365 päeva', () => {
+  const et = loe('kronoloogiline-kava.json'), en = loe('kronoloogiline-kava.en.json');
+  assert.equal(en.length, et.length);
+  en.forEach((d, i) => {
+    for (const k of ['title', 'context', 'question', 'prayer', 'ref']) assert.ok(d[k] && !/[õäöüÕÄÖÜ]/.test(d[k]), `päev ${i + 1}: ${k}`);
+  });
+  assert.equal(en[274].ref, 'Malachi 1–4');
+});
