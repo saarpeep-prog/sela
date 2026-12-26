@@ -96,6 +96,13 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,.v.has:focus-vis
 .v.pv .ln{display:block;padding-left:1.4em;text-indent:-1.4em}
 .v.pv .ln+.ln{padding-left:2.4em}
 .v.pv .ln.st{font-size:.82em;color:var(--mute);font-style:italic;padding-left:0;text-indent:0;margin-bottom:4px}
+.text.koos .v{display:block;margin:0 0 14px}
+.v .en{display:inline-block;width:100%;margin-top:4px;color:var(--mute);font-size:.94em;line-height:1.65}
+.v.pv .en{position:relative}.v.pv .en sup{left:-2.5em;top:.5em;margin:0}
+.v.pv>sup i{display:block;margin:3px 0 0}.v.pv>sup i::before,.v.pv>sup i::after{content:none}
+.v sup i{font-style:normal;opacity:.75;margin-left:3px}.v sup i::before{content:'('}.v sup i::after{content:')'}
+.klv{margin:18px 0 4px}
+.enal{font-size:13px;color:var(--dim);margin:18px 0 0}
 .v.pv .ln.sela{font-size:.78em;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .text h2.psh{font:500 22px/1.2 "Instrument Sans",sans-serif;color:var(--ink);margin:34px 0 10px;letter-spacing:-.01em}
 .text h2.psh:first-child{margin-top:0}
@@ -596,11 +603,27 @@ const inNote=(n,v)=>{const [a,b]=String(n.v).split('-').map(Number);return v>=a&
 function noteVerses(ch){const s=new Set();notesFor(ch).forEach(n=>{const [a,b]=String(n.v).split('-').map(Number);for(let i=a;i<=(b||a);i++)s.add(i)});return s}
 const isAdd=t=>/hilisem lisa|pikem lõpp/i.test(t);
 function supOf(c,v){const s=c.sup;if(!s)return 0;if(s==='1a')return v===1?2:0;const [a,b]=String(s).split('-').map(Number);return v>=a&&v<=(b||a)?1:0}
-function vtx(c,v,t){if(!B().poem||(B().poem===2&&!t.includes('\n')))return esc(t);const L=t.split('\n').map(esc),sp=supOf(c,v);return L.map((l,i)=>`<span class="ln${(sp===1||(sp===2&&i===0))?' st':''}${/^Sela$/.test(l)?' sela':''}">${l}</span>`).join('')}
-function passage(ch,from,to){const c=book[ch];if(!c)return '';const nv=noteVerses(ch),mk=mkAll();let h=(bk==='ps'&&from===1&&S)?`<h2 class="psh">Psalm ${ch}</h2>`:'';const h0=h;
+/* ---- Inglise tekst (Berean Standard Bible) Loe-lehel ----
+ en/<sama failinimi>.json: peatükk -> {sections, verses, nr}, salmid Sela (heebrea) numbritega, et märgid, lingid ja jagamine töötaksid mõlemas keeles;
+ nr: salm -> ingliskeelse Piibli number („1“ või „2:28“), kui see on teistsugune; „0“ = psalmi pealkiri, millel seal numbrit pole. Tehakse tööriistaga tools/bsb.py. Apokrüüfe BSB-s pole. */
+const ENN={mt:'Matthew',mk:'Mark',lk:'Luke',jh:'John',ap:'Acts',rm:'Romans','1kr':'1 Corinthians','2kr':'2 Corinthians',gl:'Galatians',ef:'Ephesians',fl:'Philippians',kl:'Colossians','1ts':'1 Thessalonians','2ts':'2 Thessalonians','1tm':'1 Timothy','2tm':'2 Timothy',tt:'Titus',fm:'Philemon',hb:'Hebrews',jk:'James','1pt':'1 Peter','2pt':'2 Peter','1jh':'1 John','2jh':'2 John','3jh':'3 John',jd:'Jude',il:'Revelation','1ms':'Genesis','2ms':'Exodus','3ms':'Leviticus','4ms':'Numbers','5ms':'Deuteronomy',jos:'Joshua',km:'Judges',rt:'Ruth','1sm':'1 Samuel','2sm':'2 Samuel','1kn':'1 Kings','2kn':'2 Kings','1aj':'1 Chronicles','2aj':'2 Chronicles',esr:'Ezra',ne:'Nehemiah',est:'Esther',ii:'Job',ps:'Psalm',op:'Proverbs',kg:'Ecclesiastes',ul:'Song of Solomon',js:'Isaiah',jr:'Jeremiah',nl:'Lamentations',hs:'Ezekiel',tn:'Daniel',ho:'Hosea',jl:'Joel',am:'Amos',ob:'Obadiah',jn:'Jonah',mi:'Micah',na:'Nahum',ha:'Habakkuk',sf:'Zephaniah',hg:'Haggai',sk:'Zechariah',ml:'Malachi'};
+const EN={},ENp={};
+const enGet=k=>ENp[k]=ENp[k]||fetch('en/'+BOOKS[k].data).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>EN[k]=j).catch(e=>{ENp[k]=null;throw e});
+const KEELED=[['et','Eesti'],['en','English'],['koos','Kõrvuti']];
+const keel=()=>{const x=store.get('keel','et');return ENN[bk]&&KEELED.some(k=>k[0]===x)?x:'et'};
+/* kas ekraanil on ainult inglise tekst; kava päevas on alati eesti tekst */
+const loeEn=()=>!S&&view==='read'&&keel()==='en'&&!!EN[bk];
+const enCh=ch=>{const x=chB(ch);return (EN[x?x[0]:bk]||{})[x?x[1]:ch]};
+const enNr=(c,v)=>(c.nr&&c.nr[v])||String(v);
+/* „John 3:16“: ingliskeelse Piibli enda number */
+function enLab(ch,v){const x=chB(ch),n=enNr(enCh(ch),v);if(n==='0')return `${ENN[bk]} ${ch}`;return `${ENN[x?x[0]:bk]} ${n.includes(':')?n:(x?x[1]:ch)+':'+n}`}
+const enSup=(c,v)=>c.nr&&c.nr[v]&&c.nr[v]!=='0'?`${v}<i>${c.nr[v]}</i>`:v;
+function vtx(c,v,t,en){if(!t.includes('\n')&&(en||B().poem!==1))return en&&supOf(c,v)===1?`<span class="ln st">${esc(t)}</span>`:esc(t);if(!en&&!B().poem)return esc(t);const L=t.split('\n').map(esc),sp=supOf(c,v);return L.map((l,i)=>`<span class="ln${(sp===1||(sp===2&&i===0))?' st':''}${/^(Sela|Selah)$/.test(l)?' sela':''}">${l}</span>`).join(en?' ':'')}
+/* kl: 'et', 'en' (ainult inglise tekst) või 'koos' (iga salmi all sama salm inglise keeles); inglise tekst peab olema laaditud (enGet) */
+function passage(ch,from,to,kl='et'){const c0=book[ch],ce=kl==='et'?null:enCh(ch);if(!c0)return '';const en=kl==='en'&&ce,c=en?{...ce,sup:c0.sup}:c0,nv=en?new Set():noteVerses(ch),mk=mkAll();let h=(bk==='ps'&&from===1&&S)?`<h2 class="psh">Psalm ${ch}</h2>`:'';const h0=h;
  let cur=[...c.sections].filter(s=>s.start<=from).pop(),add=!!(cur&&isAdd(cur.title));
  for(let v=from;v<=to;v++){const sec=c.sections.find(s=>s.start===v);if(sec){add=isAdd(sec.title);h+=`${h&&h!==h0?'</p>':''}<h3${add?' class="add"':''}>${esc(sec.title)}</h3><p${add?' class="add"':''}>`}else if(h===h0)h+=`<p${add?' class="add"':''}>`;
-  const t=c.verses[v];if(t==null)continue;const n=nv.has(v);h+=`<span class="v${n?' has':''}${mk[mkKey(ch,v)]?' mk':''}${(B().poem===1||(B().poem&&t.includes('\n')))?' pv':''}" data-c="${ch}" data-v="${v}" id="v${ch}-${v}"${n?' tabindex="0" role="button"':''}><sup>${v}</sup>${vtx(c,v,t)}</span> `}
+  const t=c.verses[v],e=kl==='koos'&&ce?ce.verses[v]:null;if(t==null)continue;const n=nv.has(v),pv=en?t.includes('\n')||supOf(c,v)===1:B().poem===1||(B().poem&&t.includes('\n'));h+=`<span class="v${n?' has':''}${mk[mkKey(ch,v)]?' mk':''}${pv?' pv':''}" data-c="${ch}" data-v="${v}" id="v${ch}-${v}"${n?' tabindex="0" role="button"':''}><sup>${en?enSup(c,v):v}</sup>${vtx(c,v,t,en)}${e?`<span class="en" lang="en">${ce.nr&&ce.nr[v]&&ce.nr[v]!=='0'?`<sup>${ce.nr[v]}</sup>`:''}${vtx(c,v,e,1)}</span>`:''}</span> `}
  return h+'</p>'}
 function verseList(p){const q=[];segs(p).forEach(([ch,f,to])=>{for(let v=f;v<=to;v++){const t=book[ch]?.verses[v];if(t)q.push([v,t,ch])}});return q}
 function mins(p){let w=0;verseList(p).forEach(([,t])=>w+=t.split(/\s+/).length);return Math.max(2,Math.round(w/110))+3}
@@ -751,15 +774,15 @@ function startTip(){endTip();if(store.get('vihje',0))return;tipT=setTimeout(()=>
  store.set('vihje',1);$$('.text .v').forEach(x=>{if(x.dataset.c===v.dataset.c&&x.dataset.v===v.dataset.v)x.classList.add('tipv')});
  const t=document.createElement('div');t.className='tip';t.innerHTML=`<span role="status">Puuduta salmi, et seda sõbrale saata.</span><button aria-label="Sulge vihje">${IC.x}</button>`;
  document.body.append(t);t.querySelector('button').onclick=endTip;tipT=setTimeout(endTip,10000)},2500)}
-function showNote(el,cx){endTip();store.set('vihje',1);closePop();const ch=/^\d+$/.test(el.dataset.c)?+el.dataset.c:el.dataset.c,v=+el.dataset.v,ns=notesFor(ch).filter(n=>inNote(n,v));if(!book[ch]||book[ch].verses[v]==null)return;
+function showNote(el,cx){endTip();store.set('vihje',1);closePop();const ch=/^\d+$/.test(el.dataset.c)?+el.dataset.c:el.dataset.c,v=+el.dataset.v,en=loeEn(),ns=en?[]:notesFor(ch).filter(n=>inNote(n,v));if(!book[ch]||book[ch].verses[v]==null)return;
  el.classList.add('sel');el.closest('.text').classList.add('focus');
  pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label',ns.length?'Tõlkemärkus':'Salm');
- pop.innerHTML=(ns.length?'':`<div class="hd"><small>${esc(chLab(ch))}:${v}</small><button class="icb" id="px" aria-label="Sulge">${IC.x}</button></div>`)+ns.map((n,i)=>`<div class="one"><div class="hd"><small>${chLab(ch,1)}:${esc(n.v)}${n.term?' · '+esc(n.term):''}</small>${i?'':`<button class="icb" id="px" aria-label="Sulge märkus">${IC.x}</button>`}</div>
+ pop.innerHTML=(ns.length?'':`<div class="hd"><small>${en?esc(enLab(ch,v)):`${esc(chLab(ch))}:${v}`}</small><button class="icb" id="px" aria-label="Sulge">${IC.x}</button></div>`)+ns.map((n,i)=>`<div class="one"><div class="hd"><small>${chLab(ch,1)}:${esc(n.v)}${n.term?' · '+esc(n.term):''}</small>${i?'':`<button class="icb" id="px" aria-label="Sulge märkus">${IC.x}</button>`}</div>
  <h4>${BOOKS[(chB(ch)||[bk])[0]].apo?esc(n.title):`Miks ${esc(n.title)}?`}</h4><div class="cmp"><span>Meie</span><b>${esc(n.choice)}</b>${Object.entries(n.comparison||{}).map(([k,t])=>`<span>${esc(k)}</span><div>${esc(t)}</div>`).join('')}</div><p>${esc(n.reason)}</p></div>`).join('')+`<div class="vac"><button class="pill o" id="mrk">${mkAll()[mkKey(ch,v)]?'Eemalda märge':'Märgi salm'}</button><button class="pill" id="shr">Jaga pildina</button><button class="pill o" id="cpv">Kopeeri salm</button></div>`;
  document.body.append(pop);
  $('#mrk').onclick=()=>{closePop();mkSea(ch,v)};
- $('#shr').onclick=()=>{closePop();shareVerse(ch,v)};
- $('#cpv').onclick=()=>{const t=`${book[ch].verses[v]}\n(${chLab(ch)}:${v})`,b=$('#cpv');try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Kopeeritud'},()=>{b.textContent='Ei õnnestunud'})}catch(e){b.textContent='Ei õnnestunud'}};
+ $('#shr').onclick=()=>{closePop();shareVerse(ch,v,0,en?{k:bk,d:EN[bk],en:enLab(ch,v)}:undefined)};
+ $('#cpv').onclick=()=>{const t=en?`${enCh(ch).verses[v]}\n(${enLab(ch,v)}, BSB)`:`${book[ch].verses[v]}\n(${chLab(ch)}:${v})`,b=$('#cpv');try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Kopeeritud'},()=>{b.textContent='Ei õnnestunud'})}catch(e){b.textContent='Ei õnnestunud'}};
  const w=el.closest('.wrap').getBoundingClientRect(),pad=parseFloat(getComputedStyle(el.closest('.wrap')).paddingLeft)||20,L=w.left+pad-8,W=w.width-2*pad+16;
  const rs=[...el.getClientRects()],near=rs.reduce((a,r)=>Math.abs((r.top+r.bottom)/2-(window._cy||0))<Math.abs((a.top+a.bottom)/2-(window._cy||0))?r:a,rs[rs.length-1]);
  pop.style.left=L+scrollX+'px';pop.style.width=W+'px';pop.style.top=near.bottom+scrollY+12+'px';
@@ -804,8 +827,8 @@ let DLN=null;setTimeout(()=>{try{window.claude&&claude.use&&claude.use('download
 const toBlob=cv=>new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(0),'image/png')}catch(e){no(e)}});
 /* salmi otselink: piibel.tagahoov.ee/#jh.3.16 (raamat.peatükk.salm) */
 const vLink=(ch,v)=>{const x=chB(ch);return `https://piibel.tagahoov.ee/#${x?x[0]:bk}.${x?+x[1]:+ch}.${v}`};
-/* src = {k, d}: raamat, mis ei ole parajasti avatud (päeva salm) */
-async function shareVerse(ch,v,v2,src){const bk0=src?src.k:bk,D=src?src.d:book,poem=BOOKS[bk0].poem,cq=src?`${bk0}-${ch}`:ch;let t=D[ch]?.verses[v];if(!t)return;if(poem&&supOf(D[ch],v)===2)t=t.split('\n').slice(1).join('\n')||t;for(let i=v+1;i<=v2;i++)t+=(poem?'\n':' ')+D[ch].verses[i];const vv=v2>v?`${v}–${v2}`:v,lab=`${chLab(cq)}:${vv}`,abl=`${chLab(cq,1)}:${vv}`;
+/* src = {k, d}: raamat, mis ei ole parajasti avatud (päeva salm), või inglise tekst (en: viide inglise keeles) */
+async function shareVerse(ch,v,v2,src){const bk0=src?src.k:bk,D=src?src.d:book,poem=BOOKS[bk0].poem,cq=src?`${bk0}-${ch}`:ch;let t=D[ch]?.verses[v];if(!t)return;if((poem||src&&src.en)&&supOf(src&&src.en?book[ch]:D[ch],v)===2)t=t.split('\n').slice(1).join('\n')||t;for(let i=v+1;i<=v2;i++)t+=(poem?'\n':' ')+D[ch].verses[i];const vv=v2>v?`${v}–${v2}`:v,lab=src&&src.en||`${chLab(cq)}:${vv}`,abl=src&&src.en||`${chLab(cq,1)}:${vv}`;
  const ov=document.createElement('div');ov.className='shv';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Jaga salmi pildina');
  ov.innerHTML=`<div class="bx"><div class="hd"><span>${esc(lab)}</span><button class="icb" id="shx" aria-label="Sulge">${IC.x}</button></div><p>Teen pilti…</p></div>`;
  document.body.append(ov);const close=()=>ov.remove();$('#shx').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
@@ -943,15 +966,19 @@ function enneT(k,kinni){const e=ENNE&&ENNE[k];if(!e)return '';const g=BOOKS[k].g
  ${e.r?`<h3>Raske koht</h3><p>${esc(e.r)}</p>`:''}<blockquote>${esc(e.q[0]).replace(/\n/g,'<br>')}<small>${esc(g)} ${esc(e.q[1])}</small></blockquote></div>`}
 function wireEnne(k){const b=$('#enb');if(!b)return;b.onclick=()=>{const on=b.getAttribute('aria-expanded')!=='true',s=store.get('enne',{});b.setAttribute('aria-expanded',on);$('#ent').hidden=!on;s[k]=on?0:1;store.set('enne',s)};
  $$('#ent [data-a]').forEach(x=>x.onclick=()=>{const [c,v,w]=ENNE[k].a[x.dataset.a];open(k,c,v,w)})}
-function renderRead(vs){store.set('read',{k:bk,c:chap,v:1});setBody();bar('');const has=Object.keys(book).map(Number),nn=notesFor(chap).length,lab=bk==='ps'?`Psalm ${chap}`:`${B().gen.replace(/^(\d\.) /,'$1\u00a0')} ${chap}`;
- $('#main').innerHTML=`<div class="wrap top"><div class="hdr rdh"><h1 class="ttl${lab.length>14?' pikk':''}"><button id="bkp" aria-expanded="false" aria-controls="bkl"><span>${esc(lab)}</span><span class="sr">, vaheta raamatut või peatükki</span>${IC.chev}</button></h1><div class="r"><button class="pill o" id="rku" aria-label="Kuula seda peatükki"${kHas(bk)?'':' hidden'}>${IC.play}Kuula</button><button class="icb" id="aa" aria-label="Muuda teksti suurust">Aa</button></div></div>
+function renderRead(vs){const kl=keel(),enOk=kl==='et'||!!EN[bk];store.set('read',{k:bk,c:chap,v:1});setBody();bar('');const has=Object.keys(book).map(Number),nn=kl==='en'?0:notesFor(chap).length,lab=bk==='ps'?`Psalm ${chap}`:`${B().gen.replace(/^(\d\.) /,'$1\u00a0')} ${chap}`;
+ $('#main').innerHTML=`<div class="wrap top"><div class="hdr rdh"><h1 class="ttl${lab.length>14?' pikk':''}"><button id="bkp" aria-expanded="false" aria-controls="bkl"><span>${esc(lab)}</span><span class="sr">, vaheta raamatut või peatükki</span>${IC.chev}</button></h1><div class="r"><button class="pill o" id="rku" aria-label="Kuula seda peatükki"${kHas(bk)&&kl!=='en'?'':' hidden'}>${IC.play}Kuula</button><button class="icb" id="aa" aria-label="Muuda teksti suurust">Aa</button></div></div>
  <div id="bkl" hidden></div><div id="rdb">
  ${chap===1?`<section class="enne" id="enne" aria-label="Enne lugemist">${enneT(bk,vs)}</section>`:''}
+ ${ENN[bk]?`<div class="osad klv" role="group" aria-label="Teksti keel">${KEELED.map(([k,t])=>`<button data-keel="${k}" aria-pressed="${k===kl}"${k==='en'?' lang="en"':''}>${t}</button>`).join('')}</div>`:''}
  <div class="rdk"><span>${nn?`${nn} ${nn===1?'tõlkemärkus':'tõlkemärkust'}`:'Salmide kohta'}</span>${infB('salm','Salmide kohta')}</div>${infT('salm',`${nn?'Allajoonitud salmil on tõlkemärkus. ':''}Puuduta salmi, et ${nn?'näha märkust või ':''}jagada seda pildina.`)}
- <div class="text">${passage(chap,1,200)}</div>
+ <div class="text${kl==='koos'?' koos':''}"${kl==='en'&&enOk?' lang="en"':''}>${enOk?passage(chap,1,200,kl):'<p role="status">Laen inglise teksti…</p>'}</div>
+ ${kl==='et'?'':'<p class="enal">Inglise tekst: Berean Standard Bible (berean.bible), vabalt kasutatav tõlge. Kui ingliskeelse Piibli salminumber on teistsugune, on see kõrval väiksemalt.</p>'}
  <div class="pn"><button class="pill o" id="pv" ${chap>1?'':'disabled'}>← ${chap>1?chap-1:''}</button><button class="pill o" id="nxc" ${chap<B().n&&has.includes(chap+1)?'':'disabled'}>${chap<B().n?chap+1:''} →</button></div></div></div>`;
  if(chap===1){if(ENNE)wireEnne(bk);else{const k=bk;loadEnne().then(()=>{const e=$('#enne');if(e&&bk===k&&!e.innerHTML){e.innerHTML=enneT(k,vs||scrollY>40);wireEnne(k)}})}}
- startTip();const pick=o=>{$('#bkl').hidden=!o;$('#rdb').hidden=o;$('#bkp').setAttribute('aria-expanded',o);if(o)gridKoht($('#bkl'))};$('#bkp').onclick=()=>pick($('#bkl').hidden);wireGrid($('#bkl'),osaOf(bk),{k:bk,c:chap},(k,c)=>k===bk&&c===chap?pick(false):open(k,c),undefined,bk);$('#aa').onclick=font;const set=c=>{chap=c;renderRead();scrollTo(0,0);sync()};
+ if(!enOk){const k=bk,c=chap,sama=()=>view==='read'&&!S&&bk===k&&chap===c&&keel()===kl;enGet(k).then(()=>{if(sama()){const y=scrollY;renderRead(vs);if(!vs)scrollTo(0,y)}},()=>{if(sama())$('.text').innerHTML='<p role="status">Inglise teksti laadimine ei õnnestunud. Kontrolli ühendust ja proovi uuesti.</p>'})}
+ $$('[data-keel]').forEach(b=>b.onclick=()=>{const x=b.dataset.keel;if(x===keel()&&enOk)return;store.set('keel',x);const y=scrollY;renderRead();scrollTo(0,y);$('[data-keel='+x+']').focus({preventScroll:true})});
+ if(enOk)startTip();const pick=o=>{$('#bkl').hidden=!o;$('#rdb').hidden=o;$('#bkp').setAttribute('aria-expanded',o);if(o)gridKoht($('#bkl'))};$('#bkp').onclick=()=>pick($('#bkl').hidden);wireGrid($('#bkl'),osaOf(bk),{k:bk,c:chap},(k,c)=>k===bk&&c===chap?pick(false):open(k,c),undefined,bk);$('#aa').onclick=font;const set=c=>{chap=c;renderRead();scrollTo(0,0);sync()};
  /* heli koht laetakse ette, et iPhone lubaks mängida kohe vajutusega */
  if(kHas(bk))kPtk(bk).catch(()=>{});$('#rku').onclick=()=>{kOpen(bk,chap,true,K&&K.k===bk&&K.c===chap?K.v:1);go('kuula')};
  $('#pv').onclick=()=>set(chap-1);$('#nxc').onclick=()=>set(chap+1);
