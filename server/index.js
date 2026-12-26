@@ -1,26 +1,29 @@
 import { kysi, Viga } from './ai.js';
-import { LOENDI_SKEEM, PAEVA_SKEEM, loendiJuhis, paevaJuhis } from './juhis.js';
+import { LOENDI_SKEEM, OTSINGU_REEGLID, OTSINGU_SKEEM, PAEVA_SKEEM, loendiJuhis, otsinguJuhis, paevaJuhis } from './juhis.js';
 import { konto } from './konto.js';
-import { ilmaValedeta, kontrolliPaevi, lyhike, peatykk, valedTsitaadid } from './kontroll.js';
+import { ilmaValedeta, kontrolliKohad, kontrolliPaevi, lyhike, peatykk, valedTsitaadid } from './kontroll.js';
 import { RAAMATUD } from './viited.js';
 
 export { Konto } from './kontoladu.js';
 export { Ladu } from './ladu.js';
 
 /*
- * Sela serveriosa: kasutaja oma lugemiskavad ja vabatahtlik konto (/api/konto…, vt konto.js).
- *   GET    /api/olek       kas kavu saab praegu koostada
+ * Sela serveriosa: kasutaja oma lugemiskavad, mõtte järgi otsing ja vabatahtlik konto (/api/konto…, vt konto.js).
+ *   GET    /api/olek       kas kavu saab praegu koostada ja mõtte järgi otsida
+ *   POST   /api/otsi       mõtte kirjeldus -> sobivad kirjakohad
  *   POST   /api/kava       kirjeldus ja pikkus -> kava nimi ja päevade kirjakohad
  *   POST   /api/paev       ühe päeva taust, küsimus ja palve
  *   POST   /api/jaga       valmis kava -> lühike link
  *   GET    /api/jaga/:id   jagatud kava
  *   DELETE /api/jaga/:id   jagamise lõpetamine (päis X-Kustutus)
- * Kava ja päeva vastuses on ka „hind“: selle päringu tegelik AI kulu dollarites.
+ * Kava, päeva ja otsingu vastuses on ka „hind“: selle päringu tegelik AI kulu dollarites.
  * Kirjeldust ei salvestata ega logita. Server hoiab ainult neid kavu, mida kasutaja ise jagab.
  */
 
 const PIKKUSED = [7, 14, 30];
-const PAEVAPIIR = { kava: 3, paev: 90, jaga: 20 };
+const PAEVAPIIR = { kava: 3, paev: 90, jaga: 20, otsi: 20 };
+// Mõtte järgi otsing peatub, kui see osa kuupiirist on täis, et kavade koostamiseks jääks samuti raha.
+const OTSINGU_OSA = 0.7;
 const MAX_KEHA = 200_000;
 // Jõulutervituse sündmused, mida loetakse (ainult arvud): saatmine nimega/nimeta, avamine ja jõululoo juurde minek Peebu või edasisaadetud lingilt.
 const STAT = ['saada-nimega', 'saada-nimeta', 'ava-peep', 'ava-edasi', 'loe-peep', 'loe-edasi'];
@@ -122,6 +125,13 @@ async function kirjutaPaev(env, ladu, kava, i) {
   return { ...viimane, sig: await allkirjasta(ladu, paevaSisu(kava, i, { ...d, ...viimane })), hind: arve.mikro / 1e6 };
 }
 
+async function otsiKohad(env, ladu, text) {
+  const arve = { mikro: 0 };
+  const r = await kysi(env, ladu, otsinguJuhis(text), OTSINGU_SKEEM, 3000, arve, { reeglid: OTSINGU_REEGLID, effort: 'low' });
+  if (!r) throw new Viga('muu');
+  return { kohad: kontrolliKohad(r.kohad), raske: r.raske === true, hind: arve.mikro / 1e6 };
+}
+
 const tekstSobib = (s, max) => typeof s === 'string' && s.length > 0 && s.length <= max;
 const paevSobib = (d) => /^[a-z0-9]+-\d+$/.test(d?.ch) && Number.isInteger(d.from) && Number.isInteger(d.to) && tekstSobib(d.title, 80);
 const kavaSobib = (k) =>
@@ -137,9 +147,10 @@ async function api(req, env, ctx, tee) {
   }
 
   if (tee === 'olek' && req.method === 'GET') {
-    if (!env.ANTHROPIC_API_KEY || !(piir > 0)) return json({ koosta: false });
+    if (!env.ANTHROPIC_API_KEY || !(piir > 0)) return json({ koosta: false, otsi: false });
     // Broneering on suurem kui tegelik kulu, seega on piir täis veidi enne kümmet dollarit.
-    return json({ koosta: true, tais: (await ladu.kulunud()).summa > piir - 600_000 });
+    const { summa } = await ladu.kulunud();
+    return json({ koosta: true, tais: summa > piir - 600_000, otsi: summa < piir * OTSINGU_OSA });
   }
 
   const m = /^jaga\/([a-z0-9]{12})$/.exec(tee);
@@ -166,7 +177,7 @@ async function api(req, env, ctx, tee) {
     return json({ ok: true });
   }
 
-  if (req.method !== 'POST' || !['kava', 'paev', 'jaga'].includes(tee)) return viga('puudub', 404);
+  if (req.method !== 'POST' || !['kava', 'paev', 'jaga', 'otsi'].includes(tee)) return viga('puudub', 404);
   if (req.headers.get('Origin') !== new URL(req.url).origin) return viga('paritolu', 403);
   const toores = await req.text();
   if (toores.length > MAX_KEHA) return viga('suur', 413);
@@ -186,6 +197,14 @@ async function api(req, env, ctx, tee) {
     if (b.luba !== true) return viga('luba');
     if (!(await ladu.loenda(`kava:${kes}`, PAEVAPIIR.kava))) return viga('paevapiir', 429);
     return pikk(ctx, () => koostaKava(env, ladu, text, b.days));
+  }
+
+  if (tee === 'otsi') {
+    const text = typeof b.text === 'string' ? b.text.trim() : '';
+    if (text.length < 3 || text.length > 300) return viga('sisend');
+    if ((await ladu.kulunud()).summa >= piir * OTSINGU_OSA) return viga('kuupiir', 429);
+    if (!(await ladu.loenda(`otsi:${kes}`, PAEVAPIIR.otsi))) return viga('paevapiir', 429);
+    return pikk(ctx, () => otsiKohad(env, ladu, text));
   }
 
   if (!kavaSobib(b.kava)) return viga('sisend');

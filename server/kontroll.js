@@ -22,6 +22,19 @@ export function kontrolliPaevi(days, n) {
   return out;
 }
 
+/** Mõtte järgi otsingu vasted: ainult Selas olemas olevad kohad, kõige rohkem kuus. */
+export function kontrolliKohad(kohad) {
+  const out = [];
+  for (const d of Array.isArray(kohad) ? kohad : []) {
+    const viimane = Object.hasOwn(RAAMATUD, d?.book) ? RAAMATUD[d.book][2][d.chapter - 1] : 0;
+    if (!viimane || !(d.from >= 1) || d.from > viimane || !(d.to >= d.from)) continue;
+    if (out.some((x) => x.k === d.book && x.ch === d.chapter && x.from === d.from)) continue;
+    out.push({ k: d.book, ch: d.chapter, from: d.from, to: Math.min(d.to, viimane, d.from + 9), miks: lyhike(d.miks, 200) });
+    if (out.length === 6) break;
+  }
+  return out;
+}
+
 /**
  * Võtab raamatu JSON-tekstist välja ühe peatüki. Suurt faili tervikuna ei parsita,
  * sest Workeri tasuta paketis on päringu kohta 10 ms protsessoriaega.
