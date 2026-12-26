@@ -20,6 +20,12 @@ Raamatute sissejuhatused („Enne lugemist“, Loe-vaates 1. peatüki ees) on fa
 
 Mõtte järgi otsing (link sõnaotsingu all) käib serveriosa kaudu: `POST /api/otsi` saadab lugeja kirjelduse AI-le, kes pakub kuni 6 kirjakohta. Server jätab alles ainult Selas olemas olevad kohad ja äpp näitab nende teksti failist `otsing.txt`. Päevapiir on 20 otsingut külastaja kohta. Otsing kasutab kuni 70% kuu ülempiirist (`OTSINGU_OSA` failis `server/index.js`), ülejäänu jääb kavade koostamiseks. Ilma AI võtmeta on link peidus. Kumba otsingut kasutatakse, näitab `GET /api/stat` (`otsi-sona`, `otsi-motte`): ainult arvud, ilma otsingu tekstita.
 
+## Inglise tekst
+
+Loe-lehel saab valida „Eesti“, „English“ või „Kõrvuti“ (valik on seadmes, `ps-keel`). Inglise tekst on Berean Standard Bible, mis on antud vabaks kasutamiseks (https://berean.bible/terms.htm). Failid `site/en/*.json` tehakse nii: laadi alla ja paki lahti https://bereanbible.com/bsb_usfm.zip ning käivita `python3 tools/bsb.py <kaust>`.
+
+Peatükid ja salmid on inglise failides Sela numeratsiooniga, et lingid ja märgid kehtiksid mõlemas keeles. Kui ingliskeelses Piiblis on salmil teine number (nt Jl 3:1 = Joel 2:28), on see väljal `nr`. Vastavused on failis `tools/bsb-salmid.json`. Kui Sela salmide jaotus muutub, tee inglise failid uuesti; `npm test` kontrollib, et igal salmil on vaste. Apokrüüfe BSB-s pole.
+
 ## Päeva salm
 
 Avalehe päeva salmid, mõtisklused ja palved on failis `tools/paevasalm.txt`. Pärast selle või raamatute teksti muutmist tee `site/paevasalm.json` uuesti: `python3 tools/paevasalmid.py`.
@@ -63,4 +69,4 @@ Testid (`npm test`) kasutavad võltsitud Google'it ja Apple'it. Kohalik wrangler
 
 ## Litsents
 
-Tõlge, märkused, kavad ja illustratsioonid on projekti oma töö. Ühtegi autoriõigusega kaitstud tõlget (nt 1997 EPS) siin ei ole.
+Tõlge, märkused, kavad ja illustratsioonid on projekti oma töö. Ühtegi autoriõigusega kaitstud tõlget (nt 1997 EPS) siin ei ole. Inglise tekst on Berean Standard Bible (vaba kasutus, CC0).
