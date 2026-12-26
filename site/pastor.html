@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sela · Pastorile</title>
+<meta name="description" content="Jutluseseeria koos nädala lugemiste ja kodugrupi küsimustega.">
+<link rel="icon" type="image/png" sizes="192x192" href="/ikoon-192.png"><link rel="apple-touch-icon" href="/ikoon-180.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f1ec"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script>try{const t=JSON.parse(localStorage.getItem('ps-teema'));if(t==='light'||t==='dark')document.documentElement.style.colorScheme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0b0b0c);--ink:light-dark(#161514,#ecebe8);--text:light-dark(#2b2a28,#cfcdc9);--mute:light-dark(#6b6966,#8d8b88);--rule:light-dark(#9d9a94,#5f5d59);--line:light-dark(#dedbd4,#262628);--card:light-dark(#fbfaf7,#161617);--hl:light-dark(#e6e2d9,#2a2a2c);--sel:#6b665d}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+main{max-width:660px;margin:0 auto;padding:max(16px,env(safe-area-inset-top,0px)) 20px 64px}
+h1{font-size:clamp(28px,7vw,34px);font-weight:400;line-height:1.1;letter-spacing:-.02em;margin:8px 0 0;overflow-wrap:anywhere}
+h2,.fl{display:block;font-size:16px;font-weight:600;line-height:1.35;margin:26px 0 8px}
+h3{font-size:16px;font-weight:600;line-height:1.35;margin:20px 0 4px}
+p{margin:0}.s{font-size:14px;color:var(--mute);margin-top:6px}.tx{color:var(--text)}
+.bk{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-left:-6px;padding:0;border:0;background:none;color:var(--mute);font-size:15px;text-decoration:none}
+.lk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule)}
+.pill{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:12px;padding:0 22px;border-radius:999px;border:1px solid var(--sel);background:var(--sel);color:#fff;font-weight:500;text-decoration:none}
+.pill.o{background:none;color:var(--ink);font-weight:400}.pill:disabled{opacity:.55;cursor:default}
+.f{display:block;width:100%;border:1px solid var(--rule);border-radius:14px;background:var(--card);padding:13px 14px;line-height:1.5}textarea.f{resize:vertical;field-sizing:content;min-height:76px}select.f,input.f{min-height:50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:20px}.card.p{padding:16px}
+.ch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ch button{min-height:44px;border-radius:999px;border:1px solid var(--rule);background:none}.ch [aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;text-decoration:none}.card>:first-child,.card>li:first-child .row{border-top:0}
+.row>span{flex:1}.row b{display:block;font-size:17px;font-weight:500;line-height:1.3}.row small{display:block;font-size:14px;line-height:1.4;color:var(--mute)}.row em{display:block;font-style:normal;font-size:15px;color:var(--text);margin-top:3px}
+.row[aria-pressed=true]{background:var(--hl)}.row .ok{visibility:hidden}.row[aria-pressed=true] .ok{visibility:visible}
+ul{list-style:none;margin:0;padding:0}ol{margin:0;padding-left:22px;color:var(--text)}ol li{margin-bottom:8px}
+.ck{display:flex;align-items:flex-start;gap:12px;margin-top:18px;padding:10px 0;cursor:pointer}.ck input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--sel);flex:none}.ck small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}.row>svg{color:var(--mute)}
+details{border-top:1px solid var(--line)}details:first-child{border-top:0}summary{display:flex;align-items:center;justify-content:space-between;min-height:58px;padding:0 16px;font-size:17px;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary svg{color:var(--mute);transform:rotate(90deg)}[open]>summary svg{transform:rotate(-90deg)}
+.in{padding:0 16px 18px}.in h3:first-child{margin-top:0}.in .f{background:var(--bg)}
+.lu{margin-top:18px;padding:14px;border:1px dashed var(--rule);border-radius:14px}.lu .fl{margin:0}.lu .s{margin:2px 0 10px}
+.q{font-style:italic;margin-top:8px;color:var(--text)}
+.nl li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.nl li:first-child{border-top:0}.nl i{font-style:normal;width:20px;flex:none;color:var(--mute)}.nl small{display:block;font-size:14px;color:var(--mute)}
+.yn li{display:flex;gap:10px;padding:5px 0;color:var(--text)}.yn svg{margin-top:2px;color:var(--mute)}
+.wait{height:3px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:22px}.wait i{display:block;height:100%;width:35%;background:var(--sel);animation:w 1.6s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(186%)}}
+@media(prefers-reduced-motion:reduce){.wait i{animation:none;width:100%}}
+.er{font-size:15px;margin-top:10px}.er:empty,#ok:empty{display:none}#ok{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;white-space:nowrap}
+.ln{padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow-wrap:anywhere;font-size:15px}
+.pr{display:none}
+@media print{:root{color-scheme:light!important}body{background:#fff;font-size:12pt}main{max-width:none;padding:0}.np,summary svg,.f,#ok{display:none!important}.pr{display:block;white-space:pre-wrap}.card,.lu{border:0;margin:0;background:none;overflow:visible}.lu{padding:0}.in,summary{padding:0}h3,.q{break-inside:avoid}h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<main id="m"></main><div id="ok" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],M=$('#m');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,CH=svg('<path d="M9 5l7 7-7 7"/>'),BK=svg('<path d="M15 5l-7 7 7 7"/>'),OK=svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),X=svg('<path d="M6 6l12 12M18 6 6 18"/>');
+/* raamatute lühendid, samad mis failis server/viited.js */
+const AB={"mt":"Mt","mk":"Mk","jh":"Jh","lk":"Lk","ap":"Ap","rm":"Rm","1kr":"1Kr","2kr":"2Kr","gl":"Gl","ef":"Ef","fl":"Fl","kl":"Kl","1ts":"1Ts","2ts":"2Ts","1tm":"1Tm","2tm":"2Tm","tt":"Tt","fm":"Fm","hb":"Hb","jk":"Jk","1pt":"1Pt","2pt":"2Pt","1jh":"1Jh","2jh":"2Jh","3jh":"3Jh","jd":"Jd","il":"Ilm","ps":"Ps","op":"Õp","1ms":"1Ms","2ms":"2Ms","3ms":"3Ms","4ms":"4Ms","5ms":"5Ms","jos":"Jos","km":"Km","rt":"Rt","1sm":"1Sm","2sm":"2Sm","1kn":"1Kn","2kn":"2Kn","1aj":"1Aj","2aj":"2Aj","esr":"Esr","ne":"Ne","est":"Est","ii":"Ii","kg":"Kg","ul":"Ül","js":"Js","jr":"Jr","nl":"Nl","hs":"Hs","tn":"Tn","ho":"Ho","jl":"Jl","am":"Am","ob":"Ob","jn":"Jn","mi":"Mi","na":"Na","ha":"Ha","sf":"Sf","hg":"Hg","sk":"Sk","ml":"Ml"};
+const viide=d=>{const [k,c]=d.ch.split('-');return `${AB[k]||k} ${c}:${d.from}${d.to>d.from?'–'+d.to:''}`};
+const lugeLink=d=>{const [k,c]=d.ch.split('-');return `/#${k}.${c}.${d.from}`};
+const kp=(s,o={day:'numeric',month:'long'})=>new Date(s+'T12:00').toLocaleDateString('et-EE',o);
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+/* stiilide juhised AI jaoks on failis server/jutlusejuhis.js */
+const STIIL=[['keller','Tim Keller','otsib, mida süda usaldab, ja viib Kristuse juurde'],['stanley','Andy Stanley','algab kuulaja küsimusest, lõpeb ühe sammuga'],['groeschel','Craig Groeschel','üks meeldejääv lause ja selge juhis argipäevaks'],['spurgeon','Charles Spurgeon','üks salm, palju pilte ja otsene kutse'],['minu','Minu stiil','sinu enda varasemate jutluste järgi']];
+const VIGA={kuupiir:'Selle kuu AI maht on täis. Uusi konspekte saab koostada järgmisel kuul.',paevapiir:'Tänane piir on täis. Proovi homme uuesti.',hoivatud:'AI on praegu hõivatud. Proovi mõne minuti pärast uuesti.',keeldus:'AI ei koostanud sellel teemal seeriat. Proovi kirjeldust teisiti sõnastada.',viited:'Sobivaid kirjakohti ei õnnestunud leida. Proovi kirjeldust teisiti sõnastada.',viide:'Sellist kirjakohta Selas ei ole. Kirjuta see kujul Fl 1:12–26.',avaldatud:'Avaldatud seerias ei saa kirjakohta muuta. Lõpeta enne jagamine.',kinnitamata:'Kogudus ei ole praegu kinnitatud.',palju:'Seeriaid on liiga palju. Kustuta mõni vana.',kood:'See kood ei sobi.',sisend:'Midagi on puudu või liiga pikk. Vaata väljad üle.',puudub:'Seda seeriat enam ei ole.'};
+const vigaT=e=>VIGA[e]||'See ei õnnestunud. Kontrolli ühendust ja proovi uuesti.';
+let D=null,busy='';
+const uusLoo=()=>({text:'',n:4,algus:'',stiil:'stanley',grupp:true,err:''});let L=uusLoo();
+async function api(tee,keha){const r=await fetch('/api/pastor'+tee,keha?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(keha)}:undefined),x=await r.json();
+ if(x.viga){if(x.viga==='sisse'){D={...D,sees:false};go('')}throw x.viga}return x}
+const S=id=>D.seeriad.find(s=>s.id===id);
+const pane=s=>{const i=D.seeriad.findIndex(x=>x.id===s.id);if(i<0)D.seeriad.unshift(s);else D.seeriad[i]=s};
+let okT;const teade=t=>{clearTimeout(okT);$('#ok').textContent=t;okT=setTimeout(()=>$('#ok').textContent='',2200)};
+
+/* parandused salvestuvad ise: veidi pärast kirjutamist ja väljalt lahkudes */
+const ootel=new Map();let jarg=Promise.resolve(),saadan=0;
+/* salvestused lähevad teele ükshaaval, et vanem vastus ei kirjutaks uuemat üle */
+function salvesta(e,tee){const saada=()=>{const o=ootel.get(e);if(!o)return;clearTimeout(o);ootel.delete(e);const keha=tee();saadan++;jarg=jarg.then(async()=>{try{pane((await api('/muuda',keha)).seeria);teade('Salvestatud')}catch(v){teade(v==='sisend'?'See väli ei saa olla tühi ega liiga pikk':'Ei salvestunud. Kontrolli ühendust.')}saadan--})};
+ e.addEventListener('input',()=>{clearTimeout(ootel.get(e));ootel.set(e,setTimeout(saada,1200))});e.addEventListener('blur',saada);e._saada=saada}
+const koik=()=>{[...ootel.keys()].forEach(e=>e._saada());return jarg};
+addEventListener('beforeunload',e=>{if(ootel.size||saadan||busy)e.preventDefault()});
+
+const go=h=>{if(location.hash.slice(1)===h)return naita();location.hash=h};
+const tagasi=(h,t)=>`<a class="bk np" href="#${h}">${BK}${esc(t)}</a>`;
+const oota=t=>`<div role="status"><div class="wait"><i></i></div><p class="s" style="font-size:15px;margin-top:14px">${t}</p></div>`;
+const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
+const er=t=>{const e=$('#er');if(e)e.textContent=t};
+
+function naita(){const h=location.hash.slice(1);let m;
+ if(!D.sees)return sisse();
+ if(h==='haldus')return haldus();
+ if(!D.kogudus||!D.kogudus.kinnitatud)return taotle();
+ if(h==='loo'||!h&&!D.seeriad.length)return loo();
+ if((m=/^s-([a-z0-9]+)(?:-(\d))?$/.exec(h))&&S(m[1]))return m[2]&&S(m[1]).pyhapaevad[+m[2]]?pyhapaev(S(m[1]),+m[2]):seeria(S(m[1]));
+ if((m=/^jaga-([a-z0-9]+)$/.exec(h))&&S(m[1]))return jaga(S(m[1]));
+ kodu()}
+addEventListener('hashchange',async()=>{const t=/^#konto-(\w+)$/.exec(location.hash);if(t)return;await koik();naita();scrollTo(0,0)});
+
+/* ---- sisselogimine ja taotlus ---- */
+let teateT='';
+function sisse(){M.innerHTML=`<a class="bk" href="/">${BK}Sela</a><h1>Pastorile</h1><p class="tx" style="margin-top:12px;font-size:17px">Kirjuta paar lauset sellest, millest tahad jutlustada. Sela aitab teha neist seeria: kirjakohad, konspektid, koguduse nädala lugemised ja kodugrupi küsimused.</p>
+ ${teateT?`<p class="er" role="alert">${teateT}</p>`:''}
+ ${D.google?`<label class="ck"><input type="checkbox" id="no"><span>Luban Selal hoida minu andmeid<small>Koguduse nimi, minu nimi ja kontakt ning minu jutluseseeriad. Loa saad tagasi võtta, kui kustutad oma konto.</small></span></label>
+ <button class="pill" id="gg">Jätka Google’iga</button><p class="er" id="er" role="alert"></p>`:'<p class="s">Sisselogimine ei ole praegu võimalik.</p>'}
+ <a class="lk" href="/privaatsus" style="font-size:14px;color:var(--mute)">Kuidas Sela andmeid hoiab</a>`;
+ on('gg',()=>{if(!$('#no').checked)return er('Sisselogimiseks on vaja sinu luba andmeid hoida.');location.href='/api/konto/google/alusta?nous=1&kust=pastor'})}
+let muudaT=false;
+function taotle(){const k=D.kogudus;
+ if(k&&!muudaT){M.innerHTML=`<a class="bk" href="/">${BK}Sela</a><h1>Taotlus on saadetud</h1><p class="tx" style="margin-top:12px">${esc(k.nimi)}, ${esc(k.koht)}. Sela kinnitab iga koguduse käsitsi. Kui see on tehtud, avaneb siin jutluseseeriate looja.</p>
+  <button class="pill" id="uu">Vaata, kas on kinnitatud</button><button class="lk" id="mu">Muuda andmeid</button>${haldurR()}`;
+  on('uu',lae);on('mu',()=>{muudaT=true;taotle()});return}
+ const v=(id,l,x,a='')=>`<label class="fl" for="${id}">${l}</label><input class="f" id="${id}" value="${esc(x)}" ${a}>`;
+ M.innerHTML=`<a class="bk" href="/">${BK}Sela</a><h1>Lisa oma kogudus</h1><p class="s">Kinnitame iga koguduse käsitsi, et selle nime all ei saaks kirjutada keegi teine.</p><form id="fo">
+ ${v('kn','Koguduse nimi',k?.nimi,'maxlength="80" required')}${v('kk','Linn või vald',k?.koht,'maxlength="60" required')}${v('kp','Sinu nimi',k?.pastor,'maxlength="80" autocomplete="name" required')}${v('ke','Telefon või e-post','','maxlength="120" required')}
+ <p class="s">Sinu nime ja kontakti näeb ainult Sela haldur.</p><button class="pill" style="margin-top:20px">Saada taotlus</button><p class="er" id="er" role="alert"></p></form>${haldurR()}`;
+ $('#fo').onsubmit=async e=>{e.preventDefault();try{const x=await api('/taotle',{nimi:$('#kn').value,koht:$('#kk').value,pastor:$('#kp').value,kontakt:$('#ke').value});D.kogudus=x.kogudus;muudaT=false;taotle();scrollTo(0,0)}catch(v){er(vigaT(v))}}}
+const haldurR=()=>D.haldur?`<p><a class="lk" href="#haldus">Koguduste kinnitamine${(n=>n?` (${n} ootel)`:'')(D.taotlused.filter(t=>!t.kinnitatud).length)}</a></p>`:'';
+
+/* ---- haldur: aadress /pastor#haldus ---- */
+function haldus(){if(!D.haldur){M.innerHTML=`${tagasi('','Pastorile')}<h1>Koguduste kinnitamine</h1><form id="fo"><label class="fl" for="hk">Halduri kood</label><input class="f" id="hk" type="password" autocomplete="off" required><button class="pill">Ava</button><p class="er" id="er" role="alert"></p></form>`;
+  $('#fo').onsubmit=async e=>{e.preventDefault();try{await api('/haldur',{kood:$('#hk').value});await lae()}catch(v){er(vigaT(v))}};return}
+ const T=D.taotlused,osa=(t,a)=>a.length?`<h2>${t}</h2>${a.map(x=>`<div class="card p" style="margin-top:10px"><b style="font-weight:500;font-size:17px">${esc(x.nimi)}</b><p class="s" style="margin:0">${esc(x.koht)} · ${kp(x.loodud)}</p><p class="tx" style="margin-top:6px;overflow-wrap:anywhere">${esc(x.pastor)}<br>${esc(x.kontakt)}</p>
+  <button class="pill${x.kinnitatud?' o':''}" data-o="${x.kinnitatud?'peata':'kinnita'}" data-id="${x.id}">${x.kinnitatud?'Peata':'Kinnita'}</button><button class="lk" data-o="kustuta" data-id="${x.id}">Kustuta</button></div>`).join('')}`:'';
+ M.innerHTML=`${tagasi('','Pastorile')}<h1>Koguduste kinnitamine</h1><p class="s">Enne kinnitamist helista või kirjuta ja veendu, et inimene on selle koguduse pastor.</p><p class="er" id="er" role="alert"></p>${osa('Ootavad kinnitust',T.filter(x=>!x.kinnitatud))}${osa('Kinnitatud',T.filter(x=>x.kinnitatud))}${T.length?'':'<p class="tx" style="margin-top:20px">Ühtegi taotlust praegu ei ole.</p>'}`;
+ $$('[data-o]').forEach(b=>b.onclick=async()=>{if(b.dataset.o==='kustuta'&&!b.dataset.kindel){b.dataset.kindel=1;b.textContent='Jah, kustuta kogudus ja kõik selle seeriad';return}
+  try{D.taotlused=(await api('/otsus',{id:b.dataset.id,otsus:b.dataset.o})).taotlused;const y=scrollY;const x=await api('');Object.assign(D,x);haldus();scrollTo(0,y)}catch(v){er(vigaT(v))}})}
+
+/* ---- seeriate loend ---- */
+const vahe=s=>`${kp(s.pyhapaevad[0].kuup)} – ${kp(s.pyhapaevad.at(-1).kuup)}`;
+function kodu(){M.innerHTML=`<a class="bk" href="/">${BK}Sela</a><h1>Jutluseseeriad</h1><p class="s">${esc(D.kogudus.nimi)}</p>
+ <ul class="card">${D.seeriad.map(s=>`<li><a class="row" href="#s-${s.id}"><span><b>${esc(s.nimi)}</b><small>${vahe(s)} · ${s.avaldatud?'kogudus näeb':'ainult sinule'}</small></span>${CH}</a></li>`).join('')}</ul>
+ <a class="pill" href="#loo" style="margin-top:20px">Loo jutluseseeria</a>${haldurR()}`}
+
+/* ---- 1 loo seeria ---- */
+function pyhad(){const d=new Date(),a=[];d.setHours(12);d.setDate(d.getDate()-d.getDay()-7);for(let i=0;i<30;i++){a.push(ymd(d));d.setDate(d.getDate()+7)}return a}
+function loo(){const P=pyhad(),t=ymd(new Date());if(!L.algus)L.algus=P.find(x=>x>t);
+ const pea=`${D.seeriad.length?tagasi('','Jutluseseeriad'):`<a class="bk" href="/">${BK}Sela</a>`}<h1>Loo jutluseseeria</h1>`;
+ if(busy){M.innerHTML=pea+oota(busy==='stiil'?'Loen sinu jutlusi. Selleks kulub alla minuti.':'Valin kirjakohti ja panen seeria kokku. Tavaliselt kulub selleks alla minuti. Ära lehte sulge.');return}
+ M.innerHTML=`${pea}<label class="fl" for="lt">Millest seeria räägib?</label><textarea class="f" id="lt" rows="4" maxlength="600" placeholder="Kirjuta paar lauset. Kui tahad kindlat raamatut, nimeta see.">${esc(L.text)}</textarea>
+ <p class="fl" id="ln">Mitu pühapäeva?</p><div class="ch" role="group" aria-labelledby="ln">${[3,4,6,8].map(n=>`<button data-n="${n}" aria-pressed="${n===L.n}">${n}</button>`).join('')}</div>
+ <label class="fl" for="la">Esimene pühapäev</label><select class="f" id="la">${P.map(x=>`<option value="${x}"${x===L.algus?' selected':''}>${kp(x,{day:'numeric',month:'long',year:'numeric'})}</option>`).join('')}</select>
+ <p class="fl" id="ls">Kelle stiilis?</p><div class="card" style="margin-top:0" role="group" aria-labelledby="ls">${STIIL.map(([k,n,t])=>`<button class="row" data-s="${k}" aria-pressed="${k===L.stiil}"><span><b style="font-size:16px">${n}</b><small>(${t})</small></span><span class="ok" style="flex:none;display:grid">${OK}</span></button>`).join('')}</div>
+ <p class="s">Stiil on ainult eeskujuks. Jutlustajad ise ei ole Selaga seotud.</p><div id="mi"></div>
+ <label class="ck"><input type="checkbox" id="lg"${L.grupp?' checked':''}><span>Lisa kodugrupi küsimused</span></label>
+ <button class="pill" id="lk">Koosta seeria</button><p class="er" id="er" role="alert">${esc(L.err)}</p>
+ <p class="s">Kõike saab pärast muuta. Kogudus ei näe midagi enne, kui sa ise avaldad. Sinu kirjeldus saadetakse Anthropicu AI-le, kes hoiab seda tavaliselt kuni 30 päeva.</p>`;
+ $('#lt').oninput=e=>L.text=e.target.value;$('#la').onchange=e=>L.algus=e.target.value;$('#lg').onchange=e=>L.grupp=e.target.checked;
+ $$('[data-n]').forEach(b=>b.onclick=()=>{L.n=+b.dataset.n;$$('[data-n]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $$('[data-s]').forEach(b=>b.onclick=()=>{L.stiil=b.dataset.s;$$('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));minu()});minu();
+ on('lk',async()=>{if(L.text.trim().length<3){er('Kirjuta enne paar sõna.');return $('#lt').focus()}if(L.stiil==='minu'&&!D.kogudus.stiil){er('Lisa enne oma jutlused.');return $('#mt').focus()}
+  busy='seeria';L.err='';loo();scrollTo(0,0);try{const x=await api('/seeria',{text:L.text.trim(),n:L.n,algus:L.algus,stiil:L.stiil,grupp:L.grupp});busy='';pane(x.seeria);L=uusLoo();go('s-'+x.seeria.id)}catch(v){busy='';L.err=vigaT(v);if(D.sees)naita()}})}
+let uuesti=false;
+function minu(){const e=$('#mi');if(!e)return;if(L.stiil!=='minu'){e.innerHTML='';return}const s=D.kogudus.stiil;
+ if(s&&!uuesti){e.innerHTML=`<div class="lu"><p class="fl">Nii sa jutlustad</p><p class="tx" style="font-size:15px;margin-top:4px">${esc(s)}</p><button class="lk" id="mu">Lisa teised jutlused</button></div>`;on('mu',()=>{uuesti=true;minu()});return}
+ e.innerHTML=`<div class="lu"><label class="fl" for="mt">Lisa kaks või kolm oma varasemat jutlust</label><p class="s">Kleebi tekstid siia järjest. Sela teeb neist lühikese kokkuvõtte, kuidas sa jutlustad, ja jutlusi ise ei salvesta.</p><textarea class="f" id="mt" rows="6" maxlength="60000" style="field-sizing:fixed"></textarea><button class="pill o" id="ms">Õpi minu stiili</button></div>`;
+ on('ms',async()=>{const t=$('#mt').value.trim();if(t.length<1500)return er('Seda on veel vähe. Lisa vähemalt üks terve jutlus.');busy='stiil';L.err='';loo();scrollTo(0,0);try{D.kogudus.stiil=(await api('/stiil',{text:t})).stiil;uuesti=false}catch(v){L.err=vigaT(v)}busy='';if(D.sees)naita()})}
+
+/* ---- 2 seeria ---- */
+function seeria(s){M.innerHTML=`${tagasi('','Jutluseseeriad')}<h1>${esc(s.nimi)}</h1><p class="s">${s.pyhapaevad.length} pühapäeva · ${vahe(s)}</p><p class="tx" style="margin-top:16px;font-size:17px">${esc(s.idee)}</p>
+ <ul class="card">${s.pyhapaevad.map((d,i)=>`<li><a class="row" href="#s-${s.id}-${i}"><span><small>${kp(d.kuup)} · ${esc(viide(d))}${d.konspekt?' · konspekt valmis':''}</small><b>${esc(d.title)}</b><em>${esc(d.peamote)}</em></span>${CH}</a></li>`).join('')}</ul>
+ <a class="pill" href="#jaga-${s.id}" style="margin-top:20px">${s.avaldatud?'Jagamine':'Jaga kogudusele'}</a><p class="s" style="text-align:center">${s.avaldatud?'Kogudus näeb seda seeriat.':'Praegu näed seda ainult sina.'}</p>
+ <details style="margin-top:14px;border-bottom:1px solid var(--line);border-top:1px solid var(--line)"><summary style="padding:0;font-weight:500;font-size:16px">Muuda nime või kustuta${CH}</summary><div style="padding-bottom:18px"><label class="fl" for="sn" style="margin-top:0">Seeria nimi</label><input class="f" id="sn" maxlength="60" value="${esc(s.nimi)}"><label class="fl" for="si">Tutvustus, mida näeb ka kogudus</label><textarea class="f" id="si" maxlength="400">${esc(s.idee)}</textarea><button class="pill o" id="sk">Kustuta seeria</button><p class="er" id="er" role="alert"></p></div></details>`;
+ salvesta($('#sn'),()=>({id:s.id,valjad:{nimi:$('#sn')?.value??s.nimi}}));salvesta($('#si'),()=>({id:s.id,valjad:{idee:$('#si')?.value??s.idee}}));
+ let k=false;on('sk',async()=>{if(!k){k=true;$('#sk').textContent='Jah, kustuta jäädavalt';er(s.avaldatud?'Seeria kaob ka koguduse vaatest.':'Kustuvad ka konspektid ja sinu lood.');return}try{await api('/kustuta',{id:s.id});D.seeriad=D.seeriad.filter(x=>x.id!==s.id);go('')}catch(v){er(vigaT(v))}})}
+
+/* ---- 3 pühapäev ---- */
+let muudan=false,mk='',lahti={k:true};
+const PV='ETKNRL';
+async function koosta(s,i){const x=await api('/pyhapaev',{id:s.id,i});pane(x.seeria);return x.seeria}
+function pyhapaev(s,i){const d=s.pyhapaevad[i],id=s.id,v=id+i,k=d.konspekt;if(mk!==v){mk=v;muudan=false;lahti={k:true}}
+ const pea=`${tagasi('s-'+id,s.nimi)}<p class="s" style="margin-top:8px">Pühapäev, ${kp(d.kuup)} · <a href="${lugeLink(d)}" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:3px">${esc(viide(d))}</a></p><h1 style="margin-top:4px">${esc(d.title)}</h1>`;
+ if(busy===v){M.innerHTML=pea+oota('Kirjutan konspekti, nädala lugemisi ja küsimusi. Selleks kulub umbes minut. Ära lehte sulge.');return}
+ const ta=(f,t)=>`<textarea class="f" data-f="${f}">${esc(t)}</textarea>`,P=(f,t)=>muudan?ta(f,t):`<p class="tx">${esc(t)}</p>`;
+ const n=s.pyhapaevad[i+1],lug=k?[...d.lugemised.slice(0,n?5:6),...(n?[{...n,title:'Järgmise pühapäeva tekst'}]:[])]:[];
+ M.innerHTML=`${pea}<label class="fl np" for="pm">Peamõte</label><textarea class="f" id="pm" maxlength="200" style="font-size:18px">${esc(d.peamote)}</textarea><p class="pr"><b>Peamõte:</b> ${esc(d.peamote)}</p>
+ ${k?`<div class="card">
+ <details data-l="k"${lahti.k?' open':''}><summary>Jutluse konspekt${CH}</summary><div class="in"><h3>Küsimus alguseks</h3>${P('kysimus',k.kysimus)}
+  <div class="lu"><label class="fl" for="lu">Sinu lugu</label><p class="s np">Selle koha jätab Sela alati sulle. ${esc(k.lugu)}</p><textarea class="f" id="lu" maxlength="3000" placeholder="Kirjuta märksõnad">${esc(d.lugu)}</textarea><p class="pr">${esc(d.lugu)}</p></div>
+  ${k.punktid.map((p,j)=>`<h3>${muudan?`<label for="p${j}">Punkt ${j+1}</label>`:`${j+1}. ${esc(p.title)}`}</h3>${muudan?`<input class="f" id="p${j}" data-f="t${j}" maxlength="200" value="${esc(p.title)}" style="margin-bottom:8px">`:''}<p class="s" style="margin:0 0 6px">${esc(viide({ch:d.ch,from:p.from,to:p.to}))}</p>${P('m'+j,p.mote)}${p.tsitaat?`<p class="q">„${esc(p.tsitaat)}“</p>`:''}`).join('')}
+  <h3>Kristuse juurde</h3>${P('kristus',k.kristus)}<h3>Üks samm koju</h3>${P('samm',k.samm)}
+  <button class="lk np" id="mm" style="margin-top:10px">${muudan?'Valmis':'Muuda teksti'}</button></div></details>
+ <details data-l="l"${lahti.l?' open':''} class="np"><summary>Nädala lugemised${CH}</summary><div class="in"><ul class="nl">${lug.map((x,j)=>`<li><i>${PV[j]}</i><span><a href="${lugeLink(x)}" target="_blank" rel="noopener" style="color:inherit;text-decoration-color:var(--rule);text-underline-offset:3px">${esc(x.title)}</a><small>${esc(viide(x))}</small>${x.mote&&!x.kuup?`<small>${esc(x.mote)}</small>`:''}</span></li>`).join('')}</ul></div></details>
+ ${s.grupp?`<details data-l="q"${lahti.q?' open':''}><summary>Kodugrupi küsimused${CH}</summary><div class="in">${muudan?`<label class="s" for="gr">Iga küsimus eraldi reale</label><textarea class="f" id="gr">${esc(d.grupp.join('\n'))}</textarea>`:`<ol>${d.grupp.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`}</div></details>`:''}</div>
+ <button class="pill np" id="pp" style="margin-top:20px">Prindi või salvesta PDF</button><p class="s np" style="text-align:center">Konspekti koostas AI. Kontrolli enne, kui sellega kõnelema lähed.</p>`
+ :`<button class="pill" id="kk" style="margin-top:20px">Koosta konspekt</button><p class="s" style="text-align:center">Koos sellega tulevad nädala lugemised${s.grupp?' ja kodugrupi küsimused':''}.</p>`}
+ <p class="er np" id="er" role="alert"></p>
+ <details class="np" style="margin-top:14px;border-bottom:1px solid var(--line);border-top:1px solid var(--line)"><summary style="padding:0;font-weight:500;font-size:16px">Muuda pealkirja või kirjakohta${CH}</summary><div style="padding-bottom:18px"><label class="fl" for="pt" style="margin-top:0">Pealkiri</label><input class="f" id="pt" maxlength="80" value="${esc(d.title)}">
+ ${s.avaldatud?'<p class="s">Avaldatud seerias ei saa kirjakohta muuta.</p>':`<label class="fl" for="pk">Kirjakoht</label><input class="f" id="pk" maxlength="30" value="${esc(viide(d))}"><button class="pill o" id="pv">Vaheta kirjakoht</button>`}${k?'<button class="pill o" id="ku">Koosta konspekt uuesti</button>':''}</div></details>`;
+ $$('details[data-l]').forEach(e=>e.ontoggle=()=>lahti[e.dataset.l]=e.open);
+ /* väljad loetakse kohe, sest salvestamise ajaks võib leht olla juba vahetunud */
+ const seo=(e,f)=>{if(!e)return;let x=f(e);e.addEventListener('input',()=>x=f(e));salvesta(e,()=>({id,i,valjad:x}))};
+ seo($('#pm'),e=>({peamote:e.value}));seo($('#pt'),e=>({title:e.value}));seo($('#lu'),e=>({lugu:e.value}));seo($('#gr'),e=>({grupp:e.value.split('\n').map(q=>q.trim()).filter(Boolean)}));
+ if(muudan){const uus=structuredClone(k);$$('[data-f]').forEach(e=>seo(e,()=>{const f=e.dataset.f,j=+f[1];if(/^t\d$/.test(f))uus.punktid[j].title=e.value;else if(/^m\d$/.test(f))uus.punktid[j].mote=e.value;else uus[f]=e.value;return {konspekt:uus}}))}
+ on('mm',async()=>{await koik();muudan=!muudan;const y=scrollY;pyhapaev(S(id),i);scrollTo(0,y)});
+ on('pp',async()=>{await koik();if(muudan)muudan=false;lahti={k:true,l:lahti.l,q:s.grupp};pyhapaev(S(id),i);print()});
+ const tee=async()=>{await koik();busy=v;pyhapaev(S(id),i);scrollTo(0,0);let e='';try{await koosta(s,i)}catch(x){e=vigaT(x)}busy='';muudan=false;if(!D.sees)return;if(location.hash===`#s-${id}-${i}`){pyhapaev(S(id),i);er(e)}else teade(e||'Konspekt on valmis')};
+ on('kk',tee);let kindel=false;on('ku',()=>{if(!kindel){kindel=true;$('#ku').textContent='Jah, koosta uuesti';er('Praegune konspekt, lugemised ja küsimused asenduvad uutega. Sinu lugu jääb alles.');return}tee()});
+ let kk=false;on('pv',async()=>{const u=$('#pk').value;if(u.trim()===viide(d))return;if(k&&!kk){kk=true;$('#pv').textContent='Jah, vaheta';er('Uue kirjakoha jaoks tuleb konspekt uuesti koostada. Sinu lugu jääb alles.');return}
+  try{await koik();pane((await api('/muuda',{id,i,valjad:{koht:u}})).seeria);pyhapaev(S(id),i);scrollTo(0,0);teade('Kirjakoht on vahetatud')}catch(x){er(vigaT(x))}})}
+
+/* ---- 4 jaga ---- */
+function jaga(s){const id=s.id,link=`${location.origin}/#kogudus-${D.kogudus.id}`,puudu=s.pyhapaevad.map((d,i)=>d.konspekt?-1:i).filter(i=>i>=0),li=(i,t)=>`<li>${i}<span>${t}</span></li>`;
+ const pea=`${tagasi('s-'+id,s.nimi)}<h1>Jaga kogudusele</h1><p class="s">${esc(s.nimi)} · ${esc(D.kogudus.nimi)}</p>`;
+ if(busy===id){M.innerHTML=pea+'<div id="jo"></div>';return}
+ M.innerHTML=`${pea}<h2>Kogudus näeb</h2><ul class="yn">${li(OK,'Seeria nime, teemasid ja kirjakohti')}${li(OK,'Nädala lugemisi, mis avanevad pühapäeval kell 13')}${s.kysimused?li(OK,'Kodugrupi küsimusi, mis avanevad samal ajal'):''}</ul>
+ <h2>Kogudus ei näe</h2><ul class="yn">${li(X,'Jutluse konspekti ja sinu lugu')}${li(X,'Seda, mida sa seeria loomisel kirjutasid')}${s.grupp&&!s.kysimused?li(X,'Kodugrupi küsimusi'):''}</ul>
+ ${s.grupp?`<label class="ck"><input type="checkbox" id="jk"${s.kysimused?' checked':''}><span>Näita ka kodugrupi küsimusi</span></label>`:''}
+ ${s.avaldatud?`<div class="card p"><p style="font-weight:600">Seeria on avaldatud</p><p class="s" style="margin-bottom:12px">Saada see link kogudusele. Kes selle avab, leiab Selast oma koguduse.</p><div class="ln">${esc(link)}</div><button class="pill" id="jl">Kopeeri link</button><a class="lk" href="${link}" target="_blank" rel="noopener">Vaata, mida kogudus näeb</a><br><button class="lk" id="jx">Lõpeta jagamine</button></div>`
+ :`<button class="pill" id="ja" style="margin-top:20px">Avalda kogudusele</button>${puudu.length?`<p class="s">Enne kirjutan valmis ${puudu.length===1?'ühe pühapäeva':puudu.length+' pühapäeva'}, mille konspekti sa veel koostanud ei ole. Seejärel saad kõik üle vaadata ja avaldada.</p>`:'<p class="s">Kas oled lugemised ja küsimused üle vaadanud? Need koostas AI.</p>'}`}<p class="er" id="er" role="alert"></p>`;
+ if(puudu.length&&$('#ja'))$('#ja').textContent='Kirjuta puuduvad valmis';
+ const c=$('#jk');if(c)c.onchange=async()=>{try{pane((await api('/muuda',{id,valjad:{kysimused:c.checked}})).seeria);jaga(S(id))}catch(v){c.checked=!c.checked;er(vigaT(v))}};
+ const sea=x=>async()=>{try{pane((await api('/avalda',{id,sees:x})).seeria);jaga(S(id));scrollTo(0,x?document.body.scrollHeight:0)}catch(v){er(vigaT(v))}};
+ on('jx',sea(false));on('ja',puudu.length?async()=>{busy=id;jaga(s);let e='';try{for(const [j,i] of puudu.entries()){if($('#jo'))$('#jo').innerHTML=oota(`Kirjutan ${j+1}/${puudu.length}: ${esc(s.pyhapaevad[i].title)}. Hoia leht lahti.`);await koosta(s,i)}}catch(v){e=vigaT(v)}busy='';if(!D.sees)return;if(location.hash==='#jaga-'+id){jaga(S(id));er(e)}else teade(e||'Konspektid on valmis')}:sea(true));
+ on('jl',async()=>{try{await navigator.clipboard.writeText(link);$('#jl').textContent='Kopeeritud'}catch(e){er('Kopeeri link ülevalt.')}})}
+
+async function lae(){try{const r=await fetch('/api/pastor');if(!r.ok)throw 0;D=await r.json();if(D.viga)throw 0;naita()}catch(e){M.innerHTML='<h1>Pastorile</h1><p class="s">Lehte ei õnnestunud laadida. Kontrolli ühendust ja proovi uuesti.</p><button class="pill" id="uu">Proovi uuesti</button>';on('uu',lae)}}
+const kt=/^#konto-(\w+)$/.exec(location.hash);if(kt){history.replaceState(null,'',location.pathname);teateT={viga:'Sisselogimine ei õnnestunud. Proovi uuesti.',katkes:'Sisselogimine jäi pooleli.'}[kt[1]]||''}
+lae();
+}
+</script>
+</body>
+</html>

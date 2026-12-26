@@ -65,12 +65,12 @@ async function appleSaladus(e) {
 }
 
 // Kontode andmed on Euroopa Liidus. Kohalik wrangler seda piirangut ei tunne, seetõttu on testides ANDMETE_KOHT „kohalik“.
-const koht = (env, ns) => (env.ANDMETE_KOHT === 'kohalik' ? ns : ns.jurisdiction('eu'));
+export const koht = (env, ns) => (env.ANDMETE_KOHT === 'kohalik' ? ns : ns.jurisdiction('eu'));
 const euLadu = (env) => koht(env, env.LADU).getByName('kontod');
 const kontoLadu = (env, id) => koht(env, env.KONTO).getByName(id);
 
 /** Sessiooni küpsis on „konto tunnus.võti“. */
-function sess(req, env) {
+export function sess(req, env) {
   const m = /^([a-z0-9]{24})\.([0-9a-f]{64})$/.exec(kypsis(req, SESS));
   return m && { id: m[1], voti: m[2], ladu: kontoLadu(env, m[1]) };
 }
@@ -90,7 +90,8 @@ async function alusta(req, env, url, nimi) {
   const p = PAKKUJAD[nimi];
   const seo = url.searchParams.get('seo') === '1';
   if (!p.on(env) || !(seo || url.searchParams.get('nous') === '1')) return suuna('/#konto');
-  const voog = { p: nimi, s: juhu(), n: juhu(), v: juhu(32), seo };
+  // Pastor alustab ja lõpetab lehel /pastor, kõik teised Sela konto lehel.
+  const voog = { p: nimi, s: juhu(), n: juhu(), v: juhu(32), seo, ...(url.searchParams.get('kust') === 'pastor' ? { pastor: true } : {}) };
   const u = new URL(p.luba(env));
   const q = {
     client_id: p.id(env),
@@ -108,8 +109,8 @@ async function alusta(req, env, url, nimi) {
 
 async function tagasi(req, env, url, nimi, juhuslik, lubatud) {
   const p = PAKKUJAD[nimi];
-  const lopp = (tulemus, ...k) => suuna(`/#konto-${tulemus}`, pane(VOOG, '', 0), ...k);
   let voog;
+  const lopp = (tulemus, ...k) => suuna(`${voog?.pastor ? '/pastor' : '/'}#konto-${tulemus}`, pane(VOOG, '', 0), ...k);
   try {
     voog = lahti(kypsis(req, VOOG));
   } catch {
@@ -170,6 +171,7 @@ async function kustuta(env, s) {
     }
   }
   await euLadu(env).unustaKonto(s.id);
+  await koht(env, env.KOGUDUSED).getByName('kogudused').unustaKonto(s.id);
   await s.ladu.kustuta();
 }
 

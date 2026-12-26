@@ -1,14 +1,17 @@
 import { kysi, Viga } from './ai.js';
 import { LOENDI_SKEEM, OTSINGU_REEGLID, OTSINGU_SKEEM, PAEVA_SKEEM, loendiJuhis, otsinguJuhis, paevaJuhis } from './juhis.js';
+import { kogudus, pastor } from './kogudus.js';
 import { konto } from './konto.js';
 import { ilmaValedeta, kontrolliKohad, kontrolliPaevi, lyhike, peatykk, valedTsitaadid } from './kontroll.js';
 import { RAAMATUD } from './viited.js';
 
+export { Kogudused } from './koguduseladu.js';
 export { Konto } from './kontoladu.js';
 export { Ladu } from './ladu.js';
 
 /*
- * Sela serveriosa: kasutaja oma lugemiskavad, mõtte järgi otsing ja vabatahtlik konto (/api/konto…, vt konto.js).
+ * Sela serveriosa: kasutaja oma lugemiskavad, mõtte järgi otsing ja vabatahtlik konto (/api/konto…, vt konto.js)
+ * ning pastori jutluseseeriad ja koguduse vaade (/api/pastor…, /api/kogudus…, vt kogudus.js).
  *   GET    /api/olek       kas kavu saab praegu koostada ja mõtte järgi otsida
  *   POST   /api/otsi       mõtte kirjeldus -> sobivad kirjakohad
  *   POST   /api/kava       kirjeldus ja pikkus -> kava nimi ja päevade kirjakohad
@@ -146,6 +149,9 @@ async function api(req, env, ctx, tee) {
     const lubatud = async () => ladu.loenda(`konto:${await kylastaja(req, ladu)}`, 50);
     return konto(req, env, tee.slice(5), { json, viga, juhuslik, lubatud });
   }
+
+  if (tee === 'kogudus' || tee.startsWith('kogudus/')) return kogudus(req, env, tee.slice(7), { json, viga });
+  if (tee === 'pastor' || tee.startsWith('pastor/')) return pastor(req, env, ctx, tee.slice(6), { json, viga, juhuslik, pikk, ai: ladu });
 
   if (tee === 'olek' && req.method === 'GET') {
     if (!env.ANTHROPIC_API_KEY || !(piir > 0)) return json({ koosta: false, otsi: false });

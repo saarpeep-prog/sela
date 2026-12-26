@@ -57,6 +57,15 @@ Kuni saladusi pole, on kõik kontoga seotu äpis peidus. Google ja Apple ilmuvad
 
 Testid (`npm test`) kasutavad võltsitud Google'it ja Apple'it. Kohalik wrangler ei tunne Euroopa piirangut, seetõttu käivita see lisandiga `--var ANDMETE_KOHT:kohalik`.
 
+## Pastori leht ja „Minu kogudus“
+Pastor koostab aadressil `/pastor` (`site/pastor.html`) jutluseseeria: teemad ja kirjakohad, iga pühapäeva konspekt, koguduse nädala lugemised ja kodugrupi küsimused. Sela koostab ainult konspekti, mitte valmis jutlust. Server on failides `server/kogudus.js`, `server/koguduseladu.js` ja `server/jutlusejuhis.js`.
+
+- **Kinnitamine.** Pastor logib sisse Google'iga ja saadab koguduse taotluse. Haldur kinnitab selle aadressil `/pastor#haldus`. Halduriks saab konto, millega sisestatakse seal üks kord kood, mis on Cloudflare'i saladuses `HALDUS_KOOD`. Kuutasu Sela ise veel ei kogu: haldur kinnitab koguduse siis, kui pakett on kokku lepitud.
+- **Kogudus** näeb ainult avaldatud seeriat (`GET /api/kogudus/:id`): nime, tutvustust, teemasid, kirjakohti ning pühapäeval kell 13 avanevaid lugemisi ja küsimusi. Konspekti, peamõtet, pastori lugu ega kirjeldust sealt ei tule.
+- **Privaatsus.** Koguduse saab valida ilma kontota. Valik ja loetu on ainult seadmes (`ps-kogudus…`), server neid ei tea. Pastori tekstid ja kontakt on andmebaasis krüpteeritud võtmega, mis tuletatakse saladusest `KONTO_VOTI`.
+- **AI maht.** Koguduse kohta päevas 4 seeriat, 24 konspekti ja 3 stiili kokkuvõtet. Pastorite koostamine peatub, kui 80% kuupiirist (`KUUPIIR_USD`) on täis, et lugejate kavadele jääks ka raha.
+- Kuni `wrangler.jsonc`-is on `KOGUDUS_PROOV` „1“, on „Minu kogudus“ peidus kõigi eest, kes pole avanud aadressi `/#kogudus` või pastori jagatud linki. Pastori lehele ei vii praegu ühtegi linki.
+
 ## Litsents
 
 Tõlge, märkused, kavad ja illustratsioonid on projekti oma töö. Ühtegi autoriõigusega kaitstud tõlget (nt 1997 EPS) siin ei ole.

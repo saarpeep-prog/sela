@@ -58,6 +58,9 @@ export function valedTsitaadid(tekstid, loik) {
   return tekstid.flatMap((t) => [...t.matchAll(TSITAAT)].map((m) => m[1])).filter((t) => !koik.includes(norm(t)));
 }
 
+/** Kas katke on lõigus sõna-sõnalt olemas. */
+export const onLoigus = (katke, loik) => norm(katke) !== '' && norm(loik).includes(norm(katke));
+
 /** Võtab ebatäpselt tsitaadilt jutumärgid ära, et ümbersõnastus ei näeks välja nagu piiblitekst. */
 export function ilmaValedeta(tekst, loik) {
   const koik = norm(loik);
