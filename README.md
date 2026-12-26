@@ -18,6 +18,8 @@ Kui raamatute tekst muutub, tee otsingu failid uuesti: `python3 tools/otsinguind
 
 Raamatute sissejuhatused („Enne lugemist“, Loe-vaates 1. peatüki ees) on failis `site/enne.json`. Kui muudad salmi, mida sissejuhatus tsiteerib (väli `q`), muuda see ka seal.
 
+Mõtte järgi otsing (link sõnaotsingu all) käib serveriosa kaudu: `POST /api/otsi` saadab lugeja kirjelduse AI-le, kes pakub kuni 6 kirjakohta. Server jätab alles ainult Selas olemas olevad kohad ja äpp näitab nende teksti failist `otsing.txt`. Päevapiir on 20 otsingut külastaja kohta. Otsing kasutab kuni 70% kuu ülempiirist (`OTSINGU_OSA` failis `server/index.js`), ülejäänu jääb kavade koostamiseks. Ilma AI võtmeta on link peidus. Kumba otsingut kasutatakse, näitab `GET /api/stat` (`otsi-sona`, `otsi-motte`): ainult arvud, ilma otsingu tekstita.
+
 ## Päeva salm
 
 Avalehe päeva salmid, mõtisklused ja palved on failis `tools/paevasalm.txt`. Pärast selle või raamatute teksti muutmist tee `site/paevasalm.json` uuesti: `python3 tools/paevasalmid.py`.

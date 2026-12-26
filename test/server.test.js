@@ -135,6 +135,27 @@ test('keeldumine ja vead annavad selge koodi, veaga vastus ei maksa', async () =
   assert.equal((await post('kava', { text: 'Tere', days: 7, luba: true })).x.viga, 'paevapiir', 'neljas kava samal päeval');
 });
 
+test('mõtte järgi otsing annab ainult olemasolevad kohad', async () => {
+  ip++;
+  const koht = (book, chapter, from, to, miks = 'Sobib.') => ({ book, chapter, from, to, miks });
+  vasta = () => vastus({ raske: false, kohad: [koht('1tm', 4, 8, 8), koht('1tm', 4, 8, 9), koht('mt', 99, 1, 1), koht('sk', 4, 60, 61), koht('ps', 147, 10, 90)] }, 300);
+  const { x } = await post('otsi', { text: 'füüsiline jõud ja Jumala vägi' });
+  assert.deepEqual(x.kohad.map((d) => [d.k, d.ch, d.from, d.to]), [['1tm', 4, 8, 8], ['ps', 147, 10, 19]]);
+  assert.equal(x.hind, 0.01);
+  const { p } = paringud.at(-1);
+  assert.equal(p.output_config.effort, 'low');
+  assert.match(p.system, /mäletab ainult umbes/);
+  assert.match(p.messages[0].content, /<kirjeldus>füüsiline jõud ja Jumala vägi<\/kirjeldus>/);
+  vasta = () => vastus({ raske: true, kohad: [] });
+  assert.deepEqual((await post('otsi', { text: 'midagi muud' })).x, { kohad: [], raske: true, hind: 0.024 });
+  assert.equal((await post('otsi', { text: 'x' })).status, 400);
+  assert.equal((await post('otsi', { text: 'x'.repeat(301) })).status, 400);
+  assert.equal((await post('otsi', { text: 'Tere' }, { Origin: 'https://muu.ee' })).status, 403);
+  assert.equal((await (await fetch(`${URL_}/api/olek`)).json()).otsi, true);
+  for (let i = 2; i < 20; i++) await post('otsi', { text: 'veel üks' });
+  assert.equal((await post('otsi', { text: 'veel üks' })).x.viga, 'paevapiir');
+});
+
 test('kuupiirist ei lähe üle ka samaaegsete päringutega', async () => {
   // Piir on testis 2 dollarit. Iga vastus maksab 0,004 + 0,1 dollarit.
   const enne = paringud.length;
@@ -152,7 +173,11 @@ test('kuupiirist ei lähe üle ka samaaegsete päringutega', async () => {
   assert.deepEqual([...new Set(tulemused)].sort(), ['kuupiir', 'ok']);
   assert.equal(paringud.length - enne, ok);
   assert.ok(ok * 0.104 < 2 && ok > 5, `õnnestus ${ok}`);
-  assert.equal((await (await fetch(`${URL_}/api/olek`)).json()).tais, true);
+  const olek = await (await fetch(`${URL_}/api/olek`)).json();
+  assert.equal(olek.tais, true);
+  assert.equal(olek.otsi, false);
+  ip++;
+  assert.equal((await post('otsi', { text: 'Tere' })).x.viga, 'kuupiir');
 });
 
 test('jõulutervituse statistika loeb ainult lubatud sündmusi', async () => {
@@ -160,6 +185,8 @@ test('jõulutervituse statistika loeb ainult lubatud sündmusi', async () => {
   assert.equal((await saada('ava-edasi')).status, 200);
   assert.equal((await saada('ava-edasi')).status, 200);
   assert.equal((await saada('saada-nimega')).status, 200);
+  assert.equal((await saada('otsi-sona')).status, 200);
+  assert.equal((await saada('otsi-motte')).status, 200);
   assert.equal((await saada('Mari')).status, 400);
   assert.equal((await saada('ava-peep', 'https://muu.example')).status, 403);
   const x = await (await fetch(`${URL_}/api/stat`)).json();

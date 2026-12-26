@@ -26,9 +26,10 @@ export function hind(vastus) {
 /**
  * Üks AI päring kuupiiri sees. Enne päringut broneeritakse suurim võimalik kulu
  * (koos varumudeli katsega), pärast asendatakse see tegelikuga. Tegelik kulu liidetakse arvele.
+ * Vaikimisi kehtivad lugemiskava reeglid; mõtte järgi otsing annab enda omad.
  */
-export async function kysi(env, ladu, juhis, skeem, maxTokens, arve) {
-  const suurim = 2 * (Math.ceil((REEGLID.length + juhis.length + JSON.stringify(skeem).length) / 2 + 500) * 5 + maxTokens * 25);
+export async function kysi(env, ladu, juhis, skeem, maxTokens, arve, { reeglid = REEGLID, effort = 'medium' } = {}) {
+  const suurim = 2 * (Math.ceil((reeglid.length + juhis.length + JSON.stringify(skeem).length) / 2 + 500) * 5 + maxTokens * 25);
   const bron = await ladu.broneeri(suurim, Number(env.KUUPIIR_USD) * 1e6);
   if (!bron) throw new Viga('kuupiir');
   const klient = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, baseURL: env.ANTHROPIC_BASE_URL, maxRetries: 0, timeout: 150_000 });
@@ -37,10 +38,10 @@ export async function kysi(env, ladu, juhis, skeem, maxTokens, arve) {
     vastus = await klient.beta.messages.create({
       model: MUDEL,
       max_tokens: maxTokens,
-      system: REEGLID,
+      system: reeglid,
       messages: [{ role: 'user', content: juhis }],
       thinking: { type: 'adaptive' },
-      output_config: { effort: 'medium', format: { type: 'json_schema', schema: skeem } },
+      output_config: { effort, format: { type: 'json_schema', schema: skeem } },
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
     });
