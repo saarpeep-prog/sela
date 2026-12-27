@@ -157,12 +157,12 @@ async function api(req, env, ctx, tee) {
     return json({ koosta: true, tais: summa > piir - 600_000, otsi: summa < piir * OTSINGU_OSA });
   }
 
-  if (tee === 'kalender' && req.method === 'GET') {
+  if (tee === 'kalender' && ['GET', 'HEAD'].includes(req.method)) {
     const q = new URL(req.url).searchParams;
     const fail = kalender(q.get('aeg'), q.get('algus'));
     if (!fail) return viga('sisend');
     return new Response(fail, {
-      headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'inline; filename="sela-lugemine.ics"', 'Cache-Control': 'no-store' },
+      headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'attachment; filename="sela-lugemine.ics"', 'Cache-Control': 'no-store' },
     });
   }
 
