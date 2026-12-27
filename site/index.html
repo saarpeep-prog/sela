@@ -706,7 +706,7 @@ function koosLiitu(koht=1){if(!kaasa()){koosSea({koht});store.set('koosalg',0);k
 /* avalehe ajutine teade: kutse jaanuari lõpuni, kaasalugejale kuni alguseni; rist peidab selle. Kui kaasalugejal on avalehel teine kava, viib tavaline rida ühise päeva juurde */
 function koosRida(){const n=koosPaev(),k=kaasa(),teade=(m,t,x,nupp)=>store.get('koosei',0)?'':`<aside class="tea" aria-label="${m}"><small class="tem">${m}</small><button class="icb" id="kot" aria-label="Peida teade">${IC.x}</button><b>${t}</b><p>${x}</p><button class="pill o" id="koa">${nupp}</button></aside>`;
  if(k)return n<1?teade('Varsti algab','Loed kaasa alates 1. jaanuarist','Kuni alguseni saad valida oma aja ja kutsuda sõbra.','Meeldetuletus ja kutse'):n<=365&&bk!=='kron'?`<section class="hmo hos koh"><button class="hoh" id="koa"><span class="n">Piibel aastaga<small>Täna loeme koos päeva ${n}</small></span>${IC.chev}</button></section>`:'';
- return n<=31?teade('Uue aasta kutse',`Loeme ${KAASTA}. aastal koos Piibli läbi`,n<1?'Alustame 1. jaanuaril, umbes veerand tundi päevas.':'Umbes veerand tundi päevas. Kaasa saad tulla ka praegu.','Vaata kutset'):''}
+ return n<=31?teade('Uue aasta kutse',`Loeme ${KAASTA}. aastal koos Piibli läbi`,'Järgime kronoloogilist ajajoont, mis annab kogu tekstile uue vaatenurga. '+(n<1?'Alustame 1. jaanuaril, umbes veerand tundi päevas.':'Umbes veerand tundi päevas, kaasa saad tulla ka praegu.'),'Vaata kutset'):''}
 /* lugeja on teistest maas: üks nupp viib tänase päeva juurde */
 function koosMaas(){const n=koosKaib();return bk==='kron'&&kaasa()&&n&&!allDone()&&nextDay().day<n?n:0}
 const koosTana=()=>{koosSea({koht:koosKaib()});go('today')};
@@ -722,7 +722,7 @@ function renderKoos(){setBody();bar('');const k=kaasa(),n=koosPaev(),labi=n>365,
  const L=k&&kalLingid(k.aeg),fail=(t,o)=>`<a class="pill${o}" data-kal="fail" href="${L.fail}">${t}</a>`,goog=(t,o)=>`<a class="pill${o}" data-kal="google" href="${esc(L.google)}" target="_blank" rel="noopener">${t}</a>`;
  $('#main').innerHTML=`<div class="wrap top koo"><div class="hdr"><h1 class="ttl">Piibel aastaga läbi</h1><button class="icb" id="kosx" aria-label="Sulge">${IC.x}</button></div>
  ${labi?`<p class="sub">${KAASTA}. aasta ühine lugemine on lõppenud. Kava saad oma tempos edasi lugeda.</p><button class="pill w100" id="koav">Ava kava</button>`
- :!k?`<div class="im">${ill(1,'kron')}</div><p class="ld">Loeme ${KAASTA}. aastal koos kogu Piibli läbi, sündmuste toimumise järjekorras.</p>
+ :!k?`<div class="im">${ill(1,'kron')}</div><p class="ld">Loeme ${KAASTA}. aastal koos kogu Piibli läbi, järgides sündmuste kronoloogilist ajajoont. See annab kogu tekstile uue vaatenurga.</p>
  <ul class="kol"><li>Iga päev umbes veerand tundi, lugeda või kuulata.</li><li>${n<1?'Alustame 1. jaanuaril':`Täna loeme koos päeva ${n}`}. Kontot ei ole vaja.</li><li>Kui päev jääb vahele, jätkad teistega samast kohast. Võlgu ei jää keegi.</li></ul>
  <button class="pill w100" id="kojah">Loen kaasa</button>`
  :`<p class="sub" role="status">${n<1?'Tore, et loed kaasa! 1. jaanuaril ootab esimene päev sind avalehel.':`Loed kaasa. Täna loeme koos päeva ${n}.`}</p>
