@@ -38,7 +38,7 @@ Avalehe päeva salmid, mõtisklused ja palved on failis `tools/paevasalm.txt`. P
 
 2027. aastal loetakse kronoloogilist kava koos: 1. jaanuar on 1. päev. Ühine päev arvutatakse seadmes kuupäevast. `site/aasta.html` (veebis `/aasta`) on kutse sõbrale, `#nimi=Mari` lisab kutsuja nime; selle nupp avab äpi aadressil `#koos-jah`. Äpis on see `site/index.html` osa „Piibel aastaga“ (seadmes `ps-koos`). „Jätka tänasest“ viib maha jäänud lugeja tänase päeva juurde, vahele jäänud päevi võlaks ei loeta.
 
-Meeldetuletus on korduv sündmus lugeja enda kalendris: `GET /api/kalender` (`server/kalender.js`) või Google'i kalendri link. Sündmuse link on `#tana`. Järgmiseks aastaks muuda `KAASTA` (`index.html`), `LOPP` (`kalender.js`) ja aastaarv failis `aasta.html`.
+Meeldetuletus on korduv sündmus lugeja enda kalendris: `GET /api/kalender` (`server/kalender.js`; iPhone'is `webcal://` kaudu, sest avakuva äpp jätab kalendrifaili avades tühja lehe) või Google'i kalendri link. Sündmuse link on `#tana`. Järgmiseks aastaks muuda `KAASTA` (`index.html`), `LOPP` (`kalender.js`) ja aastaarv failis `aasta.html`.
 
 ### Teavitused
 

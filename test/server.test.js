@@ -200,6 +200,8 @@ test('kalendrifail tuleb serverist õige tüübiga', async () => {
   const r = await fetch(`${URL_}/api/kalender?aeg=0730&algus=20270101`);
   assert.equal(r.status, 200);
   assert.match(r.headers.get('Content-Type'), /^text\/calendar/);
+  assert.match(r.headers.get('Content-Disposition'), /^attachment/); // muidu jääb brauserisse tühi leht
   assert.match(await r.text(), /DTSTART:20270101T073000/);
+  assert.equal((await fetch(`${URL_}/api/kalender?aeg=0730&algus=20270101`, { method: 'HEAD' })).status, 200);
   assert.equal((await fetch(`${URL_}/api/kalender?aeg=2500&algus=20270101`)).status, 400);
 });
