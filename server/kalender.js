@@ -1,6 +1,6 @@
 /*
  * GET /api/kalender?aeg=0730&algus=20270101 – igapäevase lugemise meeldetuletus telefoni kalendrisse (.ics).
- * Fail tuleb serverist, sest iPhone ei ava brauseris kokku pandud kalendrifaili. Midagi ei salvestata.
+ * iPhone avab sama aadressi webcal:// kaudu otse Kalendri äpis (tellitud kalender); mujal laaditakse fail alla. Midagi ei salvestata.
  * Kellaaeg on ilma ajavööndita: meeldetuletus tuleb lugeja enda kella järgi ka siis, kui ta on mujal.
  */
 const LOPP = '20271231';
@@ -40,6 +40,7 @@ export function kalender(aeg, algus, nyyd = new Date()) {
     'PRODID:-//Sela//Piibel aastaga//ET',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
+    'X-WR-CALNAME:Piibel aastaga',
     'BEGIN:VEVENT',
     `UID:piibel-aastaga-${algus}-${aeg}@piibel.tagahoov.ee`,
     `DTSTAMP:${nyyd.toISOString().replace(/[-:]|\.\d+/g, '')}`,

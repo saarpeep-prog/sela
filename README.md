@@ -38,7 +38,13 @@ Avalehe päeva salmid, mõtisklused ja palved on failis `tools/paevasalm.txt`. P
 
 2027. aastal loetakse kronoloogilist kava koos: 1. jaanuar on 1. päev. Ühine päev arvutatakse seadmes kuupäevast. `site/aasta.html` (veebis `/aasta`) on kutse sõbrale, `#nimi=Mari` lisab kutsuja nime; selle nupp avab äpi aadressil `#koos-jah`. Äpis on see `site/index.html` osa „Piibel aastaga“ (seadmes `ps-koos`). „Jätka tänasest“ viib maha jäänud lugeja tänase päeva juurde, vahele jäänud päevi võlaks ei loeta.
 
-Meeldetuletus on korduv sündmus lugeja enda kalendris: `GET /api/kalender` (`server/kalender.js`) või Google'i kalendri link. Sündmuse link on `#tana`. Järgmiseks aastaks muuda `KAASTA` (`index.html`), `LOPP` (`kalender.js`) ja aastaarv failis `aasta.html`.
+Meeldetuletus on korduv sündmus lugeja enda kalendris: `GET /api/kalender` (`server/kalender.js`; iPhone'is `webcal://` kaudu, sest kalendrifail jättis seal Safaris tühja lehe) või Google'i kalendri link. Sündmuse link on `#tana`. Järgmiseks aastaks muuda `KAASTA` (`index.html`), `LOPP` (`kalender.js`) ja aastaarv failis `aasta.html`.
+
+### Teavitused
+
+`server/teavitused.js` saadab kaasalugejale tema valitud ajal veebiteavituse päeva lugemisega. Lugeja kohta on alles teavitusaadress, kellaaeg, ajavöönd ja viimase loetud päeva kuupäev (Euroopa Liidus), nime ega kontot mitte. Serveri võti tekib ise esimesel korral. Saatmisel ootab Durable Objecti äratus järgmist aega, eraldi ajastajat pole vaja. `site/sw.js` ainult näitab teavitust, lehti see vahele ei salvesta. iPhone'is töötab see ainult avakuvale lisatud Selas.
+
+Prooviajal on nupp peidus ja seda näeb see, kes avab https://piibel.tagahoov.ee/#teavitused või puudutab lehe „Piibel aastaga läbi“ pealkirja viis korda (nii saab proovida ka iPhone'i avakuva Selas). Kõigile avamiseks tee `TEAVPROOV` väärtuseks `false` (`site/index.html`).
 
 `GET /api/stat` näitab `aasta-ava`, `aasta-saada`, `koos-liitu` ja `koos-kalender`.
 
