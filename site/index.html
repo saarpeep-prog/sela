@@ -527,9 +527,11 @@ const PK=Object.keys(BOOKS).filter(k=>BOOKS[k].plan);
 const DAYS=k=>BOOKS[k].days||30;
 /* Kavade vaate sektsioonid. Kava, mida VT ega UT loendis pole, läheb ise erikavade alla. */
 const PVT=['1ms','2ms','3ms','4ms','5ms','jos','km','rt','1sm','2sm','1kn','2kn','1aj','2aj','esrne','est','ii','ps','op','kg','ul','js','jr','nl','hs','tn','vp'],PUT=['mt','mk','lk','jh','ap','rm','1kr','2kr','gl','ef','fl','klfm','ts','past','hb','jk','1pt','ptjd','jhk','il'];
+/* Erikavade järjekord: PER ees, pühade kavad PYHAD lõpus, kõik muud (ka uued) nende vahel. */
+const PER=['kron','ketsid','hing'],PYHAD=['lih','joul'];
 const PSEC=[['vt','Vana Testamendi lugemiskavad',[['Moosese raamatud',PVT.slice(0,5)],['Ajalugu',PVT.slice(5,16)],['Luule ja tarkus',PVT.slice(16,21)],['Prohvetid',PVT.slice(21)]],['1ms',1]],
  ['ut','Uue Testamendi lugemiskavad',[['Evangeeliumid ja Apostlite teod',PUT.slice(0,5)],['Pauluse kirjad',PUT.slice(5,14)],['Teised kirjad ja Ilmutus',PUT.slice(14)]],['jh',1]],
- ['eri','Erikavad',[['',PK.filter(k=>!PVT.includes(k)&&!PUT.includes(k))]],['lih',8]]];
+ ['eri','Erikavad',[['',[...PER,...PK.filter(k=>![...PVT,...PUT,...PER,...PYHAD].includes(k)),...PYHAD]]],['lih',8]]];
 /* ruudu lühend ja nimi, kui need erinevad raamatu omast */
 const PNM={mt:['','Matteus'],mk:['','Markus'],lk:['','Luukas'],jh:['','Johannes'],ap:['','Apostlite teod'],il:['','Ilmutus'],klfm:['Kl Fm','Koloslastele, Filemonile'],ts:['1–2Ts','Tessa\u00adlooniklastele'],'1ts':['','Tessa\u00adlooniklastele'],'2ts':['','Tessa\u00adlooniklastele'],past:['Tm Tt','Timoteosele, Tiitusele'],ptjd:['2Pt Jd','Peetruse, Juuda'],jhk:['1–3Jh','Johannese kirjad'],hb:['','Heebrea\u00adlastele'],esrne:['Esr Ne','Esra, Nehemja'],vp:['12','Väikesed prohvetid']};
 let popn=null;const pinf={};
