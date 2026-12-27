@@ -34,6 +34,14 @@ Avalehe päeva salmid, mõtisklused ja palved on failis `tools/paevasalm.txt`. P
 
 `site/kronoloogiline-kava.json` on 365 päeva kava, milles iga Piibli salm on täpselt üks kord. Päeva väli `os` on lõikude loend `[raamat, 1. peatükk, viimane peatükk, algussalm?, lõpusalm?]` ja ei sõltu keelest. Inglise versioon on samade päevade kohta failis `site/kronoloogiline-kava.en.json`: `title`, `context`, `question`, `prayer`, `ref` (kirjakoht ingliskeelse Piibli numbritega) ja `cap` (pildi allkiri). Keele valik on ühine Loe-lehega (`ps-keel`), inglise keeles kuulata ei saa. Raamatud laetakse alles päeva avamisel (`jup` BOOKS-i kirjes). Heli pannakse kokku raamatukavade päevahelidest, eraldi salvestusi ei ole.
 
+## Piibel aastaga (koos lugemine)
+
+2027. aastal loetakse kronoloogilist kava koos: 1. jaanuar on 1. päev. Ühine päev arvutatakse seadmes kuupäevast. `site/aasta.html` (veebis `/aasta`) on kutse sõbrale, `#nimi=Mari` lisab kutsuja nime; selle nupp avab äpi aadressil `#koos-jah`. Äpis on see `site/index.html` osa „Piibel aastaga“ (seadmes `ps-koos`). „Jätka tänasest“ viib maha jäänud lugeja tänase päeva juurde, vahele jäänud päevi võlaks ei loeta.
+
+Meeldetuletus on korduv sündmus lugeja enda kalendris: `GET /api/kalender` (`server/kalender.js`) või Google'i kalendri link. Sündmuse link on `#tana`. Järgmiseks aastaks muuda `KAASTA` (`index.html`), `LOPP` (`kalender.js`) ja aastaarv failis `aasta.html`.
+
+`GET /api/stat` näitab `aasta-ava`, `aasta-saada`, `koos-liitu` ja `koos-kalender`.
+
 ## Oma kavad (serveriosa)
 
 Kaustas `server/` on väike Worker, mis vastab ainult aadressidel `/api/*`. See koostab kasutaja kirjelduse järgi lugemiskava ja hoiab kavu, mille kasutaja ise lingiga jagab. Kirjeldust ei salvestata.

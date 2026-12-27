@@ -1,5 +1,6 @@
 import { kysi, Viga } from './ai.js';
 import { LOENDI_SKEEM, OTSINGU_REEGLID, OTSINGU_SKEEM, PAEVA_SKEEM, loendiJuhis, otsinguJuhis, paevaJuhis } from './juhis.js';
+import { kalender } from './kalender.js';
 import { konto } from './konto.js';
 import { ilmaValedeta, kontrolliKohad, kontrolliPaevi, lyhike, peatykk, valedTsitaadid } from './kontroll.js';
 import { RAAMATUD } from './viited.js';
@@ -15,6 +16,7 @@ export { Ladu } from './ladu.js';
  *   POST   /api/paev       ühe päeva taust, küsimus ja palve
  *   POST   /api/jaga       valmis kava -> lühike link
  *   GET    /api/jaga/:id   jagatud kava
+ *   GET    /api/kalender   igapäevase lugemise meeldetuletus kalendrifailina (vt kalender.js)
  *   DELETE /api/jaga/:id   jagamise lõpetamine (päis X-Kustutus)
  * Kava, päeva ja otsingu vastuses on ka „hind“: selle päringu tegelik AI kulu dollarites.
  * Kirjeldust ei salvestata ega logita. Server hoiab ainult neid kavu, mida kasutaja ise jagab.
@@ -27,7 +29,8 @@ const OTSINGU_OSA = 0.7;
 const MAX_KEHA = 200_000;
 // Sündmused, mida loetakse (ainult arvud). Jõulutervitus: saatmine nimega/nimeta, avamine ja jõululoo juurde minek Peebu või edasisaadetud lingilt.
 // Otsi leht: kumba otsingut kasutati (sõna või mõtte järgi), ilma otsingu tekstita.
-const STAT = ['saada-nimega', 'saada-nimeta', 'ava-peep', 'ava-edasi', 'loe-peep', 'loe-edasi', 'otsi-sona', 'otsi-motte'];
+// Piibel aastaga: kutse avamine ja edasisaatmine, kaasa lugema tulek ja kalendri nupu vajutus.
+const STAT = ['saada-nimega', 'saada-nimeta', 'ava-peep', 'ava-edasi', 'loe-peep', 'loe-edasi', 'otsi-sona', 'otsi-motte', 'aasta-ava', 'aasta-saada', 'koos-liitu', 'koos-kalender'];
 const tallinnaPaev = (t = Date.now()) => new Date(t + 2 * 3600e3).toISOString().slice(0, 10);
 
 const json = (x, status = 200) =>
@@ -152,6 +155,15 @@ async function api(req, env, ctx, tee) {
     // Broneering on suurem kui tegelik kulu, seega on piir täis veidi enne kümmet dollarit.
     const { summa } = await ladu.kulunud();
     return json({ koosta: true, tais: summa > piir - 600_000, otsi: summa < piir * OTSINGU_OSA });
+  }
+
+  if (tee === 'kalender' && req.method === 'GET') {
+    const q = new URL(req.url).searchParams;
+    const fail = kalender(q.get('aeg'), q.get('algus'));
+    if (!fail) return viga('sisend');
+    return new Response(fail, {
+      headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'inline; filename="sela-lugemine.ics"', 'Cache-Control': 'no-store' },
+    });
   }
 
   const m = /^jaga\/([a-z0-9]{12})$/.exec(tee);
