@@ -3,10 +3,12 @@ import { LOENDI_SKEEM, OTSINGU_REEGLID, OTSINGU_SKEEM, PAEVA_SKEEM, loendiJuhis,
 import { kalender } from './kalender.js';
 import { konto } from './konto.js';
 import { ilmaValedeta, kontrolliKohad, kontrolliPaevi, lyhike, peatykk, valedTsitaadid } from './kontroll.js';
+import { teavitus } from './teavitused.js';
 import { RAAMATUD } from './viited.js';
 
 export { Konto } from './kontoladu.js';
 export { Ladu } from './ladu.js';
+export { Teavitused } from './teavitused.js';
 
 /*
  * Sela serveriosa: kasutaja oma lugemiskavad, mõtte järgi otsing ja vabatahtlik konto (/api/konto…, vt konto.js).
@@ -17,6 +19,7 @@ export { Ladu } from './ladu.js';
  *   POST   /api/jaga       valmis kava -> lühike link
  *   GET    /api/jaga/:id   jagatud kava
  *   GET    /api/kalender   igapäevase lugemise meeldetuletus kalendrifailina (vt kalender.js)
+ *   /api/teavitus…         igapäevase lugemise teavitused (vt teavitused.js)
  *   DELETE /api/jaga/:id   jagamise lõpetamine (päis X-Kustutus)
  * Kava, päeva ja otsingu vastuses on ka „hind“: selle päringu tegelik AI kulu dollarites.
  * Kirjeldust ei salvestata ega logita. Server hoiab ainult neid kavu, mida kasutaja ise jagab.
@@ -148,6 +151,11 @@ async function api(req, env, ctx, tee) {
   if (tee === 'konto' || tee.startsWith('konto/')) {
     const lubatud = async () => ladu.loenda(`konto:${await kylastaja(req, ladu)}`, 50);
     return konto(req, env, tee.slice(5), { json, viga, juhuslik, lubatud });
+  }
+
+  if (tee === 'teavitus' || tee.startsWith('teavitus/')) {
+    const lubatud = async () => ladu.loenda(`teavitus:${await kylastaja(req, ladu)}`, 60);
+    return teavitus(req, env, tee.slice(8), { json, viga, lubatud });
   }
 
   if (tee === 'olek' && req.method === 'GET') {
