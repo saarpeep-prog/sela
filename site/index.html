@@ -710,8 +710,13 @@ function koosRida(){const n=koosPaev(),k=kaasa(),teade=(m,t,x,nupp)=>store.get('
 /* lugeja on teistest maas: üks nupp viib tänase päeva juurde */
 function koosMaas(){const n=koosKaib();return bk==='kron'&&kaasa()&&n&&!allDone()&&nextDay().day<n?n:0}
 const koosTana=()=>{koosSea({koht:koosKaib()});go('today')};
+/* „Ava tänane lugemine“, avalehe rida ja kalendri link (#tana): kohe ühise päeva lugemine, ka siis, kui mõni varasem päev on vahele jäänud. Kui see on juba loetud, avaneb avaleht */
+function avaTana(){load('kron',null,()=>{seaKava('kron');go('today');const n=koosKaib(),p=n&&!done()[n]&&plan.find(x=>x.day===n);if(p)startSess(p,0)})}
 const maasH=n=>n?`<div class="kjm"><button class="pill o" id="kjt">Jätka tänasest</button><p>Täna loeme koos päeva ${n}. Vahele jäänud päevi ei pea järele lugema.</p></div>`:'';
-function wireKoos(){const a=$('#koa'),j=$('#kjt'),t=$('#kot');if(t)t.onclick=()=>{store.set('koosei',1);$('.tea').remove()};if(a)a.onclick=()=>kaasa()&&koosKaib()?load('kron','today'):go('koos');if(j)j.onclick=koosTana}
+function wireKoos(){const a=$('#koa'),j=$('#kjt'),t=$('#kot');if(t)t.onclick=()=>{store.set('koosei',1);$('.tea').remove()};if(a)a.onclick=()=>kaasa()&&koosKaib()?avaTana():go('koos');if(j)j.onclick=koosTana}
+/* iPhone'i Safari võib saidi andmed kustutada, kui seitse päeva pole siin käidud; avakuva Selal on eraldi andmed ja seda piiri ei ole */
+function avakuvaH(){if(!iOS||standalone())return '';const on=PK.some(x=>Object.keys(doneOf(x)).length);
+ return `<div class="tvk"><p><b>Lisa Sela kõigepealt avakuvale.</b> Siin brauseris võib su edenemine kaduda, kui sa nädal aega Selas ei käi. Ava Sela siis avakuvalt ja vajuta ${koosPaev()<=31?'avalehel „Vaata kutset“':`Kavade lehel kronoloogilise kava all „Loeme ${KAASTA}. aastal koos“`} ja „Loen kaasa“.${on?' Senise edenemise saad kaasa võtta varukoopiaga, mille leiad Minu päeviku alt.':''}</p><button class="pill o w100" id="koak">Kuidas lisada avakuvale</button></div>`}
 /* esimene meeldetuletus: 1. jaanuar või hiljem järgmine kord, kui see kellaaeg tuleb */
 function kalAlgus(aeg){const x=new Date(),[h,m]=aeg.split(':').map(Number);if(x.getHours()*60+x.getMinutes()>=h*60+m)x.setDate(x.getDate()+1);const a=ymd(x),b=KAASTA+'-01-01';return (a<b?b:a).replace(/-/g,'')}
 /* iPhone'is avab webcal:// Kalendri äpi; kalendrifaili link jättis seal tühja lehe (ka tavalises Safaris). Mujal laaditakse fail alla. */
@@ -724,18 +729,18 @@ function renderKoos(){setBody();bar('');const k=kaasa(),n=koosPaev(),labi=n>365,
  ${labi?`<p class="sub">${KAASTA}. aasta ühine lugemine on lõppenud. Kava saad oma tempos edasi lugeda.</p><button class="pill w100" id="koav">Ava kava</button>`
  :!k?`<div class="im">${ill(1,'kron')}</div><p class="ld">Loeme ${KAASTA}. aastal koos kogu Piibli läbi, järgides sündmuste kronoloogilist ajajoont. See annab kogu tekstile uue vaatenurga.</p>
  <ul class="kol"><li>Iga päev umbes veerand tundi, lugeda või kuulata.</li><li>${n<1?'Alustame 1. jaanuaril':`Täna loeme koos päeva ${n}`}. Kontot ei ole vaja.</li><li>Kui päev jääb vahele, jätkad teistega samast kohast. Võlgu ei jää keegi.</li></ul>
- <button class="pill w100" id="kojah">Loen kaasa</button>`
+ ${avakuvaH()}<button class="pill w100" id="kojah" style="margin-top:10px">Loen kaasa</button>`
  :`<p class="sub" role="status">${n<1?'Tore, et loed kaasa! 1. jaanuaril ootab esimene päev sind avalehel.':`Loed kaasa. Täna loeme koos päeva ${n}.`}</p>
  ${n>=1?'<button class="pill w100" id="koav" style="margin-top:16px">Ava tänane lugemine</button>':''}
- <section class="psec kos"><h2>Oma aeg</h2><p class="omn">Millal on sul päevas rahulik hetk? Lugemine jääb kergemini meelde, kui see käib millegi harjumuspärase kõrvale.</p>
+ ${avakuvaH()} <section class="psec kos"><h2>Oma aeg</h2><p class="omn">Millal on sul päevas rahulik hetk? Lugemine jääb kergemini meelde, kui see käib millegi harjumuspärase kõrvale.</p>
  <div class="chips" role="group" aria-label="Lugemise aeg">${[['Hommikul',0],['Lõuna ajal',1],['Enne und',2]].map(([t,i])=>`<button data-ka="${KJUTT[i]}" aria-pressed="${k.aeg===KJUTT[i]}">${t} ${KJUTT[i].replace(/^0/,'').replace(':','.')}</button>`).join('')}</div>
  <label class="kae">Või muu kellaaeg <input type="time" class="txi" id="koae" value="${k.aeg}"></label>
  ${teavHtml(k)}<div class="omr">${andr?goog('Lisa Google’i kalendrisse',korv)+fail('Muu kalender',' o'):fail('Lisa kalendrisse',korv)+goog('Google’i kalender',' o')}</div>
- <p class="omn" id="kokm" role="status">Kalendrisse tuleb iga päev korduv meeldetuletus koos lingiga tänase lugemise juurde. ${iOS?'Kui muudad siin hiljem kellaaega, lisa kalender uuesti ja kustuta vana.':'Kellaaega saad hiljem muuta oma kalendris.'}${inApp?' Kui nupp ei tööta, ava Sela Safaris või Chrome’is.':''}</p></section>
+ <p class="omn" id="kokm" role="status">Kalendrisse tuleb iga päev korduv meeldetuletus koos lingiga tänase lugemise juurde. ${iOS?'Kui muudad siin hiljem kellaaega, lisa kalender uuesti ja kustuta vana.'+(standalone()?' Kalendri link avaneb Safaris, seega ava lugemine avakuva Selast, siis on su edenemine ühes kohas.':''):'Kellaaega saad hiljem muuta oma kalendris.'}${inApp?' Kui nupp ei tööta, ava Sela Safaris või Chrome’is.':''}</p></section>
  <section class="psec kos"><h2>Koos on kergem</h2><p class="omn">Kutsu keegi, kellega loetust rääkida.</p><button class="pill o w100" id="kosa" style="margin-top:12px">Saada kutse sõbrale</button><p class="omn" id="kosm" role="status"></p></section>
  <button class="tx" id="kolah">Ei loe enam kaasa</button>`}</div>`;
- const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};on('kosx',()=>go('today'));on('koav',()=>load('kron','today'));
- on('kojah',()=>{koosLiitu();renderKoos();scrollTo(0,0)});
+ const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};on('kosx',()=>go('today'));on('koav',()=>koosKaib()?avaTana():load('kron','today'));
+ on('koak',showA2h);on('kojah',()=>{koosLiitu();renderKoos();scrollTo(0,0)});
  on('kolah',()=>{koosMaha();renderKoos();scrollTo(0,0)});
  if(k)wireTeav();if(TEAVPROOV){let x=0;$('.koo h1').onclick=()=>{if(++x===5){store.set('teavproov',1);renderKoos()}}}
  const aeg=(x,f)=>{koosSea({aeg:x});if(store.get('teav',''))teavSub().then(q=>q&&teavSaada(q)).catch(()=>{teavT='Uus kellaaeg ei jõudnud serverisse. Kontrolli ühendust ja vali see uuesti.';if(view==='koos'&&!S)renderKoos()});renderKoos();$(f)?.focus()};$$('[data-ka]').forEach(b=>b.onclick=()=>aeg(b.dataset.ka,`[data-ka="${b.dataset.ka}"]`));
@@ -850,7 +855,7 @@ const osaH=(p,c,f,t)=>{const o=p.os.find(o=>o[3]&&o[0]+'-'+o[1]===c&&o[3]===f);i
 function renderLaeb(){const s=S,p=S.p;$('#main').innerHTML=`<div class="wrap"><div class="sh" style="padding-top:max(14px,env(safe-area-inset-top,0px))"><button class="icb" id="sx" aria-label="Sulge päev">${IC.x}</button><b>${esc(p.title)}</b><span style="width:44px"></span></div><div id="wrt" role="status"><div class="wait"><i></i></div><p class="sub">${L('Laen tänast lugemist','Loading today’s reading')}</p></div></div>`;bar('');
  $('#sx').onclick=()=>{stopA();koju()};
  paevLae(p).then(()=>{if(S!==s||S.step!==1)return;render();if(s.kohe){s.kohe=false;play()}},()=>{if(S!==s||!$('#wrt'))return;$('#wrt').innerHTML=`<p class="sub">${L('Lugemise laadimine ei õnnestunud. Kontrolli ühendust.','The reading could not be loaded. Check your connection.')}</p><button class="pill" id="wrr" style="margin-top:14px">${L('Proovi uuesti','Try again')}</button>`;$('#wrr').onclick=render})}
-function finish(){seaKava(bk);const p=S.p,dd=done();dd[p.day]=today();store.set(B().pre+'done',dd);if(bk==='kron')teavLoetud();const ds=doneDates();if(!ds.includes(today())){ds.push(today());store.set('dates',ds)}if(!allDone()){const nx=nextDay();keepPic(nx.day);if(!nx.context)omaDay(B().own,nx).catch(()=>{})}stepTo(4)}
+function finish(){seaKava(bk);const p=S.p,dd=done();dd[p.day]=today();store.set(B().pre+'done',dd);if(bk==='kron'){teavLoetud();/* loeb jälle teistega samast kohast: vahele jäänud päevad ei ole järgmised */if(p.day===koosMaas())koosSea({koht:p.day})}const ds=doneDates();if(!ds.includes(today())){ds.push(today());store.set('dates',ds)}if(!allDone()){const nx=nextDay();keepPic(nx.day);if(!nx.context)omaDay(B().own,nx).catch(()=>{})}stepTo(4)}
 function renderFin(){const p=S.p,n=Object.keys(done()).length,nx=allDone()?null:nextDay();setBody(true);
  $('#main').innerHTML=`<div class="wrap"><div class="sh" style="padding-top:max(14px,env(safe-area-inset-top,0px))"><button class="icb" id="sx" aria-label="Sulge">${IC.x}</button><b></b><span style="width:44px"></span></div>
  <div class="fin"${kEn()?' lang="en"':''}><small>${L(esc(B().short),'The Bible in Chronological Order')}</small><div class="n">${n}<span> / ${plan.length}</span></div><h2>${L(`Päev ${p.day} tehtud`,`Day ${p.day} done`)}</h2>${weekRow()}<p class="wkp">${weekText()}</p>
@@ -1629,7 +1634,7 @@ function koju(){const oma=bk===algne();S=null;if(!oma)vaade=bk;go(oma?'today':'p
 function algne(){const k=kava||store.get('book',Object.keys(store.get('done',{})).length?'mk':easterTime()?'lih':joulTime()?'joul':'jh');return BOOKS[k]&&BOOKS[k].plan?k:'jh'}
 function fromHash(){const kj=/^#(koos(?:-jah)?|tana|teavitused)$/.exec(location.hash||'');if(kj){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   if(kj[1]==='teavitused')store.set('teavproov',1);
-  if(kj[1]==='tana'){if(koosKaib())koosLiitu(koosKaib());load('kron','today')}else{if(kj[1]==='koos-jah'&&koosPaev()<=365)koosLiitu();load(algne(),null,()=>go('koos'))}return true}
+  if(kj[1]==='tana'){if(koosKaib())koosLiitu(koosKaib());avaTana()}else{if(kj[1]==='koos-jah'&&koosPaev()<=365)koosLiitu();load(algne(),null,()=>go('koos'))}return true}
  const ko=/^#konto(?:-(sees|viga|katkes|teine|seotud))?$/.exec(location.hash||'');if(ko){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}ktTeade=ko[1]||'';store.set('kontoproov',1);load(algne(),null,async()=>{go('konto');await kontoSeis();if(view==='konto'&&!S)renderKonto();synk()});return true}
  const j=/^#kava-([a-z0-9]{12})$/.exec(location.hash||'');if(j){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(algne(),null,()=>avaKutse(j[1]));return true}
  /* kava otselink #kava-ema (vihikute QR-kood) */const q=/^#kava-([a-z0-9]+)$/i.exec(location.hash||''),qk=q&&q[1].toLowerCase();if(qk&&Object.hasOwn(BOOKS,qk)&&BOOKS[qk].plan&&!BOOKS[qk].own){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}load(qk,null,()=>{seaKava(qk);go('plan')});return true}
