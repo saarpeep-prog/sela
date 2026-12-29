@@ -714,9 +714,12 @@ const koosTana=()=>{koosSea({koht:koosKaib()});go('today')};
 function avaTana(){load('kron',null,()=>{seaKava('kron');go('today');const n=koosKaib(),p=n&&!done()[n]&&plan.find(x=>x.day===n);if(p)startSess(p,0)})}
 const maasH=n=>n?`<div class="kjm"><button class="pill o" id="kjt">Jätka tänasest</button><p>Täna loeme koos päeva ${n}. Vahele jäänud päevi ei pea järele lugema.</p></div>`:'';
 function wireKoos(){const a=$('#koa'),j=$('#kjt'),t=$('#kot');if(t)t.onclick=()=>{store.set('koosei',1);$('.tea').remove()};if(a)a.onclick=()=>kaasa()&&koosKaib()?avaTana():go('koos');if(j)j.onclick=koosTana}
-/* iPhone'i Safari võib saidi andmed kustutada, kui seitse päeva pole siin käidud; avakuva Selal on eraldi andmed ja seda piiri ei ole */
-function avakuvaH(){if(!iOS||standalone())return '';const on=PK.some(x=>Object.keys(doneOf(x)).length);
- return `<div class="tvk"><p><b>Lisa Sela kõigepealt avakuvale.</b> Siin brauseris võib su edenemine kaduda, kui sa nädal aega Selas ei käi. Ava Sela siis avakuvalt ja vajuta ${koosPaev()<=31?'avalehel „Vaata kutset“':`Kavade lehel kronoloogilise kava all „Loeme ${KAASTA}. aastal koos“`} ja „Loen kaasa“.${on?' Senise edenemise saad kaasa võtta varukoopiaga, mille leiad Minu päeviku alt.':''}</p><button class="pill o w100" id="koak">Kuidas lisada avakuvale</button></div>`}
+/* iPhone'i Safari võib saidi andmed kustutada, kui seitse päeva pole siin käidud. Kontoga tulevad edenemine ja kaasalugemine tagasi (küpsise paneb server, see jääb alles).
+ Kuni konto on peidus (KONTO_PROOV), soovitab leht avakuva; kui konto on avatud, on avakuva väiksem valik */
+function hoiaH(){if(KT.sees)return '';const ios=iOS&&!standalone(),konto=kontoOn();if(!konto&&!ios)return '';
+ const on=PK.some(x=>Object.keys(doneOf(x)).length);
+ if(konto)return `<div class="tvk"><p><b>Hoia oma lugemine alles.</b> Kui logid sisse, on loetud päevad sinu kontol ja sama seis on ka teises seadmes.${ios?' Ilma selleta võib Safari need kustutada, kui sa nädal aega Selas ei käi.':''} Konto on vabatahtlik.</p><button class="pill o w100" id="kokt">Logi sisse</button>${ios?'<button class="tx" id="koak">Või lisa Sela avakuvale</button>':''}</div>`;
+ return `<div class="tvk"><p><b>Lisa Sela avakuvale.</b> Siin brauseris võib su edenemine kaduda, kui sa nädal aega Selas ei käi. Ava Sela siis avakuvalt ja vajuta ${koosPaev()<=31?'avalehel „Vaata kutset“':`Kavade lehel kronoloogilise kava all „Loeme ${KAASTA}. aastal koos“`} ja „Loen kaasa“.${on?' Senise edenemise saad kaasa võtta varukoopiaga, mille leiad Minu päeviku alt.':''}</p><button class="pill o w100" id="koak">Kuidas lisada avakuvale</button></div>`}
 /* esimene meeldetuletus: 1. jaanuar või hiljem järgmine kord, kui see kellaaeg tuleb */
 function kalAlgus(aeg){const x=new Date(),[h,m]=aeg.split(':').map(Number);if(x.getHours()*60+x.getMinutes()>=h*60+m)x.setDate(x.getDate()+1);const a=ymd(x),b=KAASTA+'-01-01';return (a<b?b:a).replace(/-/g,'')}
 /* iPhone'is avab webcal:// Kalendri äpi; kalendrifaili link jättis seal tühja lehe (ka tavalises Safaris). Mujal laaditakse fail alla. */
@@ -729,10 +732,11 @@ function renderKoos(){setBody();bar('');const k=kaasa(),n=koosPaev(),labi=n>365,
  ${labi?`<p class="sub">${KAASTA}. aasta ühine lugemine on lõppenud. Kava saad oma tempos edasi lugeda.</p><button class="pill w100" id="koav">Ava kava</button>`
  :!k?`<div class="im">${ill(1,'kron')}</div><p class="ld">Loeme ${KAASTA}. aastal koos kogu Piibli läbi, järgides sündmuste kronoloogilist ajajoont. See annab kogu tekstile uue vaatenurga.</p>
  <ul class="kol"><li>Iga päev umbes veerand tundi, lugeda või kuulata.</li><li>${n<1?'Alustame 1. jaanuaril':`Täna loeme koos päeva ${n}`}. Kontot ei ole vaja.</li><li>Kui päev jääb vahele, jätkad teistega samast kohast. Võlgu ei jää keegi.</li></ul>
- ${avakuvaH()}<button class="pill w100" id="kojah" style="margin-top:10px">Loen kaasa</button>`
+ <button class="pill w100" id="kojah">Loen kaasa</button>`
  :`<p class="sub" role="status">${n<1?'Tore, et loed kaasa! 1. jaanuaril ootab esimene päev sind avalehel.':`Loed kaasa. Täna loeme koos päeva ${n}.`}</p>
  ${n>=1?'<button class="pill w100" id="koav" style="margin-top:16px">Ava tänane lugemine</button>':''}
- ${avakuvaH()} <section class="psec kos"><h2>Oma aeg</h2><p class="omn">Millal on sul päevas rahulik hetk? Lugemine jääb kergemini meelde, kui see käib millegi harjumuspärase kõrvale.</p>
+ ${hoiaH()}
+ <section class="psec kos"><h2>Oma aeg</h2><p class="omn">Millal on sul päevas rahulik hetk? Lugemine jääb kergemini meelde, kui see käib millegi harjumuspärase kõrvale.</p>
  <div class="chips" role="group" aria-label="Lugemise aeg">${[['Hommikul',0],['Lõuna ajal',1],['Enne und',2]].map(([t,i])=>`<button data-ka="${KJUTT[i]}" aria-pressed="${k.aeg===KJUTT[i]}">${t} ${KJUTT[i].replace(/^0/,'').replace(':','.')}</button>`).join('')}</div>
  <label class="kae">Või muu kellaaeg <input type="time" class="txi" id="koae" value="${k.aeg}"></label>
  ${teavHtml(k)}<div class="omr">${andr?goog('Lisa Google’i kalendrisse',korv)+fail('Muu kalender',' o'):fail('Lisa kalendrisse',korv)+goog('Google’i kalender',' o')}</div>
@@ -740,12 +744,12 @@ function renderKoos(){setBody();bar('');const k=kaasa(),n=koosPaev(),labi=n>365,
  <section class="psec kos"><h2>Koos on kergem</h2><p class="omn">Kutsu keegi, kellega loetust rääkida.</p><button class="pill o w100" id="kosa" style="margin-top:12px">Saada kutse sõbrale</button><p class="omn" id="kosm" role="status"></p></section>
  <button class="tx" id="kolah">Ei loe enam kaasa</button>`}</div>`;
  const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};on('kosx',()=>go('today'));on('koav',()=>koosKaib()?avaTana():load('kron','today'));
- on('koak',showA2h);on('kojah',()=>{koosLiitu();renderKoos();scrollTo(0,0)});
+ on('koak',showA2h);on('kokt',()=>kontoAva('koos'));on('kojah',()=>{koosLiitu();renderKoos();scrollTo(0,0)});
  on('kolah',()=>{koosMaha();renderKoos();scrollTo(0,0)});
  if(k)wireTeav();if(TEAVPROOV){let x=0;$('.koo h1').onclick=()=>{if(++x===5){store.set('teavproov',1);renderKoos()}}}
  const aeg=(x,f)=>{koosSea({aeg:x});if(store.get('teav',''))teavSub().then(q=>q&&teavSaada(q)).catch(()=>{teavT='Uus kellaaeg ei jõudnud serverisse. Kontrolli ühendust ja vali see uuesti.';if(view==='koos'&&!S)renderKoos()});renderKoos();$(f)?.focus()};$$('[data-ka]').forEach(b=>b.onclick=()=>aeg(b.dataset.ka,`[data-ka="${b.dataset.ka}"]`));
  const i=$('#koae');if(i)i.onchange=()=>{if(i.value)aeg(i.value,'#koae')};
- $$('[data-kal]').forEach(a=>a.addEventListener('click',()=>{const x=kalLingid(kaasa().aeg);a.href=x[a.dataset.kal];kstat('koos-kalender');$('#kokm').textContent=a.dataset.kal==='google'?'Vajuta kalendris „Salvesta“. Google tuletab tavaliselt meelde 30 minutit varem, seda saad samas muuta.':iOS?'Vali avanevas aknas „Subscribe“ ehk „Telli“ ja kinnita.':'Kalendrifail laaditi alla. Ava see allalaadimiste alt ja kinnita sündmus kalendris.'}));
+ $$('[data-kal]').forEach(a=>a.addEventListener('click',()=>{const x=kalLingid(kaasa().aeg);a.href=x[a.dataset.kal];kstat('koos-kalender');$('#kokm').textContent=a.dataset.kal==='google'?'Vajuta kalendris „Salvesta“. Google tuletab tavaliselt meelde 30 minutit varem, seda saad samas muuta.':iOS?'Vali avanevas aknas „Subscribe“ ehk „Telli“. Seejärel ava Kalendris all „Calendars“, puuduta „Piibel aastaga“ kõrval ⓘ ja vaata, et „Event Alerts“ on sees. Muidu iPhone meelde ei tuleta.':'Kalendrifail laaditi alla. Ava see allalaadimiste alt ja kinnita sündmus kalendris.'}));
  on('kosa',async()=>{const url='https://piibel.tagahoov.ee/aasta';if(navigator.share){try{await navigator.share({title:`Loeme ${KAASTA}. aastal koos Piibli läbi`,url});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);$('#kosm').textContent='Link on kopeeritud, kleebi see sõnumisse.'}catch(e){$('#kosm').textContent='Kopeeri see link: '+url}})}
 /* Teavitused (server/teavitused.js, sw.js). ps-teav = päev, millal tellimus viimati serverisse kinnitati; ilma selleta on teavitused väljas.
@@ -1515,14 +1519,14 @@ async function synk(){clearTimeout(syT);syT=0;if(!syValmis())return;if(syB){syT=
 /* teisest seadmest tuli midagi uut: joonista avatud leht samas kohas uuesti */
 function synkNaita(){if(!BOOKS[bk]){S=null;bk='jh';return load(algne(),'today')}
  const a=$('#ans');if(S){if(a&&S.step===2){const v=store.get(B().pre+'ans-'+S.p.day,'');if(a.value!==v)a.value=v}return}
- const y=scrollY,yles=()=>{render();scrollTo(0,y)};if(view==='today')load(algne(),null,yles);else if(['plan','notes','valik','konto'].includes(view))yles()}
+ const y=scrollY,yles=()=>{render();scrollTo(0,y)};if(view==='today')load(algne(),null,yles);else if(['plan','notes','valik','konto','koos'].includes(view))yles()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden?syT:Date.now()-syViimati>15e3)synk()});
 addEventListener('online',synk);
 
 /* kes on sees; küsitakse serverilt lehe avamisel ja pärast sisselogimist */
 async function kontoSeis(){try{const x=await api('konto'),enne=kontoOn()+'|'+KT.sees;Object.assign(KT,{google:x.google===true,apple:x.apple===true,sees:x.sees===true,proov:x.proov===true});
   if(KT.sees){Object.assign(KT,{paevik:x.paevik===true,viisid:x.viisid,viide:x.viide});const s=syVana();if(!s)alustaSynk(x.nr)}ktSave();
-  if(enne!==kontoOn()+'|'+KT.sees&&!S&&(view==='today'&&$('#go')||view==='notes'||view==='konto')){const y=scrollY;render();scrollTo(0,y)}}catch(e){}}
+  if(enne!==kontoOn()+'|'+KT.sees&&!S&&(view==='today'&&$('#go')||['notes','konto','koos'].includes(view))){const y=scrollY;render();scrollTo(0,y)}}catch(e){}}
 const alustaSynk=nr=>store.set('synk',{viide:KT.viide,rev:0,nr:nr||0,n:0,vari:{}});
 const onAndmeid=()=>{const o=KT.paevik;KT.paevik=true;const n=Object.keys(kirjed()).some(k=>k[0]!=='s');KT.paevik=o;return n};
 function tyhjenda(){syP=true;try{Object.keys(localStorage).forEach(x=>{if(x.startsWith('ps-')&&!['ps-fs','ps-teema','ps-konto'].includes(x))localStorage.removeItem(x)})}catch(e){}}
