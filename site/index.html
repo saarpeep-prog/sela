@@ -433,14 +433,14 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 .hos{margin-top:16px;border:1px solid var(--line);border-radius:var(--r3);background:var(--card);overflow:hidden}.hm+.hos{margin-top:22px}
 .hoh{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 0;border:0;background:none;color:var(--ink);text-align:left;font-size:15px}.hos .hoh{padding:10px 16px}
 .hoh .n{flex:1;min-width:0}.hoh small{font-size:13px;color:var(--mute)}.hoh>.ic{flex:none;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.hoh[aria-expanded=true]>.ic{transform:rotate(-90deg)}
-.hsv{padding:16px 16px 14px}.hsv h2{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:13px;font-weight:600}.hsv h2 span{font-weight:400;color:var(--mute)}
-.hsv p{margin:10px 0 0;font-size:20px;line-height:1.4;letter-spacing:-.01em;text-wrap:pretty}
-.hos .hsm{min-height:46px;padding:0 16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.hsm .n{align-self:flex-start}.hos .hsm{padding:14px 16px}.hsm .hst{display:block;font-size:13px;font-weight:600}.hsm .hst small{font-weight:400;margin-left:8px}
+.hsm q{quotes:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:5px;font-size:18px;line-height:1.4;letter-spacing:-.01em}
+.hsm[aria-expanded=true]{align-items:flex-start}.hsm[aria-expanded=true] q{display:block;font-size:20px;margin-top:9px;text-wrap:pretty}
 #ho-salm{padding:2px 16px 18px}#ho-salm h3{margin:14px 0 6px;font-size:15px;font-weight:600;color:var(--ink)}#ho-salm p{margin:0;font-size:16px;line-height:1.6;color:var(--text)}#ho-salm .kp{margin-top:20px;padding:16px 18px 18px;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg)}#ho-salm .kp h3{margin-top:0}#ho-salm .kp p{color:var(--ink)}
 #ho-salm .ro{display:flex;gap:8px;margin-top:18px}#ho-salm .ro .pill{flex:1;padding:0 12px}
-.hpk{margin-top:22px}.hpk>div{display:flex;align-items:center;justify-content:space-between;min-height:44px}.hpk h2{margin:0;font-size:15px;font-weight:600}
-.hma{min-height:44px;padding:0;border:0;background:none;font-size:13px;color:var(--mute);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
-.hpk ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r3);background:var(--card);overflow:hidden}.hpk li+li{border-top:1px solid var(--line)}
+.hos .hph{min-height:60px}@media(max-width:379px){.hpi .im:nth-child(n+3){display:none}}.hph .n{font-weight:600;white-space:nowrap}.hpi{display:flex;gap:4px}.hpi .im{width:36px;border-radius:6px;overflow:hidden;background:var(--bg)}.hpi .im .wc,.hpi .im .ilph{display:block}.hph[aria-expanded=true] .hpi{display:none}
+.hma{min-height:44px;padding:0;border:0;background:none;width:100%;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.hpk ul{list-style:none;margin:0;padding:0}.hpk li{border-top:1px solid var(--line)}
 .hmr{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 16px 8px 10px;border:0;background:none;text-align:left}
 .hmr .im{width:48px;flex:none;border-radius:var(--r1);overflow:hidden;background:var(--bg)}.hmr .im .wc,.hmr .im .ilph{display:block}
 .hmr .n{flex:1;min-width:0}.hmr b{display:block;font-weight:500;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hmr .pb{display:block;width:100%;margin-top:7px}.hmr small{flex:none;min-width:42px;text-align:right;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -807,7 +807,7 @@ function renderHome(){setBody();bar('');
  ${first?'':`<div class="wkr"><div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div><p class="wkt" aria-hidden="true">${(n=>n?`${n===1?'1 päev':n+' päeva'} sel nädalal`:'Sel nädalal veel lugemata')(wk.filter(d=>ds.includes(d)).length)}</p></div>`}</div>
  ${koosRida()}
  ${psRida()}
- ${others.length?`<section class="hpk"><div><h2>Pooleli kavad</h2>${others.length>HMO?`<button class="hma" id="hma">Vaata kõiki (${others.length})</button>`:''}</div><ul>${others.slice(0,HMO).map(k=>{const m=Object.keys(doneOf(k)).length,D=DAYS(k);return `<li><button class="hmr" data-bk="${k}">${imH(k,Math.min(m+1,D))}<span class="n"><b>${esc(BOOKS[k].name)}</b><span class="pb"><i style="width:${Math.round(m/D*100)}%"></i></span></span><small>${m}/${D}<span class="sr"> päeva tehtud</span></small></button></li>`}).join('')}</ul></section>`:''}
+ ${others.length?`<section class="hos hpk"><button class="hoh hph" data-ho="kavad" aria-expanded="${HO.kavad}" aria-controls="ho-kavad"><span class="n">Pooleli kavad</span><span class="hpi">${others.slice(0,HMO).map(k=>imH(k,Math.min(Object.keys(doneOf(k)).length+1,DAYS(k)))).join('')}</span><small>${others.length}</small>${IC.chev}</button><div id="ho-kavad"${HO.kavad?'':' hidden'}><ul>${others.slice(0,HMO).map(k=>{const m=Object.keys(doneOf(k)).length,D=DAYS(k);return `<li><button class="hmr" data-bk="${k}">${imH(k,Math.min(m+1,D))}<span class="n"><b>${esc(BOOKS[k].name)}</b><span class="pb"><i style="width:${Math.round(m/D*100)}%"></i></span></span><small>${m}/${D}<span class="sr"> päeva tehtud</span></small></button></li>`}).join('')}</ul>${others.length>HMO?`<button class="hma" id="hma">Vaata kõiki (${others.length})</button>`:''}</div></section>`:''}
  ${a2hRow()}<div class="ftr">Tõlkest${infB('tolge','Tõlke kohta')}<a class="lk" href="/privaatsus">Privaatsus</a>${TOETA?'<button class="lk" id="tos">Toeta Selat</button>':''}</div>${infT('tolge','Uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.')}</div></div>`;
  keepPic(p.day);$('#go').onclick=()=>startSess(p,0);
  const ls=$('#lis');if(ls)ls.onclick=()=>{startSess(p,1);play()};
@@ -820,11 +820,10 @@ function renderHome(){setBody();bar('');
 let PSM=null;fetch('paevasalm.json').then(r=>r.ok?r.json():null).then(j=>{PSM=j;if(!S&&view==='today'&&book&&$('#go'))renderHome();}).catch(()=>{});
 function paevaSalm(){if(!PSM)return null;const x=new Date(),f=PSM.paev[ymd(x).slice(5)];return f||PSM.ring[Math.floor(Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())/864e5)%PSM.ring.length]}
 const psRef=([k,c,a,b])=>`${k==='ps'?'Psalm':BOOKS[k].gen} ${c}:${a}${b>a?'–'+b:''}`;
-/* avalehe lahtiklikitav osa; HO = mis on lahti */
-const HO={salm:false};
+/* avalehe lahtiklikitavad osad; HO = mis on lahti */
+const HO={salm:false,kavad:false};
 function psRida(){const q=paevaSalm();if(!q)return '';const [,,,,t,m,p]=q;
- return `<section class="hos"><div class="hsv"><h2>Päeva salm<span>${esc(psRef(q))}</span></h2><p>${esc(t)}</p></div>
- <button class="hoh hsm" data-ho="salm" aria-expanded="${HO.salm}" aria-controls="ho-salm"><span class="n">Mõtisklus ja palve</span>${IC.chev}</button>
+ return `<section class="hos"><button class="hoh hsm" data-ho="salm" aria-expanded="${HO.salm}" aria-controls="ho-salm"><span class="n"><span class="hst">Päeva salm<small>${esc(psRef(q))}</small></span><q>${esc(t)}</q></span>${IC.chev}</button>
  <div id="ho-salm"${HO.salm?'':' hidden'}><h3>Mõtisklus</h3><p>${esc(m)}</p><div class="kp"><h3>Palve</h3><p>${esc(p)}</p></div><div class="ro"><button class="pill o" id="psj">Jaga pildina</button><button class="pill o" id="psl">Loe peatükki</button></div></div></section>`}
 function wireHo(){$$('[data-ho]').forEach(b=>b.onclick=()=>{const k=b.dataset.ho,o=HO[k]=!HO[k];b.setAttribute('aria-expanded',o);$('#ho-'+k).hidden=!o});
  const q=paevaSalm(),j=$('#psj'),l=$('#psl');if(!q||!j)return;const [k,c,a,b]=q;l.onclick=()=>open(k,c,a,b);j.onclick=()=>get(k).then(([d])=>shareVerse(c,a,b,{k,d})).catch(()=>{})}
