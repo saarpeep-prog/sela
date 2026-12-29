@@ -297,11 +297,6 @@ section.pact{margin-top:16px;border:1px solid var(--line);border-radius:var(--r3
 .frame{--bg:var(--card)}
 textarea{border:1px solid var(--line);border-radius:var(--r2);background:var(--card);padding:12px 14px}
 .calm,.prc{border:1px solid var(--line);border-radius:var(--r3);background:var(--card);padding:18px}
-.hmo{margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
-.hmo h2{margin:0 0 2px;font-size:13px;font-weight:400;color:var(--mute)}.hmo ul{list-style:none;margin:0;padding:0}
-.hmr{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left}
-.hmr b{flex:1;min-width:0;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hmr small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
-.hma{min-height:44px;padding:0;border:0;background:none;font-size:13px;color:var(--mute);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
 .ftr{display:flex;align-items:center;justify-content:center;margin-top:24px;font-size:13px;color:var(--dim)}.ftr+.inft{margin:0 0 20px;text-align:center}
 .fin .rows .per{margin:0;padding:8px 14px 8px 8px}
 .res{display:grid;gap:10px}
@@ -364,19 +359,19 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 .frame .wrap{padding-top:max(20px,env(safe-area-inset-top,0px))}
 .frame .brand b{font-size:20px}
 .frame .brand small{font-size:13px}
-.frame .pic{max-width:360px;margin:6px auto 0;padding:0 22px}
-.hm{text-align:center;padding-top:20px}
+.frame .pic{max-width:250px;margin:6px auto 0;padding:0 12px}
+.hm{text-align:center;padding-top:16px}
 .hm small{font-size:13px;color:var(--mute)}
-.hm h1{font:400 clamp(28px,7.4vw,34px)/1.12 "Instrument Sans",sans-serif;letter-spacing:-.02em;margin:4px 0 0}
-.hm .ln{font-size:15px;line-height:1.5;color:var(--mute);margin:10px auto 0;max-width:30ch}
-.hm .ln cite{display:block;font-style:normal;font-size:12px;color:var(--dim);margin-top:4px}
+.hm h1{font:400 clamp(25px,6.7vw,30px)/1.14 "Instrument Sans",sans-serif;letter-spacing:-.02em;margin:3px 0 0}
+.hm .ln{font-size:15px;line-height:1.5;color:var(--mute);margin:6px auto 0;max-width:36ch;text-wrap:balance}
+.hm .ln cite{font-style:normal;font-size:13px;color:var(--dim);white-space:nowrap;margin-left:7px}
 .hm .dn{justify-content:center;margin:12px 0 0;font-size:13px}
-.wkm{display:flex;justify-content:center;gap:8px;margin:14px 0 0}
+.wkr{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 0}.wkm{display:flex;gap:8px}
 .wkm i{width:6px;height:6px;border-radius:50%;background:var(--line)}
 .wkm i.ok{background:var(--ink)}.wkm i.now{background:none;box-shadow:inset 0 0 0 1.3px var(--ink)}
 .wkm i.now.ok{background:var(--ink)}
 .hm+.rows{margin-top:22px}
-.cap2{display:inline-flex;align-items:stretch;height:46px;margin:18px 0 0;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 30px -14px rgb(0 0 0 / .35);white-space:nowrap;overflow:hidden}
+.cap2{display:inline-flex;align-items:stretch;height:46px;margin:14px 0 0;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 30px -14px rgb(0 0 0 / .35);white-space:nowrap;overflow:hidden}
 .cap2 button{border:0;background:none;display:flex;align-items:center;gap:8px;padding:0 20px;font-size:15px;font-weight:500;color:var(--ink)}
 .cap2 button+button{border-left:1px solid var(--line);padding:0 18px 0 16px;color:var(--mute);font-weight:400;font-size:14px}
 .cap2 .ic{width:13px;height:13px}
@@ -434,14 +429,21 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 /* salmi märkimine (25.12.2026) */
 .pop .vac{flex-wrap:wrap}.pop .vac #mrk{flex:1 0 100%}
 .nts .mkr{cursor:pointer}.mkr .na{margin-top:4px;color:var(--ink)}
-/* avalehe lahtiklikitavad osad: päeva salm ja pooleli kavad (25.12.2026) */
-.hos{margin-top:0;padding:0}.hm+.hos{margin-top:22px}
-.hoh{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 0;border:0;background:none;color:var(--ink);text-align:left;font-size:15px}
+/* avalehe kaardid: päeva salm ja pooleli kavad (29.12.2026) */
+.hos{margin-top:16px;border:1px solid var(--line);border-radius:var(--r3);background:var(--card);overflow:hidden}.hm+.hos{margin-top:22px}
+.hoh{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 0;border:0;background:none;color:var(--ink);text-align:left;font-size:15px}.hos .hoh{padding:10px 16px}
 .hoh .n{flex:1;min-width:0}.hoh small{font-size:13px;color:var(--mute)}.hoh>.ic{flex:none;color:var(--mute);transform:rotate(90deg);transition:transform .2s}.hoh[aria-expanded=true]>.ic{transform:rotate(-90deg)}
-.hoh q{quotes:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:3px;font-size:16px;line-height:1.4}
-.hos.on .hoh q{display:block;font-size:19px;line-height:1.45;margin-top:6px}
-#ho-salm{padding:2px 0 18px}#ho-salm h3{margin:14px 0 6px;font-size:15px;font-weight:600;color:var(--ink)}#ho-salm p{margin:0;font-size:16px;line-height:1.6;color:var(--text)}#ho-salm .kp{margin-top:20px;padding:16px 18px 18px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}#ho-salm .kp h3{margin-top:0}#ho-salm .kp p{color:var(--ink)}
-#ho-salm .ro{display:flex;gap:8px;margin-top:18px}#ho-salm .ro .pill{flex:1;padding:0 12px}#ho-kavad{padding-bottom:10px}
+.hsm .n{align-self:flex-start}.hos .hsm{padding:14px 16px}.hsm .hst{display:block;font-size:13px;font-weight:600}.hsm .hst small{font-weight:400;margin-left:8px}
+.hsm q{quotes:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:5px;font-size:18px;line-height:1.4;letter-spacing:-.01em}
+.hsm[aria-expanded=true]{align-items:flex-start}.hsm[aria-expanded=true] q{display:block;font-size:20px;margin-top:9px;text-wrap:pretty}
+#ho-salm{padding:2px 16px 18px}#ho-salm h3{margin:14px 0 6px;font-size:15px;font-weight:600;color:var(--ink)}#ho-salm p{margin:0;font-size:16px;line-height:1.6;color:var(--text)}#ho-salm .kp{margin-top:20px;padding:16px 18px 18px;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg)}#ho-salm .kp h3{margin-top:0}#ho-salm .kp p{color:var(--ink)}
+#ho-salm .ro{display:flex;gap:8px;margin-top:18px}#ho-salm .ro .pill{flex:1;padding:0 12px}
+.hos .hph{min-height:60px}@media(max-width:379px){.hpi .im:nth-child(n+3){display:none}}.hph .n{font-weight:600;white-space:nowrap}.hpi{display:flex;gap:4px}.hpi .im{width:36px;border-radius:6px;overflow:hidden;background:var(--bg)}.hpi .im .wc,.hpi .im .ilph{display:block}.hph[aria-expanded=true] .hpi{display:none}
+.hma{min-height:44px;padding:0;border:0;background:none;width:100%;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.hpk ul{list-style:none;margin:0;padding:0}.hpk li{border-top:1px solid var(--line)}
+.hmr{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 16px 8px 10px;border:0;background:none;text-align:left}
+.hmr .im{width:48px;flex:none;border-radius:var(--r1);overflow:hidden;background:var(--bg)}.hmr .im .wc,.hmr .im .ilph{display:block}
+.hmr .n{flex:1;min-width:0}.hmr b{display:block;font-weight:500;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hmr .pb{display:block;width:100%;margin-top:7px}.hmr small{flex:none;min-width:42px;text-align:right;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 /* arvutis on äpp keskel raamis (24.12.2026). Leht kerib nagu enne: raam on fikseeritud mask, mis katab kõik enda ümber */
 @media(min-width:760px) and (min-height:600px){
 :root{--fr:clamp(16px,3.5vh,32px);--out:light-dark(#e3dfd6,#1d1d1f)}
@@ -472,7 +474,7 @@ body::after{content:"";position:fixed;z-index:15;pointer-events:none;top:var(--f
 @media(max-width:379px){.rdh .pikk{font-size:16px}}
 #rku{min-height:40px;padding:0 15px 0 11px;gap:4px;font-size:14px;box-shadow:none}#rku[hidden]{display:none}#rku .ic{width:18px;height:18px}
 .rdk{justify-content:flex-start;margin:4px 0 2px}
-.wkt{font-size:12px;color:var(--dim);margin:8px 0 0}
+.wkt{font-size:12px;color:var(--dim);margin:0}
 .priv .tx{min-height:0;padding:12px 0;margin:-12px 0;font-size:inherit}
 .player .sk{width:38px;height:44px}.player .rate{height:44px}
 @media(max-width:429px){.player .who{display:none}}
@@ -489,7 +491,7 @@ a.pill{text-decoration:none}
 .koh .hoh>.ic{transform:none}.koh .hoh small{display:block;margin-top:2px}.koh .hoh .n{font-weight:500}.koh .hoh .n small{font-weight:400}
 .tea{position:relative;margin:24px 0 20px;padding:14px 16px 16px;border-radius:var(--r3);background:var(--hl)}.tea .icb{position:absolute;right:4px;top:4px}
 .tea .tem{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--card);font-size:12px;font-weight:500;color:var(--ink)}.tea b{display:block;margin:10px 0 0;font-weight:500;font-size:17px;line-height:1.3}.tea p{margin:3px 0 12px;font-size:14px;line-height:1.45;color:var(--text)}.tea .pill{min-height:44px;box-shadow:none;background:var(--card)}
-.koh+.hos{border-top:1px solid var(--line)}
+
 .kjm{margin:14px 0 0}.kjm p{margin:8px auto 0;max-width:34ch;font-size:13px;line-height:1.45;color:var(--mute)}.kjm .pill{display:inline-flex}.pact .kjm p{margin-left:0}#kook{display:block}
 .koo .im{max-width:300px;margin:10px auto 0}.koo .ld{font-size:19px;line-height:1.45;margin:18px 0 0}.kol{margin:14px 0 22px;padding-left:1.2em;font-size:16px;line-height:1.5;color:var(--text)}.kol li+li{margin-top:8px}
 .koo .chips{margin:14px 0 0}.koo .chips button{min-height:44px}.koo #kolah{display:block;margin:12px auto 0}#kosm:empty{display:none}
@@ -705,7 +707,7 @@ function koosAlgus(){if(kaasa()&&koosKaib()&&!store.get('koosalg',0)){store.set(
 function koosLiitu(koht=1){if(!kaasa()){koosSea({koht});store.set('koosalg',0);kstat('koos-liitu')}koosAlgus()}
 /* avalehe ajutine teade: kutse jaanuari lõpuni, kaasalugejale kuni alguseni; rist peidab selle. Kui kaasalugejal on avalehel teine kava, viib tavaline rida ühise päeva juurde */
 function koosRida(){const n=koosPaev(),k=kaasa(),teade=(m,t,x,nupp)=>store.get('koosei',0)?'':`<aside class="tea" aria-label="${m}"><small class="tem">${m}</small><button class="icb" id="kot" aria-label="Peida teade">${IC.x}</button><b>${t}</b><p>${x}</p><button class="pill o" id="koa">${nupp}</button></aside>`;
- if(k)return n<1?teade('Varsti algab','Loed kaasa alates 1. jaanuarist','Kuni alguseni saad valida oma aja ja kutsuda sõbra.','Meeldetuletus ja kutse'):n<=365&&bk!=='kron'?`<section class="hmo hos koh"><button class="hoh" id="koa"><span class="n">Piibel aastaga<small>Täna loeme koos päeva ${n}</small></span>${IC.chev}</button></section>`:'';
+ if(k)return n<1?teade('Varsti algab','Loed kaasa alates 1. jaanuarist','Kuni alguseni saad valida oma aja ja kutsuda sõbra.','Meeldetuletus ja kutse'):n<=365&&bk!=='kron'?`<section class="hos koh"><button class="hoh" id="koa"><span class="n">Piibel aastaga<small>Täna loeme koos päeva ${n}</small></span>${IC.chev}</button></section>`:'';
  return n<=31?teade('Uue aasta kutse',`Loeme ${KAASTA}. aastal koos Piibli läbi`,'Järgime kronoloogilist ajajoont, mis annab kogu tekstile uue vaatenurga. '+(n<1?'Alustame 1. jaanuaril, umbes veerand tundi päevas.':'Umbes veerand tundi päevas, kaasa saad tulla ka praegu.'),'Vaata kutset'):''}
 /* lugeja on teistest maas: üks nupp viib tänase päeva juurde */
 function koosMaas(){const n=koosKaib();return bk==='kron'&&kaasa()&&n&&!allDone()&&nextDay().day<n?n:0}
@@ -802,10 +804,10 @@ function renderHome(){setBody();bar('');
  ${first?`<p class="ln">Mõni minut päevas: taust, lõik, üks küsimus ja palve. Võid ka lihtsalt Piiblit lugeda.</p>`:m?`<p class="ln">${esc(m[2])}<cite>${esc(m[1])}</cite></p>`:''}
  ${fin?`<p class="dn"><i>✓</i>${esc(B().name)} ${plan.length} päevaga on läbitud.</p>`:todayDone?`<p class="dn"><i>✓</i>Tänane päev on tehtud.</p>`:''}
  <div class="cap2"><button id="go">${lab}</button>${canListen(bk,p.day)?`<button id="lis" aria-label="Kuula lõiku, ${lisMin(p)} min">${IC.play}${lisMin(p)} min</button>`:''}</div>${maasH(koosMaas())}
- ${first?'':`<div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div><p class="wkt" aria-hidden="true">${(n=>n?`${n===1?'1 päev':n+' päeva'} sel nädalal`:'Sel nädalal veel lugemata')(wk.filter(d=>ds.includes(d)).length)}</p>`}</div>
+ ${first?'':`<div class="wkr"><div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div><p class="wkt" aria-hidden="true">${(n=>n?`${n===1?'1 päev':n+' päeva'} sel nädalal`:'Sel nädalal veel lugemata')(wk.filter(d=>ds.includes(d)).length)}</p></div>`}</div>
  ${koosRida()}
  ${psRida()}
- ${others.length?`<section class="hmo hos${HO.kavad?' on':''}">${hoH('kavad',`<span class="n">Pooleli kavad</span><small>${others.length}</small>`)}<div id="ho-kavad"${HO.kavad?'':' hidden'}><ul>${others.slice(0,HMO).map(k=>{const m=Object.keys(doneOf(k)).length;return `<li><button class="hmr" data-bk="${k}"><b>${esc(BOOKS[k].name)}</b><small>${m}/${DAYS(k)}<span class="sr"> päeva tehtud</span></small><span class="pb"><i style="width:${Math.round(m/DAYS(k)*100)}%"></i></span></button></li>`}).join('')}</ul>${others.length>HMO?`<button class="hma" id="hma">Kõik pooleli kavad (${others.length})</button>`:''}</div></section>`:''}
+ ${others.length?`<section class="hos hpk"><button class="hoh hph" data-ho="kavad" aria-expanded="${HO.kavad}" aria-controls="ho-kavad"><span class="n">Pooleli kavad</span><span class="hpi">${others.slice(0,HMO).map(k=>imH(k,Math.min(Object.keys(doneOf(k)).length+1,DAYS(k)))).join('')}</span><small>${others.length}</small>${IC.chev}</button><div id="ho-kavad"${HO.kavad?'':' hidden'}><ul>${others.slice(0,HMO).map(k=>{const m=Object.keys(doneOf(k)).length,D=DAYS(k);return `<li><button class="hmr" data-bk="${k}">${imH(k,Math.min(m+1,D))}<span class="n"><b>${esc(BOOKS[k].name)}</b><span class="pb"><i style="width:${Math.round(m/D*100)}%"></i></span></span><small>${m}/${D}<span class="sr"> päeva tehtud</span></small></button></li>`}).join('')}</ul>${others.length>HMO?`<button class="hma" id="hma">Vaata kõiki (${others.length})</button>`:''}</div></section>`:''}
  ${a2hRow()}<div class="ftr">Tõlkest${infB('tolge','Tõlke kohta')}<a class="lk" href="/privaatsus">Privaatsus</a>${TOETA?'<button class="lk" id="tos">Toeta Selat</button>':''}</div>${infT('tolge','Uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.')}</div></div>`;
  keepPic(p.day);$('#go').onclick=()=>startSess(p,0);
  const ls=$('#lis');if(ls)ls.onclick=()=>{startSess(p,1);play()};
@@ -820,11 +822,10 @@ function paevaSalm(){if(!PSM)return null;const x=new Date(),f=PSM.paev[ymd(x).sl
 const psRef=([k,c,a,b])=>`${k==='ps'?'Psalm':BOOKS[k].gen} ${c}:${a}${b>a?'–'+b:''}`;
 /* avalehe lahtiklikitavad osad; HO = mis on lahti */
 const HO={salm:false,kavad:false};
-const hoH=(k,t)=>`<button class="hoh" data-ho="${k}" aria-expanded="${HO[k]}" aria-controls="ho-${k}">${t}${IC.chev}</button>`;
 function psRida(){const q=paevaSalm();if(!q)return '';const [,,,,t,m,p]=q;
- return `<section class="hmo hos${HO.salm?' on':''}">${hoH('salm',`<span class="n"><small>Päeva salm · ${esc(psRef(q))}</small><q>${esc(t)}</q></span>`)}
+ return `<section class="hos"><button class="hoh hsm" data-ho="salm" aria-expanded="${HO.salm}" aria-controls="ho-salm"><span class="n"><span class="hst">Päeva salm<small>${esc(psRef(q))}</small></span><q>${esc(t)}</q></span>${IC.chev}</button>
  <div id="ho-salm"${HO.salm?'':' hidden'}><h3>Mõtisklus</h3><p>${esc(m)}</p><div class="kp"><h3>Palve</h3><p>${esc(p)}</p></div><div class="ro"><button class="pill o" id="psj">Jaga pildina</button><button class="pill o" id="psl">Loe peatükki</button></div></div></section>`}
-function wireHo(){$$('[data-ho]').forEach(b=>b.onclick=()=>{const k=b.dataset.ho,o=HO[k]=!HO[k];b.setAttribute('aria-expanded',o);$('#ho-'+k).hidden=!o;b.closest('.hos').classList.toggle('on',o)});
+function wireHo(){$$('[data-ho]').forEach(b=>b.onclick=()=>{const k=b.dataset.ho,o=HO[k]=!HO[k];b.setAttribute('aria-expanded',o);$('#ho-'+k).hidden=!o});
  const q=paevaSalm(),j=$('#psj'),l=$('#psl');if(!q||!j)return;const [k,c,a,b]=q;l.onclick=()=>open(k,c,a,b);j.onclick=()=>get(k).then(([d])=>shareVerse(c,a,b,{k,d})).catch(()=>{})}
 
 /* ---- Päeva voog ---- */
