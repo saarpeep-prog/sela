@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sela · Kasutajanumbrid</title>
+<link rel="icon" type="image/png" sizes="192x192" href="ikoon-192.png"><link rel="apple-touch-icon" href="ikoon-180.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f1ec"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{const t=JSON.parse(localStorage.getItem('ps-teema'));if(t==='light'||t==='dark')document.documentElement.style.colorScheme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0b0b0c);--ink:light-dark(#161514,#ecebe8);--text:light-dark(#2b2a28,#cfcdc9);--mute:light-dark(#6b6966,#8d8b88);--line:light-dark(#dedbd4,#262628);--card:light-dark(#fbfaf7,#161617);--hl:light-dark(#e6e2d9,#2a2a2c);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px 60px}
+a{color:inherit;text-underline-offset:3px}.t{color:var(--mute);font-size:15px;display:inline-flex;align-items:center;min-height:44px}
+h1{font:400 32px/1.1 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink);margin:4px 0 20px}
+h2{font-size:16px;font-weight:600;line-height:1.3;color:var(--ink);margin:0}
+p{margin:0 0 12px}.sm{color:var(--mute);font-size:14px;margin:2px 0 0}
+.k{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.kd{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:640px){.kd{grid-template-columns:1fr 1fr}}
+.kd .k span{display:block;font-size:14px;color:var(--mute)}.kd .k b{display:block;font-size:30px;font-weight:600;line-height:1.2;color:var(--ink);letter-spacing:-.01em}
+.vl{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px;margin:28px 0 12px;width:max-content}
+button{font:inherit;color:inherit;cursor:pointer}
+.vl button{border:0;background:none;min-height:44px;padding:0 16px;border-radius:999px;color:var(--mute);font-size:15px}
+.vl [aria-pressed=true]{background:var(--hl);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+section.k{margin-bottom:12px}
+.g{position:relative;margin-top:12px}.g svg{display:block;width:100%;height:auto;overflow:visible}
+.g text{fill:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}.g .j{stroke:var(--line)}
+.g .p:focus{outline:none}.g .p:focus-visible .h,.g .p:hover .h{fill:var(--hl)}.h{fill:transparent}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:8px}.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;white-space:pre-line}
+.r{display:grid;grid-template-columns:6.5em 1fr 3em;gap:10px;align-items:center;font-size:15px;margin-top:10px}.r i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--s1);min-width:0}.r b{text-align:right;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:1fr auto;margin:8px 0 0}dt,dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}dt:first-of-type,dt:first-of-type+dd{border-top:0}dd{text-align:right;padding-left:16px;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.kk{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}@media(max-width:640px){.kk{grid-template-columns:1fr;gap:0}}
+details{margin-top:10px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.tb{overflow-x:auto}table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%}th,td{text-align:right;padding:6px 8px;border-top:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-weight:500;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;border:0}
+code{font-size:18px;color:var(--ink);user-select:all;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<a class="t" href="/">Tagasi Selasse</a>
+<h1>Kasutajanumbrid</h1>
+<div id="sisu" role="status">Laen…</div>
+</main>
+<div id="tip" hidden></div>
+<script>
+{
+/* Numbrid tulevad serverist (/api/admin, server/kasutus.js) ainult lubatud kontole. Leht ise ei sisalda andmeid. */
+const $=s=>document.querySelector(s),KUUD=['jaan','veebr','märts','apr','mai','juuni','juuli','aug','sept','okt','nov','dets'];
+const liida=(p,n)=>new Date(Date.parse(p)+n*864e5).toISOString().slice(0,10);
+const kp=p=>`${+p.slice(8)}. ${KUUD[+p.slice(5,7)-1]}`;
+const arv=n=>Math.round(n).toLocaleString('et-EE');
+const kestus=s=>s<60?`${Math.round(s)} s`:s<3570?`${Math.round(s/60)} min`:`${Math.floor(Math.round(s/60)/60)} h ${Math.round(s/60)%60} min`;
+const SEK=[['sek-loe','Lugemine','--s1'],['sek-kuula','Kuulamine','--s2'],['sek-muu','Muu (avaleht, kavad, otsing)','--s3']];
+let D=null,N=7;try{N=[7,30,90].includes(+localStorage.getItem('ps-adminp'))?+localStorage.getItem('ps-adminp'):7}catch(e){}
+const v=(p,k)=>D.paevad[p]?.[k]||0,sum=(pp,k)=>pp.reduce((a,p)=>a+v(p,k),0);
+const paevi=n=>Array.from({length:n},(_,i)=>liida(D.tana,i-n+1));
+const aeg=p=>SEK.reduce((a,[k])=>a+v(p,k),0);
+
+/* ümmargused jaotised: 0 … ülemine väärtus */
+function skaala(max,sammud){const s=sammud.find(x=>max/x<=4)||Math.ceil(max/400)*100;return Array.from({length:Math.ceil(max/s)+1},(_,i)=>i*s)}
+/* tulbad päevade kaupa; read = [[väärtus, värv], …] alt üles, tekst = vihje */
+function tulbad(el,pp,read,tekst,nimi,sammud){
+ const W=Math.max(280,el.clientWidth),H=190,L=34,B=22,T=8,h=H-B-T,max=Math.max(1,...pp.map(p=>read(p).reduce((a,x)=>a+x[0],0))),t=skaala(max,sammud),y=x=>T+h-x/t.at(-1)*h;
+ const bw=(W-L)/pp.length,w=Math.min(24,Math.max(2,bw-(bw>8?4:1))),iga=Math.ceil(pp.length/Math.min(pp.length,Math.floor((W-L)/64)));
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${nimi}">`+t.map(x=>`<line class="j" x1="${L}" x2="${W}" y1="${y(x)}" y2="${y(x)}"/><text x="${L-8}" y="${y(x)+4}" text-anchor="end">${x}</text>`).join('');
+ pp.forEach((p,i)=>{const x0=L+i*bw,x=x0+(bw-w)/2,rr=read(p).filter(r=>r[0]>0);let a=0;
+  s+=`<g class="p" tabindex="0" role="img" aria-label="${tekst(p).replace(/\n/g,', ')}" data-t="${tekst(p)}"><rect class="h" x="${x0}" y="${T}" width="${bw}" height="${h}"/>`;
+  rr.forEach(([n,c],j)=>{const ul=j===rr.length-1,y1=y(a+n),y0=y(a)-(j?2:0),k=Math.max(.5,y0-y1),r=ul?Math.min(4,w/2,k):0;a+=n;
+   s+=`<path style="fill:var(${c})" d="M${x} ${y1+k}V${y1+r}q0 ${-r} ${r} ${-r}H${x+w-r}q${r} 0 ${r} ${r}V${y1+k}Z"/>`});
+  s+='</g>';if((pp.length-1-i)%iga===0)s+=`<text x="${Math.min(W-20,x0+bw/2)}" y="${H-4}" text-anchor="middle">${+p.slice(8)}.${p.slice(5,7)}</text>`});
+ el.innerHTML=s+'</svg>'}
+
+function joonista(){const pp=paevi(N),se=sum(pp,'seade'),kok=pp.reduce((a,p)=>a+aeg(p),0);
+ document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===N));
+ tulbad($('#g1'),pp,p=>[[v(p,'seade'),'--s1']],p=>`${kp(p)}\n${v(p,'seade')} inimest\n${v(p,'seade-uus')} esimest korda`,'Inimesi päevas',[1,2,5,10,20,25,50,100,200,250,500,1000]);
+ tulbad($('#g2'),pp,p=>SEK.map(([k,,c])=>[v(p,'seade')?v(p,k)/v(p,'seade')/60:0,c]),p=>v(p,'seade')?`${kp(p)}\nkokku ${kestus(aeg(p)/v(p,'seade'))}\n`+SEK.map(([k,n])=>`${n.split(' (')[0]} ${kestus(v(p,k)/v(p,'seade'))}`).join('\n'):`${kp(p)}\nandmeid ei ole`,'Keskmine aeg inimese kohta päevas minutites',[1,2,5,10,15,30,60]);
+ $('#kesk').textContent=se?`Keskmiselt ${kestus(kok/se)} päevas. Kokku loeti ${kestus(sum(pp,'sek-loe'))} ja kuulati ${kestus(sum(pp,'sek-kuula'))}.`:'Selle aja kohta andmeid veel ei ole.';
+ $('#uued').textContent=`Neist ${arv(sum(pp,'seade-uus'))} avas Sela esimest korda.`;
+ /* astmed on „vähemalt nii kaua“, vahemik = kahe astme vahe */
+ const a=[se,...[1,5,15,30].map(x=>sum(pp,'aeg-'+x))],vah=['Alla 1 min','1–5 min','5–15 min','15–30 min','Üle 30 min'].map((n,i)=>[n,Math.max(0,a[i]-(a[i+1]||0))]);
+ $('#jaotus').innerHTML=vah.map(([n,x])=>`<div class="r"><span>${n}</span><span><i style="width:${se?x/se*100:0}%"></i></span><b title="${x} korda">${se?Math.round(x/se*100):0}%</b></div>`).join('');
+ const dl=(id,r)=>{$(id).innerHTML=r.map(([n,x])=>`<dt>${n}</dt><dd>${x}</dd>`).join('')},c=k=>arv(sum(pp,k));
+ dl('#synd',[['Kutse „Piibel aastaga“ avati',c('aasta-ava')],['Kutse saadeti edasi',c('aasta-saada')],['Liituti ühise lugemisega',c('koos-liitu')],['Vajutati kalendri nuppu',c('koos-kalender')],['Otsiti sõna järgi',c('otsi-sona')],['Otsiti mõtte järgi',c('otsi-motte')]]);
+ $('#tb').innerHTML='<tr><th>Päev</th><th>Inimesi</th><th>Uusi</th><th>Lugemine</th><th>Kuulamine</th><th>Muu</th></tr>'+[...pp].reverse().map(p=>`<tr><td>${kp(p)}</td><td>${v(p,'seade')}</td><td>${v(p,'seade-uus')}</td>${SEK.map(([k])=>`<td>${kestus(v(p,k))}</td>`).join('')}</tr>`).join('')}
+
+function naita(){const t=D.tana,nad=paevi((new Date(t).getUTCDay()+6)%7+1),kuu=paevi(+t.slice(8)),p7=paevi(7),s7=sum(p7,'seade');
+ const esim=Object.keys(D.paevad).sort().find(p=>v(p,'seade'));
+ const el=$('#sisu');el.removeAttribute('role');
+ el.innerHTML=`<div class="kd">${[['Täna',arv(v(t,'seade'))],['Sel nädalal',arv(sum(nad,'seade-nadal'))],['Sel kuul',arv(sum(kuu,'seade-kuu'))],['Aeg päevas, 7 p keskmine',s7?kestus(p7.reduce((a,p)=>a+aeg(p),0)/s7):'–']].map(([n,x])=>`<div class="k"><span>${n}</span><b>${x}</b></div>`).join('')}</div>
+ <p class="sm" style="margin-top:10px">${esim?`Inimesi ja aega loetakse alates ${kp(esim)}${esim.slice(0,4)===t.slice(0,4)?'':' '+esim.slice(0,4)}.`:'Inimesi ja aega hakatakse lugema esimesest külastusest pärast selle lehe avaldamist.'} Üks inimene telefonis ja arvutis on kaks. Alla viie sekundi kestnud avamisi ei loeta, sinu enda kasutust samuti mitte.</p>
+ <div class="vl" role="group" aria-label="Ajavahemik">${[7,30,90].map(n=>`<button data-n="${n}">${n} päeva</button>`).join('')}</div>
+ <section class="k"><h2>Inimesi päevas</h2><p class="sm" id="uued"></p><div class="g" id="g1"></div></section>
+ <section class="k"><h2>Aeg inimese kohta päevas, minutites</h2><p class="sm" id="kesk"></p><div class="g" id="g2"></div><div class="lg">${SEK.map(([,n,c])=>`<span style="--c:var(${c})">${n}</span>`).join('')}</div></section>
+ <section class="k"><h2>Kui kaua päevas Selas ollakse</h2><p class="sm">Osa kõigist külastajatest valitud ajal</p><div id="jaotus"></div></section>
+ <div class="kk"><section class="k"><h2>Tegevused valitud ajal</h2><dl id="synd"></dl></section>
+ <section class="k"><h2>Praegu kokku</h2><dl>${[['Kontosid',arv(D.kontod)],['Teavituse tellijaid',arv(D.teavitused)],['Lingiga jagatud kavu',arv(D.jagatud)],['AI kulu sel kuul',`${D.ai.kulu.toFixed(2).replace('.',',')} / ${D.ai.piir} $`]].map(([n,x])=>`<dt>${n}</dt><dd>${x}</dd>`).join('')}</dl></section></div>
+ <details><summary>Näita päevi tabelina</summary><div class="tb"><table id="tb"></table></div></details>`;
+ document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{N=+b.dataset.n;try{localStorage.setItem('ps-adminp',N)}catch(e){}joonista()});joonista()}
+
+const tip=$('#tip'),kinni=()=>{tip.hidden=true};
+function vihje(e){const g=e.target.closest?.('.p');if(!g)return kinni();tip.textContent=g.dataset.t;tip.hidden=false;const r=g.getBoundingClientRect(),b=tip.getBoundingClientRect();
+ tip.style.left=Math.max(8,Math.min(innerWidth-b.width-8,r.left+r.width/2-b.width/2))+'px';tip.style.top=Math.max(8,r.top-b.height-6)+'px'}
+['pointerover','pointerdown','focusin'].forEach(x=>document.addEventListener(x,vihje));addEventListener('scroll',kinni,{passive:true});document.addEventListener('focusout',kinni);
+let w=innerWidth;addEventListener('resize',()=>{if(D&&innerWidth!==w){w=innerWidth;joonista()}});
+
+async function lae(){const el=$('#sisu');try{const r=await fetch('/api/admin'),x=await r.json();
+  if(r.ok){D=x;return naita()}
+  if(x.viga==='sisse')el.innerHTML='<p>Seda lehte näeb ainult Sela omanik. Logi Selas sisse ja ava siis see leht uuesti.</p><a class="pill" href="/#konto">Logi sisse</a>';
+  else if(x.viga==='luba'){el.innerHTML='<p>Sellel kontol ei ole õigust numbreid näha. Kui oled Sela omanik, on sinu konto tunnus:</p><p><code></code></p>';el.querySelector('code').textContent=x.viide}
+  else throw 0}catch(e){el.innerHTML='<p>Numbrite laadimine ebaõnnestus. Kontrolli ühendust ja proovi uuesti.</p><button class="pill">Proovi uuesti</button>';el.querySelector('button').onclick=()=>{el.textContent='Laen…';lae()}}}
+lae();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D)fetch('/api/admin').then(r=>r.ok?r.json():null).then(x=>{if(x){D=x;naita()}}).catch(()=>{})});
+}
+</script>
+</body>
+</html>

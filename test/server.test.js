@@ -196,6 +196,16 @@ test('jõulutervituse statistika loeb ainult lubatud sündmusi', async () => {
   assert.equal(paev['ava-peep'], undefined);
 });
 
+test('kasutusaeg: ainult lubatud arvud, avalikus statistikas seda ei ole', async () => {
+  const x = { loe: 60, kuula: 5, muu: 3, uus: true, paev: true, nadal: true, kuu: true, astmed: [1] };
+  assert.equal((await post('aeg', x)).status, 200);
+  assert.equal((await post('aeg', { loe: 10 })).status, 200);
+  assert.equal((await post('aeg', x, { Origin: 'https://muu.ee' })).status, 403);
+  for (const y of [null, { loe: -1 }, { loe: 1.5 }, { loe: 901 }, { loe: 500, kuula: 500 }, { paev: 5 }, { astmed: [2] }, { astmed: [1, 1] }, { astmed: 'x' }]) assert.equal((await post('aeg', y)).status, 400, JSON.stringify(y));
+  assert.equal((await fetch(`${URL_}/api/admin`)).status, 401);
+  assert.doesNotMatch(await (await fetch(`${URL_}/api/stat`)).text(), /sek-|seade|aeg-/);
+});
+
 test('kalendrifail tuleb serverist õige tüübiga', async () => {
   const r = await fetch(`${URL_}/api/kalender?aeg=0730&algus=20270101`);
   assert.equal(r.status, 200);

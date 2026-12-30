@@ -20,6 +20,21 @@ const vahetused = [];
 const tyhistused = [];
 let muuda = (t) => t;
 
+async function kaivita(lisa = {}) {
+  wrangler = spawn('npx', ['wrangler', 'dev', '--port', PORT, '--inspector-port', '0', '--persist-to', kaust, ...Object.entries({ ...vars, ...lisa }).flatMap(([k, v]) => ['--var', `${k}:${v}`])],
+    { cwd: new URL('..', import.meta.url), detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
+  let logi = '';
+  wrangler.stdout.on('data', (d) => (logi += d));
+  wrangler.stderr.on('data', (d) => (logi += d));
+  for (let i = 0; i < 120; i++) {
+    try {
+      if ((await fetch(`${SAIT}/api/konto`)).ok) return;
+    } catch {}
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error(`Worker ei käivitunud:\n${logi}`);
+}
+let vars;
 before(async () => {
   volts = createServer((req, res) => {
     let s = '';
@@ -39,22 +54,11 @@ before(async () => {
   }).listen(VOLTS);
   kaust = mkdtempSync(join(tmpdir(), 'sela-konto-'));
   const pem = privateKey.export({ type: 'pkcs8', format: 'pem' }).replace(/\n/g, '\\n');
-  const vars = {
+  vars = {
     KONTO_VOTI: 'testi-voti', KONTO_PROOV: '0', ANDMETE_KOHT: 'kohalik', GOOGLE_ID: 'g-id', GOOGLE_SALADUS: 'g-saladus', APPLE_ID: 'ee.sela.veeb', APPLE_TIIM: 'TIIM', APPLE_VOTI_ID: 'KID', APPLE_VOTI: pem,
     GOOGLE_VAHETUS_URL: `http://localhost:${VOLTS}/google`, APPLE_VAHETUS_URL: `http://localhost:${VOLTS}/apple`, APPLE_TYHISTUS_URL: `http://localhost:${VOLTS}/tyhista`,
   };
-  wrangler = spawn('npx', ['wrangler', 'dev', '--port', PORT, '--inspector-port', '0', '--persist-to', kaust, ...Object.entries(vars).flatMap(([k, v]) => ['--var', `${k}:${v}`])],
-    { cwd: new URL('..', import.meta.url), detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
-  let logi = '';
-  wrangler.stdout.on('data', (d) => (logi += d));
-  wrangler.stderr.on('data', (d) => (logi += d));
-  for (let i = 0; i < 120; i++) {
-    try {
-      if ((await fetch(`${SAIT}/api/konto`)).ok) return;
-    } catch {}
-    await new Promise((r) => setTimeout(r, 500));
-  }
-  throw new Error(`Worker ei käivitunud:\n${logi}`);
+  await kaivita();
 });
 after(() => {
   try { process.kill(-wrangler.pid); } catch {}
@@ -198,6 +202,32 @@ test('väljalogimine ja konto kustutamine', async () => {
   assert.equal((await b.json('/api/konto')).x.sees, false, 'kustutamine logib välja ka teise seadme');
   await a.sisse('lahkuja', 'apple');
   assert.deepEqual((await a.synk()).muutused, [], 'uus konto algab tühjalt');
+});
+
+test('adminleht: numbrid ainult lubatud kontole', async () => {
+  const a = new Seade();
+  assert.equal((await a.json('/api/admin')).status, 401);
+  await a.sisse('omanik');
+  const keeld = await a.json('/api/admin');
+  assert.equal(keeld.status, 403);
+  assert.match(keeld.x.viide, /^[0-9a-f]{16}$/);
+  assert.deepEqual(Object.keys(keeld.x).sort(), ['viga', 'viide'], 'numbreid keeldumisel ei anta');
+  assert.equal((await a.json('/api/konto')).x.admin, undefined);
+
+  const lopp = new Promise((r) => wrangler.once('exit', r));
+  process.kill(-wrangler.pid);
+  await lopp;
+  await kaivita({ ADMIN_VIITED: `aaaaaaaaaaaaaaaa, ${keeld.x.viide}` });
+  assert.equal((await a.json('/api/konto')).x.admin, true);
+  for (const loe of [60, 40]) await a.json('/api/aeg', { loe, paev: loe === 60, astmed: loe === 60 ? [1] : [] });
+  const { status, x } = await a.json('/api/admin');
+  assert.equal(status, 200);
+  assert.deepEqual(x.paevad[x.tana], { 'sek-loe': 100, seade: 1, 'aeg-1': 1 });
+  assert.ok(x.kontod >= 1);
+  assert.equal(x.teavitused, 0);
+  const b = new Seade();
+  await b.sisse('uudishimulik');
+  assert.equal((await b.json('/api/admin')).status, 403);
 });
 
 test('sisendi piirid', async () => {

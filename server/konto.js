@@ -1,3 +1,4 @@
+import { onAdmin } from './kasutus.js';
 import { SESSIOON_PAEVI, muutusSobib } from './kontoladu.js';
 
 /*
@@ -74,6 +75,14 @@ function sess(req, env) {
   const m = /^([a-z0-9]{24})\.([0-9a-f]{64})$/.exec(kypsis(req, SESS));
   return m && { id: m[1], voti: m[2], ladu: kontoLadu(env, m[1]) };
 }
+
+/** Sisselogitud konto avalik tunnus (viide) või null. */
+export async function vaataja(req, env) {
+  const s = env.KONTO_VOTI ? sess(req, env) : null;
+  return (s && (await s.ladu.ulevaade(s.voti)))?.viide ?? null;
+}
+
+export const kontodeArv = (env) => euLadu(env).kontosid();
 
 async function identiteet(env, pakkuja, sub) {
   const k = await crypto.subtle.importKey('raw', te.encode(env.KONTO_VOTI), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -194,7 +203,7 @@ export async function konto(req, env, tee, { json, viga, juhuslik, lubatud }) {
     const x = { google: PAKKUJAD.google.on(env), apple: PAKKUJAD.apple.on(env), sees: false, ...(env.KONTO_PROOV === '1' ? { proov: true } : {}) };
     const y = s && (await s.ladu.ulevaade(s.voti));
     if (!y) return json(x);
-    const r = json({ ...x, sees: true, ...y });
+    const r = json({ ...x, sees: true, ...y, ...(onAdmin(env, y.viide) ? { admin: true } : {}) });
     return (await s.ladu.pikenda(s.voti)) ? kypsisega(r, sessKypsis(`${s.id}.${s.voti}`)) : r;
   }
 

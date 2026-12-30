@@ -18,5 +18,7 @@
   "keep_vars": true,
   // KONTO_PROOV "0": konto on kõigile nähtav; "1" peidab selle kõigi eest, kes pole avanud aadressi …/#konto.
   // Ära rida kustuta: keep_vars jätaks siis serverisse alles viimase väärtuse.
-  "vars": { "KUUPIIR_USD": "10", "KONTO_PROOV": "0" }
+  // ADMIN_VIITED: nende kontode tunnused (komaga eraldatud), kes näevad lehte /admin. Oma tunnust näitab see leht sisselogitud kontole ise.
+  // Tunnus on räsi, millega sisse logida ei saa.
+  "vars": { "KUUPIIR_USD": "10", "KONTO_PROOV": "0", "ADMIN_VIITED": "" }
 }
