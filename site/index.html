@@ -717,7 +717,7 @@ function avaTana(){load('kron',null,()=>{seaKava('kron');go('today');const n=koo
 const maasH=n=>n?`<div class="kjm"><button class="pill o" id="kjt">Jätka tänasest</button><p>Täna loeme koos päeva ${n}. Vahele jäänud päevi ei pea järele lugema.</p></div>`:'';
 function wireKoos(){const a=$('#koa'),j=$('#kjt'),t=$('#kot');if(t)t.onclick=()=>{store.set('koosei',1);$('.tea').remove()};if(a)a.onclick=()=>kaasa()&&koosKaib()?avaTana():go('koos');if(j)j.onclick=koosTana}
 /* iPhone'i Safari võib saidi andmed kustutada, kui seitse päeva pole siin käidud. Kontoga tulevad edenemine ja kaasalugemine tagasi (küpsise paneb server, see jääb alles).
- Kuni konto on peidus (KONTO_PROOV), soovitab leht avakuva; kui konto on avatud, on avakuva väiksem valik */
+ Kui konto on peidus (KONTO_PROOV), soovitab leht avakuva; muidu on avakuva väiksem valik */
 function hoiaH(){if(KT.sees)return '';const ios=iOS&&!standalone(),konto=kontoOn();if(!konto&&!ios)return '';
  const on=PK.some(x=>Object.keys(doneOf(x)).length);
  if(konto)return `<div class="tvk"><p><b>Hoia oma lugemine alles.</b> Kui logid sisse, on loetud päevad sinu kontol ja sama seis on ka teises seadmes.${ios?' Ilma selleta võib Safari need kustutada, kui sa nädal aega Selas ei käi.':''} Konto on vabatahtlik.</p><button class="pill o w100" id="kokt">Logi sisse</button>${ios?'<button class="tx" id="koak">Või lisa Sela avakuvale</button>':''}</div>`;

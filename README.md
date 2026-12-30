@@ -72,7 +72,7 @@ Kuni saladusi pole, on kõik kontoga seotu äpis peidus. Google ja Apple ilmuvad
 | `APPLE_ID` | Services ID, tagasisuunamine `https://piibel.tagahoov.ee/api/konto/apple/tagasi` |
 | `APPLE_TIIM`, `APPLE_VOTI_ID`, `APPLE_VOTI` | Apple'i Team ID, võtme Key ID ja .p8 faili sisu. Apple'i lisamisel täienda ka privaatsuslehte (sisselogimine ja krüpteeritult hoitav Apple'i võti) |
 
-- Kuni `wrangler.jsonc`-is on `KONTO_PROOV` „1“, on konto äpis peidus ja seda näeb ainult see, kes avab https://piibel.tagahoov.ee/#konto
+- Konto on kõigile nähtav. Kui see on vaja ajutiselt peita, pane `wrangler.jsonc`-is `KONTO_PROOV` väärtuseks „1“ (ära rida kustuta, `keep_vars` hoiab vana väärtuse alles): siis näeb kontot ainult see, kes on sisse logitud või avab https://piibel.tagahoov.ee/#konto
 - Nime ega e-posti ei salvestata. Google'i või Apple'i kasutajatunnusest hoitakse räsi, mis viitab juhuslikule konto tunnusele. Ühel kontol võib olla mõlemad.
 - Iga konto on omaette Durable Object Euroopa Liidus, kirjed on krüpteeritud (AES-GCM, võti tuletatakse `KONTO_VOTI`-st). See ei ole otspunktkrüpteerimine.
 - Päevik ja oma kavad lähevad serverisse ainult eraldi loal ja kustuvad sealt, kui luba tagasi võetakse. Konto kustutamine kustutab kõik ja tühistab Apple'i loa.

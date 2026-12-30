@@ -16,6 +16,7 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ladu"] }, { "tag": "v2", "new_sqlite_classes": ["Konto"] }, { "tag": "v3", "new_sqlite_classes": ["Teavitused"] }],
   // Cloudflare’i lehel lisatud muutujad jäävad avaldamisel alles.
   "keep_vars": true,
-  // KONTO_PROOV "1": konto on äpis peidus kõigi eest, kes pole avanud aadressi …/#konto. Avalikuks tegemisel kustuta see.
-  "vars": { "KUUPIIR_USD": "10", "KONTO_PROOV": "1" }
+  // KONTO_PROOV "0": konto on kõigile nähtav; "1" peidab selle kõigi eest, kes pole avanud aadressi …/#konto.
+  // Ära rida kustuta: keep_vars jätaks siis serverisse alles viimase väärtuse.
+  "vars": { "KUUPIIR_USD": "10", "KONTO_PROOV": "0" }
 }
