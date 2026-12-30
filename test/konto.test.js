@@ -152,8 +152,8 @@ test('päevik on eraldi lubamisel, krüpteeritud ja kaob väljalülitamisel', as
   assert.deepEqual((await a.synk()).muutused, [], 'ilma loata päevikut ei hoita');
   assert.deepEqual((await a.json('/api/konto/paevik', { sees: true })).x, { paevik: true, nr: 1 });
   assert.equal((await a.synk([['a/jh-1', 'SALAJANE mõte']], 0, 0)).uuesti, true, 'vana seisuga seade küsib uuesti');
-  await a.synk([['a/jh-1', 'SALAJANE mõte'], ['d/jh-1', '2026-12-24']], 0, 1);
-  assert.equal((await a.synk([], 0, 1)).muutused.length, 2);
+  await a.synk([['a/jh-1', 'SALAJANE mõte'], ['d/jh-1', '2026-12-24'], ['a/v-2026-12-30-mjsk3x1zabc', 'SALAJANE vaba mõte']], 0, 1);
+  assert.equal((await a.synk([], 0, 1)).muutused.length, 3);
 
   const failid = readdirSync(kaust, { recursive: true, withFileTypes: true }).filter((f) => f.isFile());
   assert.ok(failid.length > 0);
