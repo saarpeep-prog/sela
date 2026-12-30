@@ -1,7 +1,7 @@
 import { kysi, Viga } from './ai.js';
 import { LOENDI_SKEEM, OTSINGU_REEGLID, OTSINGU_SKEEM, PAEVA_SKEEM, loendiJuhis, otsinguJuhis, paevaJuhis } from './juhis.js';
 import { kalender } from './kalender.js';
-import { SUMMAD, admin, loeAeg } from './kasutus.js';
+import { admin, ainultAdmin, loeAeg } from './kasutus.js';
 import { konto } from './konto.js';
 import { ilmaValedeta, kontrolliKohad, kontrolliPaevi, lyhike, peatykk, valedTsitaadid } from './kontroll.js';
 import { kohalik } from './lugemisaeg.js';
@@ -190,7 +190,7 @@ async function api(req, env, ctx, tee) {
     const rows = await ladu.statid(tallinnaPaev(Date.now() - 30 * 864e5));
     const out = {};
     // Inimeste arv ja aeg on ainult adminlehel.
-    for (const { paev, voti, n } of rows) if (!SUMMAD.includes(voti)) (out[paev] ??= {})[voti] = n;
+    for (const { paev, voti, n } of rows) if (!ainultAdmin(voti)) (out[paev] ??= {})[voti] = n;
     return json(out);
   }
   if (tee === 'stat' && req.method === 'POST') {
@@ -207,7 +207,7 @@ async function api(req, env, ctx, tee) {
     const s = await req.text();
     let summad = null;
     try {
-      summad = s.length <= 500 ? loeAeg(JSON.parse(s)) : null;
+      summad = s.length <= 4000 ? loeAeg(JSON.parse(s)) : null;
     } catch {}
     if (!summad) return viga('sisend');
     // Mobiilivõrgus on ühe IP-aadressi taga palju lugejaid, seetõttu on piir kõrge.
