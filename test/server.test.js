@@ -1,11 +1,13 @@
 // Käivitab päris Workeri (wrangler dev) võltsitud AI vastu. Päris AI-d ega raha see ei kasuta.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
+import { runInNewContext } from 'node:vm';
+import { KAVAD } from '../server/kavad.js';
 
 const PORT = 8790;
 const AI = 8791;
@@ -197,13 +199,21 @@ test('jõulutervituse statistika loeb ainult lubatud sündmusi', async () => {
 });
 
 test('kasutusaeg: ainult lubatud arvud, avalikus statistikas seda ei ole', async () => {
-  const x = { loe: 60, kuula: 5, muu: 3, uus: true, paev: true, nadal: true, kuu: true, astmed: [1] };
+  const x = { loe: 60, kuula: 5, muu: 3, uus: true, paev: true, nadal: true, kuu: true, astmed: [1], kavad: [['jh', 1, 1, 2, 0], ['oma', 1, 0, 0, 0]] };
   assert.equal((await post('aeg', x)).status, 200);
   assert.equal((await post('aeg', { loe: 10 })).status, 200);
   assert.equal((await post('aeg', x, { Origin: 'https://muu.ee' })).status, 403);
-  for (const y of [null, { loe: -1 }, { loe: 1.5 }, { loe: 901 }, { loe: 500, kuula: 500 }, { paev: 5 }, { astmed: [2] }, { astmed: [1, 1] }, { astmed: 'x' }]) assert.equal((await post('aeg', y)).status, 400, JSON.stringify(y));
+  for (const y of [null, { loe: -1 }, { loe: 1.5 }, { loe: 901 }, { loe: 500, kuula: 500 }, { paev: 5 }, { astmed: [2] }, { astmed: [1, 1] }, { astmed: 'x' }, { kavad: [['olematu', 1, 0, 0, 0]] }, { kavad: [['jh', 2, 0, 0, 0]] }, { kavad: [['jh', 1, 0, 0, 0], ['jh', 1, 0, 0, 0]] }, { kavad: [['jh', 1]] }, { kavad: 'jh' }]) assert.equal((await post('aeg', y)).status, 400, JSON.stringify(y));
   assert.equal((await fetch(`${URL_}/api/admin`)).status, 401);
-  assert.doesNotMatch(await (await fetch(`${URL_}/api/stat`)).text(), /sek-|seade|aeg-/);
+  assert.doesNotMatch(await (await fetch(`${URL_}/api/stat`)).text(), /sek-|seade|aeg-|kava/);
+});
+
+test('serveri kavade nimed vastavad äpile', () => {
+  const rida = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8').split('\n').find((l) => l.startsWith('const BOOKS='));
+  const B = runInNewContext(rida.replace('const BOOKS=', '(').replace(/;$/, ')'));
+  const { oma, ...nimed } = KAVAD;
+  assert.deepEqual(nimed, Object.fromEntries(Object.keys(B).filter((k) => B[k].plan).map((k) => [k, B[k].name])));
+  assert.ok(oma);
 });
 
 test('kalendrifail tuleb serverist õige tüübiga', async () => {

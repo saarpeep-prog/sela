@@ -889,7 +889,7 @@ const osaH=(p,c,f,t)=>{const o=p.os.find(o=>o[3]&&o[0]+'-'+o[1]===c&&o[3]===f);i
 function renderLaeb(){const s=S,p=S.p;$('#main').innerHTML=`<div class="wrap"><div class="sh" style="padding-top:max(14px,env(safe-area-inset-top,0px))"><button class="icb" id="sx" aria-label="Sulge päev">${IC.x}</button><b>${esc(p.title)}</b><span style="width:44px"></span></div><div id="wrt" role="status"><div class="wait"><i></i></div><p class="sub">${L('Laen tänast lugemist','Loading today’s reading')}</p></div></div>`;bar('');
  $('#sx').onclick=()=>{stopA();koju()};
  paevLae(p).then(()=>{if(S!==s||S.step!==1)return;render();if(s.kohe){s.kohe=false;play()}},()=>{if(S!==s||!$('#wrt'))return;$('#wrt').innerHTML=`<p class="sub">${L('Lugemise laadimine ei õnnestunud. Kontrolli ühendust.','The reading could not be loaded. Check your connection.')}</p><button class="pill" id="wrr" style="margin-top:14px">${L('Proovi uuesti','Try again')}</button>`;$('#wrr').onclick=render})}
-function finish(){seaKava(bk);const p=S.p,dd=done();dd[p.day]=today();store.set(B().pre+'done',dd);if(bk==='kron'){teavLoetud();/* loeb jälle teistega samast kohast: vahele jäänud päevad ei ole järgmised */if(p.day===koosMaas())koosSea({koht:p.day})}const ds=doneDates();if(!ds.includes(today())){ds.push(today());store.set('dates',ds)}if(!allDone()){const nx=nextDay();keepPic(nx.day);if(!nx.context)omaDay(B().own,nx).catch(()=>{})}stepTo(4)}
+function finish(){seaKava(bk);const p=S.p,dd=done(),uus=!dd[p.day];dd[p.day]=today();store.set(B().pre+'done',dd);if(uus)kavaTehtud();if(bk==='kron'){teavLoetud();/* loeb jälle teistega samast kohast: vahele jäänud päevad ei ole järgmised */if(p.day===koosMaas())koosSea({koht:p.day})}const ds=doneDates();if(!ds.includes(today())){ds.push(today());store.set('dates',ds)}if(!allDone()){const nx=nextDay();keepPic(nx.day);if(!nx.context)omaDay(B().own,nx).catch(()=>{})}stepTo(4)}
 function renderFin(){const p=S.p,n=Object.keys(done()).length,nx=allDone()?null:nextDay();setBody(true);
  $('#main').innerHTML=`<div class="wrap"><div class="sh" style="padding-top:max(14px,env(safe-area-inset-top,0px))"><button class="icb" id="sx" aria-label="Sulge">${IC.x}</button><b></b><span style="width:44px"></span></div>
  <div class="fin"${kEn()?' lang="en"':''}><small>${L(esc(B().short),'The Bible in Chronological Order')}</small><div class="n">${n}<span> / ${plan.length}</span></div><h2>${L(`Päev ${p.day} tehtud`,`Day ${p.day} done`)}</h2>${weekRow()}<p class="wkp">${weekText()}</p>
@@ -1592,7 +1592,7 @@ async function kontoSeis(){try{const x=await api('konto'),enne=kontoOn()+'|'+KT.
   if(enne!==kontoOn()+'|'+KT.sees&&!S&&(view==='today'&&$('#go')||['notes','konto','koos'].includes(view))){const y=scrollY;render();scrollTo(0,y)}}catch(e){}}
 const alustaSynk=nr=>store.set('synk',{viide:KT.viide,rev:0,nr:nr||0,n:0,vari:{}});
 const onAndmeid=()=>{const o=KT.paevik;KT.paevik=true;const n=Object.keys(kirjed()).some(k=>k[0]!=='s');KT.paevik=o;return n};
-function tyhjenda(){syP=true;vm=null;try{Object.keys(localStorage).forEach(x=>{if(x.startsWith('ps-')&&!['ps-fs','ps-teema','ps-konto','ps-kylas'].includes(x))localStorage.removeItem(x)})}catch(e){}}
+function tyhjenda(){syP=true;vm=null;try{Object.keys(localStorage).forEach(x=>{if(x.startsWith('ps-')&&!['ps-fs','ps-teema','ps-konto','ps-kylas'].includes(x))localStorage.removeItem(x)});store.set('kkava',{})}catch(e){}}
 
 const GLOGO='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 const ALOGO='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
@@ -1629,15 +1629,25 @@ function lisaAeg(liik,sek){AEG.sek[liik]+=sek;AEG.ootel+=sek}
 /* loetakse enne uuesti, sest Sela võib olla lahti mitmes aknas */
 const aegTana=()=>{const x=store.get('aeg',null);return x&&x.p===today()?x.s:0};
 function aegSalvesta(){const n=Math.floor(AEG.ootel);if(n<1)return;AEG.ootel-=n;store.set('aeg',{p:today(),s:aegTana()+n})}
+/* Kavade lugemine nimedeta: [kava, alustas, sel nädalal esimest korda, läbi loetud päevi, lõpetas]. Lugejaks loetakse see, kes on päeva lugenud vähemalt pool minutit või selle läbi lugenud.
+ ps-kkava = {kava: viimati teatatud nädal}; esimesel korral teatab seade ka varem alustatud kavad. Lugejate enda kavad lähevad kokku ühe nime „oma“ alla */
+const KAV={sek:{},p:{},l:{}},kavaNimi=k=>BOOKS[k].own?'oma':k;
+setInterval(()=>{if(S&&S.step<4&&B().plan&&(AEG.seis===0||AEG.seis===1)){const k=kavaNimi(bk);KAV.sek[k]=(KAV.sek[k]||0)+1}},1000);
+function kavaTehtud(){const k=kavaNimi(bk);KAV.p[k]=(KAV.p[k]||0)+1;if(allDone())KAV.l[k]=1}
+function kavadeSeis(n){const v=store.get('kkava',null),o={},r=k=>o[k]=o[k]||[k,v&&v[k]!==undefined?0:1,0,0,0];
+ if(!v)PK.forEach(k=>{if(Object.keys(doneOf(k)).length)r(kavaNimi(k))});
+ Object.keys(KAV.sek).concat(Object.keys(KAV.p)).forEach(k=>{if(!(KAV.sek[k]>=30)&&!(KAV.p[k]>0))return;const x=r(k);x[2]=v&&v[k]===n?0:1;x[3]=Math.min(50,KAV.p[k]||0);x[4]=KAV.l[k]||0});
+ return Object.values(o).filter(x=>x[1]+x[2]+x[3]+x[4])}
+function kavadSaadetud(L,n){const v=store.get('kkava',{});L.forEach(([k,,w,p,l])=>{v[k]=w?n:v[k]||'';if(p)KAV.p[k]-=p;if(l)delete KAV.l[k]});Object.keys(KAV.sek).forEach(k=>{if(KAV.sek[k]>=30)delete KAV.sek[k]});store.set('kkava',v)}
 const esmasp=()=>{const x=new Date();x.setDate(x.getDate()-(x.getDay()+6)%7);return ymd(x)};
 function aegSaada(){aegSalvesta();if(AEG.saadan||!location.protocol.startsWith('http')||window.claude||KT.admin)return;
  const k=store.get('kylas',null),v=k||{},p=today(),n=esmasp(),u=p.slice(0,7),kokku=aegTana();
  /* alla viie sekundi: juhuslik avamine või robot. Kui mällu kirjutada ei saa, oleks iga avamine uus inimene, seega siis ei loeta */
  if(kokku<5)return;const ast=ASTMED.filter(a=>kokku>=a*60),vana=v.p===p?v.a||0:0;
- let ruum=900;const sek=AEG.sek.map(x=>{const y=Math.min(ruum,Math.floor(x));ruum-=y;return y}),x={loe:sek[0],kuula:sek[1],muu:sek[2],uus:!k&&UUS_SEADE,paev:v.p!==p,nadal:v.n!==n,kuu:v.k!==u,astmed:ast.filter(a=>a>vana)};
- if(ruum===900&&!x.paev&&!x.astmed.length)return;
+ let ruum=900;const sek=AEG.sek.map(x=>{const y=Math.min(ruum,Math.floor(x));ruum-=y;return y}),x={loe:sek[0],kuula:sek[1],muu:sek[2],uus:!k&&UUS_SEADE,paev:v.p!==p,nadal:v.n!==n,kuu:v.k!==u,astmed:ast.filter(a=>a>vana),kavad:kavadeSeis(n)};
+ if(ruum===900&&!x.paev&&!x.astmed.length&&!x.kavad.length)return;
  AEG.saadan=true;AEG.viimati=Date.now();sek.forEach((y,i)=>AEG.sek[i]-=y);
- fetch('/api/aeg',{method:'POST',body:JSON.stringify(x),keepalive:true}).then(r=>{if(!r.ok)throw 0;store.set('kylas',{p,n,k:u,a:Math.max(vana,...ast)})}).catch(()=>sek.forEach((y,i)=>AEG.sek[i]+=y)).finally(()=>{AEG.saadan=false})}
+ fetch('/api/aeg',{method:'POST',body:JSON.stringify(x),keepalive:true}).then(r=>{if(!r.ok)throw 0;store.set('kylas',{p,n,k:u,a:Math.max(vana,...ast)});kavadSaadetud(x.kavad,n)}).catch(()=>sek.forEach((y,i)=>AEG.sek[i]+=y)).finally(()=>{AEG.saadan=false})}
 ['pointerdown','keydown','scroll','touchmove'].forEach(e=>addEventListener(e,()=>{const t=Date.now();if(t-AEG.puude>18e4)aegTikk();AEG.puude=t},{passive:true,capture:true}));
 [au,kau].forEach(x=>['playing','pause','ended','timeupdate'].forEach(e=>x.addEventListener(e,aegTikk)));
 document.addEventListener('visibilitychange',()=>{aegTikk();if(document.hidden)aegSaada();else AEG.puude=Date.now(),aegTikk()});
