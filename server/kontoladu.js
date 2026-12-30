@@ -7,7 +7,8 @@ import { DurableObject } from 'cloudflare:workers';
  *
  * Kirje võti: d/… tehtud päev, p/… lugemise kuupäev, m/… märgitud salm, s/… pooleli koht,
  * a/… päeviku mõte, o/… oma kava. Kaks viimast on „isiklikud“ ja neid hoitakse ainult siis,
- * kui kasutaja on päeviku sünkroonimise eraldi sisse lülitanud.
+ * kui kasutaja on päeviku sünkroonimise eraldi sisse lülitanud. n/<kuupäev>.<seade> on ühe seadme
+ * päeva lugemisaeg ja salmid kaardile „Sinu nädal“; neid hoitakse ainult siis, kui „aeg“ on lubatud.
  */
 
 export const SESSIOON_PAEVI = 180;
@@ -22,8 +23,9 @@ const td = new TextDecoder();
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 const rasi = async (s) => hex(await crypto.subtle.digest('SHA-256', te.encode(s)));
 
-export const votiSobib = (k) => typeof k === 'string' && /^[dpmsao]\/[a-z0-9.-]{1,60}$/.test(k);
+export const votiSobib = (k) => typeof k === 'string' && /^[dpmsaon]\/[a-z0-9.-]{1,60}$/.test(k);
 export const isiklik = (k) => /^([ao]\/|d\/oma)/.test(k);
+const onAeg = (k) => k.startsWith('n/');
 
 export class Konto extends DurableObject {
   constructor(ctx, env) {
@@ -72,7 +74,7 @@ export class Konto extends DurableObject {
   }
 
   /** Uus seade: loob vajadusel konto ja tagastab sessiooni võtme. Hoitakse ainult võtme räsi. */
-  async sisene(pakkuja, appleVoti) {
+  async sisene(pakkuja, appleVoti, aeg = false) {
     const voti = hex(crypto.getRandomValues(new Uint8Array(32)));
     const r = await rasi(voti);
     const peidetud = appleVoti ? hex(await this.peida(appleVoti)) : null;
@@ -89,6 +91,8 @@ export class Konto extends DurableObject {
       this.pane('rev', 0);
       this.pane('paevik', 0);
     }
+    // Lugemisaja luba tuleb sisselogimise märkeruudust; kui kasutaja on selle ise välja lülitanud, jääb see välja.
+    if (aeg && this.loe('aeg') === null) this.pane('aeg', 1);
     this.lisaViis(pakkuja, peidetud);
     this.sql.exec('DELETE FROM sessioon WHERE aegub < ?', Date.now());
     this.sql.exec('DELETE FROM sessioon WHERE rasi IN (SELECT rasi FROM sessioon ORDER BY aegub DESC LIMIT -1 OFFSET ?)', MAX_SEADMEID - 1);
@@ -125,7 +129,8 @@ export class Konto extends DurableObject {
 
   seis() {
     const nr = Number(this.loe('paevik'));
-    return { paevik: nr % 2 === 1, nr };
+    const anr = Number(this.loe('aeg'));
+    return { paevik: nr % 2 === 1, nr, aeg: anr % 2 === 1, anr };
   }
 
   async ulevaade(voti) {
@@ -150,6 +155,17 @@ export class Konto extends DurableObject {
     return this.seis();
   }
 
+  /** Seadmete lugemisaja liitmine, sama põhimõte: paaritu number = lubatud, välja lülitamisel kustub aeg serverist kohe. */
+  async seaAeg(voti, sees) {
+    if (!(await this.kontrolli(voti))) return null;
+    const { aeg, anr } = this.seis();
+    if (aeg !== sees) {
+      this.pane('aeg', anr + 1);
+      if (!sees) this.sql.exec('DELETE FROM kirje WHERE isik = 2');
+    }
+    return this.seis();
+  }
+
   /**
    * Üks sünkroonimise ring.
    *   alates   mis järjenumbrist alates seade muudatusi tahab
@@ -157,7 +173,7 @@ export class Konto extends DurableObject {
    *   muutused [[võti, väärtus | null], …]; null = kustutatud
    * Kui kirjet on vahepeal mujal muudetud, jääb seadme muudatus tegemata ja seade saab mõlemad ise kokku panna.
    */
-  async synk(voti, { alates, nahtud, nr, muutused }) {
+  async synk(voti, { alates, nahtud, nr, anr, muutused }) {
     if (!(await this.kontrolli(voti))) return { viga: 'sisse' };
     const m = Math.floor(Date.now() / 60_000);
     if (this.minut[0] !== m) this.minut = [m, 0];
@@ -175,7 +191,7 @@ export class Konto extends DurableObject {
     // Siit kuni loendi lugemiseni ei ole ühtegi ootamist, seega teine seade vahele ei pääse.
     if (!this.olemas()) return { viga: 'sisse' };
     const seis = this.seis();
-    if (seis.nr !== nr) return { ...seis, uuesti: true };
+    if (seis.nr !== nr || (anr !== undefined && seis.anr !== anr)) return { ...seis, uuesti: true };
     const enne = Number(this.loe('rev'));
     const rev = enne + 1;
     const vastuolu = [];
@@ -184,7 +200,7 @@ export class Konto extends DurableObject {
     const lisa = valmis.reduce((a, x) => a + (x.kadunud ? 0 : x.sisu.length), 0);
     if (valmis.length && (n + valmis.length > MAX_KIRJEID || kokku + lisa > MAX_KOKKU)) return { viga: 'tais' };
     for (const x of valmis) {
-      if (isiklik(x.k) && !seis.paevik) continue;
+      if ((isiklik(x.k) && !seis.paevik) || (onAeg(x.k) && !seis.aeg)) continue;
       const vana = this.sql.exec('SELECT rev FROM kirje WHERE id = ?', x.id).toArray()[0];
       if (vana && vana.rev > nahtud) {
         vastuolu.push(x.k);
@@ -192,7 +208,7 @@ export class Konto extends DurableObject {
       }
       this.sql.exec(
         'INSERT INTO kirje VALUES (?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET sisu = excluded.sisu, rev = excluded.rev, kadunud = excluded.kadunud',
-        x.id, x.sisu, rev, x.kadunud, isiklik(x.k) ? 1 : 0,
+        x.id, x.sisu, rev, x.kadunud, isiklik(x.k) ? 1 : onAeg(x.k) ? 2 : 0,
       );
       muutus = true;
     }

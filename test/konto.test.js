@@ -154,7 +154,7 @@ test('päevik on eraldi lubamisel, krüpteeritud ja kaob väljalülitamisel', as
   await a.sisse('paevik');
   await a.synk([['a/jh-1', 'SALAJANE mõte']]);
   assert.deepEqual((await a.synk()).muutused, [], 'ilma loata päevikut ei hoita');
-  assert.deepEqual((await a.json('/api/konto/paevik', { sees: true })).x, { paevik: true, nr: 1 });
+  assert.deepEqual((await a.json('/api/konto/paevik', { sees: true })).x, { paevik: true, nr: 1, aeg: false, anr: 0 });
   assert.equal((await a.synk([['a/jh-1', 'SALAJANE mõte']], 0, 0)).uuesti, true, 'vana seisuga seade küsib uuesti');
   await a.synk([['a/jh-1', 'SALAJANE mõte'], ['d/jh-1', '2026-12-24'], ['a/v-2026-12-30-mjsk3x1zabc', 'SALAJANE vaba mõte']], 0, 1);
   assert.equal((await a.synk([], 0, 1)).muutused.length, 3);
@@ -168,6 +168,27 @@ test('päevik on eraldi lubamisel, krüpteeritud ja kaob väljalülitamisel', as
 
   await a.json('/api/konto/paevik', { sees: false });
   assert.deepEqual((await a.synk([], 0, 2)).muutused, [['d/jh-1', '2026-12-24']]);
+});
+
+test('lugemisaeg: ainult loaga, seadmete kaupa, kaob väljalülitamisel', async () => {
+  const [a, b] = [new Seade(), new Seade()];
+  const paev = { l: 300, k: 60, r: { 'jh.3': [[1, 36]] } };
+  const saada = async (s, k, anr, nahtud = 0) => (await s.json('/api/konto/synk', { alates: nahtud, nahtud, nr: 0, anr, muutused: k ? [[k, paev]] : [] })).x;
+  await a.sisse('aeg', 'google', 'nous=1');
+  assert.equal((await a.json('/api/konto')).x.aeg, false, 'varasem nõusolek aega ei luba');
+  await saada(a, 'n/2027-01-04.aaaaaaaa', 0);
+  assert.deepEqual((await saada(a, null, 0)).muutused, [], 'ilma loata ei hoita');
+  await b.sisse('aeg', 'google', 'nous=2');
+  const x = (await b.json('/api/konto')).x;
+  assert.deepEqual([x.aeg, x.anr], [true, 1]);
+  assert.equal((await saada(a, 'n/2027-01-04.aaaaaaaa', 0)).uuesti, true, 'vana seisuga seade küsib uuesti');
+  await saada(a, 'n/2027-01-04.aaaaaaaa', 1);
+  await saada(b, 'n/2027-01-04.bbbbbbbb', 1);
+  assert.equal((await saada(a, null, 1)).muutused.length, 2);
+  assert.equal((await b.json('/api/konto/aeg', { sees: false })).x.aeg, false);
+  assert.deepEqual((await saada(a, null, 2)).muutused, [], 'kustub serverist');
+  await a.sisse('aeg', 'google', 'nous=2');
+  assert.equal((await a.json('/api/konto')).x.aeg, false, 'uus sisselogimine ei lülita tagasi sisse');
 });
 
 test('teise sisselogimisviisi lisamine', async () => {

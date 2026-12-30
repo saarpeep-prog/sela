@@ -89,7 +89,7 @@ https://piibel.tagahoov.ee/admin (`site/admin.html`, `server/kasutus.js`) näita
 
 ## Sinu nädal
 
-Esmaspäevast kolmapäevani on avalehel kaart eelmise nädalaga: minutid, päevad, salmid, loetud kohad ja viimane märgitud salm (`site/index.html` osa „Sinu nädal“). Andmed on ainult seadmes (`ps-nadal`, 35 päeva): need ei lähe serverisse, kontole ega varukoopiasse. Aeg tuleb samast mõõtmisest mis kasutusaja loendur (`lisaAeg`). Kui mõõtmine algas alles pärast nädala esimest lugemist, jääb selle nädala kaart ära, sest arv oleks poolik.
+Esmaspäevast kolmapäevani on avalehel kaart eelmise nädalaga: minutid, päevad, salmid, loetud kohad ja viimane märgitud salm (`site/index.html` osa „Sinu nädal“). Ilma kontota on andmed ainult seadmes (`ps-nadal`, 35 päeva). Kontoga liidetakse kõigi seadmete aeg, kui kasutaja on selle lubanud (sisselogimise märkeruut või konto leht, `POST /api/konto/aeg`): iga seade saadab oma päevad kirjena `n/<kuupäev>.<seade>`, teiste seadmete päevad on `ps-nadalm`. Enne 30.12.2026 tehtud kontodel on see väljas, kuni kasutaja selle ise lubab, sest varasem nõusolek aega ei maininud. Loa tagasivõtmine kustutab aja serverist. Varukoopiasse need andmed ei lähe. Aeg tuleb samast mõõtmisest mis kasutusaja loendur (`lisaAeg`). Kui mõõtmine algas alles pärast nädala esimest lugemist, jääb selle nädala kaart ära, sest arv oleks poolik.
 
 ## Litsents
 

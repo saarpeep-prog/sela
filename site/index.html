@@ -502,7 +502,7 @@ a.pill{text-decoration:none}
 .nk{padding:4px 16px 16px}.nkh{display:flex;align-items:center;gap:8px;margin-right:-10px;font-size:13px}.nkh h2{font-size:13px;font-weight:600;margin:0}.nkh small{flex:1;font-size:13px;color:var(--mute)}
 .nkb{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}.nkm{margin:0;font-size:17px;line-height:1.1}.nkm strong{font-weight:400;font-size:44px;letter-spacing:-.03em}.nks{margin:6px 0 0;font-size:14px;color:var(--mute)}
 .nks{white-space:nowrap}.nkg{display:flex;gap:7px;align-items:flex-end;flex:none}@media(max-width:359px){.nkg{gap:3px}}.nkg span{display:flex;flex-direction:column;align-items:center;gap:5px;width:12px;font-size:11px;line-height:1;color:var(--mute)}.nkg i{width:8px;border-radius:4px 4px 0 0;background:var(--ink)}.nkg i.z{height:3px;border-radius:2px;background:var(--line)}
-.nkk{display:block;width:100%;margin:14px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-size:15px;line-height:1.45}.nkk small{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}.nkk .q4{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.nkk{display:block;width:100%;margin:14px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-size:15px;line-height:1.45}.nkk small{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}.nkl{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}.nkk .q4{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .tea{display:flex;align-items:center;margin:22px 0 14px;border-radius:var(--r3);background:var(--hl)}.tea .icb{margin-right:6px}
 .teb{flex:1;min-height:64px;padding:11px 0 12px 16px;border:0;background:none;color:var(--ink);text-align:left;line-height:1.35}.teb small,.teb span{display:block;font-size:13px;color:var(--text)}.teb b{display:block;font-weight:500;font-size:16px}
 
@@ -514,7 +514,7 @@ a.pill{text-decoration:none}
 .brand .r{display:flex;align-items:center;gap:4px}.brand:has(#kon){align-items:center;min-height:44px;margin:-8px 0}.brand #kon{margin-right:-11px;color:var(--ink)}
 .brand #kon[data-sees]{position:relative}.brand #kon[data-sees]::after{content:"";position:absolute;right:5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--sel);border:2px solid var(--bg)}
 .pill.pk:not(.o):not(.g){width:100%;min-height:48px;gap:10px;background:light-dark(#fff,#131314);border-color:light-dark(#747775,#8e918f);color:light-dark(#1f1f1f,#e3e3e3);box-shadow:none}
-.kos{margin-top:20px;padding:14px 16px 16px}.kos h2{margin:0;font-size:16px;font-weight:600}.kos .omn{margin-top:6px}.kos .chk{margin-top:14px}.kos #kopm:empty,#kts:empty,#koe:empty{display:none}.kos>.chk:first-child{margin-top:0}.kin{margin-top:14px;font-size:15px}
+.kos{margin-top:20px;padding:14px 16px 16px}.kos h2{margin:0;font-size:16px;font-weight:600}.kos .omn{margin-top:6px}.kos .chk{margin-top:14px}.kos #kopm:empty,.kos #knam:empty,#kts:empty,#koe:empty{display:none}.kos>.chk:first-child{margin-top:0}.kin{margin-top:14px;font-size:15px}
 .kov{display:flex;gap:24px;margin-top:18px}.lk{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule);display:inline-flex;align-items:center;min-height:44px}
 /* toetamine (26.12.2026) */
 .ftr{gap:18px}.ftr>.inf{margin:0 -12px 0 -18px}.ftr>button.lk{padding:0;border:0;background:none;font-size:13px}
@@ -1510,14 +1510,14 @@ function wireBackup(){const say=t=>{const e=$('#bkst');if(e)e.textContent=t},f=$
  Kohalik mälu (localStorage) on alati esmane: Sela töötab ilma kontota ja võrguta täpselt samamoodi.
  Sünkroonimiseks jagatakse andmed väikesteks kirjeteks (d/jh-5, m/jh.3.16, a/jh-5 …). „Vari“ on iga kirje räsi viimasest
  ühisest seisust: selle järgi on näha, mis siin on muutunud. Kui sama kirjet muudeti mujal ka, pannakse mõlemad kokku. */
-const KT={google:false,apple:false,sees:false,paevik:false,viisid:[],...store.get('konto',{})};
+const KT={google:false,apple:false,sees:false,paevik:false,aeg:false,viisid:[],...store.get('konto',{})};
 /* prooviajal (KONTO_PROOV) näeb kontot ainult see, kes on selles brauseris avanud aadressi …/#konto */
 const kontoOn=()=>KT.sees||(KT.google||KT.apple)&&(!KT.proov||store.get('kontoproov',0)===1);
 const ktSave=()=>store.set('konto',KT);
 const PNIMI={google:'Google',apple:'Apple'};
 const isiklik=k=>/^([ao]\/|d\/oma)/.test(k);
-/* +3: s/koos, a/v-… ja märgete värvid lisandusid, seega loeb iga seade kontolt kõik üks kord uuesti */
-const RN=()=>Object.keys(BOOKS).filter(k=>!BOOKS[k].own).length+3;
+/* +4: s/koos, a/v-…, märgete värvid ja n/… lisandusid, seega loeb iga seade kontolt kõik üks kord uuesti */
+const RN=()=>Object.keys(BOOKS).filter(k=>!BOOKS[k].own).length+4;
 const rasi=v=>{const s=JSON.stringify(v);let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
  a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)};
 const preK=x=>{const m=/^(.+-)?(\d+)$/.exec(x),k=m&&PK.find(k=>BOOKS[k].pre===(m[1]||''));return k?[k,m[2]]:null};
@@ -1526,20 +1526,23 @@ function kirjed(){const o={},pv=KT.paevik;
  doneDates().forEach(d=>{if(DT.test(d))o['p/'+d]=1});const m=mkAll();Object.keys(m).forEach(k=>{if(mkOk(k)&&MKD.test(m[k]))o['m/'+k]=m[k]});
  const b=store.get('book',null),r=store.get('read',null);if(bookOk(b)&&(pv||!BOOKS[b].own))o['s/book']=b;if(readOk(r))o['s/read']={k:r.k,c:r.c,v:r.v||1};if(kaasa())o['s/koos']=kaasa();
  if(pv){noteKeys().forEach(n=>{o['a/'+BOOKS[n.k].pre+n.day]=n.text});const vb=vabad();Object.keys(vb).forEach(k=>{o['a/'+k]=vb[k]});OMA.forEach(p=>{const q=omaOk(p);if(q)o['o/'+p.id]=q})}
+ if(KT.aeg)Object.assign(o,nadalKirjed());
  return o}
 const bookOk=b=>typeof b==='string'&&Object.hasOwn(BOOKS,b)&&!!BOOKS[b].plan;
 const readOk=r=>!!r&&typeof r.k==='string'&&Object.hasOwn(BOOKS,r.k)&&!BOOKS[r.k].books&&Number.isInteger(r.c)&&r.c>=1&&r.c<=BOOKS[r.k].n;
 /* mujalt tulnud väärtuse kontroll; undefined = see Sela versioon sellist kirjet ei tunne */
 function puhas(k,v){const t=k[0],x=k.slice(2);if(t==='o'){const p=v&&omaOk(v);return p&&p.id===x?p:undefined}
+ if(t==='n')return NVOTI.test(x)?nadalOk(v):undefined;
  if(t==='d')return preK(x)&&DT.test(v)?v:undefined;if(t==='p')return DT.test(x)?1:undefined;if(t==='m')return mkOk(x)&&MKD.test(v)?v:undefined;
  if(t==='a')return (VB.test(x)||preK(x))&&typeof v==='string'&&v.trim()?v:undefined;if(x==='book')return bookOk(v)?v:undefined;if(x==='koos')return koosOk(v)||undefined;if(x==='read')return readOk(v)?{k:v.k,c:v.c,v:Number.isInteger(v.v)?v.v:1}:undefined}
 /* sama kirje on muutunud kahes seadmes: midagi ei lähe kaotsi, päeviku tekstid jäävad mõlemad alles */
-function kokku(k,siin,seal,esimene){const t=k[0];if(t==='d')return siin<seal?siin:seal;if(t==='m')return (siin<seal?siin:seal).slice(0,10)+(siin.slice(10)||seal.slice(10));
+function kokku(k,siin,seal,esimene){const t=k[0];if(t==='n')return nadalLiida(siin,seal,Math.max);if(t==='d')return siin<seal?siin:seal;if(t==='m')return (siin<seal?siin:seal).slice(0,10)+(siin.slice(10)||seal.slice(10));
  if(t==='a')return siin.includes(seal)?siin:seal.includes(siin)?seal:siin.trim()+'\n\n'+seal;
  if(t==='o'){const p={...seal,...siin,days:siin.days.map((d,i)=>d.context||!seal.days[i]?d:seal.days[i])};if(!p.jag&&seal.jag)p.jag=seal.jag;return omaOk(p)||siin}
  if(k==='s/koos')return {koht:Math.max(siin.koht,seal.koht),aeg:(esimene?seal:siin).aeg};
  return esimene?seal:siin}/* pooleli koht: esimesel korral tuleb see kontolt, hiljem jääb siinne */
 function kirjuta(k,v){const t=k[0],x=k.slice(2);
+ if(t==='n')return nadalKirjuta(x,v);
  if(t==='a'&&VB.test(x))return vabaPane(x,v);
  if(t==='d'||t==='a'){const [b,d]=preK(x)||[];if(!b)return;const n=BOOKS[b].pre;if(t==='a'){if(v===null)try{localStorage.removeItem('ps-'+n+'ans-'+d)}catch(e){}else store.set(n+'ans-'+d,v);return}
   const o=doneOf(b);if(v===null)delete o[d];else o[d]=v;return store.set(n+'done',o)}
@@ -1561,25 +1564,25 @@ async function ring(){let muutus=false;
   for(const k of new Set([...Object.keys(siin),...Object.keys(s.vari)])){const v=k in siin?siin[k]:null;if(v!==null&&s.vari[k]===rasi(v))continue;
    const n=JSON.stringify(v).length+k.length;if(saada.length>=1000||(saada.length&&maht+n>5e5)){veel=true;break}maht+=n;saada.push([k,v])}
   if(i&&!saada.length)return muutus;
-  const keha=JSON.stringify({alates:s.n===RN()?s.rev:0,nahtud:s.rev,nr:s.nr,muutused:saada});
+  const keha=JSON.stringify({alates:s.n===RN()?s.rev:0,nahtud:s.rev,nr:s.nr,anr:s.anr||0,muutused:saada});
   const r=await api('konto/synk',null,{method:'POST',headers:{'Content-Type':'application/json'},body:keha,keepalive:keha.length<2e4});
-  if(KT.paevik!==r.paevik){KT.paevik=r.paevik;ktSave()}
-  if(r.uuesti){s.nr=r.nr;Object.keys(s.vari).forEach(k=>{if(isiklik(k))delete s.vari[k]});store.set('synk',s);continue}
+  if(KT.paevik!==r.paevik||KT.aeg!==r.aeg){KT.paevik=r.paevik;KT.aeg=r.aeg;ktSave()}
+  if(r.uuesti){const uusA=(s.anr||0)!==r.anr;s.nr=r.nr;s.anr=r.anr;Object.keys(s.vari).forEach(k=>{if(isiklik(k)||uusA&&k[0]==='n')delete s.vari[k]});if(uusA)store.set('nadalm',{});store.set('synk',s);continue}
   const vastu=new Set(r.vastuolu);saada.forEach(([k,v])=>{if(vastu.has(k))return;if(v===null)delete s.vari[k];else s.vari[k]=rasi(v)});
   /* päringu ajal võis lugeja edasi kirjutada, seega vaadatakse siinne seis uuesti */
   const nyyd=kirjed(),oota=[];syP=true;
   try{const jrk=([k,v])=>k[0]==='o'?(v===null?2:0):1;
    for(const [k,v] of r.muutused.sort((a,b)=>jrk(a)-jrk(b))){
-    if(v===null){const muutmata=!(k in nyyd)||s.vari[k]===rasi(nyyd[k]);delete s.vari[k];if(muutmata&&k in nyyd&&(k[0]!=='s'||k==='s/koos')){kirjuta(k,null);muutus=true}continue}
+    if(v===null){const muutmata=!(k in nyyd)||s.vari[k]===rasi(nyyd[k]);delete s.vari[k];if(muutmata&&k in nyyd&&(k[0]!=='s'||k==='s/koos')){kirjuta(k,null);if(k[0]!=='n')muutus=true}continue}
     const seal=puhas(k,v);if(seal===undefined)continue;const c=nyyd[k],uus=c===undefined||s.vari[k]===rasi(c)?seal:kokku(k,c,seal,!s.rev);
-    s.vari[k]=rasi(seal);if(c===undefined||rasi(c)!==rasi(uus)){kirjuta(k,uus);oota.push([k,rasi(uus)]);muutus=true}}
+    s.vari[k]=rasi(seal);if(c===undefined||rasi(c)!==rasi(uus)){kirjuta(k,uus);oota.push([k,rasi(uus)]);if(k[0]!=='n'||view==='today')muutus=true}}
   }finally{syP=false}
   /* kui brauseri mälu sai täis, ei tohi puuduv kirje hiljem kustutamisena serverisse jõuda */
   if(oota.length){const p=kirjed();if(oota.some(([k,h])=>!(k in p)||rasi(p[k])!==h))throw 'ruum'}
   s.rev=r.rev;s.n=RN();store.set('synk',s);if(!veel&&!saada.length)return muutus}
  return muutus}
 async function synk(){clearTimeout(syT);syT=0;if(!syValmis())return;if(syB){syT=setTimeout(synk,1500);return}syB=true;let muutus=false;
- try{muutus=await(navigator.locks?navigator.locks.request('sela-synk',ring):ring());syViga='';syViimati=Date.now()}
+ try{muutus=await(navigator.locks?navigator.locks.request('sela-synk',ring):ring());syViga='';syViimati=Date.now();NA.uus=false}
  catch(e){syViga=e==='ruum'||e==='tais'?e:'yhendus';if(e==='sisse'){KT.sees=false;ktSave()}}
  syB=false;if(muutus)synkNaita();else if(view==='konto'&&!S)kontoSeisuRida()}
 /* teisest seadmest tuli midagi uut: joonista avatud leht samas kohas uuesti */
@@ -1587,14 +1590,14 @@ function synkNaita(){if(!BOOKS[bk]){S=null;bk='jh';return load(algne(),'today')}
  if(view==='notes'&&!S&&$('#vmt'))return;/* lugeja kirjutab parajasti */
  const a=$('#ans');if(S){if(a&&S.step===2){const v=store.get(B().pre+'ans-'+S.p.day,'');if(a.value!==v)a.value=v}return}
  const y=scrollY,yles=()=>{render();scrollTo(0,y)};if(view==='today')load(algne(),null,yles);else if(['plan','notes','valik','konto','koos'].includes(view))yles()}
-document.addEventListener('visibilitychange',()=>{if(document.hidden?syT:Date.now()-syViimati>15e3)synk()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden?syT||NA.uus&&KT.aeg:Date.now()-syViimati>15e3)synk()});
 addEventListener('online',synk);
 
 /* kes on sees; küsitakse serverilt lehe avamisel ja pärast sisselogimist */
 async function kontoSeis(){try{const x=await api('konto'),enne=kontoOn()+'|'+KT.sees;Object.assign(KT,{google:x.google===true,apple:x.apple===true,sees:x.sees===true,proov:x.proov===true,admin:x.admin===true});
-  if(KT.sees){Object.assign(KT,{paevik:x.paevik===true,viisid:x.viisid,viide:x.viide});const s=syVana();if(!s)alustaSynk(x.nr)}ktSave();
+  if(KT.sees){Object.assign(KT,{paevik:x.paevik===true,aeg:x.aeg===true,viisid:x.viisid,viide:x.viide});const s=syVana();if(!s)alustaSynk(x.nr,x.anr)}ktSave();
   if(enne!==kontoOn()+'|'+KT.sees&&!S&&(view==='today'&&$('#go')||['notes','konto','koos'].includes(view))){const y=scrollY;render();scrollTo(0,y)}}catch(e){}}
-const alustaSynk=nr=>store.set('synk',{viide:KT.viide,rev:0,nr:nr||0,n:0,vari:{}});
+const alustaSynk=(nr,anr)=>store.set('synk',{viide:KT.viide,rev:0,nr:nr||0,anr:anr||0,n:0,vari:{}});
 const onAndmeid=()=>{const o=KT.paevik;KT.paevik=true;const n=Object.keys(kirjed()).some(k=>k[0]!=='s');KT.paevik=o;return n};
 function tyhjenda(){syP=true;vm=null;try{Object.keys(localStorage).forEach(x=>{if(x.startsWith('ps-')&&!['ps-fs','ps-teema','ps-konto','ps-kylas'].includes(x))localStorage.removeItem(x)});store.set('kkava',{})}catch(e){}}
 
@@ -1658,14 +1661,26 @@ document.addEventListener('visibilitychange',()=>{aegTikk();if(document.hidden)a
 addEventListener('pagehide',()=>{aegTikk();aegSaada()});
 setInterval(aegTikk,1000);setInterval(()=>{aegTikk();aegSalvesta();if(Date.now()-AEG.viimati>(store.get('kylas',{}).p===today()?3e5:6e4))aegSaada()},5000);
 
-/* ---- Sinu nädal: avalehe kaart eelmise nädala kohta (Peep, 30.12.2026). Ainult selles seadmes, ei lähe serverisse ega kontole ----
+/* ---- Sinu nädal: avalehe kaart eelmise nädala kohta (Peep, 30.12.2026). Ilma kontota ainult selles seadmes ----
  ps-nadal = {"2027-01-04": {l: loetud sekundid, k: kuulatud sekundid, r: {"ii.3": [[1,22]]}}}: päeva aeg ja salmid, NHOIA päeva.
  Salmid lähevad arvesse, kui kava päev lõpetatakse, Kuula lehel salm ette kantakse või Loe-lehel jõutakse peatüki lõppu ja seal on oldud vähemalt kolmandik tavalisest lugemisajast. Sama salm loeb päevas ühe korra.
+ Kontoga (KT.aeg) liidetakse kõigi seadmete aeg: iga seade saadab ainult oma päevad (n/<kuupäev>.<seade>), ps-nseade = selle seadme juhuslik tunnus, ps-nadalm = teiste seadmete päevad.
  Kaart on avalehel esmaspäevast kolmapäevani; ps-nadalkinni = nädal (esmaspäev), mille kaardi lugeja ära pani. */
-const NHOIA=35,NA={l:0,k:0,ch:'',t:0,ok:false};
+const NHOIA=35,NVOTI=/^\d{4}-\d\d-\d\d\.[a-z0-9]{8}$/,NA={uus:false,saadetud:Date.now(),l:0,k:0,ch:'',t:0,ok:false};
 const paevNihe=(d,n)=>{const [a,b,c]=d.split('-').map(Number);return ymd(new Date(a,b-1,c+n))};
-const nadalAll=()=>{const x=store.get('nadal',{});return x&&typeof x==='object'&&!Array.isArray(x)?x:{}};
-function nadalMuuda(f){const all=nadalAll(),t=today(),vana=paevNihe(t,-NHOIA);Object.keys(all).forEach(d=>{if(d<vana)delete all[d]});const x=all[t]=all[t]||{l:0,k:0,r:{}};f(x);store.set('nadal',all)}
+const nadalLoe=n=>{const x=store.get(n,{});return x&&typeof x==='object'&&!Array.isArray(x)?x:{}},nadalAll=()=>nadalLoe('nadal');
+function nadalSeade(){let x=store.get('nseade','');if(!/^[a-z0-9]{8}$/.test(x)){x=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>(b%36).toString(36)).join('');store.set('nseade',x)}return x}
+/* f: Math.max sama päeva kahe versiooni jaoks, liitmine eri seadmete jaoks; sama salm loeb ikka ühe korra */
+function nadalLiida(a,b,f){const r={};[a.r,b.r].forEach(o=>Object.entries(o).forEach(([k,L])=>L.forEach(([p,q])=>{r[k]=vahemik(r[k]||[],p,q)})));return {l:f(a.l,b.l),k:f(a.k,b.k),r}}
+/* mujalt tulnud päeva kontroll */
+function nadalOk(v){const aeg=n=>Number.isInteger(n)&&n>=0&&n<=86400;if(!v||!aeg(v.l)||!aeg(v.k)||!v.r||typeof v.r!=='object'||Array.isArray(v.r))return;
+ for(const [k,L] of Object.entries(v.r)){const m=/^([a-z0-9]+)\.(\d+)$/.exec(k);if(!m||!Object.hasOwn(BOOKS,m[1])||!(+m[2]>=1&&+m[2]<=BOOKS[m[1]].n)||!Array.isArray(L)||!L.every(x=>Array.isArray(x)&&x.length===2&&x.every(Number.isInteger)&&x[0]>=1&&x[1]>=x[0]&&x[1]<=200))return}return {l:v.l,k:v.k,r:v.r}}
+function nadalKirjed(){const o={},s=nadalSeade();Object.entries(nadalAll()).forEach(([d,x])=>{o[`n/${d}.${s}`]=x});Object.entries(nadalLoe('nadalm')).forEach(([k,x])=>{o['n/'+k]=x});return o}
+function nadalKirjuta(x,v){const [d,s]=x.split('.'),oma=s===nadalSeade(),n=oma?'nadal':'nadalm',k=oma?d:x,o=nadalLoe(n);if(v===null)delete o[k];else o[k]=v;store.set(n,o)}
+/* selle seadme päevad, kontoga koos teiste seadmete omadega */
+function nadalKoik(){const o=nadalAll();if(KT.sees&&KT.aeg)Object.entries(nadalLoe('nadalm')).forEach(([k,x])=>{const d=k.split('.')[0];o[d]=o[d]?nadalLiida(o[d],x,(a,b)=>a+b):x});return o}
+function nadalMuuda(f){const all=nadalAll(),t=today(),vana=paevNihe(t,-NHOIA);Object.keys(all).forEach(d=>{if(d<vana)delete all[d]});const x=all[t]=all[t]||{l:0,k:0,r:{}};f(x);store.set('nadal',all);NA.uus=true;
+ const m=nadalLoe('nadalm'),aegunud=Object.keys(m).filter(k=>k<vana);if(aegunud.length){aegunud.forEach(k=>delete m[k]);store.set('nadalm',m)}}
 /* lisab salmivahemiku ja liidab kattuvad: [[1,5]] + 4–9 -> [[1,9]] */
 function vahemik(L,a,b){const out=[];[...L,[a,b]].sort((x,y)=>x[0]-y[0]).forEach(([p,q])=>{const e=out[out.length-1];if(e&&p<=e[1]+1)e[1]=Math.max(e[1],q);else out.push([p,q])});return out}
 function nadalSalmid(k,c,a,b){if(!(b>=a))return;nadalMuuda(x=>{const v=k+'.'+c;x.r[v]=vahemik(x.r[v]||[],a,b)})}
@@ -1674,9 +1689,11 @@ function nadalAeg(liik,sek){if(liik===2)return;NA[liik?'k':'l']+=sek;if(liik||S|
  const v=$$('.text .v'),e=v[v.length-1],x=book[chap];if(!e||!x||e.getBoundingClientRect().bottom>innerHeight)return;
  const nr=Object.keys(x.verses).map(Number),sonu=Object.values(x.verses).join(' ').split(/\s+/).length;
  if(NA.t>=sonu/200*60/3){NA.ok=true;nadalSalmid(bk,chap,Math.min(...nr),Math.max(...nr))}}
-function nadalSalvesta(){const l=Math.floor(NA.l),k=Math.floor(NA.k);if(l+k<1)return;NA.l-=l;NA.k-=k;nadalMuuda(x=>{x.l+=l;x.k+=k})}
+function nadalSalvesta(){const l=Math.floor(NA.l),k=Math.floor(NA.k);if(l+k<1)return;NA.l-=l;NA.k-=k;nadalMuuda(x=>{x.l+=l;x.k+=k});
+ /* pikal lugemisel või kuulamisel jõuab aeg kontole iga viie minuti järel, muidu Sela sulgemisel */
+ if(KT.sees&&KT.aeg&&Date.now()-NA.saadetud>3e5){NA.saadetud=Date.now();synk()}}
 /* nädala kokkuvõte või null, kui sel nädalal ei loetud või mõõtmine algas alles pärast nädala esimest lugemist (poolik arv eksitaks) */
-function nadalKokku(esm){const all=nadalAll(),P=Array.from({length:7},(_,i)=>paevNihe(esm,i)),algus=Object.keys(all).sort()[0];
+function nadalKokku(esm){const all=nadalKoik(),P=Array.from({length:7},(_,i)=>paevNihe(esm,i)),algus=Object.keys(all).sort()[0];
  if(!algus||doneDates().some(d=>d>=esm&&d<=P[6]&&d<algus))return null;
  const pv=P.map(d=>{const x=all[d];return x?{s:x.l+x.k,n:Object.values(x.r).flat().reduce((a,[p,q])=>a+q-p+1,0),r:x.r}:{s:0,n:0,r:{}}}),loetud=pv.map(x=>x.s>=60||x.n>0),paevi=loetud.filter(Boolean).length;if(!paevi)return null;
  const rmt=new Map();pv.forEach(x=>Object.keys(x.r).forEach(v=>{const [k,c]=v.split('.');if(!BOOKS[k])return;if(!rmt.has(k))rmt.set(k,new Set());rmt.get(k).add(+c)}));
@@ -1691,11 +1708,11 @@ const nadalEsm=()=>paevNihe(esmasp(),-7);
 function nadalKaart(){const e=nadalEsm();if((new Date().getDay()+6)%7>2||store.get('nadalkinni','')===e)return '';const x=nadalKokku(e);if(!x)return '';
  const mx=Math.max(...x.pv.map(p=>p.s),1),pn=['esmaspäev','teisipäev','kolmapäev','neljapäev','reede','laupäev','pühapäev'],mt=nadalMark(x.P);
  const silt=pn.map((n,i)=>`${n} ${x.loetud[i]?Math.max(1,Math.round(x.pv[i].s/60))+' min':'lugemata'}`).join(', ');
- return `<section class="hos nk" aria-labelledby="nkp"><div class="nkh"><h2 id="nkp">Sinu nädal</h2><small>${kpv(x.P[0],x.P[6])}${KT.sees?' · selles seadmes':''}</small><button class="icb" id="nkx" aria-label="Peida nädala kokkuvõte">${IC.x}</button></div>
+ return `<section class="hos nk" aria-labelledby="nkp"><div class="nkh"><h2 id="nkp">Sinu nädal</h2><small>${kpv(x.P[0],x.P[6])}${KT.sees&&!KT.aeg?' · selles seadmes':''}</small><button class="icb" id="nkx" aria-label="Peida nädala kokkuvõte">${IC.x}</button></div>
  <div class="nkb"><div><p class="nkm"><strong>${x.min}</strong> ${x.min===1?'minut':'minutit'}</p><p class="nks">${x.paevi===1?'1 päev':x.paevi+' päeva'}${x.salme?` · ${x.salme===1?'1 salm':x.salme+' salmi'}`:''}</p></div>
  <div class="nkg" role="img" aria-label="Päevade kaupa: ${silt}">${x.pv.map((p,i)=>`<span><i${x.loetud[i]?` style="height:${6+Math.round(p.s/mx*38)}px"`:' class="z"'}></i>${'ETKNRLP'[i]}</span>`).join('')}</div></div>
- ${x.rmt.size?`<p class="nkk"><small>Lugesid ja kuulasid</small>${esc(nadalKohad(x.rmt))}</p>`:''}${mt?`<button class="nkk" id="nkm" hidden><small>Sinu märgitud salm · ${esc(BOOKS[mt[0]].gen)} ${mt[1]}:${mt[2]}</small><span class="q4"></span></button>`:''}</section>`}
-function wireNadal(){const x=$('#nkx');if(!x)return;x.onclick=()=>{store.set('nadalkinni',nadalEsm());$('.nk').remove()};
+ ${x.rmt.size?`<p class="nkk"><small>Lugesid ja kuulasid</small>${esc(nadalKohad(x.rmt))}</p>`:''}${mt?`<button class="nkk" id="nkm" hidden><small>Sinu märgitud salm · ${esc(BOOKS[mt[0]].gen)} ${mt[1]}:${mt[2]}</small><span class="q4"></span></button>`:''}${KT.sees&&!KT.aeg?'<button class="nkk nkl" id="nkl">Liida kõigi minu seadmete aeg</button>':''}</section>`}
+function wireNadal(){const x=$('#nkx');if(!x)return;x.onclick=()=>{store.set('nadalkinni',nadalEsm());$('.nk').remove()};const li=$('#nkl');if(li)li.onclick=()=>kontoAva('today');
  const b=$('#nkm'),m=b&&nadalMark(nadalKokku(nadalEsm()).P);if(!m)return;b.onclick=()=>open(...m);
  get(m[0]).then(([d])=>{const t=d[m[1]]&&d[m[1]].verses[m[2]];if(t){b.querySelector('.q4').textContent=t.replace(/\n/g,' ');b.hidden=false}}).catch(()=>{})}
 
@@ -1734,29 +1751,31 @@ function renderKonto(){setBody();bar('');const pais=`<div class="hdr"><h1 class=
  const nupp=(p,t)=>`<button class="pill pk" data-p="${p}">${PLOGO[p]}${t}</button>`;
  let h;if(teine)h=`${teade}<p class="fl">Selles seadmes on teise kontoga seotud andmed</p><p class="sub">Mida nendega teha?</p><div class="omr"><button class="pill w100" id="kol">Lisa need sellele kontole</button><button class="pill o w100" id="kou">Kustuta siit ja lae minu konto</button><button class="tx" data-v="valju">Logi välja</button></div>`;
  else if(!KT.sees)h=`${teade}<p class="sub">Loe telefonis ja jätka arvutis sealt, kus pooleli jäi.</p>
-  ${inApp?'<p class="calm" style="margin-top:18px">Selles aknas ei saa sisse logida. Ava Sela Safaris või Chrome’is.</p>':`<label class="chk"><input type="checkbox" id="kno"${ktNous?' checked':''}><span>Luban Selal meeles pidada, mida ma loen ja märgin</span></label>
+  ${inApp?'<p class="calm" style="margin-top:18px">Selles aknas ei saa sisse logida. Ava Sela Safaris või Chrome’is.</p>':`<label class="chk"><input type="checkbox" id="kno"${ktNous?' checked':''}><span>Luban Selal meeles pidada, mida ja kui kaua ma loen ning mida märgin</span></label>
   <div class="omr" style="margin-top:20px">${['google','apple'].filter(p=>KT[p]).map(p=>nupp(p,`Jätka ${PNIMI[p]}’iga`)).join('')}</div><p class="sub" id="koe" role="alert"></p>`}
-  ${infoHtml('Mida sisselogimine teeb?',`<p class="omn">Sela jätab meelde loetud päevad, märgitud salmid ja koha, kus lugemine pooleli jäi. Nii näed sama seisu igas seadmes, kus sisse logid.</p><p class="omn">Need andmed võivad näidata sinu usulisi veendumusi, seetõttu küsime luba. Loa saad alati tagasi võtta. Päevik jääb ainult sinu seadmesse, kuni sa ise teisiti valid.</p><p class="omn">Sinu nime ega e-posti aadressi Sela ei salvesta. Konto on vabatahtlik, Sela töötab ka ilma selleta.</p>${priv}`)}`;
+  ${infoHtml('Mida sisselogimine teeb?',`<p class="omn">Sela jätab meelde loetud päevad ja salmid, lugemise aja, märgitud salmid ja koha, kus lugemine pooleli jäi. Nii näed sama seisu igas seadmes, kus sisse logid.</p><p class="omn">Need andmed võivad näidata sinu usulisi veendumusi, seetõttu küsime luba. Loa saad alati tagasi võtta. Päevik jääb ainult sinu seadmesse, kuni sa ise teisiti valid.</p><p class="omn">Sinu nime ega e-posti aadressi Sela ei salvesta. Konto on vabatahtlik, Sela töötab ka ilma selleta.</p>${priv}`)}`;
  else{const lisa=['google','apple'].filter(p=>KT[p]&&!KT.viisid.includes(p));
   h=`${teade}<p class="sub">Sisse logitud: ${KT.viisid.map(p=>PNIMI[p]).join(' ja ')}. Sinu lugemine on igas seadmes samas kohas.</p><p class="sub" id="kts" role="status">${seisuTekst()}</p>
   <section class="psec kos">
-  <label class="chk"><input type="checkbox" id="kop"${KT.paevik?' checked':''}><span>Hoia ka minu päevikut ja kavu kontol</span></label><p class="omn" id="kopm" role="status"></p></section>
+  <label class="chk"><input type="checkbox" id="kop"${KT.paevik?' checked':''}><span>Hoia ka minu päevikut ja kavu kontol</span></label><p class="omn" id="kopm" role="status"></p>
+  <label class="chk"><input type="checkbox" id="kna"${KT.aeg?' checked':''}><span>Liida kõigi minu seadmete lugemise aeg</span></label><p class="omn" id="knam" role="status"></p></section>
   ${lisa.length?`<section class="psec kos"><h2>Teises seadmes teine konto?</h2><p class="omn">Kui kasutad seal ${PNIMI[lisa[0]]}’i kontot, lisa see siia. Siis avab kumbki sama Sela konto.</p><div class="omr">${lisa.map(p=>nupp(p,`Lisa ${PNIMI[p]}`)).join('')}</div></section>`:''}
-  ${infoHtml('Mida kontol hoitakse?',`<p class="omn">Loetud päevad, märgitud salmid ja pooleli koht.</p><p class="omn">Kui valid ka päeviku ja kavad, hoitakse seal sinu mõtteid ja enda loodud kavasid koos kirjeldusega. Andmed on krüpteeritud. Kui võtad valiku maha, kustuvad need kontolt, aga jäävad sinu seadmetesse.</p>${priv}`)}
+  ${infoHtml('Mida kontol hoitakse?',`<p class="omn">Loetud päevad, märgitud salmid ja pooleli koht.</p><p class="omn">Kui liidad seadmete aja, hoitakse kontol ka iga päeva lugemise ja kuulamise aega ning loetud salme. Neid kasutab ainult avalehe kaart „Sinu nädal“.</p><p class="omn">Kui valid ka päeviku ja kavad, hoitakse seal sinu mõtteid ja enda loodud kavasid koos kirjeldusega. Andmed on krüpteeritud. Kui võtad valiku maha, kustuvad need kontolt, aga jäävad sinu seadmetesse.</p>${priv}`)}
   <div class="kov"><button class="tx" data-v="valju" aria-expanded="${ktLahti==='valju'}">Logi välja</button><button class="tx" data-v="kustuta" aria-expanded="${ktLahti==='kustuta'}">Kustuta konto</button></div>
   ${ktLahti==='kustuta'?`<div class="omr"><p class="omn">Serverist kustuvad kohe kõik selle konto andmed ja kõik seadmed logitakse välja. Sellesse seadmesse jääb kõik alles.</p><button class="pill o w100" id="kok">Kustuta konto jäädavalt</button></div>`:''}`}
  if(KT.sees&&ktLahti==='valju')h+=`<div class="omr"><button class="pill o w100" id="kvj">Logi välja, andmed jäävad siia</button><button class="pill o w100" id="kvk">Logi välja ja kustuta siit seadmest</button><p class="omn">${teine?'Selle seadme andmeid ei ole sellele kontole lisatud.':KT.paevik?'Võõras arvutis vali kustutamine.':'Võõras arvutis vali kustutamine. Päevik ja sinu kavad on ainult selles seadmes ning kustuvad siis jäädavalt.'}</p></div>`;
  $('#main').innerHTML=`<div class="wrap top">${pais}${h}${KT.sees?`<p class="sub" id="koe" role="alert"></p>`:''}</div>`;
  const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f},say=t=>{const e=$('#koe');if(e)e.textContent=t};
  on('kox',()=>go(ktKust));on('kin',()=>{ktInfo=!ktInfo;$('#kin').setAttribute('aria-expanded',ktInfo);$('#kint').hidden=!ktInfo});const n=$('#kno');if(n)n.onchange=()=>{ktNous=n.checked;say('')};
- $$('.pk').forEach(b=>b.onclick=()=>{if(!KT.sees&&!ktNous){say('Sisselogimiseks on vaja sinu luba andmeid hoida.');return n.focus()}location.href=`/api/konto/${b.dataset.p}/alusta?${KT.sees?'seo':'nous'}=1`});
+ $$('.pk').forEach(b=>b.onclick=()=>{if(!KT.sees&&!ktNous){say('Sisselogimiseks on vaja sinu luba andmeid hoida.');return n.focus()}location.href=`/api/konto/${b.dataset.p}/alusta?${KT.sees?'seo=1':'nous=2'}`});
  $$('[data-v].tx').forEach(b=>b.onclick=()=>{ktLahti=ktLahti===b.dataset.v?'':b.dataset.v;ktTeade='';const v=b.dataset.v;renderKonto();$(`[data-v="${v}"].tx`)?.focus()});
  on('kol',()=>{alustaSynk();ktTeade='';renderKonto();synk()});on('kou',()=>{tyhjenda();ktReload()});
  const p=$('#kop');if(p)p.onchange=async()=>{p.disabled=true;try{const x=await api('konto/paevik',{sees:p.checked});KT.paevik=x.paevik;ktSave();$('#kopm').textContent=x.paevik?'Päevik ja sinu kavad on nüüd ka kontol.':'Serverist kustutatud. Siin seadmes on need alles.';synk()}catch(e){p.checked=!p.checked;say('See ei õnnestunud. Kontrolli ühendust ja proovi uuesti.')}p.disabled=false};
- const valja=async kustuta=>{$$('#kvj,#kvk').forEach(b=>b.disabled=true);try{if(kustuta&&!teine){while(syB)await new Promise(r=>setTimeout(r,200));await synk();if(syViga)throw 0}await api('konto/valju',{});KT.sees=false;KT.paevik=false;ktSave();ktLahti='';if(kustuta){tyhjenda();return ktReload()}ktTeade='';renderKonto()}
+ const na=$('#kna');if(na)na.onchange=async()=>{na.disabled=true;try{const x=await api('konto/aeg',{sees:na.checked});KT.aeg=x.aeg;ktSave();$('#knam').textContent=x.aeg?'Kaart „Sinu nädal“ näitab nüüd kõigi sinu seadmete aega kokku.':'Lugemise aeg on kontolt kustutatud. Siin seadmes on selle seadme aeg alles.';synk()}catch(e){na.checked=!na.checked;say('See ei õnnestunud. Kontrolli ühendust ja proovi uuesti.')}na.disabled=false};
+ const valja=async kustuta=>{$$('#kvj,#kvk').forEach(b=>b.disabled=true);try{if(kustuta&&!teine){while(syB)await new Promise(r=>setTimeout(r,200));await synk();if(syViga)throw 0}await api('konto/valju',{});KT.sees=false;KT.paevik=false;KT.aeg=false;ktSave();ktLahti='';if(kustuta){tyhjenda();return ktReload()}ktTeade='';renderKonto()}
   catch(e){if(e==='sisse'){KT.sees=false;ktSave();return renderKonto()}say(kustuta?'Viimaseid muudatusi ei saanud kontole salvestada, seega ei kustutanud ma midagi. Kontrolli ühendust ja proovi uuesti.':'See ei õnnestunud. Kontrolli ühendust ja proovi uuesti.');$$('#kvj,#kvk').forEach(b=>b.disabled=false)}};
  on('kvj',()=>valja(false));on('kvk',()=>valja(true));
- on('kok',async()=>{$('#kok').disabled=true;try{await api('konto',null,{method:'DELETE'});KT.sees=false;KT.paevik=false;ktSave();try{localStorage.removeItem('ps-synk')}catch(e){}ktLahti='';renderKonto();say('Konto on kustutatud. Siin seadmes on kõik alles.')}catch(e){say('Kustutamine ei õnnestunud. Proovi uuesti.');$('#kok').disabled=false}})}
+ on('kok',async()=>{$('#kok').disabled=true;try{await api('konto',null,{method:'DELETE'});KT.sees=false;KT.paevik=false;KT.aeg=false;ktSave();try{localStorage.removeItem('ps-synk')}catch(e){}ktLahti='';renderKonto();say('Konto on kustutatud. Siin seadmes on kõik alles.')}catch(e){say('Kustutamine ei õnnestunud. Proovi uuesti.');$('#kok').disabled=false}})}
 const ktReload=()=>location.replace(location.pathname);
 
 /* ---- navigeerimine ja laadimine ---- */
