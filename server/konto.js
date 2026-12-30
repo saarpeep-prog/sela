@@ -98,8 +98,10 @@ const suuna = (kuhu, ...kypsised) => {
 async function alusta(req, env, url, nimi) {
   const p = PAKKUJAD[nimi];
   const seo = url.searchParams.get('seo') === '1';
-  if (!p.on(env) || !(seo || url.searchParams.get('nous') === '1')) return suuna('/#konto');
-  const voog = { p: nimi, s: juhu(), n: juhu(), v: juhu(32), seo };
+  // nous=2: märkeruut, mis küsib luba ka lugemise aja kohta (1 = varasem tekst ilma ajata).
+  const nous = url.searchParams.get('nous');
+  if (!p.on(env) || !(seo || nous === '1' || nous === '2')) return suuna('/#konto');
+  const voog = { p: nimi, s: juhu(), n: juhu(), v: juhu(32), seo, aeg: nous === '2' };
   const u = new URL(p.luba(env));
   const q = {
     client_id: p.id(env),
@@ -158,7 +160,7 @@ async function tagasi(req, env, url, nimi, juhuslik, lubatud) {
     return lopp('seotud');
   }
   const id = await euLadu(env).identiteet(kes, juhuslik(24));
-  const voti = await kontoLadu(env, id).sisene(nimi, appleVoti);
+  const voti = await kontoLadu(env, id).sisene(nimi, appleVoti, voog.aeg === true);
   return lopp('sees', sessKypsis(`${id}.${voti}`));
 }
 
@@ -228,10 +230,11 @@ export async function konto(req, env, tee, { json, viga, juhuslik, lubatud }) {
     return viga('sisend');
   }
   if (tee === '/paevik' && typeof b?.sees === 'boolean') return json(await s.ladu.seaPaevik(s.voti, b.sees));
+  if (tee === '/aeg' && typeof b?.sees === 'boolean') return json(await s.ladu.seaAeg(s.voti, b.sees));
   if (tee === '/synk') {
     const arv = (x) => Number.isInteger(x) && x >= 0;
-    if (!arv(b?.alates) || !arv(b.nahtud) || !arv(b.nr) || !Array.isArray(b.muutused) || b.muutused.length > MAX_MUUTUSI || !b.muutused.every(muutusSobib)) return viga('sisend');
-    const r = await s.ladu.synk(s.voti, { alates: b.alates, nahtud: b.nahtud, nr: b.nr, muutused: b.muutused });
+    if (!arv(b?.alates) || !arv(b.nahtud) || !arv(b.nr) || !(b.anr === undefined || arv(b.anr)) || !Array.isArray(b.muutused) || b.muutused.length > MAX_MUUTUSI || !b.muutused.every(muutusSobib)) return viga('sisend');
+    const r = await s.ladu.synk(s.voti, { alates: b.alates, nahtud: b.nahtud, nr: b.nr, anr: b.anr, muutused: b.muutused });
     if (r.viga) return r.viga === 'sisse' ? valjas() : viga(r.viga, r.viga === 'tais' ? 413 : 429);
     return json(r);
   }
