@@ -88,6 +88,19 @@ export class Ladu extends DurableObject {
     this.sql.exec('INSERT INTO stat VALUES (?, ?, 1) ON CONFLICT DO UPDATE SET n = n + 1', paev, voti);
   }
 
+  /** Mitu arvu korraga: [[võti, n], …]. */
+  liida(paev, summad) {
+    for (const [voti, n] of summad) this.sql.exec('INSERT INTO stat VALUES (?, ?, ?) ON CONFLICT DO UPDATE SET n = n + excluded.n', paev, voti, n);
+  }
+
+  jagatuid() {
+    return this.sql.exec('SELECT COUNT(*) AS n FROM jagatud').one().n;
+  }
+
+  kontosid() {
+    return this.sql.exec('SELECT COUNT(DISTINCT konto) AS n FROM identiteet').one().n;
+  }
+
   statid(alates) {
     return this.sql.exec('SELECT paev, voti, n FROM stat WHERE paev >= ? ORDER BY paev, voti', alates).toArray();
   }

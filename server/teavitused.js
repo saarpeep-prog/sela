@@ -59,6 +59,10 @@ export class Teavitused extends DurableObject {
     return this.telli({ aadress, p256dh, auth, ...r });
   }
 
+  arv() {
+    return this.sql.exec('SELECT COUNT(*) AS n FROM lugeja').one().n;
+  }
+
   loobu(aadress) {
     this.sql.exec('DELETE FROM lugeja WHERE aadress = ?', aadress);
   }

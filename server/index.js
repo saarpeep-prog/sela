@@ -1,8 +1,10 @@
 import { kysi, Viga } from './ai.js';
 import { LOENDI_SKEEM, OTSINGU_REEGLID, OTSINGU_SKEEM, PAEVA_SKEEM, loendiJuhis, otsinguJuhis, paevaJuhis } from './juhis.js';
 import { kalender } from './kalender.js';
+import { SUMMAD, admin, loeAeg } from './kasutus.js';
 import { konto } from './konto.js';
 import { ilmaValedeta, kontrolliKohad, kontrolliPaevi, lyhike, peatykk, valedTsitaadid } from './kontroll.js';
+import { kohalik } from './lugemisaeg.js';
 import { teavitus } from './teavitused.js';
 import { RAAMATUD } from './viited.js';
 
@@ -20,6 +22,7 @@ export { Teavitused } from './teavitused.js';
  *   GET    /api/jaga/:id   jagatud kava
  *   GET    /api/kalender   igapäevase lugemise meeldetuletus kalendrifailina (vt kalender.js)
  *   /api/teavitus…         igapäevase lugemise teavitused (vt teavitused.js)
+ *   POST   /api/aeg        nimedeta kasutusaeg, GET /api/admin kokkuvõte adminlehele (vt kasutus.js)
  *   DELETE /api/jaga/:id   jagamise lõpetamine (päis X-Kustutus)
  * Kava, päeva ja otsingu vastuses on ka „hind“: selle päringu tegelik AI kulu dollarites.
  * Kirjeldust ei salvestata ega logita. Server hoiab ainult neid kavu, mida kasutaja ise jagab.
@@ -34,7 +37,7 @@ const MAX_KEHA = 200_000;
 // Otsi leht: kumba otsingut kasutati (sõna või mõtte järgi), ilma otsingu tekstita.
 // Piibel aastaga: kutse avamine ja edasisaatmine, kaasa lugema tulek ja kalendri nupu vajutus.
 const STAT = ['saada-nimega', 'saada-nimeta', 'ava-peep', 'ava-edasi', 'loe-peep', 'loe-edasi', 'otsi-sona', 'otsi-motte', 'aasta-ava', 'aasta-saada', 'koos-liitu', 'koos-kalender'];
-const tallinnaPaev = (t = Date.now()) => new Date(t + 2 * 3600e3).toISOString().slice(0, 10);
+const tallinnaPaev = (t = Date.now()) => kohalik(t, 'Europe/Tallinn').kuupaev;
 
 const json = (x, status = 200) =>
   new Response(JSON.stringify(x), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -186,7 +189,8 @@ async function api(req, env, ctx, tee) {
   if (tee === 'stat' && req.method === 'GET') {
     const rows = await ladu.statid(tallinnaPaev(Date.now() - 30 * 864e5));
     const out = {};
-    for (const { paev, voti, n } of rows) (out[paev] ??= {})[voti] = n;
+    // Inimeste arv ja aeg on ainult adminlehel.
+    for (const { paev, voti, n } of rows) if (!SUMMAD.includes(voti)) (out[paev] ??= {})[voti] = n;
     return json(out);
   }
   if (tee === 'stat' && req.method === 'POST') {
@@ -197,6 +201,21 @@ async function api(req, env, ctx, tee) {
     await ladu.stat(tallinnaPaev(), k);
     return json({ ok: true });
   }
+
+  if (tee === 'aeg' && req.method === 'POST') {
+    if (req.headers.get('Origin') !== new URL(req.url).origin) return viga('paritolu', 403);
+    const s = await req.text();
+    let summad = null;
+    try {
+      summad = s.length <= 500 ? loeAeg(JSON.parse(s)) : null;
+    } catch {}
+    if (!summad) return viga('sisend');
+    // Mobiilivõrgus on ühe IP-aadressi taga palju lugejaid, seetõttu on piir kõrge.
+    if (!(await ladu.loenda(`aeg:${await kylastaja(req, ladu)}`, 2000))) return viga('paevapiir', 429);
+    await ladu.liida(tallinnaPaev(), summad);
+    return json({ ok: true });
+  }
+  if (tee === 'admin' && req.method === 'GET') return admin(req, env, ladu, { json, viga, tana: tallinnaPaev() });
 
   if (req.method !== 'POST' || !['kava', 'paev', 'jaga', 'otsi'].includes(tee)) return viga('puudub', 404);
   if (req.headers.get('Origin') !== new URL(req.url).origin) return viga('paritolu', 403);

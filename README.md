@@ -81,6 +81,12 @@ Kuni saladusi pole, on kõik kontoga seotu äpis peidus. Google ja Apple ilmuvad
 
 Testid (`npm test`) kasutavad võltsitud Google'it ja Apple'it. Kohalik wrangler ei tunne Euroopa piirangut, seetõttu käivita see lisandiga `--var ANDMETE_KOHT:kohalik`.
 
+## Kasutajanumbrid (adminleht)
+
+https://piibel.tagahoov.ee/admin (`site/admin.html`, `server/kasutus.js`) näitab inimeste arvu, lugemise ja kuulamise aega, tegevusi ning kontode ja teavituste arvu. Leht ise andmeid ei sisalda; `GET /api/admin` annab need ainult sisselogitud kontole, mille tunnus on `wrangler.jsonc` muutujas `ADMIN_VIITED` (mitu tunnust komaga). Oma tunnuse saab sisse logides ja `/admin` avades. Kui konto kustutada ja uuesti luua, muutub ka tunnus. Adminil on avalehe menüüs rida „Kasutajanumbrid“ ja tema enda kasutust ei loeta.
+
+Äpp saadab `POST /api/aeg` ainult sekundid ja märked „täna/sel nädalal/sel kuul esimest korda“. Seadme ega konto tunnust kaasas ei ole, server liidab päeva summad. Üks inimene kahes seadmes on seega kaks ja alla viie sekundi kestnud avamisi ei loeta. Avalik `GET /api/stat` neid arve ei näita.
+
 ## Litsents
 
 Tõlge, märkused, kavad ja illustratsioonid on projekti oma töö. Ühtegi autoriõigusega kaitstud tõlget (nt 1997 EPS) siin ei ole. Inglise tekst on Berean Standard Bible (vaba kasutus, CC0).

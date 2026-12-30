@@ -641,6 +641,7 @@ function wireGrid(box,osa,koht,vali,sobib=()=>true,ava=null){let lahti=ava&&BOOK
 function gridKoht(box){const x=box.querySelector('.rpt');if(x&&x.getBoundingClientRect().bottom>$('.tabs').getBoundingClientRect().top-12)x.scrollIntoView({block:'center'})}
 const STEPS=['Taust','Loe või kuula','Mõtle','Palve'];
 const cache={};let book=null,plan=[],view='today',chap=1,bk='jh',S=null,lastQ='';
+const UUS_SEADE=(()=>{try{return !Object.keys(localStorage).some(k=>k.startsWith('ps-'))}catch(e){return false}})();
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ps-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ps-'+k,JSON.stringify(v))}catch(e){}synkPlaan(k)}};
 /* vabad mõtted: päevikusse otse kirjutatud, ilma päevakavata: {"v-2026-12-30-…": tekst}; kuupäev on tunnuses (Peep, 30.12.2026) */
 const VB=/^v-(\d{4}-\d\d-\d\d)-[a-z0-9]{4,16}$/;
@@ -1586,12 +1587,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden?syT:Date.no
 addEventListener('online',synk);
 
 /* kes on sees; küsitakse serverilt lehe avamisel ja pärast sisselogimist */
-async function kontoSeis(){try{const x=await api('konto'),enne=kontoOn()+'|'+KT.sees;Object.assign(KT,{google:x.google===true,apple:x.apple===true,sees:x.sees===true,proov:x.proov===true});
+async function kontoSeis(){try{const x=await api('konto'),enne=kontoOn()+'|'+KT.sees;Object.assign(KT,{google:x.google===true,apple:x.apple===true,sees:x.sees===true,proov:x.proov===true,admin:x.admin===true});
   if(KT.sees){Object.assign(KT,{paevik:x.paevik===true,viisid:x.viisid,viide:x.viide});const s=syVana();if(!s)alustaSynk(x.nr)}ktSave();
   if(enne!==kontoOn()+'|'+KT.sees&&!S&&(view==='today'&&$('#go')||['notes','konto','koos'].includes(view))){const y=scrollY;render();scrollTo(0,y)}}catch(e){}}
 const alustaSynk=nr=>store.set('synk',{viide:KT.viide,rev:0,nr:nr||0,n:0,vari:{}});
 const onAndmeid=()=>{const o=KT.paevik;KT.paevik=true;const n=Object.keys(kirjed()).some(k=>k[0]!=='s');KT.paevik=o;return n};
-function tyhjenda(){syP=true;vm=null;try{Object.keys(localStorage).forEach(x=>{if(x.startsWith('ps-')&&!['ps-fs','ps-teema','ps-konto'].includes(x))localStorage.removeItem(x)})}catch(e){}}
+function tyhjenda(){syP=true;vm=null;try{Object.keys(localStorage).forEach(x=>{if(x.startsWith('ps-')&&!['ps-fs','ps-teema','ps-konto','ps-kylas'].includes(x))localStorage.removeItem(x)})}catch(e){}}
 
 const GLOGO='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 const ALOGO='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
@@ -1604,16 +1605,45 @@ let menuu=null;
 const menuuNupp=()=>`<button class="icb" id="kon" aria-haspopup="true" aria-expanded="${!!menuu}" aria-label="Menüü: ${kontoOn()?'konto ja ':''}kujundus${KT.sees?', sisse logitud':''}"${KT.sees?' data-sees':''}>${INIM}</button>`;
 function menuuKinni(fookus){if(!menuu)return;menuu.remove();menuu=null;const b=$('.brand #kon');if(b){b.setAttribute('aria-expanded',false);if(fookus)b.focus()}}
 function menuuLahti(){const b=$('#kon'),t=store.get('teema','');menuu=document.createElement('div');menuu.className='mnu';b.setAttribute('aria-expanded',true);
- menuu.innerHTML=`${kontoOn()?`<button class="mrw" id="mko">${KT.sees?'Konto':'Logi sisse'}</button>`:''}${TOETA?'<button class="mrw" id="mto">Toeta Selat</button>':''}
+ menuu.innerHTML=`${kontoOn()?`<button class="mrw" id="mko">${KT.sees?'Konto':'Logi sisse'}</button>`:''}${TOETA?'<button class="mrw" id="mto">Toeta Selat</button>':''}${KT.admin&&KT.sees?'<button class="mrw" id="mad">Kasutajanumbrid</button>':''}
  <div class="mth" role="group" aria-label="Kujundus">${TEEMAD.map(([v,n])=>`<button data-teema="${v}" aria-pressed="${v===t}"><span>${n}</span></button>`).join('')}</div>`;
  b.closest('.brand').after(menuu);/* kohe ikooni järel, et klaviatuuriga liikumine oleks loogiline */
  const x=b.getBoundingClientRect(),f=menuu.offsetParent.getBoundingClientRect();menuu.style.top=x.bottom-f.top+2+'px';menuu.style.right=f.right-x.right+8+'px';
- const k=menuu.querySelector('#mko');if(k)k.onclick=()=>{menuuKinni();kontoAva('today')};const to=menuu.querySelector('#mto');if(to)to.onclick=()=>go('toeta');
+ const k=menuu.querySelector('#mko');if(k)k.onclick=()=>{menuuKinni();kontoAva('today')};const to=menuu.querySelector('#mto');if(to)to.onclick=()=>go('toeta');const ad=menuu.querySelector('#mad');if(ad)ad.onclick=()=>{location.href='/admin'};
  menuu.querySelectorAll('[data-teema]').forEach(c=>c.onclick=()=>{store.set('teema',c.dataset.teema);teemaPane();menuu.querySelectorAll('[data-teema]').forEach(y=>y.setAttribute('aria-pressed',y===c))})}
 const wireMenuu=()=>{const oli=!!menuu;menuu=null;const b=$('#kon');b.onclick=()=>menuu?menuuKinni():menuuLahti();if(oli)menuuLahti()};
 document.addEventListener('click',e=>{if(menuu&&!menuu.contains(e.target)&&!e.target.closest('#kon')){e.preventDefault();e.stopPropagation();menuuKinni()}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menuuKinni(true)});
 addEventListener('storage',e=>{if(e.key==='ps-teema')teemaPane()});
+/* ---- Kasutusaeg: mitu sekundit loeti, kuulati ja muidu Selas oldi (server/kasutus.js, adminleht /admin) ----
+ Kogu mõõdetud aeg käib läbi funktsiooni lisaAeg(liik, sekundid): 0 = lugemine, 1 = kuulamine, 2 = muu.
+ ps-aeg = {p: tänane päev, s: tänased sekundid kokku} on ajaastmete jaoks ja algab iga päev otsast.
+ ps-kylas = {p, n, k, a}: millise päeva, nädala (esmaspäev), kuu ja ajaastme kohta on seade juba teatanud. Serverisse lähevad ainult arvud, ilma seadme või konto tunnuseta.
+ Lugemiseks loetakse avatud päeva või peatükki; kui kolm minutit midagi ei puudutata, siis aeg seisab. Kuulamine käib ka lukus ekraaniga. */
+const AEG={ootel:0,enne:Date.now(),puude:Date.now(),seis:document.hidden?-1:2,sek:[0,0,0],saadan:false,viimati:0},ASTMED=[1,5,15,30];
+const aegSeis=()=>[au,kau].some(x=>!x.paused&&!x.ended&&x.readyState>2)||A.on&&!tim()?1:document.hidden||Date.now()-AEG.puude>18e4?-1:S||view==='read'?0:2;
+function aegTikk(){const t=Date.now(),d=(t-AEG.enne)/1000,s=AEG.seis;AEG.enne=t;AEG.seis=aegSeis();
+ /* pikk vahe = seade magas */
+ if(s>=0&&d>0&&d<=90)lisaAeg(s,d)}
+function lisaAeg(liik,sek){AEG.sek[liik]+=sek;AEG.ootel+=sek}
+/* loetakse enne uuesti, sest Sela võib olla lahti mitmes aknas */
+const aegTana=()=>{const x=store.get('aeg',null);return x&&x.p===today()?x.s:0};
+function aegSalvesta(){const n=Math.floor(AEG.ootel);if(n<1)return;AEG.ootel-=n;store.set('aeg',{p:today(),s:aegTana()+n})}
+const esmasp=()=>{const x=new Date();x.setDate(x.getDate()-(x.getDay()+6)%7);return ymd(x)};
+function aegSaada(){aegSalvesta();if(AEG.saadan||!location.protocol.startsWith('http')||window.claude||KT.admin)return;
+ const k=store.get('kylas',null),v=k||{},p=today(),n=esmasp(),u=p.slice(0,7),kokku=aegTana();
+ /* alla viie sekundi: juhuslik avamine või robot. Kui mällu kirjutada ei saa, oleks iga avamine uus inimene, seega siis ei loeta */
+ if(kokku<5)return;const ast=ASTMED.filter(a=>kokku>=a*60),vana=v.p===p?v.a||0:0;
+ let ruum=900;const sek=AEG.sek.map(x=>{const y=Math.min(ruum,Math.floor(x));ruum-=y;return y}),x={loe:sek[0],kuula:sek[1],muu:sek[2],uus:!k&&UUS_SEADE,paev:v.p!==p,nadal:v.n!==n,kuu:v.k!==u,astmed:ast.filter(a=>a>vana)};
+ if(ruum===900&&!x.paev&&!x.astmed.length)return;
+ AEG.saadan=true;AEG.viimati=Date.now();sek.forEach((y,i)=>AEG.sek[i]-=y);
+ fetch('/api/aeg',{method:'POST',body:JSON.stringify(x),keepalive:true}).then(r=>{if(!r.ok)throw 0;store.set('kylas',{p,n,k:u,a:Math.max(vana,...ast)})}).catch(()=>sek.forEach((y,i)=>AEG.sek[i]+=y)).finally(()=>{AEG.saadan=false})}
+['pointerdown','keydown','scroll','touchmove'].forEach(e=>addEventListener(e,()=>{const t=Date.now();if(t-AEG.puude>18e4)aegTikk();AEG.puude=t},{passive:true,capture:true}));
+[au,kau].forEach(x=>['playing','pause','ended','timeupdate'].forEach(e=>x.addEventListener(e,aegTikk)));
+document.addEventListener('visibilitychange',()=>{aegTikk();if(document.hidden)aegSaada();else AEG.puude=Date.now(),aegTikk()});
+addEventListener('pagehide',()=>{aegTikk();aegSaada()});
+setInterval(aegTikk,1000);setInterval(()=>{aegTikk();aegSalvesta();if(Date.now()-AEG.viimati>(store.get('kylas',{}).p===today()?3e5:6e4))aegSaada()},5000);
+
 /* ---- Toeta Selat: makse käib Stripe'i lehel, Sela ise makseandmeid ei näe. Stripe'i konto omanik on OÜ Tagahoov ---- */
 const MAKSE={kuu:{5:'7sYbJ2faZ5ov7GE0a06Zy00',10:'8x2dRa3sh2cj9OM5uk6Zy01',25:'14A00kgf3g39bWU3mc6Zy02'},kord:'6oUbJ24wleZ5e525uk6Zy03'};
 const PORTAAL='https://billing.stripe.com/p/login/7sYbJ2faZ5ov7GE0a06Zy00';/* Stripe'i kliendiportaali link (https://billing.stripe.com/p/login/…), kus toetaja saab igakuise makse ise lõpetada */
