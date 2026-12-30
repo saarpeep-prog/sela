@@ -499,6 +499,10 @@ body::after{content:"";position:fixed;z-index:15;pointer-events:none;top:var(--f
 /* Piibel aastaga (27.12.2026) */
 a.pill{text-decoration:none}
 .koh .hoh>.ic{transform:none}.koh .hoh small{display:block;margin-top:2px}.koh .hoh .n{font-weight:500}.koh .hoh .n small{font-weight:400}
+.nk{padding:4px 16px 16px}.nkh{display:flex;align-items:center;gap:8px;margin-right:-10px;font-size:13px}.nkh h2{font-size:13px;font-weight:600;margin:0}.nkh small{flex:1;font-size:13px;color:var(--mute)}
+.nkb{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}.nkm{margin:0;font-size:17px;line-height:1.1}.nkm strong{font-weight:400;font-size:44px;letter-spacing:-.03em}.nks{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.nks{white-space:nowrap}.nkg{display:flex;gap:7px;align-items:flex-end;flex:none}@media(max-width:359px){.nkg{gap:3px}}.nkg span{display:flex;flex-direction:column;align-items:center;gap:5px;width:12px;font-size:11px;line-height:1;color:var(--mute)}.nkg i{width:8px;border-radius:4px 4px 0 0;background:var(--ink)}.nkg i.z{height:3px;border-radius:2px;background:var(--line)}
+.nkk{display:block;width:100%;margin:14px 0 0;padding:12px 0 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-size:15px;line-height:1.45}.nkk small{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}.nkk .q4{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .tea{display:flex;align-items:center;margin:22px 0 14px;border-radius:var(--r3);background:var(--hl)}.tea .icb{margin-right:6px}
 .teb{flex:1;min-height:64px;padding:11px 0 12px 16px;border:0;background:none;color:var(--ink);text-align:left;line-height:1.35}.teb small,.teb span{display:block;font-size:13px;color:var(--text)}.teb b{display:block;font-weight:500;font-size:16px}
 
@@ -834,13 +838,13 @@ function renderHome(){setBody();bar('');
  ${fin?`<p class="dn"><i>✓</i>${esc(B().name)} ${plan.length} päevaga on läbitud.</p>`:todayDone?`<p class="dn"><i>✓</i>Tänane päev on tehtud.</p>`:''}
  <div class="cap2"><button id="go">${lab}</button>${canListen(bk,p.day)?`<button id="lis" aria-label="Kuula lõiku, ${lisMin(p)} min">${IC.play}${lisMin(p)} min</button>`:''}</div>${maasH(koosMaas())}
  ${first?'':`<div class="wkr"><div class="wkm" role="img" aria-label="${esc(weekText())}">${wk.map(d=>`<i class="${ds.includes(d)?'ok':''}${d===t?' now':''}"></i>`).join('')}</div><p class="wkt" aria-hidden="true">${(n=>n?`${n===1?'1 päev':n+' päeva'} sel nädalal`:'Sel nädalal veel lugemata')(wk.filter(d=>ds.includes(d)).length)}</p></div>`}</div>
- ${koosRida()}
+ ${nadalKaart()}${koosRida()}
  ${psRida()}
  ${others.length?`<section class="hos hpk"><button class="hoh hph" data-ho="kavad" aria-expanded="${HO.kavad}" aria-controls="ho-kavad"><span class="n">Pooleli kavad</span><span class="hpi">${others.slice(0,HMO).map(k=>imH(k,Math.min(Object.keys(doneOf(k)).length+1,DAYS(k)))).join('')}</span><small>${others.length}</small>${IC.chev}</button><div id="ho-kavad"${HO.kavad?'':' hidden'}><ul>${others.slice(0,HMO).map(k=>{const m=Object.keys(doneOf(k)).length,D=DAYS(k);return `<li><button class="hmr" data-bk="${k}">${imH(k,Math.min(m+1,D))}<span class="n"><b>${esc(BOOKS[k].name)}</b><span class="pb"><i style="width:${Math.round(m/D*100)}%"></i></span></span><small>${m}/${D}<span class="sr"> päeva tehtud</span></small></button></li>`}).join('')}</ul>${others.length>HMO?`<button class="hma" id="hma">Vaata kõiki (${others.length})</button>`:''}</div></section>`:''}
  ${a2hRow()}<div class="ftr">Tõlkest${infB('tolge','Tõlke kohta')}<a class="lk" href="/privaatsus">Privaatsus</a>${TOETA?'<button class="lk" id="tos">Toeta Selat</button>':''}</div>${infT('tolge','Uus tänapäevane eestikeelne tõlge algtekstist: Vana Testament heebrea ja aramea keelest (WLC), Uus Testament kreeka keelest (SBLGNT). Töös olev versioon.')}</div></div>`;
  keepPic(p.day);$('#go').onclick=()=>startSess(p,0);
  const ls=$('#lis');if(ls)ls.onclick=()=>{startSess(p,1);play()};
- wireA2h();wireHo();wireKoos();wireMenuu();wireToeta();
+ wireA2h();wireHo();wireNadal();wireKoos();wireMenuu();wireToeta();
  $$('.hmr').forEach(b=>b.onclick=()=>load(b.dataset.bk,'today'));
  const al=$('#hma');if(al)al.onclick=()=>go('plan')}
 
@@ -889,7 +893,7 @@ const osaH=(p,c,f,t)=>{const o=p.os.find(o=>o[3]&&o[0]+'-'+o[1]===c&&o[3]===f);i
 function renderLaeb(){const s=S,p=S.p;$('#main').innerHTML=`<div class="wrap"><div class="sh" style="padding-top:max(14px,env(safe-area-inset-top,0px))"><button class="icb" id="sx" aria-label="Sulge päev">${IC.x}</button><b>${esc(p.title)}</b><span style="width:44px"></span></div><div id="wrt" role="status"><div class="wait"><i></i></div><p class="sub">${L('Laen tänast lugemist','Loading today’s reading')}</p></div></div>`;bar('');
  $('#sx').onclick=()=>{stopA();koju()};
  paevLae(p).then(()=>{if(S!==s||S.step!==1)return;render();if(s.kohe){s.kohe=false;play()}},()=>{if(S!==s||!$('#wrt'))return;$('#wrt').innerHTML=`<p class="sub">${L('Lugemise laadimine ei õnnestunud. Kontrolli ühendust.','The reading could not be loaded. Check your connection.')}</p><button class="pill" id="wrr" style="margin-top:14px">${L('Proovi uuesti','Try again')}</button>`;$('#wrr').onclick=render})}
-function finish(){seaKava(bk);const p=S.p,dd=done(),uus=!dd[p.day];dd[p.day]=today();store.set(B().pre+'done',dd);if(uus)kavaTehtud();if(bk==='kron'){teavLoetud();/* loeb jälle teistega samast kohast: vahele jäänud päevad ei ole järgmised */if(p.day===koosMaas())koosSea({koht:p.day})}const ds=doneDates();if(!ds.includes(today())){ds.push(today());store.set('dates',ds)}if(!allDone()){const nx=nextDay();keepPic(nx.day);if(!nx.context)omaDay(B().own,nx).catch(()=>{})}stepTo(4)}
+function finish(){seaKava(bk);const p=S.p;segs(p).forEach(([c,a,b])=>{const x=chB(c);nadalSalmid(x?x[0]:bk,x?+x[1]:+c,a,b)});const dd=done(),uus=!dd[p.day];dd[p.day]=today();store.set(B().pre+'done',dd);if(uus)kavaTehtud();if(bk==='kron'){teavLoetud();/* loeb jälle teistega samast kohast: vahele jäänud päevad ei ole järgmised */if(p.day===koosMaas())koosSea({koht:p.day})}const ds=doneDates();if(!ds.includes(today())){ds.push(today());store.set('dates',ds)}if(!allDone()){const nx=nextDay();keepPic(nx.day);if(!nx.context)omaDay(B().own,nx).catch(()=>{})}stepTo(4)}
 function renderFin(){const p=S.p,n=Object.keys(done()).length,nx=allDone()?null:nextDay();setBody(true);
  $('#main').innerHTML=`<div class="wrap"><div class="sh" style="padding-top:max(14px,env(safe-area-inset-top,0px))"><button class="icb" id="sx" aria-label="Sulge">${IC.x}</button><b></b><span style="width:44px"></span></div>
  <div class="fin"${kEn()?' lang="en"':''}><small>${L(esc(B().short),'The Bible in Chronological Order')}</small><div class="n">${n}<span> / ${plan.length}</span></div><h2>${L(`Päev ${p.day} tehtud`,`Day ${p.day} done`)}</h2>${weekRow()}<p class="wkp">${weekText()}</p>
@@ -1237,14 +1241,14 @@ function uKas(){if(!UT||UT==='p')return false;const j=UT-Date.now();if(j>0){if(!
 const uNimi=()=>!UT?'Unetaimer':UT==='p'?'Peatüki lõpuni':`Veel ${Math.max(1,Math.ceil((UT-Date.now())/6e4))} min`;
 function kPaus(){if(!K)return;uSea(0);K.t=kSrc&&kau.readyState>0?kau.currentTime:K.t;kau.pause();kMeedia(true)}
 /* fail sai läbi või peatüki lõpp on käes: edasi järgmisse lõiku, peatükki või raamatusse */
-function kEdasi(){const q=kSegs(),vana=kSrc;if(K.i<q.length-1){kSeek(K.i+1,q[K.i+1].s);return kPlay()}
+function kEdasi(){const lv=kSegs()[K.i];if(lv)nadalSalmid(K.k,K.c,K.v,lv.v[lv.v.length-1][0]);const q=kSegs(),vana=kSrc;if(K.i<q.length-1){kSeek(K.i+1,q[K.i+1].s);return kPlay()}
  const n=kNxt(1);if(!n){uSea(0);kOpen(K.k,K.c,false);return}
  if(UT==='p'){uSea(0);kOpen(n[0],n[1],false);kErr='Unetaimer peatas lugemise peatüki lõpus.';return kUpd()}
  const g=KD[n[0]]&&KD[n[0]][n[1]]&&KD[n[0]][n[1]][0];
  if(g&&g.f===vana&&!kau.ended){K={k:n[0],c:n[1],i:0,t:g.s,v:g.v[0][0]};kSave();kMeedia();kUpd()}else kOpen(n[0],n[1],true)}
 kau.ontimeupdate=()=>{const g=kSegs()[K?K.i:0];if(!g||kSrc!==g.f||kau.seeking||!kau.readyState)return;const t=kau.currentTime;K.t=t;if(uKas())return;
  if(t>=g.e&&!kau.ended&&!kau.paused&&g.e<kau.duration-.5)return kEdasi();
- const v=(g.v.filter(x=>x[1]<=t+.05).pop()||g.v[0])[0];if(v!==K.v){K.v=v;kSave()}kUpd()};
+ const v=(g.v.filter(x=>x[1]<=t+.05).pop()||g.v[0])[0];if(v!==K.v){if(v>K.v&&!kau.paused)nadalSalmid(K.k,K.c,K.v,v-1);K.v=v;kSave()}kUpd()};
 kau.onended=()=>{if(K)kEdasi()};
 kau.onplay=()=>kUpd();kau.onpause=()=>{if(!kau.ended)kUpd()};
 /* lukustuskuva nupud; teistel lehtedel need eemaldatakse */
@@ -1625,10 +1629,10 @@ const aegSeis=()=>[au,kau].some(x=>!x.paused&&!x.ended&&x.readyState>2)||A.on&&!
 function aegTikk(){const t=Date.now(),d=(t-AEG.enne)/1000,s=AEG.seis;AEG.enne=t;AEG.seis=aegSeis();
  /* pikk vahe = seade magas */
  if(s>=0&&d>0&&d<=90)lisaAeg(s,d)}
-function lisaAeg(liik,sek){AEG.sek[liik]+=sek;AEG.ootel+=sek}
+function lisaAeg(liik,sek){AEG.sek[liik]+=sek;AEG.ootel+=sek;nadalAeg(liik,sek)}
 /* loetakse enne uuesti, sest Sela võib olla lahti mitmes aknas */
 const aegTana=()=>{const x=store.get('aeg',null);return x&&x.p===today()?x.s:0};
-function aegSalvesta(){const n=Math.floor(AEG.ootel);if(n<1)return;AEG.ootel-=n;store.set('aeg',{p:today(),s:aegTana()+n})}
+function aegSalvesta(){nadalSalvesta();const n=Math.floor(AEG.ootel);if(n<1)return;AEG.ootel-=n;store.set('aeg',{p:today(),s:aegTana()+n})}
 /* Kavade lugemine nimedeta: [kava, alustas, sel nädalal esimest korda, läbi loetud päevi, lõpetas]. Lugejaks loetakse see, kes on päeva lugenud vähemalt pool minutit või selle läbi lugenud.
  ps-kkava = {kava: viimati teatatud nädal}; esimesel korral teatab seade ka varem alustatud kavad. Lugejate enda kavad lähevad kokku ühe nime „oma“ alla */
 const KAV={sek:{},p:{},l:{}},kavaNimi=k=>BOOKS[k].own?'oma':k;
@@ -1653,6 +1657,47 @@ function aegSaada(){aegSalvesta();if(AEG.saadan||!location.protocol.startsWith('
 document.addEventListener('visibilitychange',()=>{aegTikk();if(document.hidden)aegSaada();else AEG.puude=Date.now(),aegTikk()});
 addEventListener('pagehide',()=>{aegTikk();aegSaada()});
 setInterval(aegTikk,1000);setInterval(()=>{aegTikk();aegSalvesta();if(Date.now()-AEG.viimati>(store.get('kylas',{}).p===today()?3e5:6e4))aegSaada()},5000);
+
+/* ---- Sinu nädal: avalehe kaart eelmise nädala kohta (Peep, 30.12.2026). Ainult selles seadmes, ei lähe serverisse ega kontole ----
+ ps-nadal = {"2027-01-04": {l: loetud sekundid, k: kuulatud sekundid, r: {"ii.3": [[1,22]]}}}: päeva aeg ja salmid, NHOIA päeva.
+ Salmid lähevad arvesse, kui kava päev lõpetatakse, Kuula lehel salm ette kantakse või Loe-lehel jõutakse peatüki lõppu ja seal on oldud vähemalt kolmandik tavalisest lugemisajast. Sama salm loeb päevas ühe korra.
+ Kaart on avalehel esmaspäevast kolmapäevani; ps-nadalkinni = nädal (esmaspäev), mille kaardi lugeja ära pani. */
+const NHOIA=35,NA={l:0,k:0,ch:'',t:0,ok:false};
+const paevNihe=(d,n)=>{const [a,b,c]=d.split('-').map(Number);return ymd(new Date(a,b-1,c+n))};
+const nadalAll=()=>{const x=store.get('nadal',{});return x&&typeof x==='object'&&!Array.isArray(x)?x:{}};
+function nadalMuuda(f){const all=nadalAll(),t=today(),vana=paevNihe(t,-NHOIA);Object.keys(all).forEach(d=>{if(d<vana)delete all[d]});const x=all[t]=all[t]||{l:0,k:0,r:{}};f(x);store.set('nadal',all)}
+/* lisab salmivahemiku ja liidab kattuvad: [[1,5]] + 4–9 -> [[1,9]] */
+function vahemik(L,a,b){const out=[];[...L,[a,b]].sort((x,y)=>x[0]-y[0]).forEach(([p,q])=>{const e=out[out.length-1];if(e&&p<=e[1]+1)e[1]=Math.max(e[1],q);else out.push([p,q])});return out}
+function nadalSalmid(k,c,a,b){if(!(b>=a))return;nadalMuuda(x=>{const v=k+'.'+c;x.r[v]=vahemik(x.r[v]||[],a,b)})}
+function nadalAeg(liik,sek){if(liik===2)return;NA[liik?'k':'l']+=sek;if(liik||S||view!=='read'||!book)return;
+ const c=bk+'.'+chap;if(NA.ch!==c){NA.ch=c;NA.t=0;NA.ok=false}NA.t+=sek;if(NA.ok)return;
+ const v=$$('.text .v'),e=v[v.length-1],x=book[chap];if(!e||!x||e.getBoundingClientRect().bottom>innerHeight)return;
+ const nr=Object.keys(x.verses).map(Number),sonu=Object.values(x.verses).join(' ').split(/\s+/).length;
+ if(NA.t>=sonu/200*60/3){NA.ok=true;nadalSalmid(bk,chap,Math.min(...nr),Math.max(...nr))}}
+function nadalSalvesta(){const l=Math.floor(NA.l),k=Math.floor(NA.k);if(l+k<1)return;NA.l-=l;NA.k-=k;nadalMuuda(x=>{x.l+=l;x.k+=k})}
+/* nädala kokkuvõte või null, kui sel nädalal ei loetud või mõõtmine algas alles pärast nädala esimest lugemist (poolik arv eksitaks) */
+function nadalKokku(esm){const all=nadalAll(),P=Array.from({length:7},(_,i)=>paevNihe(esm,i)),algus=Object.keys(all).sort()[0];
+ if(!algus||doneDates().some(d=>d>=esm&&d<=P[6]&&d<algus))return null;
+ const pv=P.map(d=>{const x=all[d];return x?{s:x.l+x.k,n:Object.values(x.r).flat().reduce((a,[p,q])=>a+q-p+1,0),r:x.r}:{s:0,n:0,r:{}}}),loetud=pv.map(x=>x.s>=60||x.n>0),paevi=loetud.filter(Boolean).length;if(!paevi)return null;
+ const rmt=new Map();pv.forEach(x=>Object.keys(x.r).forEach(v=>{const [k,c]=v.split('.');if(!BOOKS[k])return;if(!rmt.has(k))rmt.set(k,new Set());rmt.get(k).add(+c)}));
+ return {P,pv,loetud,paevi,min:Math.max(1,Math.round(pv.reduce((a,x)=>a+x.s,0)/60)),salme:pv.reduce((a,x)=>a+x.n,0),rmt}}
+/* [1,2,3,5] -> „1–3, 5“ */
+const ptkd=cs=>[...cs].sort((a,b)=>a-b).reduce((o,c)=>{const e=o[o.length-1];if(e&&e[1]===c-1)e[1]=c;else o.push([c,c]);return o},[]).map(([a,b])=>a===b?a:`${a}–${b}`).join(', ');
+const nadalKohad=rmt=>{const L=[...rmt],N=4,x=L.slice(0,N).map(([k,cs])=>`${k==='ps'&&cs.size>1?'Psalmid':BOOKS[k].gen}${BOOKS[k].n>1?' '+ptkd(cs):''}`),m=L.length-N;return x.join('; ')+(m>0?` ja veel ${m} ${m===1?'raamat':'raamatut'}`:'')};
+/* nädala viimane märgitud salm: [raamat, peatükk, salm] või null */
+function nadalMark(P){const m=mkAll(),L=Object.keys(m).filter(k=>mkOk(k)&&MKD.test(m[k])&&m[k].slice(0,10)>=P[0]&&m[k].slice(0,10)<=P[6]);if(!L.length)return null;const v=L.reduce((a,b)=>m[b].slice(0,10)>=m[a].slice(0,10)?b:a).split('.');return [v[0],+v[1],+v[2]]}
+const kpv=(a,b)=>{const f=(d,o)=>{const [y,m,p]=d.split('-').map(Number);return new Date(y,m-1,p).toLocaleDateString('et-EE',o)},dm={day:'numeric',month:'long'};return a.slice(0,7)===b.slice(0,7)?`${+a.slice(8)}.–${f(b,dm)}`:`${f(a,dm)} – ${f(b,dm)}`};
+const nadalEsm=()=>paevNihe(esmasp(),-7);
+function nadalKaart(){const e=nadalEsm();if((new Date().getDay()+6)%7>2||store.get('nadalkinni','')===e)return '';const x=nadalKokku(e);if(!x)return '';
+ const mx=Math.max(...x.pv.map(p=>p.s),1),pn=['esmaspäev','teisipäev','kolmapäev','neljapäev','reede','laupäev','pühapäev'],mt=nadalMark(x.P);
+ const silt=pn.map((n,i)=>`${n} ${x.loetud[i]?Math.max(1,Math.round(x.pv[i].s/60))+' min':'lugemata'}`).join(', ');
+ return `<section class="hos nk" aria-labelledby="nkp"><div class="nkh"><h2 id="nkp">Sinu nädal</h2><small>${kpv(x.P[0],x.P[6])}${KT.sees?' · selles seadmes':''}</small><button class="icb" id="nkx" aria-label="Peida nädala kokkuvõte">${IC.x}</button></div>
+ <div class="nkb"><div><p class="nkm"><strong>${x.min}</strong> ${x.min===1?'minut':'minutit'}</p><p class="nks">${x.paevi===1?'1 päev':x.paevi+' päeva'}${x.salme?` · ${x.salme===1?'1 salm':x.salme+' salmi'}`:''}</p></div>
+ <div class="nkg" role="img" aria-label="Päevade kaupa: ${silt}">${x.pv.map((p,i)=>`<span><i${x.loetud[i]?` style="height:${6+Math.round(p.s/mx*38)}px"`:' class="z"'}></i>${'ETKNRLP'[i]}</span>`).join('')}</div></div>
+ ${x.rmt.size?`<p class="nkk"><small>Lugesid ja kuulasid</small>${esc(nadalKohad(x.rmt))}</p>`:''}${mt?`<button class="nkk" id="nkm" hidden><small>Sinu märgitud salm · ${esc(BOOKS[mt[0]].gen)} ${mt[1]}:${mt[2]}</small><span class="q4"></span></button>`:''}</section>`}
+function wireNadal(){const x=$('#nkx');if(!x)return;x.onclick=()=>{store.set('nadalkinni',nadalEsm());$('.nk').remove()};
+ const b=$('#nkm'),m=b&&nadalMark(nadalKokku(nadalEsm()).P);if(!m)return;b.onclick=()=>open(...m);
+ get(m[0]).then(([d])=>{const t=d[m[1]]&&d[m[1]].verses[m[2]];if(t){b.querySelector('.q4').textContent=t.replace(/\n/g,' ');b.hidden=false}}).catch(()=>{})}
 
 /* ---- Toeta Selat: makse käib Stripe'i lehel, Sela ise makseandmeid ei näe. Stripe'i konto omanik on OÜ Tagahoov ---- */
 const MAKSE={kuu:{5:'7sYbJ2faZ5ov7GE0a06Zy00',10:'8x2dRa3sh2cj9OM5uk6Zy01',25:'14A00kgf3g39bWU3mc6Zy02'},kord:'6oUbJ24wleZ5e525uk6Zy03'};

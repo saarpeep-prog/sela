@@ -87,6 +87,10 @@ https://piibel.tagahoov.ee/admin (`site/admin.html`, `server/kasutus.js`) näita
 
 Äpp saadab `POST /api/aeg` ainult sekundid ja märked „täna/sel nädalal/sel kuul esimest korda“. Kavade kohta läheb kaasa, kas seade alustas kava, loeb seda sel nädalal esimest korda, mitu päeva luges läbi ja kas lõpetas; kavade nimed on failis `server/kavad.js`. Seadme ega konto tunnust kaasas ei ole, server liidab päeva summad. Üks inimene kahes seadmes on seega kaks ja alla viie sekundi kestnud avamisi ei loeta. Avalik `GET /api/stat` neid arve ei näita.
 
+## Sinu nädal
+
+Esmaspäevast kolmapäevani on avalehel kaart eelmise nädalaga: minutid, päevad, salmid, loetud kohad ja viimane märgitud salm (`site/index.html` osa „Sinu nädal“). Andmed on ainult seadmes (`ps-nadal`, 35 päeva): need ei lähe serverisse, kontole ega varukoopiasse. Aeg tuleb samast mõõtmisest mis kasutusaja loendur (`lisaAeg`). Kui mõõtmine algas alles pärast nädala esimest lugemist, jääb selle nädala kaart ära, sest arv oleks poolik.
+
 ## Litsents
 
 Tõlge, märkused, kavad ja illustratsioonid on projekti oma töö. Ühtegi autoriõigusega kaitstud tõlget (nt 1997 EPS) siin ei ole. Inglise tekst on Berean Standard Bible (vaba kasutus, CC0).
