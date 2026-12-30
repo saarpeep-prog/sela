@@ -20,5 +20,5 @@
   // Ära rida kustuta: keep_vars jätaks siis serverisse alles viimase väärtuse.
   // ADMIN_VIITED: nende kontode tunnused (komaga eraldatud), kes näevad lehte /admin. Oma tunnust näitab see leht sisselogitud kontole ise.
   // Tunnus on räsi, millega sisse logida ei saa.
-  "vars": { "KUUPIIR_USD": "10", "KONTO_PROOV": "0", "ADMIN_VIITED": "" }
+  "vars": { "KUUPIIR_USD": "10", "KONTO_PROOV": "0", "ADMIN_VIITED": "0838e79d0028985e" }
 }
