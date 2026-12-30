@@ -307,7 +307,9 @@ textarea{border:1px solid var(--line);border-radius:var(--r2);background:var(--c
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .nts{display:grid;gap:10px}
 .nts .nt{border:1px solid var(--line);border-radius:var(--r3);background:var(--card);padding:14px 16px 16px}
-.bkx{margin-top:24px;padding:6px 16px 16px}.bkx h2{font-size:16px;font-weight:600}.bkx .inf{margin-right:-12px}.bkx .inft{margin:0}
+.vmu{display:block;width:100%;min-height:52px;margin:16px 0 0;padding:0 16px;border:1px solid var(--line);border-radius:var(--r3);background:var(--card);color:var(--mute);font-size:16px;text-align:left;cursor:text}.chips+.vmu,.chips+.vmk{margin-top:0}.vmk{margin:16px 0 0}.nt .vmk{margin-top:8px}.vmk textarea{min-height:120px;display:block}.vmn{display:flex;align-items:center;gap:20px;margin:10px 0 0}.vmn .pill{min-height:44px;padding:0 22px;font-size:15px;width:auto}.vmn .pill:disabled{opacity:.4}.vmk .omn:empty{display:none}
+/* päeviku jalus: konto, varukoopia ja kopeerimine vaiksete ridadena (Peep, 30.12.2026) */
+.pvj{margin:36px 0 0;padding:8px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}.pvr{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;min-height:44px}.pvr>span{flex:1;display:flex;align-items:center;line-height:1.4}.pvr .tx{font-size:13px}.pvr .inf{margin:0}.pvj .inft{margin:0 0 10px;font-size:13px}.pvj .foot{margin:4px 0 0}.pvj .foot:empty{display:none}
 .tip{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100vw - 32px);padding:4px 4px 4px 18px;border-radius:var(--r2);background:var(--ink);color:var(--bg);font-size:15px;line-height:1.3;box-shadow:0 12px 30px -10px rgb(0 0 0 / .4);animation:tip .3s}
 .tip button{width:44px;height:44px;flex:none;border:0;background:none;color:inherit;display:grid;place-items:center}.tip .ic{width:16px;height:16px}
 .v.tipv{background:var(--hl);box-shadow:0 0 0 3px var(--hl);border-radius:3px}
@@ -619,6 +621,11 @@ function gridKoht(box){const x=box.querySelector('.rpt');if(x&&x.getBoundingClie
 const STEPS=['Taust','Loe või kuula','Mõtle','Palve'];
 const cache={};let book=null,plan=[],view='today',chap=1,bk='jh',S=null,lastQ='';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ps-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ps-'+k,JSON.stringify(v))}catch(e){}synkPlaan(k)}};
+/* vabad mõtted: päevikusse otse kirjutatud, ilma päevakavata: {"v-2026-12-30-…": tekst}; kuupäev on tunnuses (Peep, 30.12.2026) */
+const VB=/^v-(\d{4}-\d\d-\d\d)-[a-z0-9]{4,16}$/;
+const vabad=()=>{const m=store.get('vaba',{}),o={};if(m&&typeof m==='object')Object.keys(m).forEach(k=>{if(VB.test(k)&&typeof m[k]==='string'&&m[k].trim())o[k]=m[k]});return o};
+/* tagastab false, kui brauseri mälu on täis või keelatud */
+function vabaPane(id,t){const m=vabad();if(t===null)delete m[id];else m[id]=t;store.set('vaba',m);return t===null||vabad()[id]===t}
 let synkPlaan=()=>{};/* saab sisu „Konto“ osas */
 /* ---- Minu kavad: kasutaja enda loodud või sõbra saadetud kavad (ps-oma), registreeritakse BOOKS-i nagu teised kavad ---- */
 const ABIU='Kui sa ei taha enam elada või keegi teeb sulle haiget, ära jää sellega üksi. Ohvriabi kriisitelefon 116 006 vastab ööpäev läbi. Ohvriabi emotsionaalse toe telefon 116 123 vastab iga päev kell 10–24 ja hingehoiutelefon 126 iga päev kell 19–24. Kui oled ohus, helista 112.';
@@ -1353,27 +1360,44 @@ function refOf(k,p){if(p&&p.os)return osRef(p,1);if(!p||!p.ch)return '';const L=
 function quoteOf(data,p){if(!data||!p||!p.ch)return '';const c=data[p.ch];if(!c)return '';let t='';for(let v=p.from;v<=(p.toCh?999:p.to)&&t.length<170;v++){const x=c.verses[v];if(x)t+=(t?' ':'')+String(x).replace(/\s*\n\s*/g,' / ')}
  return t.length>180?t.slice(0,170).replace(/\s+\S*$/,'')+' …':t}
 let nTab='';
+/* vaba mõtte kirjutamine: pooleli tekst (mustand) jääb alles ka siis, kui lehelt lahkuda; id on olemas, kui muudetakse vana mõtet */
+let vm=(x=>x&&typeof x.t==='string'?{id:VB.test(x.id)?x.id:'',t:x.t}:null)(store.get('mustand',null));
+function vmSea(x){vm=x;store.set('mustand',x)}
+const vmUus=()=>`v-${today()}-${Date.now().toString(36)}${Math.random().toString(36).slice(2,5).padEnd(3,'0')}`;
+function vmSalvesta(){if(!vm)return true;const t=vm.t.trim();if(t&&!vabaPane(vm.id||vmUus(),t))return false;vmSea(null);return true}
+const vmHtml=()=>`<div class="vmk"><textarea id="vmt" maxlength="20000" aria-label="Sinu mõte" placeholder="Mis sul mõttes on?">${esc(vm.t)}</textarea><div class="vmn"><button class="pill" id="vms"${vm.t.trim()?'':' disabled'}>Salvesta</button><button class="tx" id="vml">Loobu</button>${vm.id?'<button class="tx" id="vmd">Kustuta</button>':''}</div><p class="omn" id="vmst" role="status"></p></div>`;
+async function vmNaita(f){const y=scrollY,k=()=>{if(f)$('#vmt')?.focus({preventScroll:true})},v=renderNotes();k();await v;if(view!=='notes'||S)return;scrollTo(0,y);k()}
+const vmTeade=t=>{const e=$('#vmst');if(e)e.textContent=t},VMT='Salvestamine ei õnnestunud, brauseri mälu on täis või keelatud. Kopeeri tekst igaks juhuks.';
+function vmAva(x){if(!vmSalvesta())return vmTeade(VMT);vmSea(x);vmNaita(true)}
+function wireVm(){const u=$('#vmu'),t=$('#vmt');if(u)u.onclick=()=>vmAva({id:'',t:''});if(!t)return;
+ t.oninput=()=>{vmSea({...vm,t:t.value});$('#vms').disabled=!t.value.trim()};
+ $('#vms').onclick=()=>{vmSea({...vm,t:t.value});if(vmSalvesta())vmNaita();else vmTeade(VMT)};
+ $('#vml').onclick=()=>{vmSea(null);vmNaita()};
+ const d=$('#vmd');if(d){let kindel=false;d.onclick=()=>{if(!kindel){kindel=true;d.textContent='Jah, kustuta jäädavalt';return}vabaPane(vm.id,null);vmSea(null);vmNaita()}}}
 const nChips=(a,b)=>b?`<div class="chips" role="group" aria-label="Päeviku osa" style="margin-top:16px"><button data-nt="m" aria-pressed="${nTab!=='s'}">Mõtted ${a}</button><button data-nt="s" aria-pressed="${nTab==='s'}">Märgitud salmid ${b}</button></div>`:'';
 const wireNChips=()=>$$('[data-nt]').forEach(b=>b.onclick=()=>{nTab=b.dataset.nt;renderNotes()});
 /* märgitud salmide loend: viimati märgitud eespool, puudutus avab salmi */
-async function renderMargid(a,ks){$('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Minu päevik</h1>${nChips(a,ks.length)}<ul class="nts" id="mks"></ul>${kontoKaart()}${backupHtml()}</div>`;wireNChips();wireBackup();wireKontoNupp('notes');
+async function renderMargid(a,ks){$('#main').innerHTML=`<div class="wrap top"><div class="hdr" style="min-height:44px"><h1 class="ttl">Minu päevik</h1></div>${nChips(a,ks.length)}<ul class="nts" id="mks"></ul>${paevikuJalus()}</div>`;wireNChips();wireBackup();wireKontoNupp('notes');
  const m=mkAll(),dat={};await Promise.all([...new Set(ks.map(k=>k.split('.')[0]))].map(k=>get(k).then(([d])=>dat[k]=d).catch(()=>{})));if(view!=='notes'||S||!$('#mks'))return;
  const L=ks.map((k,i)=>{const [b,c,v]=k.split('.');return {b,c:+c,v:+v,d:m[k],i}}).sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:y.i-x.i);
  $('#mks').innerHTML=L.map((x,i)=>{let t=dat[x.b]?.[x.c]?.verses[x.v]||'';if(BOOKS[x.b].poem&&dat[x.b]&&supOf(dat[x.b][x.c],x.v)===2)t=t.split('\n').slice(1).join('\n')||t;return `<li><button class="nt mkr" data-i="${i}"><small>${x.b==='ps'?'Psalm':esc(BOOKS[x.b].gen)} ${x.c}:${x.v}</small><span class="na">${esc(t)}</span></button></li>`}).join('');
  $$('#mks .mkr').forEach(b=>b.onclick=()=>{const x=L[b.dataset.i];open(x.b,x.c,x.v)})}
-async function renderNotes(){setBody();bar('');const ns=noteKeys(),mks=Object.keys(mkAll()).filter(mkOk);if(!mks.length)nTab='';else if(!nTab&&!ns.length)nTab='s';if(nTab==='s')return renderMargid(ns.length,mks);
- $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Minu päevik</h1>${ns.length?infB('pv','Päeviku kohta'):''}</div>${ns.length?infT('pv','Sinu mõtted päeva küsimustele koos kirjakohaga, uuemad eespool. '+kusPaevik('Need on ainult selles seadmes.','Need on sinu seadmetes ja sinu kontol.')):''}<p class="sub">${ns.length?`${ns.length} ${ns.length===1?'mõte':'mõtet'}`:'Siia kogunevad sinu mõtted päeva küsimustele koos kirjakohaga. Kirjuta „Mõtle” sammus paar rida ja need jäävad siia alles.'}</p>${nChips(ns.length,mks.length)}<ul class="nts" id="nts"></ul>
- ${ns.length?`<div class="pn" style="grid-template-columns:1fr"><button class="pill o" id="cp">Kopeeri kogu päevik</button></div>`:''}<p class="foot" id="cpst" style="margin:0"></p>${kontoKaart()}${backupHtml()}</div>`;wireBackup();wireNChips();wireKontoNupp('notes');
- if(!ns.length)return;
+async function renderNotes(){setBody();bar('');const ns=noteKeys(),vb=vabad(),vk=Object.keys(vb),nn=ns.length+vk.length,mks=Object.keys(mkAll()).filter(mkOk);if(!mks.length)nTab='';if(nTab==='s')return renderMargid(nn,mks);
+ if(vm&&vm.id&&!vb[vm.id])vm.id='';/* muudetav mõte kustutati teises seadmes */
+ $('#main').innerHTML=`<div class="wrap top"><div class="hdr" style="min-height:44px"><h1 class="ttl">Minu päevik</h1>${nn?infB('pv','Päeviku kohta'):''}</div>${nn?infT('pv','Siin on mõtted, mille oled ise siia kirjutanud, ja sinu vastused päeva küsimustele koos kirjakohaga, uuemad eespool. '+kusPaevik('Need on ainult selles seadmes.','Need on sinu seadmetes ja sinu kontol.')):''}${nChips(nn,mks.length)}${vm&&!vm.id?vmHtml():'<button class="vmu" id="vmu">Kirjuta mõte …</button>'}<ul class="nts" id="nts"></ul>${nn?'':'<p class="sub">Siia kogunevad ka mõtted, mille kirjutad päevakava „Mõtle“ sammus.</p>'}
+ ${paevikuJalus(nn?`<div class="pvr"><span>Kõik mõtted tekstina</span><button class="tx" id="cp">Kopeeri</button></div><p class="foot" id="cpst" role="status"></p>`:'')}</div>`;wireBackup();wireNChips();wireVm();wireKontoNupp('notes');
+ if(!nn)return;
  const ks=[...new Set(ns.map(n=>n.k))],dat={};await Promise.all(ks.map(k=>get(k).then(r=>dat[k]=r).catch(()=>dat[k]=[null,[]])));
  if(view!=='notes'||S)return;
  const items=ns.map(n=>{const [d,pl]=dat[n.k]||[];const p=(pl||[]).find(x=>x.day===n.day)||{};return {...n,p,dt:doneOf(n.k)[n.day]||'',rf:refOf(n.k,p),qt:quoteOf(d,p)}});
- const order=k=>PK.indexOf(k);items.sort((a,b)=>(b.dt>a.dt?1:b.dt<a.dt?-1:0)||order(a.k)-order(b.k)||a.day-b.day);
+ vk.forEach(id=>items.push({id,dt:VB.exec(id)[1],text:vb[id]}));
+ const order=k=>PK.indexOf(k);items.sort((a,b)=>(b.dt>a.dt?1:b.dt<a.dt?-1:0)||(a.id&&b.id?(a.id<b.id?1:-1):a.id?-1:b.id?1:0)||order(a.k)-order(b.k)||a.day-b.day);
  const fd=d=>{if(!d)return '';try{const x=new Date(d);return x.toLocaleDateString('et-EE',x.getFullYear()!==new Date().getFullYear()?{day:'numeric',month:'long',year:'numeric'}:{day:'numeric',month:'long'})}catch(e){return d}};
- $('#nts').innerHTML=items.map((n,i)=>`<li class="nt"><small>${n.dt?esc(fd(n.dt))+' · ':''}${esc(BOOKS[n.k].name)} · päev ${n.day}</small><b>${esc(n.p.title||'')}</b>${n.rf?`<span class="nr">${esc(n.rf)}</span>`:''}${n.qt?`<span class="nv">${esc(n.qt)}</span>`:''}${n.p.question?`<span class="nq">${esc(n.p.question)}</span>`:''}<span class="na">${esc(n.text)}</span>
+ $('#nts').innerHTML=items.map((n,i)=>n.id?`<li class="nt"><small>${esc(fd(n.dt))}</small>${vm&&vm.id===n.id?vmHtml():`<span class="na">${esc(n.text)}</span><div class="nb"><button data-v="${i}">Muuda mõtet</button></div>`}</li>`:`<li class="nt"><small>${n.dt?esc(fd(n.dt))+' · ':''}${esc(BOOKS[n.k].name)} · päev ${n.day}</small><b>${esc(n.p.title||'')}</b>${n.rf?`<span class="nr">${esc(n.rf)}</span>`:''}${n.qt?`<span class="nv">${esc(n.qt)}</span>`:''}${n.p.question?`<span class="nq">${esc(n.p.question)}</span>`:''}<span class="na">${esc(n.text)}</span>
  ${n.p.day?`<div class="nb"><button data-i="${i}" data-s="1">Ava lõik</button><button data-i="${i}" data-s="2">Muuda mõtet</button></div>`:''}</li>`).join('');
- $$('#nts .nb button').forEach(b=>{const n=items[b.dataset.i],st=+b.dataset.s;b.onclick=()=>load(n.k,null,()=>startSess(plan.find(x=>x.day===n.day)||n.p,st))});
- $('#cp').onclick=()=>{const txt=items.map(n=>`${n.dt?fd(n.dt)+' · ':''}${BOOKS[n.k].name}, päev ${n.day}${n.p.title?': '+n.p.title:''}${n.rf?'\n'+n.rf:''}${n.qt?'\n„'+n.qt+'“':''}\n${n.p.question?'\n'+n.p.question+'\n':''}\n${n.text}`).join('\n\n———\n\n');
+ wireVm();$$('#nts [data-v]').forEach(b=>b.onclick=()=>{const n=items[b.dataset.v];vmAva({id:n.id,t:n.text})});
+ $$('#nts .nb [data-i]').forEach(b=>{const n=items[b.dataset.i],st=+b.dataset.s;b.onclick=()=>load(n.k,null,()=>startSess(plan.find(x=>x.day===n.day)||n.p,st))});
+ $('#cp').onclick=()=>{const txt=items.map(n=>n.id?`${fd(n.dt)}\n\n${n.text}`:`${n.dt?fd(n.dt)+' · ':''}${BOOKS[n.k].name}, päev ${n.day}${n.p.title?': '+n.p.title:''}${n.rf?'\n'+n.rf:''}${n.qt?'\n„'+n.qt+'“':''}\n${n.p.question?'\n'+n.p.question+'\n':''}\n${n.text}`).join('\n\n———\n\n');
   const ok=()=>{$('#cpst').textContent='Päevik on kopeeritud. Kleebi see näiteks e-kirja või märkmete äppi, et see alles jääks.'};
   try{navigator.clipboard.writeText(txt).then(ok,()=>{$('#cpst').textContent='Kopeerimine ei õnnestunud selles brauseris.'})}catch(e){$('#cpst').textContent='Kopeerimine ei õnnestunud selles brauseris.'}}}
 
@@ -1418,7 +1442,7 @@ function showA2h(){const st=inApp?['Puuduta selle akna menüüd (•••) ja v
 
 /* ---- Varukoopia: edenemine ja päevik failina, taastamine liidab ega kirjuta midagi üle ---- */
 const DT=/^\d{4}-\d\d-\d\d$/;
-function bkKeys(){const o={dates:'dates',oma:'oma',margid:'margid',koos:'koos'};PK.forEach(k=>{o[BOOKS[k].pre+'done']='done'});return o}
+function bkKeys(){const o={dates:'dates',oma:'oma',margid:'margid',vaba:'vaba',koos:'koos'};PK.forEach(k=>{o[BOOKS[k].pre+'done']='done'});return o}
 function kindOf(x){const f=bkKeys()[x];if(f)return f;const m=/^(.*)ans-\d+$/.exec(x);return m&&PK.some(k=>BOOKS[k].pre===m[1])?'ans':null}
 function backup(){const d={};try{Object.keys(localStorage).forEach(x=>{if(!x.startsWith('ps-'))return;const k=x.slice(3);if(kindOf(k))d[k]=store.get(k,null)})}catch(e){}return {app:'sela',v:1,made:today(),data:d}}
 function mergeIn(j){if(!j||j.app!=='sela'||!j.data||typeof j.data!=='object')throw 0;let days=0,notes=0,kavad=0,margid=0;
@@ -1427,9 +1451,11 @@ function mergeIn(j){if(!j||j.app!=='sela'||!j.data||typeof j.data!=='object')thr
   else if(t==='done'&&x&&typeof x==='object'){const c=store.get(k,{});Object.entries(x).forEach(([d,v])=>{if(/^\d+$/.test(d)&&DT.test(v)&&!c[d]){c[d]=v;days++}});if(Object.keys(c).length)store.set(k,c)}
   else if(t==='koos'&&koosOk(x)&&!kaasa())store.set('koos',koosOk(x));
   else if(t==='margid'&&x&&typeof x==='object'){const m=mkAll();Object.entries(x).forEach(([q,d])=>{if(mkOk(q)&&DT.test(d)&&!m[q]){m[q]=d;margid++}});if(margid)store.set('margid',m)}
+  else if(t==='vaba'&&x&&typeof x==='object'){const m=vabad();Object.entries(x).forEach(([q,v])=>{if(!VB.test(q)||typeof v!=='string'||!v.trim())return;const c=m[q]||'';if(c.includes(v))return;if(vabaPane(q,c&&!v.includes(c)?c+'\n\n'+v:v))notes++})}
   else if(t==='ans'&&typeof x==='string'&&x.trim()){const c=String(store.get(k,''));if(c.includes(x))return;store.set(k,c.trim()&&!x.includes(c)?c+'\n\n'+x:x);notes++}});return {days,notes,kavad,margid}}
-function backupHtml(){return `<section class="psec bkx"><div class="hdr"><h2>Varukoopia</h2>${infB('vk','Milleks varukoopia')}</div>${infT('vk',(KT.sees?'':'Edenemine, päevik ja märgitud salmid on ainult selles brauseris ning brauser võib need kustutada. ')+'Varukoopia fail hoiab need alles ja aitab need teise seadmesse viia.')}
- <div class="pn" style="margin:12px 0 0"><button class="pill o" id="bks">Salvesta</button><button class="pill o" id="bkr">Taasta</button></div><input type="file" id="bkf" accept=".json,.txt,application/json,text/plain" hidden><p class="foot" id="bkst" role="status" style="margin:12px 0 0"></p></section>`}
+function backupHtml(){return `<div class="pvr"><span>Varukoopia${infB('vk','Milleks varukoopia')}</span><button class="tx" id="bks" aria-label="Salvesta varukoopia">Salvesta</button><button class="tx" id="bkr" aria-label="Taasta varukoopiast">Taasta</button></div>${infT('vk',(KT.sees?'':'Edenemine, päevik ja märgitud salmid on ainult selles brauseris ning brauser võib need kustutada. ')+'Varukoopia fail hoiab need alles ja aitab need teise seadmesse viia.')}
+ <input type="file" id="bkf" accept=".json,.txt,application/json,text/plain" hidden><p class="foot" id="bkst" role="status"></p>`}
+const paevikuJalus=(x='')=>`<section class="pvj" aria-label="Konto ja varukoopia">${x}${kontoRida()}${backupHtml()}</section>`;
 function wireBackup(){const say=t=>{const e=$('#bkst');if(e)e.textContent=t},f=$('#bkf');
  $('#bks').onclick=async()=>{const b=backup();if(!Object.keys(b.data).length)return say('Siin pole veel midagi varundada.');
   const name=`sela-varukoopia-${today()}.txt`,file=new File([JSON.stringify(b)],name,{type:'text/plain'});
@@ -1452,8 +1478,8 @@ const kontoOn=()=>KT.sees||(KT.google||KT.apple)&&(!KT.proov||store.get('kontopr
 const ktSave=()=>store.set('konto',KT);
 const PNIMI={google:'Google',apple:'Apple'};
 const isiklik=k=>/^([ao]\/|d\/oma)/.test(k);
-/* +1: s/koos lisandus, seega loeb iga seade kontolt kõik üks kord uuesti */
-const RN=()=>Object.keys(BOOKS).filter(k=>!BOOKS[k].own).length+1;
+/* +2: s/koos ja a/v-… lisandusid, seega loeb iga seade kontolt kõik üks kord uuesti */
+const RN=()=>Object.keys(BOOKS).filter(k=>!BOOKS[k].own).length+2;
 const rasi=v=>{const s=JSON.stringify(v);let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
  a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)};
 const preK=x=>{const m=/^(.+-)?(\d+)$/.exec(x),k=m&&PK.find(k=>BOOKS[k].pre===(m[1]||''));return k?[k,m[2]]:null};
@@ -1461,14 +1487,14 @@ function kirjed(){const o={},pv=KT.paevik;
  PK.forEach(k=>{const b=BOOKS[k];if(b.own&&!pv)return;const d=doneOf(k);Object.keys(d).forEach(x=>{if(/^\d+$/.test(x)&&DT.test(d[x]))o['d/'+b.pre+x]=d[x]})});
  doneDates().forEach(d=>{if(DT.test(d))o['p/'+d]=1});const m=mkAll();Object.keys(m).forEach(k=>{if(mkOk(k)&&DT.test(m[k]))o['m/'+k]=m[k]});
  const b=store.get('book',null),r=store.get('read',null);if(bookOk(b)&&(pv||!BOOKS[b].own))o['s/book']=b;if(readOk(r))o['s/read']={k:r.k,c:r.c,v:r.v||1};if(kaasa())o['s/koos']=kaasa();
- if(pv){noteKeys().forEach(n=>{o['a/'+BOOKS[n.k].pre+n.day]=n.text});OMA.forEach(p=>{const q=omaOk(p);if(q)o['o/'+p.id]=q})}
+ if(pv){noteKeys().forEach(n=>{o['a/'+BOOKS[n.k].pre+n.day]=n.text});const vb=vabad();Object.keys(vb).forEach(k=>{o['a/'+k]=vb[k]});OMA.forEach(p=>{const q=omaOk(p);if(q)o['o/'+p.id]=q})}
  return o}
 const bookOk=b=>typeof b==='string'&&Object.hasOwn(BOOKS,b)&&!!BOOKS[b].plan;
 const readOk=r=>!!r&&typeof r.k==='string'&&Object.hasOwn(BOOKS,r.k)&&!BOOKS[r.k].books&&Number.isInteger(r.c)&&r.c>=1&&r.c<=BOOKS[r.k].n;
 /* mujalt tulnud väärtuse kontroll; undefined = see Sela versioon sellist kirjet ei tunne */
 function puhas(k,v){const t=k[0],x=k.slice(2);if(t==='o'){const p=v&&omaOk(v);return p&&p.id===x?p:undefined}
  if(t==='d')return preK(x)&&DT.test(v)?v:undefined;if(t==='p')return DT.test(x)?1:undefined;if(t==='m')return mkOk(x)&&DT.test(v)?v:undefined;
- if(t==='a')return preK(x)&&typeof v==='string'&&v.trim()?v:undefined;if(x==='book')return bookOk(v)?v:undefined;if(x==='koos')return koosOk(v)||undefined;if(x==='read')return readOk(v)?{k:v.k,c:v.c,v:Number.isInteger(v.v)?v.v:1}:undefined}
+ if(t==='a')return (VB.test(x)||preK(x))&&typeof v==='string'&&v.trim()?v:undefined;if(x==='book')return bookOk(v)?v:undefined;if(x==='koos')return koosOk(v)||undefined;if(x==='read')return readOk(v)?{k:v.k,c:v.c,v:Number.isInteger(v.v)?v.v:1}:undefined}
 /* sama kirje on muutunud kahes seadmes: midagi ei lähe kaotsi, päeviku tekstid jäävad mõlemad alles */
 function kokku(k,siin,seal,esimene){const t=k[0];if(t==='d'||t==='m')return siin<seal?siin:seal;
  if(t==='a')return siin.includes(seal)?siin:seal.includes(siin)?seal:siin.trim()+'\n\n'+seal;
@@ -1476,6 +1502,7 @@ function kokku(k,siin,seal,esimene){const t=k[0];if(t==='d'||t==='m')return siin
  if(k==='s/koos')return {koht:Math.max(siin.koht,seal.koht),aeg:(esimene?seal:siin).aeg};
  return esimene?seal:siin}/* pooleli koht: esimesel korral tuleb see kontolt, hiljem jääb siinne */
 function kirjuta(k,v){const t=k[0],x=k.slice(2);
+ if(t==='a'&&VB.test(x))return vabaPane(x,v);
  if(t==='d'||t==='a'){const [b,d]=preK(x)||[];if(!b)return;const n=BOOKS[b].pre;if(t==='a'){if(v===null)try{localStorage.removeItem('ps-'+n+'ans-'+d)}catch(e){}else store.set(n+'ans-'+d,v);return}
   const o=doneOf(b);if(v===null)delete o[d];else o[d]=v;return store.set(n+'done',o)}
  if(t==='p'){const s=new Set(doneDates());v===null?s.delete(x):s.add(x);return store.set('dates',[...s].sort())}
@@ -1489,7 +1516,7 @@ addEventListener('storage',e=>{if(e.key==='ps-oma')omaLoe()});
 let syT=0,syB=false,syP=false,syViga='',syViimati=0;
 const syVana=()=>store.get('synk',null);
 const syValmis=()=>{const s=syVana();return KT.sees&&!!s&&s.viide===KT.viide};
-synkPlaan=k=>{if(syP||!KT.sees||!/(^|-)done$|ans-\d+$|^(dates|oma|margid|book|read|koos)$/.test(k))return;clearTimeout(syT);syT=setTimeout(synk,4000)};
+synkPlaan=k=>{if(syP||!KT.sees||!/(^|-)done$|ans-\d+$|^(dates|oma|margid|vaba|book|read|koos)$/.test(k))return;clearTimeout(syT);syT=setTimeout(synk,4000)};
 async function ring(){let muutus=false;
  for(let i=0;i<12;i++){const s=syVana();if(!s||s.viide!==KT.viide)return muutus;omaLoe();
   const siin=kirjed(),saada=[];let maht=0,veel=false;
@@ -1519,6 +1546,7 @@ async function synk(){clearTimeout(syT);syT=0;if(!syValmis())return;if(syB){syT=
  syB=false;if(muutus)synkNaita();else if(view==='konto'&&!S)kontoSeisuRida()}
 /* teisest seadmest tuli midagi uut: joonista avatud leht samas kohas uuesti */
 function synkNaita(){if(!BOOKS[bk]){S=null;bk='jh';return load(algne(),'today')}
+ if(view==='notes'&&!S&&$('#vmt'))return;/* lugeja kirjutab parajasti */
  const a=$('#ans');if(S){if(a&&S.step===2){const v=store.get(B().pre+'ans-'+S.p.day,'');if(a.value!==v)a.value=v}return}
  const y=scrollY,yles=()=>{render();scrollTo(0,y)};if(view==='today')load(algne(),null,yles);else if(['plan','notes','valik','konto','koos'].includes(view))yles()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden?syT:Date.now()-syViimati>15e3)synk()});
@@ -1530,7 +1558,7 @@ async function kontoSeis(){try{const x=await api('konto'),enne=kontoOn()+'|'+KT.
   if(enne!==kontoOn()+'|'+KT.sees&&!S&&(view==='today'&&$('#go')||['notes','konto','koos'].includes(view))){const y=scrollY;render();scrollTo(0,y)}}catch(e){}}
 const alustaSynk=nr=>store.set('synk',{viide:KT.viide,rev:0,nr:nr||0,n:0,vari:{}});
 const onAndmeid=()=>{const o=KT.paevik;KT.paevik=true;const n=Object.keys(kirjed()).some(k=>k[0]!=='s');KT.paevik=o;return n};
-function tyhjenda(){syP=true;try{Object.keys(localStorage).forEach(x=>{if(x.startsWith('ps-')&&!['ps-fs','ps-teema','ps-konto'].includes(x))localStorage.removeItem(x)})}catch(e){}}
+function tyhjenda(){syP=true;vm=null;try{Object.keys(localStorage).forEach(x=>{if(x.startsWith('ps-')&&!['ps-fs','ps-teema','ps-konto'].includes(x))localStorage.removeItem(x)})}catch(e){}}
 
 const GLOGO='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 const ALOGO='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
@@ -1575,10 +1603,8 @@ function renderToeta(){setBody();bar('');
 let ktKust='today',ktTeade='',ktNous=false,ktLahti='';
 const kontoAva=kust=>{ktKust=kust;ktTeade='';ktLahti='';ktInfo=false;go('konto')};
 const wireKontoNupp=kust=>{const b=$('#kon');if(b)b.onclick=()=>kontoAva(kust)};
-/* päevikulehe kaart */
-const kontoKaart=()=>!kontoOn()?'':`<section class="psec bkx"><div class="hdr"><h2>${KT.sees?'Sünkroonimine on sees':'Telefonis ja arvutis sama seis'}</h2></div>
- <p class="omn">${KT.sees?(KT.paevik?'Loetu, märgitud salmid, päevik ja sinu kavad on sinu kontol.':'Loetu ja märgitud salmid on sinu kontol. Päevik on ainult selles seadmes.'):'Logi sisse ja jätka teises seadmes sealt, kus pooleli jäi. Konto on vabatahtlik.'}</p>
- <button class="pill o w100" id="kon" style="margin-top:12px">${KT.sees?'Ava konto':'Logi sisse'}</button></section>`;
+/* päevikulehe jaluse rida */
+const kontoRida=()=>!kontoOn()?'':`<div class="pvr"><span>${KT.sees?(KT.paevik?'Sünkroonimine on sees':'Sünkroonimine on sees, päevik on ainult siin'):'Telefonis ja arvutis sama seis'}</span><button class="tx" id="kon">${KT.sees?'Konto':'Logi sisse'}</button></div>`;
 /* kuhu mõtted jäävad: päeva „Mõtle“ sammus, päevikus ja kava loomisel */
 const kusPaevik=(a,b)=>KT.sees&&KT.paevik?b:a;
 const TEATED={sees:'Oled sisse logitud.',seotud:'Teine sisselogimisviis on lisatud.',katkes:'Sisselogimine jäi pooleli.',viga:'Sisselogimine ei õnnestunud. Proovi uuesti.',teine:'See konto on Selas juba eraldi kasutusel ja seda ei saa siia lisada.'};
