@@ -430,7 +430,7 @@ body.sess,body.sess.rdg{padding-bottom:calc(110px + env(safe-area-inset-bottom,0
 .kul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}.kul[hidden]{display:none}
 .kul button{min-height:44px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font-size:14px;padding:0 14px}
 /* salmi märkimine (25.12.2026) */
-.pop .vac{flex-wrap:wrap}.pop .vac #mrk{flex:1 0 100%}
+.pop .vac .pill{min-height:44px;box-shadow:none}
 .mk-r{--mk:var(--mkr)}.mk-h{--mk:var(--mkh)}.mk-s{--mk:var(--mks)}
 /* märke värv: kleepsud kaardi ülaservas, ilmuvad märkimisel (30.12.2026) */
 .mkv{display:flex;flex:none;margin:-8px 0 -8px auto}.mkv[hidden]{display:none}.mkv button{width:38px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;border-radius:50%;animation:mkv .28s cubic-bezier(.3,1.5,.6,1) both}
@@ -499,8 +499,8 @@ body::after{content:"";position:fixed;z-index:15;pointer-events:none;top:var(--f
 /* Piibel aastaga (27.12.2026) */
 a.pill{text-decoration:none}
 .koh .hoh>.ic{transform:none}.koh .hoh small{display:block;margin-top:2px}.koh .hoh .n{font-weight:500}.koh .hoh .n small{font-weight:400}
-.tea{position:relative;margin:24px 0 20px;padding:14px 16px 16px;border-radius:var(--r3);background:var(--hl)}.tea .icb{position:absolute;right:4px;top:4px}
-.tea .tem{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--card);font-size:12px;font-weight:500;color:var(--ink)}.tea b{display:block;margin:10px 0 0;font-weight:500;font-size:17px;line-height:1.3}.tea p{margin:3px 0 12px;font-size:14px;line-height:1.45;color:var(--text)}.tea .pill{min-height:44px;box-shadow:none;background:var(--card)}
+.tea{display:flex;align-items:center;margin:22px 0 14px;border-radius:var(--r3);background:var(--hl)}.tea .icb{margin-right:6px}
+.teb{flex:1;min-height:64px;padding:11px 0 12px 16px;border:0;background:none;color:var(--ink);text-align:left;line-height:1.35}.teb small,.teb span{display:block;font-size:13px;color:var(--text)}.teb b{display:block;font-weight:500;font-size:16px}
 
 .kjm{margin:14px 0 0}.kjm p{margin:8px auto 0;max-width:34ch;font-size:13px;line-height:1.45;color:var(--mute)}.kjm .pill{display:inline-flex}.pact .kjm p{margin-left:0}#kook{display:block}
 .koo .im{max-width:300px;margin:10px auto 0}.koo .ld{font-size:19px;line-height:1.45;margin:18px 0 0}.kol{margin:14px 0 22px;padding-left:1.2em;font-size:16px;line-height:1.5;color:var(--text)}.kol li+li{margin-top:8px}
@@ -521,6 +521,17 @@ a.pill{text-decoration:none}
 .toe .sm{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:0 0 20px}.toe .sm button{border:1px solid var(--line);border-radius:var(--r2);min-height:56px;color:var(--ink);background:var(--card);font-size:17px;padding:0}
 .toe .sg [aria-pressed=true],.toe .sm [aria-pressed=true]{background:var(--sel);color:var(--selt);border-color:var(--sel)}
 .toe .pill{min-height:50px;text-decoration:none}.toe .ps{font-size:13px;line-height:1.5;color:var(--dim);text-align:center;margin:14px 0 0}.toe .ps a{color:inherit;text-underline-offset:3px}
+/* kompaktsem ja ühtlasem (30.12.2026): tumehall täidis on ainult põhinupul, valitud asi on hele ja tumeda äärega */
+.chips button[aria-pressed=true],.toe .sg [aria-pressed=true],.toe .sm [aria-pressed=true]{background:var(--hl);border-color:var(--ink);color:var(--ink)}.toe .sg [aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ink)}
+.top>.ttl{display:flex;align-items:center;min-height:44px}.top>.hdr{min-height:44px}
+#jatka{min-width:0;margin-left:16px;padding:0 18px}#jatka span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.top>.hdr:has(#jatka)+#rval .osad{margin-top:8px}
+.rgd{column-gap:16px}
+.psec .per .im{width:58px;border-radius:var(--r1)}.psec .per{gap:12px;margin-top:2px;padding:7px 4px 7px 0}
+.klr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 14px}.klr .klv{margin:0;gap:20px;justify-content:flex-start}.klr .rdk{margin:0;flex:none}.klr .rdk:only-child{flex:1}
+.klr+.inft{margin:0 0 16px}
+.nh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.nh .nr{flex:none;margin:0;color:var(--mute)}.nt .nv{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.koo .chips{display:grid;grid-template-columns:repeat(3,1fr)}.koo .chips button{padding:6px 4px;border-radius:var(--r2);min-height:52px;line-height:1.3}.koo .chips small{display:block;font-size:13px}.kal{grid-template-columns:1fr 1fr}.kal .pill{padding:0 8px;box-shadow:none}
+@media(max-width:379px){.prow{gap:8px;padding:6px 10px}.prow .im{width:38px}.prow .pt b{font-size:15px}.klr{gap:6px}.klr .klv{gap:14px}}
 </style>
 </head>
 <body>
@@ -551,8 +562,8 @@ const DAYS=k=>BOOKS[k].days||30;
 const PVT=['1ms','2ms','3ms','4ms','5ms','jos','km','rt','1sm','2sm','1kn','2kn','1aj','2aj','esrne','est','ii','ps','op','kg','ul','js','jr','nl','hs','tn','vp'],PUT=['mt','mk','lk','jh','ap','rm','1kr','2kr','gl','ef','fl','klfm','ts','past','hb','jk','1pt','ptjd','jhk','il'];
 /* Erikavade järjekord: PER ees, pühade kavad PYHAD lõpus, kõik muud (ka uued) nende vahel. */
 const PER=['kron','ketsid','hing'],PYHAD=['lih','joul'];
-const PSEC=[['vt','Vana Testamendi lugemiskavad',[['Moosese raamatud',PVT.slice(0,5)],['Ajalugu',PVT.slice(5,16)],['Luule ja tarkus',PVT.slice(16,21)],['Prohvetid',PVT.slice(21)]],['1ms',1]],
- ['ut','Uue Testamendi lugemiskavad',[['Evangeeliumid ja Apostlite teod',PUT.slice(0,5)],['Pauluse kirjad',PUT.slice(5,14)],['Teised kirjad ja Ilmutus',PUT.slice(14)]],['jh',1]],
+const PSEC=[['vt','Vana Testament',[['Moosese raamatud',PVT.slice(0,5)],['Ajalugu',PVT.slice(5,16)],['Luule ja tarkus',PVT.slice(16,21)],['Prohvetid',PVT.slice(21)]],['1ms',1]],
+ ['ut','Uus Testament',[['Evangeeliumid ja Apostlite teod',PUT.slice(0,5)],['Pauluse kirjad',PUT.slice(5,14)],['Teised kirjad ja Ilmutus',PUT.slice(14)]],['jh',1]],
  ['eri','Erikavad',[['',[...PER,...PK.filter(k=>![...PVT,...PUT,...PER,...PYHAD].includes(k)),...PYHAD]]],['lih',8]]];
 /* ruudu lühend ja nimi, kui need erinevad raamatu omast */
 const PNM={mt:['','Matteus'],mk:['','Markus'],lk:['','Luukas'],jh:['','Johannes'],ap:['','Apostlite teod'],il:['','Ilmutus'],klfm:['Kl Fm','Koloslastele, Filemonile'],ts:['1–2Ts','Tessa\u00adlooniklastele'],'1ts':['','Tessa\u00adlooniklastele'],'2ts':['','Tessa\u00adlooniklastele'],past:['Tm Tt','Timoteosele, Tiitusele'],ptjd:['2Pt Jd','Peetruse, Juuda'],jhk:['1–3Jh','Johannese kirjad'],hb:['','Heebrea\u00adlastele'],esrne:['Esr Ne','Esra, Nehemja'],vp:['12','Väikesed prohvetid']};
@@ -721,9 +732,9 @@ const kstat=k=>{if(location.protocol==='https:'&&!window.claude)fetch('/api/stat
 function koosAlgus(){if(kaasa()&&koosKaib()&&!store.get('koosalg',0)){store.set('koosalg',1);seaKava('kron')}}
 function koosLiitu(koht=1){if(!kaasa()){koosSea({koht});store.set('koosalg',0);kstat('koos-liitu')}koosAlgus()}
 /* avalehe ajutine teade: kutse jaanuari lõpuni, kaasalugejale kuni alguseni; rist peidab selle. Kui kaasalugejal on avalehel teine kava, viib tavaline rida ühise päeva juurde */
-function koosRida(){const n=koosPaev(),k=kaasa(),teade=(m,t,x,nupp)=>store.get('koosei',0)?'':`<aside class="tea" aria-label="${m}"><small class="tem">${m}</small><button class="icb" id="kot" aria-label="Peida teade">${IC.x}</button><b>${t}</b><p>${x}</p><button class="pill o" id="koa">${nupp}</button></aside>`;
- if(k)return n<1?teade('Varsti algab','Loed kaasa alates 1. jaanuarist','Kuni alguseni saad valida oma aja ja kutsuda sõbra.','Meeldetuletus ja kutse'):n<=365&&bk!=='kron'?`<section class="hos koh"><button class="hoh" id="koa"><span class="n">Piibel aastaga<small>Täna loeme koos päeva ${n}</small></span>${IC.chev}</button></section>`:'';
- return n<=31?teade('Uue aasta kutse',`Loeme ${KAASTA}. aastal koos Piibli läbi`,'Järgime kronoloogilist ajajoont, mis annab kogu tekstile uue vaatenurga. '+(n<1?'Alustame 1. jaanuaril, umbes veerand tundi päevas.':'Umbes veerand tundi päevas, kaasa saad tulla ka praegu.'),'Vaata kutset'):''}
+function koosRida(){const n=koosPaev(),k=kaasa(),teade=(m,t,x)=>store.get('koosei',0)?'':`<aside class="tea" aria-label="${m}"><button class="teb" id="koa"><small>${m}</small><b>${t}</b><span>${x}</span></button><button class="icb" id="kot" aria-label="Peida teade">${IC.x}</button></aside>`;
+ if(k)return n<1?teade('Varsti algab','Loed kaasa alates 1. jaanuarist','Vali oma aeg ja kutsu sõber'):n<=365&&bk!=='kron'?`<section class="hos koh"><button class="hoh" id="koa"><span class="n">Piibel aastaga<small>Täna loeme koos päeva ${n}</small></span>${IC.chev}</button></section>`:'';
+ return n<=31?teade('Uue aasta kutse',`Loeme ${KAASTA}. aastal koos Piibli läbi`,n<1?'Alustame 1. jaanuaril, veerand tundi päevas':'Veerand tundi päevas, tule kaasa'):''}
 /* lugeja on teistest maas: üks nupp viib tänase päeva juurde */
 function koosMaas(){const n=koosKaib();return bk==='kron'&&kaasa()&&n&&!allDone()&&nextDay().day<n?n:0}
 const koosTana=()=>{koosSea({koht:koosKaib()});go('today')};
@@ -735,8 +746,8 @@ function wireKoos(){const a=$('#koa'),j=$('#kjt'),t=$('#kot');if(t)t.onclick=()=
  Kui konto on peidus (KONTO_PROOV), soovitab leht avakuva; muidu on avakuva väiksem valik */
 function hoiaH(){if(KT.sees)return '';const ios=iOS&&!standalone(),konto=kontoOn();if(!konto&&!ios)return '';
  const on=PK.some(x=>Object.keys(doneOf(x)).length);
- if(konto)return `<div class="tvk"><p><b>Hoia oma lugemine alles.</b> Kui logid sisse, on loetud päevad sinu kontol ja sama seis on ka teises seadmes.${ios?' Ilma selleta võib Safari need kustutada, kui sa nädal aega Selas ei käi.':''} Konto on vabatahtlik.</p><button class="pill o w100" id="kokt">Logi sisse</button>${ios?'<button class="tx" id="koak">Või lisa Sela avakuvale</button>':''}</div>`;
- return `<div class="tvk"><p><b>Lisa Sela avakuvale.</b> Siin brauseris võib su edenemine kaduda, kui sa nädal aega Selas ei käi. Ava Sela siis avakuvalt ja vajuta ${koosPaev()<=31?'avalehel „Vaata kutset“':`Kavade lehel kronoloogilise kava all „Loeme ${KAASTA}. aastal koos“`} ja „Loen kaasa“.${on?' Senise edenemise saad kaasa võtta varukoopiaga, mille leiad Minu päeviku alt.':''}</p><button class="pill o w100" id="koak">Kuidas lisada avakuvale</button></div>`}
+ if(konto)return `<div class="tvk"><p><b>Hoia oma lugemine alles.</b> Kontoga on sama seis ka teises seadmes.${ios?' Ilma selleta võib Safari need kustutada, kui sa nädal aega Selas ei käi.':''} Konto on vabatahtlik.</p><button class="pill o w100" id="kokt">Logi sisse</button>${ios?'<button class="tx" id="koak">Või lisa Sela avakuvale</button>':''}</div>`;
+ return `<div class="tvk"><p><b>Lisa Sela avakuvale.</b> Siin brauseris võib su edenemine kaduda, kui sa nädal aega Selas ei käi. Ava Sela siis avakuvalt ja vajuta ${koosPaev()<=31?'avalehel uue aasta kutset':`Kavade lehel kronoloogilise kava all „Loeme ${KAASTA}. aastal koos“`} ja „Loen kaasa“.${on?' Senise edenemise saad kaasa võtta varukoopiaga, mille leiad Minu päeviku alt.':''}</p><button class="pill o w100" id="koak">Kuidas lisada avakuvale</button></div>`}
 /* esimene meeldetuletus: 1. jaanuar või hiljem järgmine kord, kui see kellaaeg tuleb */
 function kalAlgus(aeg){const x=new Date(),[h,m]=aeg.split(':').map(Number);if(x.getHours()*60+x.getMinutes()>=h*60+m)x.setDate(x.getDate()+1);const a=ymd(x),b=KAASTA+'-01-01';return (a<b?b:a).replace(/-/g,'')}
 /* iPhone'is avab webcal:// Kalendri äpi; kalendrifaili link jättis seal tühja lehe (ka tavalises Safaris). Mujal laaditakse fail alla. */
@@ -753,11 +764,11 @@ function renderKoos(){setBody();bar('');const k=kaasa(),n=koosPaev(),labi=n>365,
  :`<p class="sub" role="status">${n<1?'Tore, et loed kaasa! 1. jaanuaril ootab esimene päev sind avalehel.':`Loed kaasa. Täna loeme koos päeva ${n}.`}</p>
  ${n>=1?'<button class="pill w100" id="koav" style="margin-top:16px">Ava tänane lugemine</button>':''}
  ${hoiaH()}
- <section class="psec kos"><h2>Oma aeg</h2><p class="omn">Millal on sul päevas rahulik hetk? Lugemine jääb kergemini meelde, kui see käib millegi harjumuspärase kõrvale.</p>
- <div class="chips" role="group" aria-label="Lugemise aeg">${[['Hommikul',0],['Lõuna ajal',1],['Enne und',2]].map(([t,i])=>`<button data-ka="${KJUTT[i]}" aria-pressed="${k.aeg===KJUTT[i]}">${t} ${KJUTT[i].replace(/^0/,'').replace(':','.')}</button>`).join('')}</div>
+ <section class="psec kos"><h2>Oma aeg</h2><p class="omn">Lugemine jääb kergemini meelde, kui see käib millegi harjumuspärase kõrvale.</p>
+ <div class="chips" role="group" aria-label="Lugemise aeg">${[['Hommikul',0],['Lõuna ajal',1],['Enne und',2]].map(([t,i])=>`<button data-ka="${KJUTT[i]}" aria-pressed="${k.aeg===KJUTT[i]}">${t}<small> ${KJUTT[i].replace(/^0/,'').replace(':','.')}</small></button>`).join('')}</div>
  <label class="kae">Või muu kellaaeg <input type="time" class="txi" id="koae" value="${k.aeg}"></label>
- ${teavHtml(k)}<div class="omr">${andr?goog('Lisa Google’i kalendrisse',korv)+fail('Muu kalender',' o'):fail('Lisa kalendrisse',korv)+goog('Google’i kalender',' o')}</div>
- <p class="omn" id="kokm" role="status">Kalendrisse tuleb iga päev korduv meeldetuletus koos lingiga tänase lugemise juurde. ${iOS?'Kui muudad siin hiljem kellaaega, lisa kalender uuesti ja kustuta vana.'+(standalone()?' Kalendri link avaneb Safaris, seega ava lugemine avakuva Selast, siis on su edenemine ühes kohas.':''):'Kellaaega saad hiljem muuta oma kalendris.'}${inApp?' Kui nupp ei tööta, ava Sela Safaris või Chrome’is.':''}</p></section>
+ ${teavHtml(k)}<div class="omr kal">${andr?goog('Lisa Google’i kalendrisse',korv)+fail('Muu kalender',' o'):fail('Lisa kalendrisse',korv)+goog('Google’i kalender',' o')}</div>
+ <p class="omn" id="kokm" role="status">Kalender tuletab iga päev meelde ja link viib tänase lugemise juurde. ${iOS?'Kui muudad siin hiljem kellaaega, lisa kalender uuesti ja kustuta vana.'+(standalone()?' Kalendri link avaneb Safaris, seega ava lugemine avakuva Selast, siis on su edenemine ühes kohas.':''):'Kellaaega saad hiljem muuta oma kalendris.'}${inApp?' Kui nupp ei tööta, ava Sela Safaris või Chrome’is.':''}</p></section>
  <section class="psec kos"><h2>Koos on kergem</h2><p class="omn">Kutsu keegi, kellega loetust rääkida.</p><button class="pill o w100" id="kosa" style="margin-top:12px">Saada kutse sõbrale</button><p class="omn" id="kosm" role="status"></p></section>
  <button class="tx" id="kolah">Ei loe enam kaasa</button>`}</div>`;
  const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};on('kosx',()=>go('today'));on('koav',()=>koosKaib()?avaTana():load('kron','today'));
@@ -963,9 +974,9 @@ function showNote(el,cx){endTip();store.set('vihje',1);closePop();const ch=/^\d+
  el.classList.add('sel');el.closest('.text').classList.add('focus');
  pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label',ns.length?'Tõlkemärkus':'Salm');
  pop.innerHTML=(ns.length?'':`<div class="hd"><small>${en?esc(enLab(ch,v)):`${esc(chLab(ch))}:${v}`}</small>${mkvHtml(mkAll()[mkKey(ch,v)])}<button class="icb" id="px" aria-label="Sulge">${IC.x}</button></div>`)+ns.map((n,i)=>`<div class="one"><div class="hd"><small>${chLab(ch,1)}:${esc(n.v)}${n.term?' · '+esc(n.term):''}</small>${i?'':`${mkvHtml(mkAll()[mkKey(ch,v)])}<button class="icb" id="px" aria-label="Sulge märkus">${IC.x}</button>`}</div>
- <h4>${BOOKS[(chB(ch)||[bk])[0]].apo?esc(n.title):`Miks ${esc(n.title)}?`}</h4><div class="cmp"><span>Meie</span><b>${esc(n.choice)}</b>${Object.entries(n.comparison||{}).map(([k,t])=>`<span>${esc(k)}</span><div>${esc(t)}</div>`).join('')}</div><p>${esc(n.reason)}</p></div>`).join('')+`<div class="vac"><button class="pill o" id="mrk">${mkAll()[mkKey(ch,v)]?'Eemalda märge':'Märgi salm'}</button><button class="pill" id="shr">Jaga pildina</button><button class="pill o" id="cpv">Kopeeri salm</button></div>`;
+ <h4>${BOOKS[(chB(ch)||[bk])[0]].apo?esc(n.title):`Miks ${esc(n.title)}?`}</h4><div class="cmp"><span>Meie</span><b>${esc(n.choice)}</b>${Object.entries(n.comparison||{}).map(([k,t])=>`<span>${esc(k)}</span><div>${esc(t)}</div>`).join('')}</div><p>${esc(n.reason)}</p></div>`).join('')+`<div class="vac"><button class="pill o" id="mrk" aria-label="${mkAll()[mkKey(ch,v)]?'Eemalda märge':'Märgi salm'}">${mkAll()[mkKey(ch,v)]?'Eemalda':'Märgi'}</button><button class="pill" id="shr" aria-label="Jaga pildina">Jaga</button><button class="pill o" id="cpv">Kopeeri</button></div>`;
  document.body.append(pop);
- const varv=w=>{mkSea(ch,v,w);$('.mkv').hidden=false;$$('[data-mkv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mkv===w));$('#mrk').textContent='Eemalda märge';/* pika märkuse puhul on kaardi ülaserv ekraanilt väljas */const y=$('.mkv').getBoundingClientRect().top;if(y<60)scrollBy({top:y-90,behavior:'smooth'})};
+ const varv=w=>{mkSea(ch,v,w);$('.mkv').hidden=false;$$('[data-mkv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mkv===w));$('#mrk').textContent='Eemalda';$('#mrk').setAttribute('aria-label','Eemalda märge');/* pika märkuse puhul on kaardi ülaserv ekraanilt väljas */const y=$('.mkv').getBoundingClientRect().top;if(y<60)scrollBy({top:y-90,behavior:'smooth'})};
  $('#mrk').onclick=()=>{if(mkAll()[mkKey(ch,v)]){closePop();mkSea(ch,v,null)}else varv('')};
  $$('[data-mkv]').forEach(b=>b.onclick=()=>varv(b.dataset.mkv));
  $('#shr').onclick=()=>{closePop();{const x=chB(ch);shareVerse(en&&x?x[1]:ch,v,0,en?{k:x?x[0]:bk,d:EN[x?x[0]:bk],et:book[ch],en:enLab(ch,v)}:undefined)}};
@@ -1152,7 +1163,7 @@ function renderKutse(){if(!KUTSE)return go('plan');setBody();bar('');const {id,p
 /* ---- Loe ---- */
 /* Loe avaleht: Uue Testamendi raamatud on näha, teised osad on valiku taga, ükski raamat pole ette valitud ega avatud. Pooleli peatükk on ainult nupuna; v:1 = lugeja valitud koht (vanem kirje võis tekkida ka valimata) */
 function renderValik(){loadEnne();setBody();bar('');const r=store.get('read',null),b=r&&BOOKS[r.k],jatka=b&&!b.books&&r.c>=1&&r.c<=b.n&&(r.v||r.c>1);
- $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Loe</h1>${jatka?`<button class="pill w100" id="jatka" style="margin-top:18px">Jätka: ${esc(b.gen)} ${r.c}</button>`:''}<div id="rval"></div></div>`;
+ $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Loe</h1>${jatka?`<button class="pill" id="jatka"><span>Jätka: ${r.k==='ps'?'Psalm':esc(b.gen)} ${r.c}</span></button>`:''}</div><div id="rval"></div></div>`;
  wireGrid($('#rval'),'ut',jatka?r:null,open);const j=$('#jatka');if(j)j.onclick=()=>go('read')}
 /* ---- „Enne lugemist“: sissejuhatus raamatu 1. peatüki ees ----
  enne.json: raamat -> {l: üks lause, t: lõigud, a: [[ptk, salm, viimane salm, viide, miks]], r: raske koht, q: [tsitaat, viide], m: lugemisaeg}.
@@ -1170,8 +1181,8 @@ function renderRead(vs){const kl=keel(),enOk=kl==='et'||!!EN[bk];store.set('read
  $('#main').innerHTML=`<div class="wrap top"><div class="hdr rdh"><h1 class="ttl${lab.length>14?' pikk':''}"><button id="bkp" aria-expanded="false" aria-controls="bkl"><span>${esc(lab)}</span><span class="sr">, vaheta raamatut või peatükki</span>${IC.chev}</button></h1><div class="r"><button class="pill o" id="rku" aria-label="Kuula seda peatükki"${kHas(bk)&&kl!=='en'?'':' hidden'}>${IC.play}Kuula</button><button class="icb" id="aa" aria-label="Muuda teksti suurust">Aa</button></div></div>
  <div id="bkl" hidden></div><div id="rdb">
  ${chap===1?`<section class="enne" id="enne" aria-label="Enne lugemist">${enneT(bk,vs)}</section>`:''}
- ${ENN[bk]?`<div class="osad klv" role="group" aria-label="Teksti keel">${KEELED.map(([k,t])=>`<button data-keel="${k}" aria-pressed="${k===kl}"${k==='en'?' lang="en"':''}>${t}</button>`).join('')}</div>`:''}
- <div class="rdk"><span>${nn?`${nn} ${nn===1?'tõlkemärkus':'tõlkemärkust'}`:'Salmide kohta'}</span>${infB('salm','Salmide kohta')}</div>${infT('salm',`${nn?'Allajoonitud salmil on tõlkemärkus. ':''}Puuduta salmi, et ${nn?'näha märkust või ':''}jagada seda pildina.`)}
+ <div class="klr">${ENN[bk]?`<div class="osad klv" role="group" aria-label="Teksti keel">${KEELED.map(([k,t])=>`<button data-keel="${k}" aria-pressed="${k===kl}"${k==='en'?' lang="en"':''}>${t}</button>`).join('')}</div>`:''}
+ <div class="rdk"><span>${nn?`${nn} ${nn===1?'märkus':'märkust'}`:ENN[bk]?'':'Salmide kohta'}</span>${infB('salm','Salmide kohta')}</div></div>${infT('salm',`${nn?'Allajoonitud salmil on tõlkemärkus. ':''}Puuduta salmi, et ${nn?'näha märkust või ':''}jagada seda pildina.`)}
  <div class="text${kl==='koos'?' koos':''}"${kl==='en'&&enOk?' lang="en"':''}>${enOk?passage(chap,1,200,kl):'<p role="status">Laen inglise teksti…</p>'}</div>
  ${kl==='et'?'':'<p class="enal">Inglise tekst: Berean Standard Bible (berean.bible), vabalt kasutatav tõlge. Kui ingliskeelse Piibli salminumber on teistsugune, on see kõrval väiksemalt.</p>'}
  <div class="pn"><button class="pill o" id="pv" ${chap>1?'':'disabled'}>← ${chap>1?chap-1:''}</button><button class="pill o" id="nxc" ${chap<B().n&&has.includes(chap+1)?'':'disabled'}>${chap<B().n?chap+1:''} →</button></div></div></div>`;
@@ -1240,7 +1251,7 @@ function kMeedia(maha){const m=navigator.mediaSession;if(!m)return;const h=(a,f)
 function renderKuula(){setBody();bar('');
  if(!HELI){$('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Kuula</h1><p class="sub">${heliViga?'Helide laadimine ebaõnnestus. Kontrolli internetiühendust ja ava leht uuesti.':'Laen…'}</p></div>`;return}
  if(!K){const r=store.get('kuula',null),ok=r&&KB.includes(r.k)&&kHas(r.k)&&Number.isInteger(r.c)&&r.c>=1&&r.c<=BOOKS[r.k].n;return ok?kOpen(r.k,r.c,false,+r.v||1):kOpen(kHas('jh')?'jh':KB.find(kHas),1,false)}
- $('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Kuula</h1><p class="sub">Vali raamat ja peatükk. Lugemine jätkub järjest, kuni sa selle peatad.</p>
+ $('#main').innerHTML=`<div class="wrap top"><div class="hdr"><h1 class="ttl">Kuula</h1>${infB('kuula','Kuidas kuulamine töötab')}</div>${infT('kuula','Vali raamat ja peatükk. Lugemine jätkub järjest, kuni sa selle peatad.')}
  <div class="psec bkc kbk"><button class="psh" id="kbp" aria-expanded="false" aria-controls="kbl"><span class="t"><span id="kbn"></span><small id="kcl"></small></span>${IC.chev}</button></div><div id="kbl" hidden></div>
  <div class="kpl" id="kpl"><div class="pic" id="kpc" aria-hidden="true"></div>
  <input class="krg" id="krg" type="range" min="0" step="1" value="0" aria-label="Koht peatükis"><div class="ktm"><span id="kt1"></span><span id="ksv"></span><span id="kt2"></span></div>
@@ -1365,7 +1376,8 @@ async function search(raw){if(raw!==lastS)lim=60;lastQ=lastS=raw;const s=raw.tri
  const out=scan(IDX,s),n=out.length;
  $('#st').textContent=n?`${n} ${n===1?'vaste':'vastet'}`:OLEK.otsi?'Midagi ei leitud. Proovi lühemat sõna või otsi mõtte järgi.':'Midagi ei leitud. Proovi lühemat sõna või viidet, nt Mk 1:41.';showRes(out)}
 /* katkend leitud koha ümbert, leitud sõnad esile tõstetud */
-function hl(t,rs,near){const f=rs.find(r=>r[0]>=(near||0))||rs[0],a=Math.max(0,f[0]-60),L=rs.filter(r=>r[0]>=a&&r[1]<=a+230),b=Math.min(t.length,Math.max(f[1]+80,...L.map(r=>r[1]+20)));
+function hl(t,rs,near){const f=rs.find(r=>r[0]>=(near||0))||rs[0];let a=Math.max(0,f[0]-60);const L=rs.filter(r=>r[0]>=a&&r[1]<=a+230);let b=Math.min(t.length,Math.max(f[1]+80,...L.map(r=>r[1]+20)));
+ if(a){const i=t.indexOf(' ',a);if(i>=0&&i<f[0])a=i+1}if(b<t.length){const i=t.lastIndexOf(' ',b);if(i>=Math.max(f[1],...L.map(r=>r[1])))b=i}
  let o=a?'…':'',p=a;rs.forEach(([x,y])=>{if(x<p||y>b)return;o+=esc(t.slice(p,x))+'<mark>'+esc(t.slice(x,y))+'</mark>';p=y});return o+esc(t.slice(p,b))+(b<t.length?'…':'')}
 
 /* ---- Minu märkmed: kõik "Mõtle" vastused ühes kohas ---- */
@@ -1412,7 +1424,7 @@ async function renderNotes(){setBody();bar('');const ns=noteKeys(),vb=vabad(),vk
  vk.forEach(id=>items.push({id,dt:VB.exec(id)[1],text:vb[id]}));
  const order=k=>PK.indexOf(k);items.sort((a,b)=>(b.dt>a.dt?1:b.dt<a.dt?-1:0)||(a.id&&b.id?(a.id<b.id?1:-1):a.id?-1:b.id?1:0)||order(a.k)-order(b.k)||a.day-b.day);
  const fd=d=>{if(!d)return '';try{const x=new Date(d);return x.toLocaleDateString('et-EE',x.getFullYear()!==new Date().getFullYear()?{day:'numeric',month:'long',year:'numeric'}:{day:'numeric',month:'long'})}catch(e){return d}};
- $('#nts').innerHTML=items.map((n,i)=>n.id?`<li class="nt"><small>${esc(fd(n.dt))}</small>${vm&&vm.id===n.id?vmHtml():`<span class="na">${esc(n.text)}</span><div class="nb"><button data-v="${i}">Muuda mõtet</button></div>`}</li>`:`<li class="nt"><small>${n.dt?esc(fd(n.dt))+' · ':''}${esc(BOOKS[n.k].name)} · päev ${n.day}</small><b>${esc(n.p.title||'')}</b>${n.rf?`<span class="nr">${esc(n.rf)}</span>`:''}${n.qt?`<span class="nv">${esc(n.qt)}</span>`:''}${n.p.question?`<span class="nq">${esc(n.p.question)}</span>`:''}<span class="na">${esc(n.text)}</span>
+ $('#nts').innerHTML=items.map((n,i)=>n.id?`<li class="nt"><small>${esc(fd(n.dt))}</small>${vm&&vm.id===n.id?vmHtml():`<span class="na">${esc(n.text)}</span><div class="nb"><button data-v="${i}">Muuda mõtet</button></div>`}</li>`:`<li class="nt"><small>${n.dt?esc(fd(n.dt))+' · ':''}${esc(BOOKS[n.k].name)} · päev ${n.day}</small><div class="nh"><b>${esc(n.p.title||'')}</b>${n.rf?`<span class="nr">${esc(n.rf)}</span>`:''}</div>${n.qt?`<span class="nv">${esc(n.qt)}</span>`:''}${n.p.question?`<span class="nq">${esc(n.p.question)}</span>`:''}<span class="na">${esc(n.text)}</span>
  ${n.p.day?`<div class="nb"><button data-i="${i}" data-s="1">Ava lõik</button><button data-i="${i}" data-s="2">Muuda mõtet</button></div>`:''}</li>`).join('');
  wireVm();$$('#nts [data-v]').forEach(b=>b.onclick=()=>{const n=items[b.dataset.v];vmAva({id:n.id,t:n.text})});
  $$('#nts .nb [data-i]').forEach(b=>{const n=items[b.dataset.i],st=+b.dataset.s;b.onclick=()=>load(n.k,null,()=>startSess(plan.find(x=>x.day===n.day)||n.p,st))});
@@ -1452,7 +1464,7 @@ function showA2h(){const st=inApp?['Puuduta selle akna menüüd (•••) ja v
  :['Ava brauseri menüü (⋮).','Vali „Lisa avakuvale“ või „Installi rakendus“.'];
  const ov=document.createElement('div');ov.className='shv';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Lisa Sela avakuvale');
  ov.innerHTML=`<div class="bx"><div class="hd"><span>Lisa Sela avakuvale</span><button class="icb" id="shx" aria-label="Sulge">${IC.x}</button></div>${bip?'':`<ol class="how">${st.map(x=>`<li>${x}</li>`).join('')}</ol>`}
- <p class="hown">Avakuvalt avaneb Sela nagu äpp ja edenemine püsib kindlamini. Kui avakuva Sela alustab tühjalt, too edenemine üle: salvesta siin varukoopia ja taasta see seal (Kavad → Minu päevik ja varukoopia).</p>
+ <p class="hown">Avakuvalt avaneb Sela nagu äpp ja edenemine püsib kindlamini. Kui avakuva Sela alustab tühjalt, too edenemine üle: salvesta siin varukoopia ja taasta see seal (Kavad → Minu päevik).</p>
  <div class="ro">${bip?'<button class="pill" id="a2i">Lisa avakuvale</button>':'<button class="pill" id="a2b">Tee varukoopia</button>'}<button class="pill o" id="a2n">Ära enam näita</button></div></div>`;
  document.body.append(ov);const close=()=>ov.remove();$('#shx').onclick=close;$('#shx').focus();ov.onclick=e=>{if(e.target===ov)close()};
  const done=()=>{store.set('a2h',1);$('#a2hr')?.remove();close()};$('#a2n').onclick=done;
