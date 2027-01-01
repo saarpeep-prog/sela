@@ -111,7 +111,7 @@ function naita(){const t=D.tana,nad=nadal(),kuu=paevi(+t.slice(8)),p7=paevi(7),s
  <section class="k"><h2>Aeg inimese kohta päevas, minutites</h2><p class="sm" id="kesk"></p><div class="g" id="g2"></div><div class="lg">${SEK.map(([,n,c])=>`<span style="--c:var(${c})">${n}</span>`).join('')}</div></section>
  <section class="k"><h2>Kui kaua päevas Selas ollakse</h2><p class="sm">Osa kõigist külastajatest valitud ajal</p><div id="jaotus"></div></section>
  <div class="kk"><section class="k"><h2>Tegevused valitud ajal</h2><dl id="synd"></dl></section>
- <section class="k"><h2>Praegu kokku</h2><dl>${[['Kontosid',arv(D.kontod)],['Teavituse tellijaid',arv(D.teavitused)],['Lingiga jagatud kavu',arv(D.jagatud)],['AI kulu sel kuul',`${D.ai.kulu.toFixed(2).replace('.',',')} / ${D.ai.piir} $`]].map(([n,x])=>`<dt>${n}</dt><dd>${x}</dd>`).join('')}</dl></section></div>
+ <section class="k"><h2>Praegu kokku</h2><dl>${[['Kontosid',arv(D.kontod)],['Teavituse tellijaid',arv(D.teavitused)],['Teavitusi täna saadetud',arv(D.teavTana.saadetud)],['Täna ära jäänud, sest päev oli loetud',arv(D.teavTana.loetud)],['Täna nurjunud',arv(D.teavTana.nurjus)],['Lingiga jagatud kavu',arv(D.jagatud)],['AI kulu sel kuul',`${D.ai.kulu.toFixed(2).replace('.',',')} / ${D.ai.piir} $`]].map(([n,x])=>`<dt>${n}</dt><dd>${x}</dd>`).join('')}</dl></section></div>
  <details><summary>Näita päevi tabelina</summary><div class="tb"><table id="tb"></table></div></details>`;
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{N=+b.dataset.n;try{localStorage.setItem('ps-adminp',N)}catch(e){}joonista()});joonista();kavad()}
 

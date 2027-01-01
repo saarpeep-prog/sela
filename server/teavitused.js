@@ -94,7 +94,13 @@ export class Teavitused extends DurableObject {
 
   async alarm() {
     const nyyd = Date.now();
-    await this.sisu(1);
+    try {
+      await this.sisu(1);
+    } catch {
+      // Cloudflare loobub nurjunud äratusest pärast kuut katset; uus äratus hoiab teavitused töös.
+      await this.ctx.storage.setAlarm(nyyd + 5 * 60e3);
+      return;
+    }
     const read = this.sql.exec('SELECT * FROM lugeja WHERE jargmine <= ? ORDER BY jargmine LIMIT ?', nyyd, KORRAGA).toArray();
     // Järgmine aeg läheb kirja enne saatmist: kui äratus katkeb ja kordub, ei saa keegi sama sõnumit kaks korda.
     for (const r of read) {
@@ -106,10 +112,26 @@ export class Teavitused extends DurableObject {
     await Promise.all(
       read.map(async (r) => {
         const { kuupaev } = kohalik(r.jargmine, r.voond);
-        if (r.loetud >= kuupaev || nyyd - r.jargmine > HILINEMINE) return;
-        await this.saada(r, await this.sisu(paevaNr(kuupaev))).catch(() => {});
+        if (r.loetud >= kuupaev) return 'loetud';
+        if (nyyd - r.jargmine > HILINEMINE) return 'nurjus';
+        const kood = await this.saada(r, await this.sisu(paevaNr(kuupaev))).catch(() => 0);
+        return kood >= 200 && kood < 300 ? 'saadetud' : 'nurjus';
       }),
-    );
+    ).then((x) => this.kirja(x));
+  }
+
+  /** Tänane kokkuvõte adminlehele: mitu saadeti, mitu jäi ära (päev juba loetud), mitu nurjus. Ainult arvud. */
+  kirja(tulemused) {
+    const k = this.kokkuvote();
+    for (const x of tulemused) k[x]++;
+    this.sql.exec(`INSERT INTO seade VALUES ('tana', ?) ON CONFLICT DO UPDATE SET vaartus = excluded.vaartus`, JSON.stringify(k));
+  }
+
+  kokkuvote() {
+    const { kuupaev } = kohalik(Date.now(), 'Europe/Tallinn');
+    const r = this.sql.exec(`SELECT vaartus FROM seade WHERE nimi = 'tana'`).toArray()[0];
+    const k = r && JSON.parse(r.vaartus);
+    return k?.kuupaev === kuupaev ? k : { kuupaev, saadetud: 0, loetud: 0, nurjus: 0 };
   }
 
   async pais(aadress) {
