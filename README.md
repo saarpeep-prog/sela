@@ -12,6 +12,10 @@ Cloudflare'i Workers-projekt `sela` on ühendatud selle repoga ja loeb seadeid f
 
 Lingi eelvaate pilt on `site/jaga.png`, avakuva ikoonid `site/ikoon-*.png` ja `site/sela.webmanifest`.
 
+## Õigused
+
+Õiguste omanik, jagamise tingimused ja võõrad allikad on lehel `site/oigused.html` (veebis `/oigused`). Omaniku nimi on ainult seal ühel real (`id="omanik"`). Tõlke jagamislitsents on valimata. Uue võõra allika lisamisel kirjuta see samale lehele.
+
 ## Otsing
 
 Kui raamatute tekst muutub, tee otsingu failid uuesti: `python3 tools/otsinguindeks.py site` (`otsing.txt`) ja seejärel `python3 tools/sonavormid.py site` (`vormid.txt`, sõnavormid; vajab `pip install estnltk`).
