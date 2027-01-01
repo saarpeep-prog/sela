@@ -246,6 +246,7 @@ test('adminleht: numbrid ainult lubatud kontole', async () => {
   assert.deepEqual(x.paevad[x.tana], { 'sek-loe': 100, seade: 1, 'aeg-1': 1 });
   assert.ok(x.kontod >= 1);
   assert.equal(x.teavitused, 0);
+  assert.deepEqual([x.teavTana.saadetud, x.teavTana.loetud, x.teavTana.nurjus], [0, 0, 0]);
   const b = new Seade();
   await b.sisse('uudishimulik');
   assert.equal((await b.json('/api/admin')).status, 403);

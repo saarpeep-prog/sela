@@ -50,10 +50,10 @@ export async function admin(req, env, ladu, { json, viga, tana }) {
   if (!onAdmin(env, viide)) return json({ viga: 'luba', viide }, 403);
   const alates = new Date(Date.parse(tana) - LUGU * 864e5).toISOString().slice(0, 10);
   const teav = env.ANDMETE_KOHT === 'kohalik' ? env.TEAVITUSED : env.TEAVITUSED.jurisdiction('eu');
-  const [read, kontod, teavitused, jagatud, { summa }] = await Promise.all([
-    ladu.statid(alates), kontodeArv(env), teav.getByName('aasta').arv(), ladu.jagatuid(), ladu.kulunud(),
+  const [read, kontod, teavitused, teavTana, jagatud, { summa }] = await Promise.all([
+    ladu.statid(alates), kontodeArv(env), teav.getByName('aasta').arv(), teav.getByName('aasta').kokkuvote(), ladu.jagatuid(), ladu.kulunud(),
   ]);
   const paevad = {};
   for (const { paev, voti, n } of read) (paevad[paev] ??= {})[voti] = n;
-  return json({ tana, paevad, kavad: KAVAD, kontod, teavitused, jagatud, ai: { kulu: summa / 1e6, piir: Number(env.KUUPIIR_USD) } });
+  return json({ tana, paevad, kavad: KAVAD, kontod, teavitused, teavTana, jagatud, ai: { kulu: summa / 1e6, piir: Number(env.KUUPIIR_USD) } });
 }
