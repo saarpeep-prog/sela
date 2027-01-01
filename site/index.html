@@ -909,7 +909,27 @@ function canListen(k,day){if(BOOKS[k].jup&&k===bk&&keel()==='en')return false;if
 /* kuulamisnupul on lõigu enda pikkus, mitte kogu päeva aeg */
 function lisMin(p){const t=HELI&&HELI[bk]&&HELI[bk][p.day];return t?Math.max(1,Math.round(t.dur/60)):Math.max(1,mins(p)-3)}
 function homeAgain(){if(S||view!=='today'||!book||!$('#go'))return;const p=nextDay();const l=$('#lis');if(canListen(bk,p.day)!==!!l||(l&&l.textContent!==lisMin(p)+' min'))renderHome()}
-const au=new Audio();au.preload='none';let auSrc='';
+const au=new Audio();au.preload='none';let auSrc='',auJat=null;
+/* iPhone peatab lukus ekraaniga lehe mõni hetk pärast pausi ja siis ei jõua lukustuskuva „mängi“ enam siia.
+ Seepärast mängib sama <audio> pausi ajal vaikust (kuni 15 min); lehe avamisel lõpeb see kohe. auJat = täpne koht, kust jätkata */
+const HOID={el:null,t:0,url:''};
+function hoia(el,koht,pikk){if(!HOID.url){const n=32e3,b=new DataView(new ArrayBuffer(44+n)),w=(o,x)=>[...x].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');b.setUint32(4,36+n,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,8000,true);b.setUint32(28,16000,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,n,true);HOID.url=URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+ HOID.el=el;el.loop=true;el.src=HOID.url;el.play().catch(e=>{if(e&&e.name!=='AbortError'&&HOID.el===el)hoiaLopp()});clearTimeout(HOID.t);HOID.t=setTimeout(hoiaLopp,9e5);
+ const m=navigator.mediaSession;if(m)try{m.playbackState='paused';m.setPositionState({duration:Math.max(pikk,koht,1),position:Math.max(0,koht),playbackRate:1})}catch(e){}}
+/* jatka: päris heli tuleb kohe asemele, vahepeal ei peatata */
+function hoiaLopp(jatka){const el=HOID.el;if(!el)return;HOID.el=null;clearTimeout(HOID.t);el.loop=false;if(jatka!==true)el.pause();const m=navigator.mediaSession;if(m)try{m.playbackState='none';m.setPositionState()}catch(e){}}
+const vajaHoida=el=>iOS&&document.hidden&&!el.paused&&HOID.el!==el;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)hoiaLopp()});
+/* lukustuskuva nupud päeva ettelugemisele; Kuula-lehel on omad (kMeedia) */
+let auMs=false;
+function auPaus(){if(HOID.el===au)return hoiaLopp();if(!S||!A.on||!vajaHoida(au)||auSrc!==src()||!au.readyState)return stopA(true);
+ const koht=paevAeg(),pikk=tim().dur;auJat={f:auSrc,i:A.i,t:au.currentTime};A.on=false;auSrc='';hoia(au,koht,pikk);$$('.v.say').forEach(x=>x.classList.remove('say'));refreshPlayer()}
+function auMeedia(maha){const m=navigator.mediaSession;if(!m||maha&&!auMs)return;auMs=!maha;const h=(a,f)=>{try{m.setActionHandler(a,maha?null:f)}catch(e){}};h('play',()=>play());h('pause',auPaus);
+ try{m.metadata=maha?null:new MediaMetadata({title:S.p.title,artist:'Sela',album:B().name||'',artwork:[{src:'ikoon-192.png',sizes:'192x192',type:'image/png'}]})}catch(e){}}
+/* heli peatati või käivitati väljastpoolt (lukustuskuva, kõne, kõrvaklapid): nupp peab näitama tegelikku seisu */
+au.onpause=()=>{if(!A.on||HOID.el===au||!au.paused||au.ended||!S||auSrc!==src())return;A.on=false;$$('.v.say').forEach(x=>x.classList.remove('say'));refreshPlayer()};
+au.onplay=()=>{if(A.on||HOID.el===au||au.paused||!S||auSrc!==src())return;A.on=true;refreshPlayer();mark()};
 /* mitme lõiguga päeva heli pannakse kokku raamatukavade päevahelidest (vt kPtk): q = tükid {f: fail, s, e: algus ja lõpp failis, t0: algus päeva ajas, i0: esimese salmi järjekord, v: [[salm, aeg failis]]},
  v ja dur on nagu tavalisel päeval, aga päeva enda ajas */
 function jupHeli(s){if(s.heli)return Promise.resolve();if(s.heliP)return s.heliP;const p=s.p;if(!HELI||!p.os.every(o=>kHas(o[0])))return Promise.reject(0);
@@ -937,7 +957,7 @@ function wirePlayer(){if(!$('#pp'))return;$('#pp').onclick=()=>A.on?stopA(true):
 function refreshPlayer(){const pl=$('.player');if(pl&&S&&S.step===1){pl.outerHTML=playerHtml();wirePlayer()}}
 function voice(){try{return speechSynthesis.getVoices().find(v=>/^et/i.test(v.lang))}catch(e){return null}}
 function startOf(i){if(S.heli){const g=S.heli.q[tykk(i)];return i===g.i0?g.s:g.v[i-g.i0][1]}const t=tim(),x=t&&t.v[i];return x?x[1]:0}
-function seek(i){const s=startOf(i);if(au.readyState>0)au.currentTime=s;else au.addEventListener('loadedmetadata',()=>{au.currentTime=s},{once:true})}
+function seek(i,t){const s=t??startOf(i),f=auSrc;if(au.readyState>0)au.currentTime=s;else au.addEventListener('loadedmetadata',()=>{if(auSrc===f)au.currentTime=s},{once:true})}
 function jump(d){const n=verseList(S.p).length;A.i=Math.max(0,Math.min(n-1,A.i+d));if(tim()&&auSrc===src()){seek(A.i);refreshPlayer();mark(true);return}if(A.on)play();else{refreshPlayer();mark(true)}}
 /* arvutiraami ülemine serv, telefonis 0 */
 function frTop(){return document.body.getBoundingClientRect().top+scrollY}
@@ -946,15 +966,15 @@ au.ontimeupdate=()=>{const t=tim();if(!t||!S||auSrc!==src()||t.q&&(au.seeking||!
 au.onended=()=>{if(A.on&&S&&S.heli&&tykk(A.i)<S.heli.q.length-1)return tykkEdasi();A.on=false;A.i=0;auSrc='';refreshPlayer();$$('.v.say').forEach(x=>x.classList.remove('say'))};
 let tok=0;
 function play(){if(!S)return;if(S.p.os&&!S.heli&&!S.heliX){const s=S;if(!paevOk(s.p)){s.kohe=true;return}const p=$('#pv');if(p)p.textContent='Laen heli…';return void jupHeli(s).catch(()=>{s.heliX=1}).then(()=>{if(S===s&&s.step===1)play();s.heliX=0})}if(tim()){tok++;try{speechSynthesis.cancel()}catch(e){}
-  if(auSrc!==src()){auSrc=src();au.src=auSrc;seek(A.i)}au.playbackRate=A.rate;A.on=true;
-  au.play().then(()=>{au.playbackRate=A.rate}).catch(()=>{A.on=false;refreshPlayer();const p=$('#pv');if(p)p.textContent='Heli ei käivitunud'});refreshPlayer();mark();return}
+  hoiaLopp(true);if(auSrc!==src()){auSrc=src();au.src=auSrc;seek(A.i,auJat&&auJat.f===auSrc&&auJat.i===A.i?auJat.t:undefined)}auJat=null;au.playbackRate=A.rate;A.on=true;auMeedia();
+  au.play().then(()=>{au.playbackRate=A.rate}).catch(e=>{if(e&&e.name==='AbortError')return;A.on=false;refreshPlayer();const p=$('#pv');if(p)p.textContent='Heli ei käivitunud'});refreshPlayer();mark();return}
  if(!('speechSynthesis' in window)){A.on=false;const t=$('#pv');if(t)t.textContent='Kuulamine pole siin toetatud';return}
  speechSynthesis.cancel();const my=++tok,q=verseList(S.p),et=voice();A.on=true;if(A.i>=q.length)A.i=0;const a0=A.i;
  q.slice(A.i).forEach(([v,t],j)=>{const u=new SpeechSynthesisUtterance(t);u.lang='et-EE';if(et)u.voice=et;u.rate=.95*A.rate;
   u.onstart=()=>{if(my!==tok)return;A.i=a0+j;refreshPlayer();mark()};
   u.onend=()=>{if(my!==tok)return;if(a0+j===q.length-1){A.on=false;A.i=0;refreshPlayer();$$('.v.say').forEach(x=>x.classList.remove('say'))}};
   speechSynthesis.speak(u)});refreshPlayer()}
-function stopA(keep){tok++;try{speechSynthesis.cancel()}catch(e){}A.on=false;au.pause();if(!keep){A.i=0;auSrc=''}$$('.v.say').forEach(x=>x.classList.remove('say'));refreshPlayer()}
+function stopA(keep){tok++;try{speechSynthesis.cancel()}catch(e){}A.on=false;if(HOID.el===au)hoiaLopp();au.pause();if(!keep){A.i=0;auSrc='';auJat=null;auMeedia(true)}$$('.v.say').forEach(x=>x.classList.remove('say'));refreshPlayer()}
 
 /* ---- Märkuse kaart ---- */
 let pop=null;
@@ -1207,6 +1227,8 @@ function renderRead(vs){const kl=keel(),enOk=kl==='et'||!!EN[bk];store.set('read
  Peatükid loetakse kavade päevahelidest: iga peatükk on üks või mitu lõiku {f: fail, s, e: algus ja lõpp failis, v: [[salm, algus]]}.
  K = praegune koht (raamat, peatükk, lõik, salm), KD = valmis peatükiloendid raamatu kaupa. */
 const KB=GRP.flatMap(g=>g[1]),KD={},KP={},kau=new Audio();kau.preload='none';
+/* kas Kuula mängib päriselt (pausi ajal võib <audio> mängida vaikust, vt hoia) */
+const kOn=()=>!kau.paused&&HOID.el!==kau;
 let K=null,kSrc='',kTok=0,kErr='',kDrag=false;
 const kHas=k=>!!(HELI&&HELI[coverOf(k)]);
 function kPtk(k){return KP[k]=KP[k]||planOf(coverOf(k)).then(pl=>{const pk=coverOf(k),bs=BOOKS[pk].books||[pk],out={};
@@ -1224,22 +1246,25 @@ const kSave=()=>store.set('kuula',{k:K.k,c:K.c,v:K.v});
 function kSeek(i,t){const g=kSegs()[i];if(!g)return;K.i=i;K.t=t;K.v=(g.v.filter(x=>x[1]<=t+.05).pop()||g.v[0])[0];
  if(kSrc!==g.f){kSrc=g.f;kau.src=g.f;kau.defaultPlaybackRate=kau.playbackRate=A.rate}
  if(kau.readyState>0)kau.currentTime=t;else{const f=kSrc;kau.addEventListener('loadedmetadata',()=>{if(kSrc===f&&K)kau.currentTime=K.t},{once:true})}}
-function kPlay(){const g=kSegs()[K.i];if(!g)return;kErr='';if(kSrc!==g.f||kau.error){kSrc='';kSeek(K.i,K.t)}kau.playbackRate=A.rate;const my=kTok;
+function kPlay(){const g=kSegs()[K.i];if(!g)return;kErr='';hoiaLopp(true);if(kSrc!==g.f||kau.error){kSrc='';kSeek(K.i,K.t)}kau.playbackRate=A.rate;const my=kTok;
  kau.play().catch(e=>{if(my!==kTok||(e&&e.name==='AbortError'))return;kErr='Heli ei käivitunud. Kontrolli internetiühendust ja proovi uuesti.';kUpd()});
  kMeedia();const n=kNxt(BOOKS[K.k].n-K.c+1);if(n&&!KD[n[0]])kPtk(n[0]).catch(()=>{})}
 /* v = salm, millest alustada (pooleli koht) */
-function kOpen(k,c,on,v){const my=++kTok,ready=()=>{K={k,c,i:0,t:0,v:1};const q=kSegs();if(!q.length){kErr='Selle peatüki heli ei ole veel.';kau.pause();return kUpd()}
+function kOpen(k,c,on,v){const my=++kTok,ready=()=>{K={k,c,i:0,t:0,v:1};const q=kSegs();if(!q.length){kErr='Selle peatüki heli ei ole veel.';kPeata();return kUpd()}
   let i=0,t=q[0].s;if(v>1)q.forEach((g,j)=>g.v.forEach(x=>{if(x[0]===v){i=j;t=x[1]}}));
-  kErr='';if(on)kSeek(i,t);else{kau.pause();K.i=i;K.t=t;K.v=v||1;kSrc=''}kSave();if(on)kPlay();kUpd()};
+  kErr='';if(on)kSeek(i,t);else{kPeata();K.i=i;K.t=t;K.v=v||1;kSrc=''}kSave();if(on)kPlay();kUpd()};
  if(KD[k])return ready();K={k,c,i:0,t:0,v:v||1};kUpd();
- kPtk(k).then(()=>{if(my===kTok)ready()},()=>{if(my!==kTok)return;kau.pause();kErr='Laadimine ebaõnnestus. Kontrolli internetiühendust ja proovi uuesti.';kUpd()})}
+ kPtk(k).then(()=>{if(my===kTok)ready()},()=>{if(my!==kTok)return;kPeata();kErr='Laadimine ebaõnnestus. Kontrolli internetiühendust ja proovi uuesti.';kUpd()})}
 /* unetaimer: UT = 0 (väljas), 'p' (peatüki lõpuni) või kellaaeg millisekundites. Lukus ekraaniga loeb aega heli enda timeupdate */
 let UT=0,uTik=0;
 function uSea(x){UT=x==='p'?x:x?Date.now()+x*6e4:0;kau.volume=1;clearInterval(uTik);if(UT&&UT!=='p')uTik=setInterval(()=>{uKas();kUpd()},5000);kUpd()}
 function uKas(){if(!UT||UT==='p')return false;const j=UT-Date.now();if(j>0){if(!kau.paused)kau.volume=Math.min(1,Math.max(.05,j/12000));return false}
- const on=!kau.paused;kau.pause();uSea(0);if(on){kSave();kErr='Unetaimer peatas lugemise.';kUpd()}return true}
+ const on=kOn();kPeata();uSea(0);if(on){kSave();kErr='Unetaimer peatas lugemise.';kUpd()}return true}
 const uNimi=()=>!UT?'Unetaimer':UT==='p'?'Peatüki lõpuni':`Veel ${Math.max(1,Math.ceil((UT-Date.now())/6e4))} min`;
-function kPaus(){if(!K)return;uSea(0);K.t=kSrc&&kau.readyState>0?kau.currentTime:K.t;kau.pause();kMeedia(true)}
+function kPaus(){if(!K)return;uSea(0);K.t=kSrc&&kau.readyState>0?kau.currentTime:K.t;kPeata();kMeedia(true)}
+const kPeata=()=>{if(HOID.el===kau)hoiaLopp();kau.pause()};
+/* paus lukustuskuvalt */
+function kHoia(){const g=kSegs()[K.i];if(!vajaHoida(kau)||!g||kSrc!==g.f||!kau.readyState)return kPeata();K.t=kau.currentTime;kSave();const x=kPos();kSrc='';hoia(kau,x,kLen());kUpd()}
 /* fail sai läbi või peatüki lõpp on käes: edasi järgmisse lõiku, peatükki või raamatusse */
 function kEdasi(){const lv=kSegs()[K.i];if(lv)nadalSalmid(K.k,K.c,K.v,lv.v[lv.v.length-1][0]);const q=kSegs(),vana=kSrc;if(K.i<q.length-1){kSeek(K.i+1,q[K.i+1].s);return kPlay()}
  const n=kNxt(1);if(!n){uSea(0);kOpen(K.k,K.c,false);return}
@@ -1253,7 +1278,7 @@ kau.onended=()=>{if(K)kEdasi()};
 kau.onplay=()=>kUpd();kau.onpause=()=>{if(!kau.ended)kUpd()};
 /* lukustuskuva nupud; teistel lehtedel need eemaldatakse */
 function kMeedia(maha){const m=navigator.mediaSession;if(!m)return;const h=(a,f)=>{try{m.setActionHandler(a,maha?null:f)}catch(e){}};
- const samm=d=>()=>{const n=kNxt(d);if(n)kOpen(n[0],n[1],true)};h('play',()=>kPlay());h('pause',()=>kau.pause());h('previoustrack',samm(-1));h('nexttrack',samm(1));
+ const samm=d=>()=>{const n=kNxt(d);if(n)kOpen(n[0],n[1],true)};h('play',()=>kPlay());h('pause',kHoia);h('previoustrack',samm(-1));h('nexttrack',samm(1));
  try{m.metadata=maha?null:new MediaMetadata({title:`${BOOKS[K.k].name}, ${kName(K.k,K.c)}`,artist:'Sela',artwork:[{src:'ikoon-192.png',sizes:'192x192',type:'image/png'}]})}catch(e){}}
 function renderKuula(){setBody();bar('');
  if(!HELI){$('#main').innerHTML=`<div class="wrap top"><h1 class="ttl">Kuula</h1><p class="sub">${heliViga?'Helide laadimine ebaõnnestus. Kontrolli internetiühendust ja ava leht uuesti.':'Laen…'}</p></div>`;return}
@@ -1268,16 +1293,16 @@ function renderKuula(){setBody();bar('');
  const uAva=o=>{$('#kul').hidden=!o;$('#kut').setAttribute('aria-expanded',o);if(o)$('#kul').scrollIntoView({block:'center'})};$('#kut').onclick=()=>uAva($('#kul').hidden);
  $$('#kul button').forEach(b=>b.onclick=()=>{const x=b.dataset.u;kErr='';uSea(x==='p'?x:+x);uAva(false);$('#kut').focus({preventScroll:true})});
  /* valik avaneb mängija asemel; heli mängib seni edasi */
- const vali=o=>{$('#kbl').hidden=!o;$('#kpl').hidden=o;$('#kbp').setAttribute('aria-expanded',o);if(o)wireGrid($('#kbl'),osaOf(K.k),{k:K.k,c:K.c},(k,c)=>{vali(false);scrollTo(0,0);$('#kbp').focus({preventScroll:true});if(k!==K.k||c!==K.c)kOpen(k,c,!kau.paused)},kHas,K.k),gridKoht($('#kbl'))};
+ const vali=o=>{$('#kbl').hidden=!o;$('#kpl').hidden=o;$('#kbp').setAttribute('aria-expanded',o);if(o)wireGrid($('#kbl'),osaOf(K.k),{k:K.k,c:K.c},(k,c)=>{vali(false);scrollTo(0,0);$('#kbp').focus({preventScroll:true});if(k!==K.k||c!==K.c)kOpen(k,c,kOn())},kHas,K.k),gridKoht($('#kbl'))};
  $('#kbp').onclick=()=>vali($('#kbl').hidden);
- $('#kpp').onclick=()=>{if(!kau.paused)return kau.pause();if(!kSegs().length)return kOpen(K.k,K.c,true,K.v);kPlay()};
- const samm=d=>()=>{const n=kNxt(d);if(n)kOpen(n[0],n[1],!kau.paused)};$('#kpv').onclick=samm(-1);$('#knx').onclick=samm(1);
- const R=$('#krg');R.oninput=()=>{kDrag=true;kUpd()};R.onchange=()=>{kDrag=false;let x=+R.value;const q=kSegs();let i=0;while(i<q.length-1&&x>=q[i].e-q[i].s){x-=q[i].e-q[i].s;i++}if(!q[i])return;const on=!kau.paused;kSeek(i,Math.min(q[i].e-.3,q[i].s+x));kSave();if(on)kPlay();kUpd()};
+ $('#kpp').onclick=()=>{if(kOn())return kau.pause();if(!kSegs().length)return kOpen(K.k,K.c,true,K.v);kPlay()};
+ const samm=d=>()=>{const n=kNxt(d);if(n)kOpen(n[0],n[1],kOn())};$('#kpv').onclick=samm(-1);$('#knx').onclick=samm(1);
+ const R=$('#krg');R.oninput=()=>{kDrag=true;kUpd()};R.onchange=()=>{kDrag=false;let x=+R.value;const q=kSegs();let i=0;while(i<q.length-1&&x>=q[i].e-q[i].s){x-=q[i].e-q[i].s;i++}if(!q[i])return;const on=kOn();kSeek(i,Math.min(q[i].e-.3,q[i].s+x));kSave();if(on)kPlay();kUpd()};
  $('#krt').onclick=()=>{const L=[1,1.25,.85];A.rate=L[(L.indexOf(A.rate)+1)%L.length];kau.defaultPlaybackRate=kau.playbackRate=A.rate;kUpd()};
  kUpd()}
 /* uuendab ainult muutunut, et avatud raamatuvalik ei sulguks */
 function kUpd(){if(view!=='kuula'||S||!K)return;if(!$('#kpp'))return renderKuula();const set=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t};
- const R=$('#krg'),g=kSegs()[K.i],L=kLen(),x=kDrag?+R.value:kPos(),on=!kau.paused;
+ const R=$('#krg'),g=kSegs()[K.i],L=kLen(),x=kDrag?+R.value:kPos(),on=kOn();
  set('#kbn',BOOKS[K.k].name);set('#kcl',`${K.k==='ps'?'Psalm':'Peatükk'} ${K.c}`);
  const pc=$('#kpc'),pi=g?g.pk+':'+g.d:'';if(g&&(pc.dataset.i!==pi||(window.ILP&&pc.querySelector('.ilph')))){pc.dataset.i=pi;pc.innerHTML=ill(g.d,g.pk)}else if(!g&&!pc.firstChild)pc.innerHTML='<div class="ilph"></div>';
  R.max=Math.max(1,Math.floor(L));if(!kDrag)R.value=x;R.style.setProperty('--p',(L?Math.min(100,x/L*100):0)+'%');R.setAttribute('aria-valuetext',`${mmss(x)} / ${mmss(L)}`);
@@ -1628,7 +1653,7 @@ addEventListener('storage',e=>{if(e.key==='ps-teema')teemaPane()});
  ps-kylas = {p, n, k, a}: millise päeva, nädala (esmaspäev), kuu ja ajaastme kohta on seade juba teatanud. Serverisse lähevad ainult arvud, ilma seadme või konto tunnuseta.
  Lugemiseks loetakse avatud päeva või peatükki; kui kolm minutit midagi ei puudutata, siis aeg seisab. Kuulamine käib ka lukus ekraaniga. */
 const AEG={ootel:0,enne:Date.now(),puude:Date.now(),seis:document.hidden?-1:2,sek:[0,0,0],saadan:false,viimati:0},ASTMED=[1,5,15,30];
-const aegSeis=()=>[au,kau].some(x=>!x.paused&&!x.ended&&x.readyState>2)||A.on&&!tim()?1:document.hidden||Date.now()-AEG.puude>18e4?-1:S||view==='read'?0:2;
+const aegSeis=()=>[au,kau].some(x=>!x.paused&&!x.ended&&x.readyState>2&&HOID.el!==x)||A.on&&!tim()?1:document.hidden||Date.now()-AEG.puude>18e4?-1:S||view==='read'?0:2;
 function aegTikk(){const t=Date.now(),d=(t-AEG.enne)/1000,s=AEG.seis;AEG.enne=t;AEG.seis=aegSeis();
  /* pikk vahe = seade magas */
  if(s>=0&&d>0&&d<=90)lisaAeg(s,d)}

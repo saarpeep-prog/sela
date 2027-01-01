@@ -94,3 +94,7 @@ Esmaspäevast kolmapäevani on avalehel kaart eelmise nädalaga: minutid, päeva
 ## Litsents
 
 Tõlge, märkused, kavad ja illustratsioonid on projekti oma töö. Ühtegi autoriõigusega kaitstud tõlget (nt 1997 EPS) siin ei ole. Inglise tekst on Berean Standard Bible (vaba kasutus, CC0).
+
+## Kuulamine lukus ekraaniga
+
+iPhone peatab lukus ekraaniga lehe varsti pärast heli pausi ja lukustuskuva „mängi“ ei jõua siis enam Selani. Seepärast mängib sama `<audio>` lukustuskuvalt pausile pannes vaikust (`hoia` failis `site/index.html`), kuni 15 minutit või kuni Sela avatakse. Nii on päeva ettelugemisel (`au`) kui Kuula-lehel (`kau`). Selles olekus ei ole `paused` enam „ei mängi“ tunnus: kasuta `A.on` ja `kOn()`.
