@@ -591,7 +591,7 @@ function wireSecs(cb){$$('.psh').forEach(b=>b.onclick=()=>{const cur=b.getAttrib
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.inf');if(!b)return;const id=b.dataset.inf,o=pinf[id]=!pinf[id];b.setAttribute('aria-expanded',o);$('#inf-'+id).hidden=!o});
 const infB=(id,l)=>`<button class="icb inf" data-inf="${id}" aria-expanded="${!!pinf[id]}" aria-controls="inf-${id}" aria-label="${l}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.2"/></svg></button>`;
 /* autoriõiguse rida eestikeelse piibliteksti all; õiguste omaniku nimi ja tingimused on ainult lehel oigused.html */
-const OIG='<p class="enal">Sela tõlge © 2026. <a class="lk" href="/oigused">Jagamine ja õigused</a></p>';
+const OIG='<p class="enal">Sela piiblitõlge © 2026. <a class="lk" href="/oigused">Jagamine ja õigused</a></p>';
 const infT=(id,t)=>`<p class="inft" id="inf-${id}"${pinf[id]?'':' hidden'}>${t}</p>`;
 const chB=ch=>typeof ch==='string'&&ch.includes('-')?ch.split('-'):null;
 const chLab=(ch,ab)=>{const x=chB(ch);return x?`${ab?BOOKS[x[0]].ab:BOOKS[x[0]].gen} ${x[1]}`:`${ab?B().ab:B().gen} ${ch}`};
